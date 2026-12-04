@@ -23,6 +23,7 @@ External references:
 module SysFEAT.UpperOntology.0dd6b365690d316b where -- =============== OrderedEntity
 
 open import Agda.Primitive
+open import SysFEAT.UpperOntology.526b6bd869de64e4 public -- OrderedElement
 open import SysFEAT.UpperOntology.e8b2f7c7673d36d1 public -- Entity and Relation
 open import SysFEAT.UpperOntology.7d35645c68f37329 public -- ClassOfOrderedEntity
 
@@ -36,9 +37,9 @@ OrderedEntity u = Entity u
 2f156b0a693968c7 : ∀ {u} → (OrderedEntity u) ⊏ₑ (Entity u)
 2f156b0a693968c7 {u} = polySubTypeOf-identity
 
--- OrderedEntity isInstanceOf ClassOfOrderedEntity
-08152bbd691731da : ∀ {u} → (OrderedEntity u) ∷ₑ (ClassOfOrderedEntity u)
-08152bbd691731da {u} = instanceOfEntity-fromCoercion (λ A → Lift _ A)
+-- OrderedEntity isSubTypeOf OrderedElement
+8faeab0e6b12c428 : ∀ {u} → (OrderedEntity u) ⊏ₑ (OrderedElement u)
+8faeab0e6b12c428 {u} = polySubTypeOf-identity
 
 -- ============================================================
 -- II. Order of Relations

@@ -36,9 +36,14 @@ ClassOfOrderedEntity u = ClassOfEntity u
 7d35649168f3739b : ∀ {u} → (ClassOfOrderedEntity u) ⊏ₑ (ClassOfEntity u)
 7d35649168f3739b {u} = polySubTypeOf-identity
 
--- ClassOfOrderedEntity isInstanceOf OrderedMetaClass 
-d9cce64E6937133b : ∀ {u} → (ClassOfOrderedEntity u) ∷ₑ (OrderedMetaClass u)
-d9cce64E6937133b {u} = instanceOfEntity-fromCoercion (λ A → Lift _ A)
+-- ClassOfOrderedEntity isSubTypeOf ClassOfOrderedElement
+355561e06aef6d4a : ∀ {u} → (ClassOfOrderedEntity u) ⊏ₑ (ClassOfOrderedElement u)
+355561e06aef6d4a {u} = polySubTypeOf-identity
+
+-- ClassOfOrderedEntity isPowerInstanceOf OrderedMetaClass
+8fae70896b12b591 : ∀ {u} → (ClassOfOrderedEntity u) ∷ₚₑ (OrderedMetaClass u)
+8fae70896b12b591 = powerInstanceOfEntity-fromCoercion (λ A → Lift _ A)
+
 
 -- ============================================================
 -- III. Aspect of Entity
