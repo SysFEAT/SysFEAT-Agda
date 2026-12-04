@@ -70,8 +70,8 @@ postulate -- realizedOperatingAsset is subTypeOf realizedFunctionalAsset
 A Rule Enforcementt is the application of a Behavioral Rule in an Operating Asset Type.In an Action Process Type, a Rule Enforcement is a guide to Process Steps.In an Agent Type, a Rule Enforcement is a guide to its structure: Agent Parts, Information Stores, Performed Processes.
 -}
 -- Aggregate Member : Rule Enforcement
-RuleEnforcement : AbstractEntityMetaClass
-RuleEnforcement = ClassOfAbstractEntity
+RuleEnforcement : PropertyType
+RuleEnforcement = Property
 
 
 
