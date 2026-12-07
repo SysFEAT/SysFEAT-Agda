@@ -41,7 +41,7 @@ st-28f07b2354be0d69-4df9512266826e23 : BoundedIndividual ⊏ₑ Individual
 st-28f07b2354be0d69-4df9512266826e23 = polySubTypeOf-identity
 
 postulate -- BoundedIndividual is PowerInstanceOf Class of Bounded Individual
-  pi-96a19b6566e85713 : BoundedIndividual ∷ₚₑ ClassOfBoundedIndividual
+  pi-3492c53e619642ed : BoundedIndividual ∷ₚₑ ClassOfBoundedIndividual
 
 -- == Relations =======================
 

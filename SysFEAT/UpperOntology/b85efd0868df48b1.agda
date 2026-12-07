@@ -32,6 +32,6 @@ st-b85efd0868df48b1-3aca52346aa6418d : PropertyValue ⊏ₑ AbstractEntity
 st-b85efd0868df48b1-3aca52346aa6418d = polySubTypeOf-identity
 
 postulate -- PropertyValue is PowerInstanceOf Property
-  pi-0697253168e44995 : PropertyValue ∷ₚₑ Property
+  pi-746ac18368905aa2 : PropertyValue ∷ₚₑ Property
 
 -- == Relations =======================

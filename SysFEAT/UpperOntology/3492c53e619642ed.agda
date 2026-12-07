@@ -41,7 +41,7 @@ st-3492c53e619642ed-6aa8cbcb65b32971 : ClassOfBoundedIndividual ⊏ₑ ClassOfIn
 st-3492c53e619642ed-6aa8cbcb65b32971 = polySubTypeOf-identity
 
 postulate -- ClassOfBoundedIndividual is PowerInstanceOf Bounded Individual MetaClass
-  pi-328b393a66e32434 : ClassOfBoundedIndividual ∷ₚₑ BoundedIndividualMetaClass
+  pi-60876d5c68de82f2 : ClassOfBoundedIndividual ∷ₚₑ BoundedIndividualMetaClass
 
 -- == Relations =======================
 
