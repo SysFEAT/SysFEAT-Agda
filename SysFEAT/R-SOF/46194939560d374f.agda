@@ -24,7 +24,7 @@ open import SysFEAT.R-SOF.6246927f61b81996 public -- BusinessSystemAsset
 open import SysFEAT.SOF.24ae31d75ed1c747 public -- BehavioralEvent
 open import SysFEAT.R-SOF.302238be5ec9020a public -- InformationOutcomeEvent
 open import SysFEAT.R-SOF.278675d65b252f4d public -- BusinessSystem
-open import SysFEAT.EA.028f03ff5b4f55ee public -- PhysicalDataDomain
+open import SysFEAT.S-SOF.028f03ff5b4f55ee public -- PhysicalDataDomain
 
 SystemProcess : BoundedIndividualMetaClass
 SystemProcess = ClassOfBoundedIndividual

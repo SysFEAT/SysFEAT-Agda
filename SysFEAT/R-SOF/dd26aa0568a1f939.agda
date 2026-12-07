@@ -21,7 +21,7 @@ module SysFEAT.R-SOF.dd26aa0568a1f939 where -- ========== Functionality
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.dd26288968a05d00 public -- BusinessResourceCapability
-open import SysFEAT.EA.6d2b7c935fbb6270 public -- DataAsset
+open import SysFEAT.S-SOF.6d2b7c935fbb6270 public -- DataAsset
 
 Functionality : AssetPropertyType
 Functionality = AssetProperty

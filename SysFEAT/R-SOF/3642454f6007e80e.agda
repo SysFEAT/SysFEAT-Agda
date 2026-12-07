@@ -3,8 +3,8 @@
    This work is released under the MIT License.
    framework.sysfeat.com
 
-Deployed Business System: 
-A Deployed Business System is a man made Individual Business Agent that delivers business outcomes.
+Individual Business System: 
+A Individual Business System is a man made Individual Business Agent that delivers business outcomes.
 
 Documentation : https://framework.sysfeat.com/pages/3642454f6007e80e.htm
 
@@ -12,18 +12,18 @@ Documentation : https://framework.sysfeat.com/pages/3642454f6007e80e.htm
 
 {-# OPTIONS --cubical --guardedness #-}
 
-module SysFEAT.R-SOF.3642454f6007e80e where -- ========== DeployedBusinessSystem
+module SysFEAT.R-SOF.3642454f6007e80e where -- ========== IndividualBusinessSystem
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.66f8685a620b1440 public -- IndividualBusinessAgent
 open import SysFEAT.R-SOF.278675d65b252f4d public -- BusinessSystem
 
-DeployedBusinessSystem : BusinessAgentType
-DeployedBusinessSystem = IndividualBusinessAgent
+IndividualBusinessSystem : BusinessAgentType
+IndividualBusinessSystem = IndividualBusinessAgent
 
 
---  DeployedBusinessSystem is subTypeOf IndividualBusinessAgent
-st-3642454f6007e80e-66f8685a620b1440 : DeployedBusinessSystem ⊏ₑ IndividualBusinessAgent
+--  IndividualBusinessSystem is subTypeOf IndividualBusinessAgent
+st-3642454f6007e80e-66f8685a620b1440 : IndividualBusinessSystem ⊏ₑ IndividualBusinessAgent
 st-3642454f6007e80e-66f8685a620b1440 = polySubTypeOf-identity
 
 
@@ -31,36 +31,36 @@ st-3642454f6007e80e-66f8685a620b1440 = polySubTypeOf-identity
 
 -- -------------------------------------------------------------------------------------------- 
 {- Business System Type: -}
-businessSystemType :  Linkage DeployedBusinessSystem BusinessSystem
+businessSystemType :  Linkage IndividualBusinessSystem BusinessSystem
 businessSystemType = make_instanceOf "Business System Type" "Business System Type"
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Deployed System Component: -}
--- Aggregate Member : Deployed System Component
-DeployedSystemComponent : AgentPart
-DeployedSystemComponent = AgentPart
+{- Individual System Component: -}
+-- Aggregate Member : Individual System Component
+IndividualSystemComponent : AgentPart
+IndividualSystemComponent = AgentPart
 
 
 
---  DeployedSystemComponent is subTypeOf DeployedBusinessAgentPart
-st-9d38a3d061c41a2b-66f868de620b14e6 : DeployedSystemComponent ⊏ₑ DeployedBusinessAgentPart
+--  IndividualSystemComponent is subTypeOf IndividualBusinessAgentPart
+st-9d38a3d061c41a2b-66f868de620b14e6 : IndividualSystemComponent ⊏ₑ IndividualBusinessAgentPart
 st-9d38a3d061c41a2b-66f868de620b14e6 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfDeployedSystemComponent :  Linkage DeployedBusinessSystem DeployedSystemComponent
-membershipOfDeployedSystemComponent = make_upwardNestingRelation "deployedSystemComponent membership" "nested deployedSystemComponent"
+membershipOfIndividualSystemComponent :  Linkage IndividualBusinessSystem IndividualSystemComponent
+membershipOfIndividualSystemComponent = make_upwardNestingRelation "individualSystemComponent membership" "nested individualSystemComponent"
 
 -- Aggregation relation
-aggregationOfDeployedBusinessSystemDeployedSystemComponent :  Linkage DeployedSystemComponent DeployedBusinessSystem
-aggregationOfDeployedBusinessSystemDeployedSystemComponent = make_Relation "DeployedBusinessSystem aggregation" "aggregated DeployedBusinessSystem"
+aggregationOfIndividualBusinessSystemIndividualSystemComponent :  Linkage IndividualSystemComponent IndividualBusinessSystem
+aggregationOfIndividualBusinessSystemIndividualSystemComponent = make_Relation "IndividualBusinessSystem aggregation" "aggregated IndividualBusinessSystem"
 
-{- deployedSystemComponent : derived relation obtained by composing
-   membershipOfDeployedSystemComponent and aggregationOfDeployedBusinessSystemDeployedSystemComponent
-   It directly links an Deployed Business System to the final aggregated DeployedBusinessSystem
-   hiding the reifying DeployedSystemComponent
+{- individualSystemComponent : derived relation obtained by composing
+   membershipOfIndividualSystemComponent and aggregationOfIndividualBusinessSystemIndividualSystemComponent
+   It directly links an Individual Business System to the final aggregated IndividualBusinessSystem
+   hiding the reifying IndividualSystemComponent
 -}
-deployedSystemComponent : Linkage DeployedBusinessSystem DeployedBusinessSystem
-deployedSystemComponent = membershipOfDeployedSystemComponent  ∘  aggregationOfDeployedBusinessSystemDeployedSystemComponent
+individualSystemComponent : Linkage IndividualBusinessSystem IndividualBusinessSystem
+individualSystemComponent = membershipOfIndividualSystemComponent  ∘  aggregationOfIndividualBusinessSystemIndividualSystemComponent
 
 

@@ -16,7 +16,7 @@ module SysFEAT.R-SOF.23bf9a5368ad2bdd where -- ========== SystemRule
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.23bf9a7868ad2d94 public -- BusinessResourceRule
-open import SysFEAT.EA.6d2b7c935fbb6270 public -- DataAsset
+open import SysFEAT.S-SOF.6d2b7c935fbb6270 public -- DataAsset
 
 SystemRule : AssetPropertyType
 SystemRule = AssetProperty

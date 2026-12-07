@@ -20,7 +20,7 @@ open import SysFEAT.SOF.9e3837e46192fcad public -- IndividualAgent
 open import SysFEAT.R-SOF.e2ef091962147ad7 public -- ResourceAgentType
 
 IndividualResourceAgent : ResourceAgentType
-IndividualResourceAgent = IndividualAgent
+IndividualResourceAgent = IndividualResourceAsset
 
 
 --  IndividualResourceAgent is subTypeOf IndividualResourceAsset

@@ -19,7 +19,7 @@ open import SysFEAT.R-SOF.62466ea661b80d09 public -- BusinessOperatingAsset
 open import SysFEAT.R-SOF.0185cd936221bd72 public -- ResourceBehavior
 open import SysFEAT.R-SOF.82a9892166ec3b89 public -- ProcessFamily
 open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
-open import SysFEAT.EA.325c32165eb02a4a public -- DataDomain
+open import SysFEAT.S-SOF.325c32165eb02a4a public -- DataDomain
 
 BusinessBehavior : BoundedIndividualMetaClass
 BusinessBehavior = ClassOfBoundedIndividual
