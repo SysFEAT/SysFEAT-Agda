@@ -23,7 +23,7 @@ module SysFEAT.R-SOF.278675d65b252f4d where -- ========== BusinessSystem
 open import Agda.Primitive
 open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
 open import SysFEAT.R-SOF.6246927f61b81996 public -- BusinessSystemAsset
-open import SysFEAT.EA.0cbd1fa663fe18ac public -- TechnologySystem
+open import SysFEAT.R-SOF.0cbd1fa663fe18ac public -- TechnologySystem
 open import SysFEAT.R-SOF.7a0a06c45ddf969e public -- BusinessSystemInteractionProcess
 open import SysFEAT.R-SOF.46194939560d374f public -- SystemProcess
 

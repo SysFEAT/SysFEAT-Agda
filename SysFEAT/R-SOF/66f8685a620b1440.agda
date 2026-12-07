@@ -37,31 +37,31 @@ postulate -- IndividualBusinessAgent is PowerInstanceOf Business Agent Type
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Deployed Business Agent Part: -}
--- Aggregate Member : Deployed Business Agent Part
-DeployedBusinessAgentPart : AgentPart
-DeployedBusinessAgentPart = AgentPart
+{- Individual Business Agent Part: -}
+-- Aggregate Member : Individual Business Agent Part
+IndividualBusinessAgentPart : AgentPart
+IndividualBusinessAgentPart = AgentPart
 
 
 
---  DeployedBusinessAgentPart is subTypeOf IndividualResourceAgentPart
-st-66f868de620b14e6-fe1c2ae667880c06 : DeployedBusinessAgentPart ⊏ₑ IndividualResourceAgentPart
+--  IndividualBusinessAgentPart is subTypeOf IndividualResourceAgentPart
+st-66f868de620b14e6-fe1c2ae667880c06 : IndividualBusinessAgentPart ⊏ₑ IndividualResourceAgentPart
 st-66f868de620b14e6-fe1c2ae667880c06 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfDeployedBusinessAgentPart :  Linkage IndividualBusinessAgent DeployedBusinessAgentPart
-membershipOfDeployedBusinessAgentPart = make_upwardNestingRelation "deployedBusinessAgentPart membership" "nested deployedBusinessAgentPart"
+membershipOfIndividualBusinessAgentPart :  Linkage IndividualBusinessAgent IndividualBusinessAgentPart
+membershipOfIndividualBusinessAgentPart = make_upwardNestingRelation "individualBusinessAgentPart membership" "nested individualBusinessAgentPart"
 
 -- Aggregation relation
-aggregationOfIndividualBusinessAgentDeployedBusinessAgentPart :  Linkage DeployedBusinessAgentPart IndividualBusinessAgent
-aggregationOfIndividualBusinessAgentDeployedBusinessAgentPart = make_Relation "IndividualBusinessAgent aggregation" "aggregated IndividualBusinessAgent"
+aggregationOfIndividualBusinessAgentIndividualBusinessAgentPart :  Linkage IndividualBusinessAgentPart IndividualBusinessAgent
+aggregationOfIndividualBusinessAgentIndividualBusinessAgentPart = make_Relation "IndividualBusinessAgent aggregation" "aggregated IndividualBusinessAgent"
 
-{- deployedBusinessAgentPart : derived relation obtained by composing
-   membershipOfDeployedBusinessAgentPart and aggregationOfIndividualBusinessAgentDeployedBusinessAgentPart
+{- individualBusinessAgentPart : derived relation obtained by composing
+   membershipOfIndividualBusinessAgentPart and aggregationOfIndividualBusinessAgentIndividualBusinessAgentPart
    It directly links an Individual Business Agent to the final aggregated IndividualBusinessAgent
-   hiding the reifying DeployedBusinessAgentPart
+   hiding the reifying IndividualBusinessAgentPart
 -}
-deployedBusinessAgentPart : Linkage IndividualBusinessAgent IndividualBusinessAgent
-deployedBusinessAgentPart = membershipOfDeployedBusinessAgentPart  ∘  aggregationOfIndividualBusinessAgentDeployedBusinessAgentPart
+individualBusinessAgentPart : Linkage IndividualBusinessAgent IndividualBusinessAgent
+individualBusinessAgentPart = membershipOfIndividualBusinessAgentPart  ∘  aggregationOfIndividualBusinessAgentIndividualBusinessAgentPart
 
 

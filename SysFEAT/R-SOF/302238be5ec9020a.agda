@@ -19,7 +19,7 @@ module SysFEAT.R-SOF.302238be5ec9020a where -- ========== InformationOutcomeEven
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.9dcea4535ec76e6c public -- BusinessOutcomeEvent
-open import SysFEAT.EA.6d2b7c935fbb6270 public -- DataAsset
+open import SysFEAT.S-SOF.6d2b7c935fbb6270 public -- DataAsset
 
 InformationOutcomeEvent : BoundedIndividualMetaClass
 InformationOutcomeEvent = ClassOfBoundedIndividual

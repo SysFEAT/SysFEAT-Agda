@@ -94,8 +94,8 @@ resourceFlow = membershipOfResourceFlow  ∘  aggregationOfBusinessOutcomeEventR
 -- -------------------------------------------------------------------------------------------- 
 {- Business Rule Enforcement: -}
 -- Aggregate Member : Business Rule Enforcement
-BusinessRuleEnforcement : AbstractEntityMetaClass
-BusinessRuleEnforcement = ClassOfAbstractEntity
+BusinessRuleEnforcement : PropertyType
+BusinessRuleEnforcement = Property
 
 
 

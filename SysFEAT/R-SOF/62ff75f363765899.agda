@@ -19,7 +19,7 @@ open import SysFEAT.R-SOF.fe1c24fa6788036e public -- IndividualResourceAsset
 open import SysFEAT.R-SOF.62466ea661b80d09 public -- BusinessOperatingAsset
 
 IndividualBusinessAsset : BusinessOperatingAsset
-IndividualBusinessAsset = IndividualAsset
+IndividualBusinessAsset = IndividualResourceAsset
 
 
 --  IndividualBusinessAsset is subTypeOf IndividualResourceAsset

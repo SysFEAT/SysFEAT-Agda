@@ -24,7 +24,7 @@ open import SysFEAT.C-SOF.7c40987055271d04 public -- ConceptualAgent
 open import SysFEAT.R-SOF.9dcea2655ec768ee public -- BusinessServiceInterface
 open import SysFEAT.R-SOF.230b35b461d8884d public -- BusinessResourceInteractionProcess
 open import SysFEAT.R-SOF.7c40c3c85527466b public -- BusinessResourceProcess
-open import SysFEAT.EA.325c32165eb02a4a public -- DataDomain
+open import SysFEAT.S-SOF.325c32165eb02a4a public -- DataDomain
 
 BusinessAgentType : BoundedIndividualMetaClass
 BusinessAgentType = ClassOfBoundedIndividual

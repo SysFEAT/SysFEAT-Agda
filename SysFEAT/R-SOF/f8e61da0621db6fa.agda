@@ -62,8 +62,8 @@ realizedBusinessOperatingAsset = make_subTypeOf "Realized Business Operating Ass
 -- -------------------------------------------------------------------------------------------- 
 {- Resource Rule Enforcement: -}
 -- Aggregate Member : Resource Rule Enforcement
-ResourceRuleEnforcement : AbstractEntityMetaClass
-ResourceRuleEnforcement = ClassOfAbstractEntity
+ResourceRuleEnforcement : PropertyType
+ResourceRuleEnforcement = Property
 
 
 
