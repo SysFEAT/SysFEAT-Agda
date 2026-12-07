@@ -35,7 +35,9 @@ st-0eb93b4268549a66-23d5c494685141b5 = trivialPolySubTypeOfEntity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Packaged Building Block: -}
+{- Packaged Building Block: 
+The set of Building Blocks packaged by a Container.
+-}
 packagedBuildingBlock : ∀ {u v} →  Linkage (Container u) (BuildingBlock v)
 packagedBuildingBlock = make_nestingRelation "Building Block Packaging" "Packaged Building Block"
 

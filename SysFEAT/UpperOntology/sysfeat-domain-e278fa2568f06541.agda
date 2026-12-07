@@ -26,6 +26,7 @@ External references:
 {-# OPTIONS --cubical --guardedness #-}
 module SysFEAT.UpperOntology.sysfeat-domain-e278fa2568f06541 where -- ========== Reflexive Knowledge Graph
 
+open import SysFEAT.SOF.sysfeat-domain-0c450d696a031e95 public -- Systemic and Conceptualization Levels
 open import SysFEAT.UpperOntology.sysfeat-domain-ae26f9c25acd52d4 public -- Predication Substrate
 
 open import SysFEAT.UpperOntology.e27801e868f17024 public -- Meta-Class
