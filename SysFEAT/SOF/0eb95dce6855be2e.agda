@@ -47,7 +47,9 @@ postulate -- packagedCategorizationBlock is subTypeOf scopedModelBlock
   st-0eb97c566855cef7-0eb96a306855c816  : ∀ {u v} → packagedCategorizationBlock {u} {v}  ⊏⋆ᵣ  scopedModelBlock {u} {v}
 
 -- -------------------------------------------------------------------------------------------- 
-{- Packaged Model Block: -}
+{- Packaged Model Block: 
+The set of Model Building Blocks packaged by a Model Container
+-}
 packagedModelBlock : ∀ {u v} →  Linkage (ModelContainer u) (ModelBuildingBlock v)
 packagedModelBlock = make_nestingRelation "Packaged Model Block" "Packaged Model Block"
 
@@ -57,7 +59,9 @@ postulate -- packagedModelBlock is subTypeOf scopedModelBlock
   st-3346b0ad687846e9-0eb96a306855c816  : ∀ {u v} → packagedModelBlock {u} {v}  ⊏⋆ᵣ  scopedModelBlock {u} {v}
 
 -- -------------------------------------------------------------------------------------------- 
-{- Packaged Tag: -}
+{- Packaged Tag: 
+The set of Tags packaged by a Model Container.
+-}
 packagedTag : ∀ {u} →  Linkage (ModelContainer u) Tag
 packagedTag = make_nestingRelation "Packaged Tag" "Packaged Tag"
 
