@@ -34,6 +34,6 @@ st-3e525f966ab05bd8-746ac18368905aa2 : ElementaryProperty ⊏ₑ Property
 st-3e525f966ab05bd8-746ac18368905aa2 = polySubTypeOf-identity
 
 postulate -- ElementaryProperty is PowerInstanceOf Elementary Property Type
-  pi-86b99e936ac3274e : ElementaryProperty ∷ₚₑ ElementaryPropertyType
+  pi-86b99dad6ac3265f : ElementaryProperty ∷ₚₑ ElementaryPropertyType
 
 -- == Relations =======================

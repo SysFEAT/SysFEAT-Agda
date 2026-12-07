@@ -34,7 +34,7 @@ st-3e525e406ab05b0d-746ac18368905aa2 : CompositeProperty ⊏ₑ Property
 st-3e525e406ab05b0d-746ac18368905aa2 = polySubTypeOf-identity
 
 postulate -- CompositeProperty is PowerInstanceOf Composite Property Type
-  pi-86b9a0756ac3295e : CompositeProperty ∷ₚₑ CompositePropertyType
+  pi-86b99fec6ac32863 : CompositeProperty ∷ₚₑ CompositePropertyType
 
 -- == Relations =======================
 

@@ -36,7 +36,7 @@ st-6aa8cbcb65b32971-c463c6106aa23c35 : ClassOfIndividual ⊏ₑ FirstOrderClass
 st-6aa8cbcb65b32971-c463c6106aa23c35 = polySubTypeOf-identity
 
 postulate -- ClassOfIndividual is PowerInstanceOf Class of Class of Individual
-  pi-12fe19dc68ed0dfe : ClassOfIndividual ∷ₚₑ ClassOfClassOfIndividual
+  pi-608767a668de7fb6 : ClassOfIndividual ∷ₚₑ ClassOfClassOfIndividual
 
 -- == Relations =======================
 
