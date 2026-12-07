@@ -17,6 +17,7 @@ module SysFEAT.SOF.d745ed256aa38edc where -- ========== InformationDictionary
 open import Agda.Primitive
 open import SysFEAT.SOF.6c5f808b68587e49 public -- InformationLexicalScope
 open import SysFEAT.SOF.d745dbaa6aa3840b public -- ModelPackage
+open import SysFEAT.SOF.6c5f80e468587f06 public -- InformationBlock
 
 InformationDictionary : ClassOfAbstractEntity
 InformationDictionary = AbstractEntity
@@ -32,6 +33,18 @@ st-d745ed256aa38edc-d745dbaa6aa3840b = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Packaged Information Block: 
+The set of Information Blocks packaged by an Information Dictionary.
+-}
+packagedInformationBlock : ∀ {u} →  Linkage InformationDictionary (InformationBlock u)
+packagedInformationBlock = make_nestingRelation "Packaged Information Block" "Packaged Information Block"
+
+postulate -- packagedInformationBlock is subTypeOf packagedAssetBlock
+  st-c0ad8c416b168f58-9397bbda687781e0  : ∀ {u} → packagedInformationBlock {u}  ⊏⋆ᵣ  packagedAssetBlock {lzero} {u}
+postulate -- packagedInformationBlock is subTypeOf scopedInformationBlock
+  st-c0ad8c416b168f58-6c5f82aa68588092  : ∀ {u} → packagedInformationBlock {u}  ⊏⋆ᵣ  scopedInformationBlock {lzero} {u}
 
 -- -------------------------------------------------------------------------------------------- 
 {- Imported Information Dictionary: 
