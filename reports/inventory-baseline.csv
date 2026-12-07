@@ -1,0 +1,7 @@
+directory,files,postulate_blocks,tag_CHAR,tag_REFLECT,tag_RELSUB,tag_LEGACY,untagged_postulates,polySubTypeOf_identity,other_identity_witnesses,trivial_star,instanceOf_pe,metaSubType_me,aggregate_ae,polySubTypeOf_star_e,make_star
+EA,494,180,0,0,0,0,180,1171,0,25,0,4,52,63,1002
+Patterns,2,0,0,0,0,0,0,0,0,0,0,2,0,0,0
+SOF,159,125,0,0,0,0,125,271,0,44,4,6,61,49,246
+Samples,2,16,0,0,0,0,16,0,0,0,0,0,2,6,6
+Test,7,0,0,0,0,0,0,0,0,1,0,4,0,3,2
+UpperOntology,67,50,0,0,0,0,50,63,6,54,17,17,17,31,113

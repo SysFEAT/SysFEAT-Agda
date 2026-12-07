@@ -1,0 +1,1 @@
+0  # no [LEGACY] tag exists at the P0.a baseline; T1 may add shims, and this number must never grow after that

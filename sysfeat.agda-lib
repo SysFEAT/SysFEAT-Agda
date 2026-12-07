@@ -1,0 +1,5 @@
+name: sysfeat
+include: .
+depend:
+  standard-library
+  cubical
