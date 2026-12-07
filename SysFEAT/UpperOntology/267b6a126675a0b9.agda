@@ -32,6 +32,6 @@ st-267b6a126675a0b9-4df9512266826e23 : TemporalBounding ⊏ₑ Individual
 st-267b6a126675a0b9-4df9512266826e23 = polySubTypeOf-identity
 
 postulate -- TemporalBounding is PowerInstanceOf Temporal Bounding Type
-  pi-9429979a66823f90 : TemporalBounding ∷ₚₑ TemporalBoundingType
+  pi-9429990f668240a4 : TemporalBounding ∷ₚₑ TemporalBoundingType
 
 -- == Relations =======================

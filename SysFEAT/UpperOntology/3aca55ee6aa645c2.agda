@@ -34,6 +34,6 @@ st-3aca55ee6aa645c2-c463c6106aa23c35 : ClassOfAbstractEntity ⊏ₑ FirstOrderCl
 st-3aca55ee6aa645c2-c463c6106aa23c35 = polySubTypeOf-identity
 
 postulate -- ClassOfAbstractEntity is PowerInstanceOf Abstract Entity MetaClass
-  pi-3aca564b6aa646ce : ClassOfAbstractEntity ∷ₚₑ AbstractEntityMetaClass
+  pi-3aca57526aa64d07 : ClassOfAbstractEntity ∷ₚₑ AbstractEntityMetaClass
 
 -- == Relations =======================
