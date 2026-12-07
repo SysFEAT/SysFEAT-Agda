@@ -16,7 +16,7 @@ module SysFEAT.C-SOF.08d180d4678a2c8f where -- ========== Supplier
 
 open import Agda.Primitive
 open import SysFEAT.C-SOF.08d17cde678a2b47 public -- Supplier
-open import SysFEAT.EA.bcebd31f5491302c public -- BusinessAgentType
+open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
 
 Supplier : AbstractionCategoryType
 Supplier = AbstractionCategory

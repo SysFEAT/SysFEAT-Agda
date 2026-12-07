@@ -56,8 +56,8 @@ postulate -- specializedConceptualAsset is subTypeOf specializedOperatingAsset
 -- -------------------------------------------------------------------------------------------- 
 {- Conceptual Rule Enforcement: -}
 -- Aggregate Member : Conceptual Rule Enforcement
-ConceptualRuleEnforcement : AbstractEntityMetaClass
-ConceptualRuleEnforcement = ClassOfAbstractEntity
+ConceptualRuleEnforcement : PropertyType
+ConceptualRuleEnforcement = Property
 
 
 

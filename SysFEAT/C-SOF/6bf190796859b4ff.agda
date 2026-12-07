@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Business Dictionary Block: 
-A Business Dictionary Block is an Business Dictionary Block involved in informative descriptions of the enterprise.Business Dictionary Blocks range from Conceptual Information Assets to Concept Domain Maps..Conceptual Information Assets are managed in Data Catalogs.
+A Business Dictionary Block is an Information Block defined in the scope of a Business Dictionary .Business Dictionary Blocks range from Conceptual Information Assets to Concept Domain Maps..Conceptual Information Assets are managed in Data Catalogs.
 
 Documentation : https://framework.sysfeat.com/pages/6bf190796859b4ff.htm
 
@@ -15,15 +15,15 @@ Documentation : https://framework.sysfeat.com/pages/6bf190796859b4ff.htm
 module SysFEAT.C-SOF.6bf190796859b4ff where -- ========== BusinessDictionaryBlock
 
 open import Agda.Primitive
-open import SysFEAT.C-SOF.9397d98f6877c4e5 public -- DictionaryLexicalBlock
+open import SysFEAT.UpperOntology.23d5a9ea68513ced public -- BuildingBlock
 
 BusinessDictionaryBlock : ∀ (u : Level) → ClassOfMixedOrderEntity u
 BusinessDictionaryBlock u = MixedOrderEntity u
 
 
---  BusinessDictionaryBlock is subTypeOf DictionaryLexicalBlock
-st-6bf190796859b4ff-9397d98f6877c4e5 : ∀ {u v} → BusinessDictionaryBlock u ⊏⋆ₑ DictionaryLexicalBlock v
-st-6bf190796859b4ff-9397d98f6877c4e5 = trivialPolySubTypeOfEntity
+--  BusinessDictionaryBlock is subTypeOf BuildingBlock
+st-6bf190796859b4ff-23d5a9ea68513ced : ∀ {u v} → BusinessDictionaryBlock u ⊏⋆ₑ BuildingBlock v
+st-6bf190796859b4ff-23d5a9ea68513ced = trivialPolySubTypeOfEntity
 
 
 -- == Relations =======================

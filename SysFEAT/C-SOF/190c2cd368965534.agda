@@ -20,7 +20,6 @@ module SysFEAT.C-SOF.190c2cd368965534 where -- ========== ConceptProperty
 
 open import Agda.Primitive
 open import SysFEAT.SOF.c189d5f068ae4d75 public -- InformationProperty
-open import SysFEAT.EA.2c9c86dc6adb8147 public -- ConceptualEntityAsset
 
 ConceptProperty : PropertyType
 ConceptProperty = Property
@@ -29,10 +28,6 @@ ConceptProperty = Property
 --  ConceptProperty is subTypeOf InformationProperty
 st-190c2cd368965534-c189d5f068ae4d75 : ConceptProperty ⊏ₑ InformationProperty
 st-190c2cd368965534-c189d5f068ae4d75 = polySubTypeOf-identity
-
---  ConceptProperty withAspect ConceptualEntityAsset
-st-190c2cd368965534-2c9c86dc6adb8147 : ConceptProperty ⊏ₐₑ ConceptualEntityAsset lzero
-st-190c2cd368965534-2c9c86dc6adb8147 = polySubTypeOf-identity
 
 
 -- == Relations =======================

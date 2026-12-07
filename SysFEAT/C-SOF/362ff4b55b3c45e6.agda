@@ -15,15 +15,17 @@ Documentation : https://framework.sysfeat.com/pages/362ff4b55b3c45e6.htm
 module SysFEAT.C-SOF.362ff4b55b3c45e6 where -- ========== EventConcept
 
 open import Agda.Primitive
-open import SysFEAT.EA.2c9c86dc6adb8147 public -- ConceptualEntityAsset
+open import SysFEAT.C-SOF.229b34eb5b3f79d2 public -- ConceptualEntity
 open import SysFEAT.C-SOF.40cd59906ade3231 public -- EventConceptType
 open import SysFEAT.SOF.31cf367c6ad16c33 public -- PeriodType
 
+EventConcept : EventConceptType
+EventConcept = ConceptualEntity
 
 
---  EventConcept withAspect ConceptualEntityAsset
-st-362ff4b55b3c45e6-2c9c86dc6adb8147 : EventConcept ⊏ₐₑ ConceptualEntityAsset lzero
-st-362ff4b55b3c45e6-2c9c86dc6adb8147 = polySubTypeOf-identity
+--  EventConcept is subTypeOf ConceptualEntity
+st-362ff4b55b3c45e6-229b34eb5b3f79d2 : EventConcept ⊏ₑ ConceptualEntity
+st-362ff4b55b3c45e6-229b34eb5b3f79d2 = polySubTypeOf-identity
 
 postulate -- EventConcept is PowerInstanceOf Event Concept Type
   pi-40cd5a026ade3324 : EventConcept ∷ₚₑ EventConceptType
