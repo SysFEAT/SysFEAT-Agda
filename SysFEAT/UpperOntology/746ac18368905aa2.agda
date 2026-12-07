@@ -33,7 +33,7 @@ st-746ac18368905aa2-3aca55ee6aa645c2 : Property ⊏ₑ ClassOfAbstractEntity
 st-746ac18368905aa2-3aca55ee6aa645c2 = polySubTypeOf-identity
 
 postulate -- Property is PowerInstanceOf Property Type
-  pi-87d3062666e33965 : Property ∷ₚₑ PropertyType
+  pi-f382366f6aac9352 : Property ∷ₚₑ PropertyType
 
 -- == Relations =======================
 

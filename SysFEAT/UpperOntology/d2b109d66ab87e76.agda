@@ -32,7 +32,7 @@ st-d2b109d66ab87e76-d2b1d3fd6ab779a3 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Synonym: -}
 synonym : ∀ {u} →  Linkage Synonym (Element u)
-synonym = make_Relation "Synonym" "Synonym"
+synonym = make_classOfRelation "Synonym" "Synonym"
 
 postulate -- synonym is subTypeOf designation
   st-4aebdd71696420d6-4aebdcf669642033  : ∀ {u} → synonym {u}  ⊏⋆ᵣ  designation {u}

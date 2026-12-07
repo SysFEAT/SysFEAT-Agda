@@ -32,7 +32,7 @@ st-d2b1093d6ab87cad-d2b1d3fd6ab779a3 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Named Element: -}
 namedElement : ∀ {u} →  Linkage Name (Element u)
-namedElement = make_Relation "Named Element" "Named Element"
+namedElement = make_classOfRelation "Named Element" "Named Element"
 
 postulate -- namedElement is subTypeOf designation
   st-4aebdcae69641fd4-4aebdcf669642033  : ∀ {u} → namedElement {u}  ⊏⋆ᵣ  designation {u}

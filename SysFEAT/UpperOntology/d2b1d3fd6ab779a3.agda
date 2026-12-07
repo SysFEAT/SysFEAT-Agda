@@ -47,7 +47,7 @@ postulate -- designatingTerm is subTypeOf existentialDependency
 -- -------------------------------------------------------------------------------------------- 
 {- Designation: -}
 designation : ∀ {u} →  Linkage Designation (Element u)
-designation = make_Relation "Designation" "Designation"
+designation = make_classOfRelation "Designation" "Designation"
 
 postulate -- designation is subTypeOf existentialDependency
   st-4aebdcf669642033-cbfce7da685358e9  : ∀ {u} → designation {u}  ⊏⋆ᵣ  existentialDependency {lsuc(lzero)} {u}
