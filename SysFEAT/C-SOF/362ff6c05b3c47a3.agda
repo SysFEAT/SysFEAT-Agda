@@ -19,7 +19,8 @@ open import SysFEAT.C-SOF.346a3677655b5325 public -- ConceptualIndividual
 open import SysFEAT.C-SOF.362fc4365b3c39b8 public -- Concept
 
 IndividualConcept : Concept
-IndividualConcept = IndividualAsset
+IndividualConcept = ConceptualIndividual
+
 
 --  IndividualConcept is subTypeOf ConceptualIndividual
 st-362ff6c05b3c47a3-346a3677655b5325 : IndividualConcept ⊏ₑ ConceptualIndividual

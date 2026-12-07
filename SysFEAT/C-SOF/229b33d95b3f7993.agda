@@ -15,11 +15,16 @@ Documentation : https://framework.sysfeat.com/pages/229b33d95b3f7993.htm
 module SysFEAT.C-SOF.229b33d95b3f7993 where -- ========== ConceptView
 
 open import Agda.Primitive
+open import SysFEAT.C-SOF.6bf190796859b4ff public -- BusinessDictionaryBlock
 open import SysFEAT.C-SOF.229b34eb5b3f79d2 public -- ConceptualEntity
 
-ConceptView : BoundedIndividualMetaClass
-ConceptView = ClassOfBoundedIndividual
+ConceptView : AbstractionCategoryType
+ConceptView = AbstractionCategory
 
+
+--  ConceptView withAspect BusinessDictionaryBlock
+st-229b33d95b3f7993-6bf190796859b4ff : ConceptView ⊏ₐₑ BusinessDictionaryBlock (lsuc( lzero))
+st-229b33d95b3f7993-6bf190796859b4ff = polySubTypeOf-identity
 
 --  ConceptView is subTypeOf ConceptualEntity
 st-229b33d95b3f7993-229b34eb5b3f79d2 : ConceptView ⊏ₑ ConceptualEntity

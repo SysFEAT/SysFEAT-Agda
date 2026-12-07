@@ -30,30 +30,6 @@ st-21916383678642d1-30223b5c5ec90c01 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Conceptual Outcome: -}
--- Aggregate Member : Conceptual Outcome
-
-
-
--- Membership relation
-membershipOfAggregateHolonymyType :  Linkage ConceptualOutcomeEvent ConceptualOutcome
-membershipOfAggregateHolonymyType = make_upwardNestingRelation "conceptualOutcome membership" "nested conceptualOutcome"
-
--- Aggregation relation
-96AF99A76ADB5A79 :  Linkage ConceptualOutcome ConceptualAsset
-96AF99A76ADB5A79 = make_Relation "ConceptualAsset aggregation" "aggregated ConceptualAsset"
-
-{- conceptualOutcome : derived relation obtained by composing
-   membershipOfAggregateHolonymyType and 96AF99A76ADB5A79
-   It directly links an Conceptual Outcome Event to the final aggregated ConceptualAsset
-   hiding the reifying ConceptualOutcome
--}
-conceptualOutcome : Linkage ConceptualOutcomeEvent ConceptualAsset
-conceptualOutcome = membershipOfAggregateHolonymyType  ∘  96AF99A76ADB5A79
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Conceptual Outcome: 
 The changed state of a Conceptual Object that is signaled as being an Conceptual Outcome Event.A Conceptual Outcome  is a Conceptual Object or a state of a Conceptual Object that is th subject of a transaction.A Conceptual Outcome is the result of a Conceptual Behavior of a producer Conceptual Agent and is signaled as an Conceptual Outcome Event that benefits (value) to a consumer Conceptual Agent.
 -}

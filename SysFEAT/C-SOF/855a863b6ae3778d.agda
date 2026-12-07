@@ -38,7 +38,9 @@ st-855a863b6ae3778d-6bf190796859b4ff = trivialPolySubTypeOfEntity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Conceptual Entity: -}
-conceptualEntity : ∀ {u} →  Linkage (ConceptDomain u) ConceptualEntity
-conceptualEntity = make_classOfRelation "Conceptual Entity" "Conceptual Entity"
+{- Member Entity: -}
+memberEntity : ∀ {u} →  Linkage (ConceptDomain u) ConceptualEntity
+memberEntity = make_classOfRelation "Member Entity" "Member Entity"
 
+postulate -- memberEntity is subTypeOf memberInformationAsset
+  st-855a870b6ae37d22-cd90e5d46ae18892  : ∀ {u} → memberEntity {u}  ⊏⋆ᵣ  memberInformationAsset {u}

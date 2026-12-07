@@ -15,10 +15,16 @@ Documentation : https://framework.sysfeat.com/pages/0626070868b25f1d.htm
 module SysFEAT.C-SOF.0626070868b25f1d where -- ========== StateConcept
 
 open import Agda.Primitive
-open import SysFEAT.C-SOF.2c9c92946adb8e75 public -- StateConceptType
 open import SysFEAT.C-SOF.229b34eb5b3f79d2 public -- ConceptualEntity
+open import SysFEAT.C-SOF.2c9c92946adb8e75 public -- StateConceptType
+
+StateConcept : StateConceptType
+StateConcept = ConceptualEntity
 
 
+--  StateConcept is subTypeOf ConceptualEntity
+st-0626070868b25f1d-229b34eb5b3f79d2 : StateConcept ⊏ₑ ConceptualEntity
+st-0626070868b25f1d-229b34eb5b3f79d2 = polySubTypeOf-identity
 
 postulate -- StateConcept is PowerInstanceOf State Concept Type
   pi-346537716ade458b : StateConcept ∷ₚₑ StateConceptType
