@@ -1,0 +1,29 @@
+=== Merge gates (scope: UpperOntology) ===
+
+Gate 1 - the scope type-checks
+        passed: 55   failed: 0   pending: 0   skipped: 12
+  PASS  type-check
+
+Gate 2 - no trivial* outside SysFEAT/Model/
+  FAIL  trivial* quarantine -- 47 site(s) outside SysFEAT/Model/
+
+Gate 3 - negative collapse tests
+        rejected as required: 0   still type-checking: 5
+  FAIL  negative suite -- 5 test(s) not yet rejected
+
+Gate 4a - every postulate carries one [CHAR|REFLECT|RELSUB|LEGACY] tag
+  FAIL  postulate tagging -- 50 untagged postulate block(s)
+
+Gate 4b - the [LEGACY] count never grows
+        baseline: 0   now: 0
+  PASS  [LEGACY] budget
+
+Invariant 8 - --safe on every module whose closure has no postulate
+        --safe already:            34
+        blocked by a postulate:    33
+        VIOLATIONS (fixable now):  0
+  PASS  --safe coverage
+
+Gate 5 - Antoine's review of the manual modules: MANUAL, not checked here
+
+=== 3 automatable gate(s) red ===

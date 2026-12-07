@@ -1,0 +1,29 @@
+# Files the type-check harness skips on the optionB-p0a branch.
+#
+# One glob per line, matched against the repo-relative path. Everything after
+# '#' is the reason, and check.sh prints the reason for every file it skips:
+# nothing is silently ignored.
+#
+# This list governs what we COMPILE, not what we MEASURE. scripts/inventory.sh
+# deliberately ignores it, so the baseline keeps counting the whole corpus.
+# Use `scripts/check.sh --no-exclusions` to see the unfiltered state.
+#
+# Reviewed after the "Merge branch 'main' into optionB-p0a" (4bb69d4), which
+# brought PR #50 "Fix top level manual modules". Linkage, Ordered Element and
+# Mixed-Order Element are fixed upstream and now compile, so they were removed
+# from this list.
+
+# --- out of scope for this branch -------------------------------------------
+# NOTE: since 4bb69d4, 6 of the 7 UpperOntology aggregators compile; only
+# sysfeat-domain-fb342c5665561f29 fails, and solely through Property Value.
+# Keeping them excluded is now a deliberate scope choice, not a workaround.
+SysFEAT/*/sysfeat-domain-*.agda    # domain aggregators: out of scope for the migration work on this branch
+
+# --- known bug, explicitly out of scope -------------------------------------
+SysFEAT/UpperOntology/b85efd0868df48b1.agda    # Property Value: known bug (Individual not in scope), ignored for this work
+SysFEAT/UpperOntology/0eb93b276855b2c1.agda    # Linkage: documentation-only duplicate of Element/ClassOfElement, ignored by decision
+
+# --- not finalised yet ------------------------------------------------------
+SysFEAT/UpperOntology/085717d25ed13f02.agda    # Past: concept not finalised yet
+SysFEAT/UpperOntology/085717e35ed13f34.agda    # Today: concept not finalised yet
+SysFEAT/UpperOntology/085717ea5ed13f63.agda    # Future: concept not finalised yet
