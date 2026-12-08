@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Abstraction Category Type: 
-Abstraction Category Type is a class of Asset Category Type that defines categories for abstraction layering of the System Operating Framework - SOF.
+Abstraction Category Type is a class of Asset Category Type that defines categories for abstraction layering of the System Operating Framework - SOF.Examples:. Systemic Level. Conceptualization Level
 
 Documentation : https://framework.sysfeat.com/pages/1a4643fa6afb786e.htm
 
@@ -30,7 +30,9 @@ st-1a4643fa6afb786e-4efc6b346ae48db7 = trivialPolySubTypeOfEntity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Abstraction Schema: -}
+{- Abstraction Schema: 
+The Asset Categorization Schema that an Abstraction Category Type belongs to.
+-}
 abstractionSchema : ∀ {u v} →  Linkage (AbstractionCategoryType u) (AbstractionSchema v)
 abstractionSchema = make_instanceOf "Abstraction Schema" "Abstraction Schema"
 

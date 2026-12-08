@@ -52,8 +52,8 @@ postulate -- realizedOperatingEnvironment is subTypeOf realizedFunctionalAsset
 -- -------------------------------------------------------------------------------------------- 
 {- Service Channel: -}
 -- Aggregate Member : Service Channel
-ServiceChannel : ClassOfMixedOrderEntity
-ServiceChannel = MixedOrderEntity
+ServiceChannel : ClassOfClassOfIndividual
+ServiceChannel = ClassOfIndividual
 
 
 
@@ -82,8 +82,8 @@ serviceChannel = membershipOfServiceChannel  ∘  aggregationOfServiceInterfaceS
 -- -------------------------------------------------------------------------------------------- 
 {- Participant Agent: -}
 -- Aggregate Member : Participant Agent
-ParticipantAgent : ClassOfMixedOrderEntity
-ParticipantAgent = MixedOrderEntity
+ParticipantAgent : ClassOfClassOfIndividual
+ParticipantAgent = ClassOfIndividual
 
 
 
@@ -144,8 +144,8 @@ performedInteraction = 26CB2D596961099C  ∘  aggregationOfInteractionProcessTyp
 -- -------------------------------------------------------------------------------------------- 
 {- Subject Agent: -}
 -- Aggregate Member : Subject Agent
-SubjectAgent : ClassOfMixedOrderEntity
-SubjectAgent = MixedOrderEntity
+SubjectAgent : ClassOfClassOfIndividual
+SubjectAgent = ClassOfIndividual
 
 
 
@@ -174,8 +174,8 @@ subjectAgent = membershipOfSubjectAgent  ∘  aggregationOfAgentTypeSubjectAgent
 -- -------------------------------------------------------------------------------------------- 
 {- Partner Agent: -}
 -- Aggregate Member : Partner Agent
-PartnerAgent : ClassOfMixedOrderEntity
-PartnerAgent = MixedOrderEntity
+PartnerAgent : ClassOfClassOfIndividual
+PartnerAgent = ClassOfIndividual
 
 
 

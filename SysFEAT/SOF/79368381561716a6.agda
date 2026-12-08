@@ -30,7 +30,7 @@ open import SysFEAT.SOF.a88110996ad95aaf public -- AgentMetaClass
 open import SysFEAT.SOF.24ae31b55ed1c66d public -- ServiceInterface
 open import SysFEAT.SOF.d682ef5e56144e77 public -- ActionProcessType
 open import SysFEAT.SOF.333f35ee5dde0c8c public -- InteractionProcessType
-open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomain
+open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
 
 AgentType : AgentMetaClass
 AgentType = OperatingAssetType
@@ -64,14 +64,14 @@ postulate -- realizedAgent is subTypeOf realizedOperatingAsset
 -- -------------------------------------------------------------------------------------------- 
 {- Interaction Channel: -}
 -- Aggregate Member : Interaction Channel
-InteractionChannel : ClassOfMixedOrderEntity
-InteractionChannel = MixedOrderEntity
+InteractionChannel : ClassOfClassOfIndividual
+InteractionChannel = ClassOfIndividual
 
 
 
---  InteractionChannel withAspect OrderingConnector
-st-24ae34bb5ed1cb17-478a4a4468565425 : InteractionChannel ⊏ₐₑ OrderingConnector (lsuc( lzero))
-st-24ae34bb5ed1cb17-478a4a4468565425 = polySubTypeOf-identity
+--  InteractionChannel is subTypeOf TemporalOrderingType
+st-24ae34bb5ed1cb17-2557481f6758a91a : InteractionChannel ⊏ₑ TemporalOrderingType
+st-24ae34bb5ed1cb17-2557481f6758a91a = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfInteractionChannel :  Linkage AgentType InteractionChannel
@@ -124,34 +124,34 @@ performedProcess = membershipOfPerformedProcess  ∘  aggregationOfActionProcess
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Agent Part: 
-An Agent Part is a structural composition of a sub Agent Type within its parent Agent Type.
+{- Agent Type Part: 
+An Agent Type Part is a structural composition of a sub Agent Type within its parent Agent Type.
 -}
--- Aggregate Member : Agent Part
-AgentPart : ClassOfClassOfIndividual
-AgentPart = ClassOfIndividual
+-- Aggregate Member : Agent Type Part
+AgentTypePart : ClassOfClassOfIndividual
+AgentTypePart = ClassOfIndividual
 
 
 
---  AgentPart is subTypeOf OperatingAssetPart
-st-1da6216a5ebc65f7-b776b8c668b04b35 : AgentPart ⊏ₑ OperatingAssetPart
+--  AgentTypePart is subTypeOf OperatingAssetPart
+st-1da6216a5ebc65f7-b776b8c668b04b35 : AgentTypePart ⊏ₑ OperatingAssetPart
 st-1da6216a5ebc65f7-b776b8c668b04b35 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfAgentPart :  Linkage AgentType AgentPart
-membershipOfAgentPart = make_upwardNestingRelation "agentPart membership" "nested agentPart"
+membershipOfAgentTypePart :  Linkage AgentType AgentTypePart
+membershipOfAgentTypePart = make_upwardNestingRelation "agentTypePart membership" "nested agentTypePart"
 
 -- Aggregation relation
-aggregationOfAgentTypeAgentPart :  Linkage AgentPart AgentType
-aggregationOfAgentTypeAgentPart = make_Relation "AgentType aggregation" "aggregated AgentType"
+aggregationOfAgentTypeAgentTypePart :  Linkage AgentTypePart AgentType
+aggregationOfAgentTypeAgentTypePart = make_Relation "AgentType aggregation" "aggregated AgentType"
 
-{- agentPart : derived relation obtained by composing
-   membershipOfAgentPart and aggregationOfAgentTypeAgentPart
+{- agentTypePart : derived relation obtained by composing
+   membershipOfAgentTypePart and aggregationOfAgentTypeAgentTypePart
    It directly links an Agent Type to the final aggregated AgentType
-   hiding the reifying AgentPart
+   hiding the reifying AgentTypePart
 -}
-agentPart : Linkage AgentType AgentType
-agentPart = membershipOfAgentPart  ∘  aggregationOfAgentTypeAgentPart
+agentTypePart : Linkage AgentType AgentType
+agentTypePart = membershipOfAgentTypePart  ∘  aggregationOfAgentTypeAgentTypePart
 
 
 
@@ -189,13 +189,17 @@ performedInteraction = membershipOfPerformedInteraction  ∘  aggregationOfInter
 
 -- -------------------------------------------------------------------------------------------- 
 {- Information Store: 
-An Information Store is a storage of Information Assets necessary for an Agent Type to carry out its activities.The scope of the necessary Information Assets is given by the Information Domain associated with the Information Store.
+An Information Store is a storage of Information Assets necessary for an Agent Type to carry out its activities.The scope of the necessary Information Assets is given by the Information Domain Class associated with the Information Store.
 -}
 -- Aggregate Member : Information Store
-InformationStore : ClassOfMixedOrderEntity
-InformationStore = MixedOrderEntity
+InformationStore : ClassOfClassOfIndividual
+InformationStore = ClassOfIndividual
 
 
+
+--  InformationStore is subTypeOf ClassOfIndividual
+st-f4bee5925ee1be5b-6aa8cbcb65b32971 : InformationStore ⊏ₑ ClassOfIndividual
+st-f4bee5925ee1be5b-6aa8cbcb65b32971 = polySubTypeOf-identity
 
 --  InformationStore withAspect UnboundedMember
 st-f4bee5925ee1be5b-8cfaf71a6852b042 : InformationStore ⊏ₐₑ UnboundedMember (lsuc( lzero))
@@ -206,15 +210,15 @@ membershipOfInformationStore :  Linkage AgentType InformationStore
 membershipOfInformationStore = make_upwardNestingRelation "informationStore membership" "nested informationStore"
 
 -- Aggregation relation
-aggregationOfInformationDomainInformationStore :  Linkage InformationStore InformationDomain
-aggregationOfInformationDomainInformationStore = make_Relation "InformationDomain aggregation" "aggregated InformationDomain"
+aggregationOfInformationDomainClassInformationStore :  Linkage InformationStore InformationDomainClass
+aggregationOfInformationDomainClassInformationStore = make_Relation "InformationDomainClass aggregation" "aggregated InformationDomainClass"
 
 {- informationStore : derived relation obtained by composing
-   membershipOfInformationStore and aggregationOfInformationDomainInformationStore
-   It directly links an Agent Type to the final aggregated InformationDomain
+   membershipOfInformationStore and aggregationOfInformationDomainClassInformationStore
+   It directly links an Agent Type to the final aggregated InformationDomainClass
    hiding the reifying InformationStore
 -}
-informationStore : Linkage AgentType InformationDomain
-informationStore = membershipOfInformationStore  ∘  aggregationOfInformationDomainInformationStore
+informationStore : Linkage AgentType InformationDomainClass
+informationStore = membershipOfInformationStore  ∘  aggregationOfInformationDomainClassInformationStore
 
 

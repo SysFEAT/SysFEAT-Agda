@@ -24,7 +24,6 @@ module SysFEAT.SOF.986cd4ec5ffca3ac where -- ========== BehaviorType
 open import Agda.Primitive
 open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
 open import SysFEAT.SOF.a881197c6ad97047 public -- BehaviorMetaClass
-open import SysFEAT.SOF.79368381561716a6 public -- AgentType
 
 BehaviorType : BehaviorMetaClass
 BehaviorType = OperatingAssetType
@@ -74,47 +73,47 @@ membershipOfBehaviorParticipant :  Linkage BehaviorType BehaviorParticipant
 membershipOfBehaviorParticipant = make_upwardNestingRelation "behaviorParticipant membership" "nested behaviorParticipant"
 
 -- Aggregation relation
-aggregationOfAgentTypeBehaviorParticipant :  Linkage BehaviorParticipant AgentType
-aggregationOfAgentTypeBehaviorParticipant = make_Relation "AgentType aggregation" "aggregated AgentType"
+aggregationOfOperatingAssetTypeBehaviorParticipant :  Linkage BehaviorParticipant OperatingAssetType
+aggregationOfOperatingAssetTypeBehaviorParticipant = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
 
 {- behaviorParticipant : derived relation obtained by composing
-   membershipOfBehaviorParticipant and aggregationOfAgentTypeBehaviorParticipant
-   It directly links an Behavior Type to the final aggregated AgentType
+   membershipOfBehaviorParticipant and aggregationOfOperatingAssetTypeBehaviorParticipant
+   It directly links an Behavior Type to the final aggregated OperatingAssetType
    hiding the reifying BehaviorParticipant
 -}
-behaviorParticipant : Linkage BehaviorType AgentType
-behaviorParticipant = membershipOfBehaviorParticipant  ∘  aggregationOfAgentTypeBehaviorParticipant
+behaviorParticipant : Linkage BehaviorType OperatingAssetType
+behaviorParticipant = membershipOfBehaviorParticipant  ∘  aggregationOfOperatingAssetTypeBehaviorParticipant
 
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Behavior Part: 
+{- Behavior Type Part: 
 A composed Behavior Type that is a part of the parent Behavior Type.
 -}
--- Aggregate Member : Behavior Part
-BehaviorPart : ClassOfClassOfIndividual
-BehaviorPart = ClassOfIndividual
+-- Aggregate Member : Behavior Type Part
+BehaviorTypePart : ClassOfClassOfIndividual
+BehaviorTypePart = ClassOfIndividual
 
 
 
---  BehaviorPart is subTypeOf OperatingAssetPart
-st-b776b92668b04c85-b776b8c668b04b35 : BehaviorPart ⊏ₑ OperatingAssetPart
+--  BehaviorTypePart is subTypeOf OperatingAssetPart
+st-b776b92668b04c85-b776b8c668b04b35 : BehaviorTypePart ⊏ₑ OperatingAssetPart
 st-b776b92668b04c85-b776b8c668b04b35 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfBehaviorPart :  Linkage BehaviorType BehaviorPart
-membershipOfBehaviorPart = make_upwardNestingRelation "behaviorPart membership" "nested behaviorPart"
+membershipOfBehaviorTypePart :  Linkage BehaviorType BehaviorTypePart
+membershipOfBehaviorTypePart = make_upwardNestingRelation "behaviorTypePart membership" "nested behaviorTypePart"
 
 -- Aggregation relation
-aggregationOfBehaviorTypeBehaviorPart :  Linkage BehaviorPart BehaviorType
-aggregationOfBehaviorTypeBehaviorPart = make_Relation "BehaviorType aggregation" "aggregated BehaviorType"
+aggregationOfBehaviorTypeBehaviorTypePart :  Linkage BehaviorTypePart BehaviorType
+aggregationOfBehaviorTypeBehaviorTypePart = make_Relation "BehaviorType aggregation" "aggregated BehaviorType"
 
-{- behaviorPart : derived relation obtained by composing
-   membershipOfBehaviorPart and aggregationOfBehaviorTypeBehaviorPart
+{- behaviorTypePart : derived relation obtained by composing
+   membershipOfBehaviorTypePart and aggregationOfBehaviorTypeBehaviorTypePart
    It directly links an Behavior Type to the final aggregated BehaviorType
-   hiding the reifying BehaviorPart
+   hiding the reifying BehaviorTypePart
 -}
-behaviorPart : Linkage BehaviorType BehaviorType
-behaviorPart = membershipOfBehaviorPart  ∘  aggregationOfBehaviorTypeBehaviorPart
+behaviorTypePart : Linkage BehaviorType BehaviorType
+behaviorTypePart = membershipOfBehaviorTypePart  ∘  aggregationOfBehaviorTypeBehaviorTypePart
 
 

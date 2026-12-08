@@ -23,7 +23,7 @@ open import SysFEAT.SOF.00330ec96ae27ee9 public -- Information Domain Group
 open import SysFEAT.SOF.00330ffb6ae2806c public -- Information Domain Map
 open import SysFEAT.SOF.003315fd6ae286f1 public -- Information Domain Family
 open import SysFEAT.SOF.4356520b6a110f68 public -- Data Category Family
-open import SysFEAT.SOF.d6cd116d5ab97525 public -- Information Domain
+open import SysFEAT.SOF.d6cd116d5ab97525 public -- Information Domain Class
 open import SysFEAT.SOF.d6cd2cea5ab98e5f public -- Information Entity
 open import SysFEAT.SOF.e6f250185f772ee1 public -- Information Asset
 open import SysFEAT.SOF.582e785466f6b36f public -- Data Risk Type
