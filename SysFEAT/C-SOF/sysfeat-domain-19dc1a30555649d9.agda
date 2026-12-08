@@ -21,7 +21,6 @@ module SysFEAT.C-SOF.sysfeat-domain-19dc1a30555649d9 where -- ========== Concept
 open import SysFEAT.C-SOF.sysfeat-domain-07e72dd55ecc888a public -- Enterprise Glossary
 open import SysFEAT.SOF.sysfeat-domain-02af0a4b5a182417 public -- System Operating Framework - SOF
 open import SysFEAT.R-SOF.sysfeat-domain-d670b6155ffe8bb1 public -- SOF - Business Resource Operating Pattern (B-SOF)
-open import SysFEAT.EA.sysfeat-domain-d17029ff5be84c49 public -- Product & Customer Experience
 open import SysFEAT.SOF.sysfeat-domain-0c450d696a031e95 public -- Systemic and Conceptualization Levels
 open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets
 
@@ -34,6 +33,10 @@ open import SysFEAT.C-SOF.f97e3146632b266e public -- Conceptual Interaction Scen
 open import SysFEAT.C-SOF.f97e3e30632b31c1 public -- Conceptual Ecosystem
 open import SysFEAT.C-SOF.f97e4315632b38d5 public -- Conceptual Environment Scenario
 open import SysFEAT.C-SOF.219162176786411d public -- Conceptual Service Interface
+open import SysFEAT.C-SOF.08d17cde678a2b47 public -- Business Partner
+open import SysFEAT.C-SOF.08d181af678a2d51 public -- Customer
+open import SysFEAT.C-SOF.08d180d4678a2c8f public -- Supplier
+open import SysFEAT.C-SOF.4efc703b6ae4991a public -- Customer Segment
 open import SysFEAT.C-SOF.63828cb767e23ec9 public -- Conceptual Operating Connection
 open import SysFEAT.C-SOF.dd268f2868a08150 public -- Business Capability
 open import SysFEAT.C-SOF.7c4097c855271c8e public -- Conceptual Environment

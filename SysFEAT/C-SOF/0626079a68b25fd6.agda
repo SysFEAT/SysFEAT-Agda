@@ -15,10 +15,21 @@ Documentation : https://framework.sysfeat.com/pages/0626079a68b25fd6.htm
 module SysFEAT.C-SOF.0626079a68b25fd6 where -- ========== IndividualStateConcept
 
 open import Agda.Primitive
-open import SysFEAT.C-SOF.0626070868b25f1d public -- StateConcept
+open import SysFEAT.SOF.3a2f3c44679664b5 public -- AssetState
 open import SysFEAT.C-SOF.346a3677655b5325 public -- ConceptualIndividual
+open import SysFEAT.C-SOF.0626070868b25f1d public -- StateConcept
+
+IndividualStateConcept : StateConcept
+IndividualStateConcept = AssetState
 
 
+--  IndividualStateConcept is subTypeOf AssetState
+st-0626079a68b25fd6-3a2f3c44679664b5 : IndividualStateConcept ⊏ₑ AssetState
+st-0626079a68b25fd6-3a2f3c44679664b5 = polySubTypeOf-identity
+
+--  IndividualStateConcept is subTypeOf ConceptualIndividual
+st-0626079a68b25fd6-346a3677655b5325 : IndividualStateConcept ⊏ₑ ConceptualIndividual
+st-0626079a68b25fd6-346a3677655b5325 = polySubTypeOf-identity
 
 postulate -- IndividualStateConcept is PowerInstanceOf State Concept
   pi-062607d368b2606e : IndividualStateConcept ∷ₚₑ StateConcept

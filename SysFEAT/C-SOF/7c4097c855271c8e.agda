@@ -80,12 +80,14 @@ businessInteraction = membershipOfBusinessInteraction  ∘  aggregationOfBusines
 -- -------------------------------------------------------------------------------------------- 
 {- Partner Supplier: -}
 -- Aggregate Member : Partner Supplier
+PartnerSupplier : ClassOfClassOfIndividual
+PartnerSupplier = ClassOfIndividual
 
 
 
---  PartnerSupplier is subTypeOf ResourceEcosystemPart
-st-46664f3464087702-f8e6b83c621fffe6 : PartnerSupplier ⊏ₑ ResourceEcosystemPart
-st-46664f3464087702-f8e6b83c621fffe6 = polySubTypeOf-identity
+--  PartnerSupplier is subTypeOf ConceptualEcosystemMember
+st-46664f3464087702-f97e3fde632b3462 : PartnerSupplier ⊏ₑ ConceptualEcosystemMember
+st-46664f3464087702-f97e3fde632b3462 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfPartnerSupplier :  Linkage ConceptualEnvironment PartnerSupplier
@@ -150,10 +152,6 @@ Customer = ClassOfIndividual
 --  Customer is subTypeOf PartnerAgent
 st-e8bfec5b5ebb80db-fa4ffc235ec86276 : Customer ⊏ₑ PartnerAgent
 st-e8bfec5b5ebb80db-fa4ffc235ec86276 = polySubTypeOf-identity
-
---  Customer is subTypeOf BusinessOperatingAgent
-st-e8bfec5b5ebb80db-1c3bf9f5601c673d : Customer ⊏ₑ BusinessOperatingAgent
-st-e8bfec5b5ebb80db-1c3bf9f5601c673d = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfCustomer :  Linkage ConceptualEnvironment Customer

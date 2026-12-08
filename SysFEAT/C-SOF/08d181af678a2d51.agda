@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Customer: 
-A Customer is a Supplier who orders and/or uses Products (goods or services) produced by enterprises.A Customer is part of an ecosystem and has the ability to choose between different Products.
+A Customer is a Business Partner who orders and/or uses Products (goods or services) produced by enterprises.A Customer is part of an ecosystem and has the ability to choose between different Products.
 
 Documentation : https://framework.sysfeat.com/pages/08d181af678a2d51.htm
 
@@ -18,16 +18,16 @@ External references:
 module SysFEAT.C-SOF.08d181af678a2d51 where -- ========== Customer
 
 open import Agda.Primitive
-open import SysFEAT.C-SOF.08d17cde678a2b47 public -- Supplier
-open import SysFEAT.EA.4efc703b6ae4991a public -- CustomerSegment
-open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
+open import SysFEAT.C-SOF.08d17cde678a2b47 public -- BusinessPartner
+open import SysFEAT.C-SOF.4efc703b6ae4991a public -- CustomerSegment
+open import SysFEAT.C-SOF.7c40987055271d04 public -- ConceptualAgent
 
-Customer : ConceptualizationFamily
-Customer = ConceptualizationLevel
+Customer : AgentMetaClass
+Customer = AgentType
 
 
---  Customer is subTypeOf Supplier
-st-08d181af678a2d51-08d17cde678a2b47 : Customer ⊏ₑ Supplier
+--  Customer is subTypeOf BusinessPartner
+st-08d181af678a2d51-08d17cde678a2b47 : Customer ⊏ₑ BusinessPartner
 st-08d181af678a2d51-08d17cde678a2b47 = polySubTypeOf-identity
 
 
@@ -42,7 +42,7 @@ postulate -- customerSegment is subTypeOf applicableAssetScheme
   st-4efc70776ae499ad-f69620606a0f9c94  : ∀ {u} → customerSegment {u}  ⊏⋆ᵣ  applicableAssetScheme {u}
 
 -- -------------------------------------------------------------------------------------------- 
-{- State of Business Agent Type: -}
-stateOfBusinessAgentType :  Linkage Customer BusinessAgentType
-stateOfBusinessAgentType = make_classOfMeronymy "State of Business Agent Type" "State of Business Agent Type"
+{- State of Conceptual Agent: -}
+stateOfConceptualAgent :  Linkage Customer ConceptualAgent
+stateOfConceptualAgent = make_classOfMeronymy "State of Conceptual Agent" "State of Conceptual Agent"
 

@@ -18,7 +18,7 @@ open import Agda.Primitive
 open import SysFEAT.C-SOF.f97e3e30632b31c1 public -- ConceptualEcosystem
 open import SysFEAT.SOF.ca3513af5fc59413 public -- InteractionProcessTypeEnvironment
 open import SysFEAT.C-SOF.9810b060551137d0 public -- OperatingDomain
-open import SysFEAT.C-SOF.08d17cde678a2b47 public -- Supplier
+open import SysFEAT.C-SOF.08d17cde678a2b47 public -- BusinessPartner
 
 ConceptualEnvironmentScenario : BoundedIndividualMetaClass
 ConceptualEnvironmentScenario = ClassOfBoundedIndividual
@@ -46,10 +46,6 @@ SubjectActivityDomain = ClassOfIndividual
 --  SubjectActivityDomain is subTypeOf SubjectAgent
 st-f97e4605632b3b80-ca3514125fc59538 : SubjectActivityDomain ⊏ₑ SubjectAgent
 st-f97e4605632b3b80-ca3514125fc59538 = polySubTypeOf-identity
-
---  SubjectActivityDomain is subTypeOf ParticipantResourceAgent
-st-f97e4605632b3b80-2b6f3bf061baf60a : SubjectActivityDomain ⊏ₑ ParticipantResourceAgent
-st-f97e4605632b3b80-2b6f3bf061baf60a = polySubTypeOf-identity
 
 --  SubjectActivityDomain is subTypeOf ConceptualEcosystemMember
 st-f97e4605632b3b80-f97e3fde632b3462 : SubjectActivityDomain ⊏ₑ ConceptualEcosystemMember
@@ -85,24 +81,24 @@ BusinessPartner = ClassOfIndividual
 st-f97e4689632b3cad-ca35159e5fc5978d : BusinessPartner ⊏ₑ PartnerAgent
 st-f97e4689632b3cad-ca35159e5fc5978d = polySubTypeOf-identity
 
---  BusinessPartner is subTypeOf ParticipantResourceAgent
-st-f97e4689632b3cad-2b6f3bf061baf60a : BusinessPartner ⊏ₑ ParticipantResourceAgent
-st-f97e4689632b3cad-2b6f3bf061baf60a = polySubTypeOf-identity
+--  BusinessPartner is subTypeOf ConceptualEcosystemMember
+st-f97e4689632b3cad-f97e3fde632b3462 : BusinessPartner ⊏ₑ ConceptualEcosystemMember
+st-f97e4689632b3cad-f97e3fde632b3462 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfBusinessPartner :  Linkage ConceptualEnvironmentScenario BusinessPartner
 membershipOfBusinessPartner = make_upwardNestingRelation "businessPartner membership" "nested businessPartner"
 
 -- Aggregation relation
-aggregationOfSupplierBusinessPartner :  Linkage BusinessPartner Supplier
-aggregationOfSupplierBusinessPartner = make_Relation "Supplier aggregation" "aggregated Supplier"
+aggregationOfBusinessPartnerBusinessPartner :  Linkage BusinessPartner BusinessPartner
+aggregationOfBusinessPartnerBusinessPartner = make_Relation "BusinessPartner aggregation" "aggregated BusinessPartner"
 
 {- businessPartner : derived relation obtained by composing
-   membershipOfBusinessPartner and aggregationOfSupplierBusinessPartner
-   It directly links an Conceptual Environment Scenario to the final aggregated Supplier
+   membershipOfBusinessPartner and aggregationOfBusinessPartnerBusinessPartner
+   It directly links an Conceptual Environment Scenario to the final aggregated BusinessPartner
    hiding the reifying BusinessPartner
 -}
-businessPartner : Linkage ConceptualEnvironmentScenario Supplier
-businessPartner = membershipOfBusinessPartner  ∘  aggregationOfSupplierBusinessPartner
+businessPartner : Linkage ConceptualEnvironmentScenario BusinessPartner
+businessPartner = membershipOfBusinessPartner  ∘  aggregationOfBusinessPartnerBusinessPartner
 
 
