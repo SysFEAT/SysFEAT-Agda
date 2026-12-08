@@ -4,6 +4,8 @@
 #   scripts/check.sh <file.agda>            check one file
 #   scripts/check.sh --all                  check every domain aggregator, then MustFail
 #   scripts/check.sh --all --scope=UpperOntology
+#
+# With no --scope, the perimeter comes from scripts/scope.txt.
 #   scripts/check.sh --each --scope=UpperOntology   check every module individually
 #   scripts/check.sh --must-fail            run only the negative suite
 #
@@ -159,11 +161,11 @@ case "$MODE" in
     run_mustfail
     ;;
   each)
-    echo "== Every module${SCOPES:+ (scope: ${SCOPES[*]})} =="
     scopes_to_scan=("${SCOPES[@]}")
     if [ "${#scopes_to_scan[@]}" -eq 0 ]; then
-      scopes_to_scan=(UpperOntology SOF EA)
+      mapfile -t scopes_to_scan < <(sysfeat_default_scopes)
     fi
+    echo "== Every module (scope: ${scopes_to_scan[*]}) =="
     for s in "${scopes_to_scan[@]}"; do
       while IFS= read -r f; do
         [ -n "$f" ] || continue

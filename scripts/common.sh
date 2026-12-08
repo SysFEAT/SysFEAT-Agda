@@ -154,14 +154,27 @@ sysfeat_excluded_reason() {
   return 1
 }
 
+# --- perimeter -------------------------------------------------------------
+# The one definition of what we measure and type-check, shared with the Python
+# entry points. See scripts/scope.txt.
+sysfeat_default_scopes() {
+  local f="$REPO_ROOT/scripts/scope.txt"
+  if [ -f "$f" ]; then
+    sed -e 's/#.*$//' -e 's/[[:space:]]//g' "$f" | grep -v '^$'
+  else
+    printf '%s
+' UpperOntology SOF
+  fi
+}
+
 # --- domain discovery ------------------------------------------------------
 # Aggregators are the per-domain entry points; checking them pulls in the
 # whole domain closure.
-# Usage: sysfeat_aggregators [scope ...]   (scope = UpperOntology | SOF | EA)
+# Usage: sysfeat_aggregators [scope ...]   (default: scripts/scope.txt)
 sysfeat_aggregators() {
   local scopes=("$@")
   if [ "${#scopes[@]}" -eq 0 ]; then
-    scopes=(UpperOntology SOF EA)
+    mapfile -t scopes < <(sysfeat_default_scopes)
   fi
   local s
   for s in "${scopes[@]}"; do

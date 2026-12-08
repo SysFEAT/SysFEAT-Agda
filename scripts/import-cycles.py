@@ -2,6 +2,7 @@
 """Build the SysFEAT module import graph and report cycles.
 
     python scripts/import-cycles.py                     # whole repo
+    python scripts/import-cycles.py                      # perimeter: scripts/scope.txt
     python scripts/import-cycles.py --scope UpperOntology
     python scripts/import-cycles.py --path A B          # why does A reach B?
     python scripts/import-cycles.py --dot graph.dot     # graphviz export
@@ -16,6 +17,13 @@ from __future__ import annotations
 import argparse
 import sys
 
+import os
+
+# Run as `python -I scripts/...` too: -I drops the script directory from
+# sys.path, so put it back before importing the shared helper.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
 import agdagraph as ag
 
 REPO_ROOT = ag.REPO_ROOT
@@ -105,9 +113,10 @@ def main() -> int:
     ap.add_argument("--dot", metavar="FILE", help="write the graph as graphviz")
     args = ap.parse_args()
 
-    graph, where = collect(args.scope)
+    scopes = args.scope or ag.default_scopes()
+    graph, where = collect(scopes)
     edges = sum(len(v) for v in graph.values())
-    scope_label = ", ".join(args.scope) if args.scope else "all"
+    scope_label = ", ".join(scopes) if scopes else "all"
     print(f"modules: {len(graph)}   internal import edges: {edges}   scope: {scope_label}")
 
     if args.dot:

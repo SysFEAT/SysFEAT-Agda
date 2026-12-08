@@ -11,7 +11,8 @@ and, for every declared subtyping witness, whether its target coincides with
 the carrier -- in which case the witness is necessarily degenerate.
 
 Usage:
-  scripts/apex-census.py --scope UpperOntology --scope SOF --out reports/census
+  scripts/apex-census.py --out reports/census            # perimeter: scripts/scope.txt
+  scripts/apex-census.py --scope SOF --out reports/sof   # one layer only
 """
 from __future__ import annotations
 import argparse, csv, os, re, sys
@@ -19,6 +20,12 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+
+# Run as `python -I scripts/apex-census.py` too: -I drops the script directory
+# from sys.path, so put it back before importing the shared helper.
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import agdagraph as ag
 
 # ---------------------------------------------------------------- source prep
 BLOCK = re.compile(r"\{-.*?-\}", re.S)
@@ -219,7 +226,7 @@ def main():
     ap.add_argument("--scope", action="append", default=[])
     ap.add_argument("--out", default="reports/census")
     a = ap.parse_args()
-    scopes = a.scope or ["UpperOntology"]
+    scopes = a.scope or ag.default_scopes()
 
     files = []
     for s in scopes:
