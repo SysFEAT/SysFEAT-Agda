@@ -15,12 +15,17 @@ Documentation : https://framework.sysfeat.com/pages/362ff6c05b3c47a3.htm
 module SysFEAT.C-SOF.362ff6c05b3c47a3 where -- ========== IndividualConcept
 
 open import Agda.Primitive
+open import SysFEAT.SOF.3a2f3b516796620e public -- WholeLifeAsset
 open import SysFEAT.C-SOF.346a3677655b5325 public -- ConceptualIndividual
 open import SysFEAT.C-SOF.362fc4365b3c39b8 public -- Concept
 
 IndividualConcept : Concept
-IndividualConcept = ConceptualIndividual
+IndividualConcept = WholeLifeAsset
 
+
+--  IndividualConcept is subTypeOf WholeLifeAsset
+st-362ff6c05b3c47a3-3a2f3b516796620e : IndividualConcept ⊏ₑ WholeLifeAsset
+st-362ff6c05b3c47a3-3a2f3b516796620e = polySubTypeOf-identity
 
 --  IndividualConcept is subTypeOf ConceptualIndividual
 st-362ff6c05b3c47a3-346a3677655b5325 : IndividualConcept ⊏ₑ ConceptualIndividual

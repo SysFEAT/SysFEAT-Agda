@@ -25,9 +25,9 @@ open import SysFEAT.C-SOF.0626070868b25f1d public -- State Concept
 open import SysFEAT.C-SOF.362fc4365b3c39b8 public -- Concept
 open import SysFEAT.C-SOF.190c2cd368965534 public -- Concept Property
 open import SysFEAT.C-SOF.0626079a68b25fd6 public -- Individual State Concept
-open import SysFEAT.C-SOF.362ff4b55b3c45e6 public -- Event Concept
 open import SysFEAT.C-SOF.229b33d95b3f7993 public -- Concept View
 open import SysFEAT.C-SOF.362ff6c05b3c47a3 public -- Individual Concept
+open import SysFEAT.C-SOF.0ce8306f6b187dc0 public -- Event Concept
 open import SysFEAT.C-SOF.229b34eb5b3f79d2 public -- Conceptual Entity
 open import SysFEAT.C-SOF.40cd59906ade3231 public -- Event Concept Type
 open import SysFEAT.C-SOF.67d3688d6aa43c12 public -- Business Dictionary

@@ -119,8 +119,14 @@ conceptualAgentPart = membershipOfConceptualAgentPart  ∘  aggregationOfConcept
 Relationship between a Conceptual Agent and Conceptual Interaction Scenarios that it performs.
 -}
 -- Aggregate Member : Performed Conceptual Scenario
+PerformedConceptualScenario : ClassOfClassOfIndividual
+PerformedConceptualScenario = ClassOfIndividual
 
 
+
+--  PerformedConceptualScenario is subTypeOf PerformedInteraction
+st-f97e40e1632b3628-07e737925eccd8f1 : PerformedConceptualScenario ⊏ₑ PerformedInteraction
+st-f97e40e1632b3628-07e737925eccd8f1 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfPerformedConceptualScenario :  Linkage ConceptualAgent PerformedConceptualScenario

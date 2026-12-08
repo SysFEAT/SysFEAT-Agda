@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Conceptual Outcome Event: 
-An Conceptual Outcome Event is a conceptual Conceptual Event that signals the happening of a change in the state of a Conceptual Information Asset (Conceptual Outcome), produced by a Conceptual Agent, for the benefits of an internal or external consumer (especially Customers).
+An Conceptual Outcome Event is a conceptual Conceptual Event that signals the happening of a change in the state of a Conceptual Asset (Conceptual Outcome), produced by a Conceptual Agent, for the benefits of an internal or external Business Partner (especially Customers).
 
 Documentation : https://framework.sysfeat.com/pages/21916383678642d1.htm
 
@@ -15,12 +15,17 @@ Documentation : https://framework.sysfeat.com/pages/21916383678642d1.htm
 module SysFEAT.C-SOF.21916383678642d1 where -- ========== ConceptualOutcomeEvent
 
 open import Agda.Primitive
+open import SysFEAT.C-SOF.21918fed6786592c public -- ConceptualEvent
 open import SysFEAT.SOF.30223b5c5ec90c01 public -- OutcomeEvent
 open import SysFEAT.C-SOF.cb94ec53681855c2 public -- ConceptualAsset
 
 ConceptualOutcomeEvent : ClassOfClassOfIndividual
 ConceptualOutcomeEvent = ClassOfIndividual
 
+
+--  ConceptualOutcomeEvent is subTypeOf ConceptualEvent
+st-21916383678642d1-21918fed6786592c : ConceptualOutcomeEvent ⊏ₑ ConceptualEvent
+st-21916383678642d1-21918fed6786592c = polySubTypeOf-identity
 
 --  ConceptualOutcomeEvent is subTypeOf OutcomeEvent
 st-21916383678642d1-30223b5c5ec90c01 : ConceptualOutcomeEvent ⊏ₑ OutcomeEvent

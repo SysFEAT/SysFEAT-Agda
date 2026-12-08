@@ -15,20 +15,20 @@ Documentation : https://framework.sysfeat.com/pages/cb94ec53681855c2.htm
 module SysFEAT.C-SOF.cb94ec53681855c2 where -- ========== ConceptualAsset
 
 open import Agda.Primitive
-open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.SOF.a04ea65b6ae745ef public -- ConceptualLevel
+open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 
 ConceptualAsset : BoundedIndividualMetaClass
 ConceptualAsset = ClassOfBoundedIndividual
 
 
---  ConceptualAsset is subTypeOf AssetType
-st-cb94ec53681855c2-a4a5b3f855585ce1 : ConceptualAsset ⊏ₑ AssetType
-st-cb94ec53681855c2-a4a5b3f855585ce1 = polySubTypeOf-identity
-
 --  ConceptualAsset withAspect ConceptualLevel
 st-cb94ec53681855c2-a04ea65b6ae745ef : ConceptualAsset ⊏ₐₑ ConceptualLevel lzero
 st-cb94ec53681855c2-a04ea65b6ae745ef = polySubTypeOf-identity
+
+--  ConceptualAsset is subTypeOf AssetType
+st-cb94ec53681855c2-a4a5b3f855585ce1 : ConceptualAsset ⊏ₑ AssetType
+st-cb94ec53681855c2-a4a5b3f855585ce1 = polySubTypeOf-identity
 
 
 -- == Relations =======================

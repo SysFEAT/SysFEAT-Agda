@@ -21,22 +21,21 @@ External references:
 module SysFEAT.C-SOF.229b34eb5b3f79d2 where -- ========== ConceptualEntity
 
 open import Agda.Primitive
-open import SysFEAT.SOF.d6cd2cea5ab98e5f public -- InformationEntity
 open import SysFEAT.SOF.a04ea65b6ae745ef public -- ConceptualLevel
+open import SysFEAT.SOF.d6cd2cea5ab98e5f public -- InformationEntity
 open import SysFEAT.C-SOF.190c2cd368965534 public -- ConceptProperty
-open import SysFEAT.C-SOF.362ff4b55b3c45e6 public -- EventConcept
 
 ConceptualEntity : BoundedIndividualMetaClass
 ConceptualEntity = ClassOfBoundedIndividual
 
 
---  ConceptualEntity is subTypeOf InformationEntity
-st-229b34eb5b3f79d2-d6cd2cea5ab98e5f : ConceptualEntity ⊏ₑ InformationEntity
-st-229b34eb5b3f79d2-d6cd2cea5ab98e5f = polySubTypeOf-identity
-
 --  ConceptualEntity withAspect ConceptualLevel
 st-229b34eb5b3f79d2-a04ea65b6ae745ef : ConceptualEntity ⊏ₐₑ ConceptualLevel lzero
 st-229b34eb5b3f79d2-a04ea65b6ae745ef = polySubTypeOf-identity
+
+--  ConceptualEntity is subTypeOf InformationEntity
+st-229b34eb5b3f79d2-d6cd2cea5ab98e5f : ConceptualEntity ⊏ₑ InformationEntity
+st-229b34eb5b3f79d2-d6cd2cea5ab98e5f = polySubTypeOf-identity
 
 
 -- == Relations =======================
@@ -54,8 +53,14 @@ postulate -- specializedConceptualEntity is subTypeOf specializedInformationEnti
 Immutable characteristics of a Conceptual Entity.The default cardinality is [0..1] which means that Concept Property optional.
 -}
 -- Aggregate Member : Concept Attribute
+ConceptAttribute : ClassOfMixedOrderEntity
+ConceptAttribute = MixedOrderEntity
 
 
+
+--  ConceptAttribute is subTypeOf QualifyingInformationProperty
+st-d266e1f268b15d34-c189d89268ae51cd : ConceptAttribute ⊏ₑ QualifyingInformationProperty
+st-d266e1f268b15d34-c189d89268ae51cd = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfConceptAttribute :  Linkage ConceptualEntity ConceptAttribute
@@ -72,78 +77,6 @@ aggregationOfConceptPropertyConceptAttribute = make_Relation "ConceptProperty ag
 -}
 conceptAttribute : Linkage ConceptualEntity ConceptProperty
 conceptAttribute = membershipOfConceptAttribute  ∘  aggregationOfConceptPropertyConceptAttribute
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- End Event: -}
--- Aggregate Member : End Event
-
-
-
--- Membership relation
-membershipOfEndEvent :  Linkage ConceptualEntity EndEvent
-membershipOfEndEvent = make_upwardNestingRelation "endEvent membership" "nested endEvent"
-
--- Aggregation relation
-aggregationOfEventConceptEndEvent :  Linkage EndEvent EventConcept
-aggregationOfEventConceptEndEvent = make_Relation "EventConcept aggregation" "aggregated EventConcept"
-
-{- endEvent : derived relation obtained by composing
-   membershipOfEndEvent and aggregationOfEventConceptEndEvent
-   It directly links an Conceptual Entity to the final aggregated EventConcept
-   hiding the reifying EndEvent
--}
-endEvent : Linkage ConceptualEntity EventConcept
-endEvent = membershipOfEndEvent  ∘  aggregationOfEventConceptEndEvent
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Intermediate Event: -}
--- Aggregate Member : Intermediate Event
-
-
-
--- Membership relation
-membershipOfIntermediateEvent :  Linkage ConceptualEntity IntermediateEvent
-membershipOfIntermediateEvent = make_upwardNestingRelation "intermediateEvent membership" "nested intermediateEvent"
-
--- Aggregation relation
-aggregationOfEventConceptIntermediateEvent :  Linkage IntermediateEvent EventConcept
-aggregationOfEventConceptIntermediateEvent = make_Relation "EventConcept aggregation" "aggregated EventConcept"
-
-{- intermediateEvent : derived relation obtained by composing
-   membershipOfIntermediateEvent and aggregationOfEventConceptIntermediateEvent
-   It directly links an Conceptual Entity to the final aggregated EventConcept
-   hiding the reifying IntermediateEvent
--}
-intermediateEvent : Linkage ConceptualEntity EventConcept
-intermediateEvent = membershipOfIntermediateEvent  ∘  aggregationOfEventConceptIntermediateEvent
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Start Event: -}
--- Aggregate Member : Start Event
-
-
-
--- Membership relation
-membershipOfStartEvent :  Linkage ConceptualEntity StartEvent
-membershipOfStartEvent = make_upwardNestingRelation "startEvent membership" "nested startEvent"
-
--- Aggregation relation
-aggregationOfEventConceptStartEvent :  Linkage StartEvent EventConcept
-aggregationOfEventConceptStartEvent = make_Relation "EventConcept aggregation" "aggregated EventConcept"
-
-{- startEvent : derived relation obtained by composing
-   membershipOfStartEvent and aggregationOfEventConceptStartEvent
-   It directly links an Conceptual Entity to the final aggregated EventConcept
-   hiding the reifying StartEvent
--}
-startEvent : Linkage ConceptualEntity EventConcept
-startEvent = membershipOfStartEvent  ∘  aggregationOfEventConceptStartEvent
 
 
 

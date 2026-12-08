@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Value Stream: 
-Value Streams are used to frame the Conceptual Operating Model of the enterprise: they describe how the enterprise shall operate, at the conceptual level, and helps chunking responsibilities between Conceptual Agents (Operating Domain or Business Function) .In the EA context, a Value Stream is a conceptual Action Process Type that represents an overarching perspective of the organizations processes aiming at producing Conceptual Outcome Events. The focus is on shaping and understanding the functional relationships and roles within the enterprise : its functional division of labor. This is not to be confused with Value Stream Mapping (VSM) which is focused on Lean optimization and is addressed with the concept of  Business Process (see the Organization &amp; Processes domain).A Value Stream is performed by Conceptual Agents who produce Conceptual Outcome Events. It is depicted as a sequence of Value Stream Stages, controlled by events and conditions.Value Stream Activitys are carried out by the involvment of Conceptual Agents as participants in the Value Stream.During its course of action, a Value Stream consumes, produces or stores Business Objects.1) It may read or write Domain Assets in its Business Object Store.2) It may receive Domain Assets at its boundary:  reacted to Business Outcome Events.3) It may produce Domain Assets at its boundary:  produced Business Outcome Events.The course of actions of a Value Stream is constrained by the application of rules (Conceptual Rule Enforcement) that define what is allowed and not allowed to do.There are traditionnaly two kinds of Value Streams:1) Development development Value Streams define all of the actions, both value-creating and nonvalue-creating, required to bring a Product from concept to launch.2)  Operational Value Streams define define all of the actions, both value-creating and nonvalue-creating, required from order to delivery. These include actions to process information from the Customer and actions to transform the product on its way to the Customer.
+Value Streams are used to frame the Conceptual Operating Model of the enterprise: they describe how the enterprise shall operate, at the conceptual level, and helps chunking responsibilities between Conceptual Agents (Operating Domain or Business Function) .In the EA context, a Value Stream is a conceptual Action Process Type that represents an overarching perspective of the organizations processes aiming at producing Conceptual Outcome Events. The focus is on shaping and understanding the functional relationships and roles within the enterprise : its functional division of labor. This is not to be confused with Value Stream Mapping (VSM) which is focused on Lean optimization and is addressed with the concept of  Business Process (see the Organization &amp; Processes domain).A Value Stream is performed by Conceptual Agents who produce Conceptual Outcome Events. It is depicted as a sequence of Value Stream Stages, controlled by events and conditions.Value Stream Activitys are carried out by the involvment of Conceptual Agents as participants in the Value Stream.During its course of action, a Value Stream consumes, produces or stores Business Objects.1) It may read or write Domain Assets in its Value Stream Store.2) It may receive Domain Assets at its boundary:  reacted to Business Outcome Events.3) It may produce Domain Assets at its boundary:  produced Business Outcome Events.The course of actions of a Value Stream is constrained by the application of rules (Conceptual Rule Enforcement) that define what is allowed and not allowed to do.There are traditionnaly two kinds of Value Streams:1) Development development Value Streams define all of the actions, both value-creating and nonvalue-creating, required to bring a Product from concept to launch.2)  Operational Value Streams define define all of the actions, both value-creating and nonvalue-creating, required from order to delivery. These include actions to process information from the Customer and actions to transform the product on its way to the Customer.
 
 Documentation : https://framework.sysfeat.com/pages/57dfc5f555093444.htm
 
@@ -68,13 +68,13 @@ ValueStreamFlow = ClassOfIndividual
 
 
 
---  ValueStreamFlow is subTypeOf ObjectFlow
-st-2188e56d5ec84356-e4c0fff75ed0ec45 : ValueStreamFlow ⊏ₑ ObjectFlow
-st-2188e56d5ec84356-e4c0fff75ed0ec45 = polySubTypeOf-identity
-
 --  ValueStreamFlow is subTypeOf ValueStreamSequence
 st-2188e56d5ec84356-fd70bbb75fd93566 : ValueStreamFlow ⊏ₑ ValueStreamSequence
 st-2188e56d5ec84356-fd70bbb75fd93566 = polySubTypeOf-identity
+
+--  ValueStreamFlow is subTypeOf ObjectFlow
+st-2188e56d5ec84356-e4c0fff75ed0ec45 : ValueStreamFlow ⊏ₑ ObjectFlow
+st-2188e56d5ec84356-e4c0fff75ed0ec45 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfValueStreamFlow :  Linkage ValueStream ValueStreamFlow
@@ -97,8 +97,14 @@ valueStreamFlow = membershipOfValueStreamFlow  ∘  aggregationOfConceptualOutco
 -- -------------------------------------------------------------------------------------------- 
 {- Required Capability: -}
 -- Aggregate Member : Required Capability
+RequiredCapability : PropertyType
+RequiredCapability = Property
 
 
+
+--  RequiredCapability is subTypeOf AggregateQualification
+st-dd2698e068a092ff-b83e30bc696f51e5 : RequiredCapability ⊏ₑ AggregateQualification
+st-dd2698e068a092ff-b83e30bc696f51e5 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfRequiredCapability :  Linkage ValueStream RequiredCapability
@@ -160,13 +166,13 @@ ValueStreamStage = ClassOfIndividual
 
 
 
---  ValueStreamStage is subTypeOf ProcessStep
-st-3b4b43635ebc30a5-8e1390925ebe3db7 : ValueStreamStage ⊏ₑ ProcessStep
-st-3b4b43635ebc30a5-8e1390925ebe3db7 = polySubTypeOf-identity
-
 --  ValueStreamStage is subTypeOf OperatingAssetPart
 st-3b4b43635ebc30a5-b776b8c668b04b35 : ValueStreamStage ⊏ₑ OperatingAssetPart
 st-3b4b43635ebc30a5-b776b8c668b04b35 = polySubTypeOf-identity
+
+--  ValueStreamStage is subTypeOf ProcessStep
+st-3b4b43635ebc30a5-8e1390925ebe3db7 : ValueStreamStage ⊏ₑ ProcessStep
+st-3b4b43635ebc30a5-8e1390925ebe3db7 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfValueStreamStage :  Linkage ValueStream ValueStreamStage
@@ -219,27 +225,33 @@ businessFunctionParticipant = membershipOfBusinessFunctionParticipant  ∘  aggr
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Business Object Store: 
+{- Value Stream Store: 
 Store of Business Objects that the Value Stream requires for the executing of its activities.
 -}
--- Aggregate Member : Business Object Store
+-- Aggregate Member : Value Stream Store
+ValueStreamStore : ClassOfClassOfIndividual
+ValueStreamStore = ClassOfIndividual
 
 
+
+--  ValueStreamStore is subTypeOf ProcessStore
+st-48d14ae75ebc11bc-e4c003255ed1f037 : ValueStreamStore ⊏ₑ ProcessStore
+st-48d14ae75ebc11bc-e4c003255ed1f037 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfBusinessObjectStore :  Linkage ValueStream BusinessObjectStore
-membershipOfBusinessObjectStore = make_upwardNestingRelation "businessObjectStore membership" "nested businessObjectStore"
+membershipOfValueStreamStore :  Linkage ValueStream ValueStreamStore
+membershipOfValueStreamStore = make_upwardNestingRelation "valueStreamStore membership" "nested valueStreamStore"
 
 -- Aggregation relation
-aggregationOfConceptDomainBusinessObjectStore :  Linkage BusinessObjectStore ConceptDomain
-aggregationOfConceptDomainBusinessObjectStore = make_Relation "ConceptDomain aggregation" "aggregated ConceptDomain"
+aggregationOfConceptDomainValueStreamStore :  Linkage ValueStreamStore ConceptDomain
+aggregationOfConceptDomainValueStreamStore = make_Relation "ConceptDomain aggregation" "aggregated ConceptDomain"
 
-{- businessObjectStore : derived relation obtained by composing
-   membershipOfBusinessObjectStore and aggregationOfConceptDomainBusinessObjectStore
+{- valueStreamStore : derived relation obtained by composing
+   membershipOfValueStreamStore and aggregationOfConceptDomainValueStreamStore
    It directly links an Value Stream to the final aggregated ConceptDomain
-   hiding the reifying BusinessObjectStore
+   hiding the reifying ValueStreamStore
 -}
-businessObjectStore : Linkage ValueStream ConceptDomain
-businessObjectStore = membershipOfBusinessObjectStore  ∘  aggregationOfConceptDomainBusinessObjectStore
+valueStreamStore : Linkage ValueStream ConceptDomain
+valueStreamStore = membershipOfValueStreamStore  ∘  aggregationOfConceptDomainValueStreamStore
 
 
