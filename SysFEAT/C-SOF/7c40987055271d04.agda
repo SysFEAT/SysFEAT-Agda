@@ -57,8 +57,8 @@ postulate -- specializedConceptualAgent is subTypeOf specializedAgent
 An Interaction represents a contract between entities in a specific context inside or outside a company. These entities can be organizational units, activities, or processes.The content of this contract is described in a protocol.
 -}
 -- Aggregate Member : Conceptual Interaction Channel
-ConceptualInteractionChannel : ClassOfMixedOrderEntity
-ConceptualInteractionChannel = MixedOrderEntity
+ConceptualInteractionChannel : ClassOfClassOfIndividual
+ConceptualInteractionChannel = ClassOfIndividual
 
 
 
@@ -92,8 +92,8 @@ ConceptualAgentPart = ClassOfIndividual
 
 
 
---  ConceptualAgentPart is subTypeOf AgentPart
-st-258c36965fd28288-1da6216a5ebc65f7 : ConceptualAgentPart ⊏ₑ AgentPart
+--  ConceptualAgentPart is subTypeOf AgentTypePart
+st-258c36965fd28288-1da6216a5ebc65f7 : ConceptualAgentPart ⊏ₑ AgentTypePart
 st-258c36965fd28288-1da6216a5ebc65f7 = polySubTypeOf-identity
 
 -- Membership relation
@@ -175,8 +175,8 @@ performedValueStream = membershipOfPerformedValueStream  ∘  aggregationOfValue
 -- -------------------------------------------------------------------------------------------- 
 {- Conceptual Store: -}
 -- Aggregate Member : Conceptual Store
-ConceptualStore : ClassOfMixedOrderEntity
-ConceptualStore = MixedOrderEntity
+ConceptualStore : ClassOfClassOfIndividual
+ConceptualStore = ClassOfIndividual
 
 
 

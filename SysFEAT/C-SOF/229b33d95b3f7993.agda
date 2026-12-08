@@ -18,8 +18,8 @@ open import Agda.Primitive
 open import SysFEAT.C-SOF.6bf190796859b4ff public -- BusinessDictionaryBlock
 open import SysFEAT.C-SOF.229b34eb5b3f79d2 public -- ConceptualEntity
 
-ConceptView : AbstractionCategoryType
-ConceptView = AbstractionCategory
+ConceptView : BoundedIndividualMetaClass
+ConceptView = ClassOfBoundedIndividual
 
 
 --  ConceptView withAspect BusinessDictionaryBlock

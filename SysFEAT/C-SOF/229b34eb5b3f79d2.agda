@@ -21,22 +21,22 @@ External references:
 module SysFEAT.C-SOF.229b34eb5b3f79d2 where -- ========== ConceptualEntity
 
 open import Agda.Primitive
-open import SysFEAT.SOF.a04ea65b6ae745ef public -- ConceptualLevel
 open import SysFEAT.SOF.d6cd2cea5ab98e5f public -- InformationEntity
+open import SysFEAT.SOF.a04ea65b6ae745ef public -- ConceptualLevel
 open import SysFEAT.C-SOF.190c2cd368965534 public -- ConceptProperty
 open import SysFEAT.C-SOF.362ff4b55b3c45e6 public -- EventConcept
 
-ConceptualEntity : AbstractionCategoryType
-ConceptualEntity = AbstractionCategory
+ConceptualEntity : BoundedIndividualMetaClass
+ConceptualEntity = ClassOfBoundedIndividual
 
-
---  ConceptualEntity withAspect ConceptualLevel
-st-229b34eb5b3f79d2-a04ea65b6ae745ef : ConceptualEntity ⊏ₐₑ ConceptualLevel lzero
-st-229b34eb5b3f79d2-a04ea65b6ae745ef = polySubTypeOf-identity
 
 --  ConceptualEntity is subTypeOf InformationEntity
 st-229b34eb5b3f79d2-d6cd2cea5ab98e5f : ConceptualEntity ⊏ₑ InformationEntity
 st-229b34eb5b3f79d2-d6cd2cea5ab98e5f = polySubTypeOf-identity
+
+--  ConceptualEntity withAspect ConceptualLevel
+st-229b34eb5b3f79d2-a04ea65b6ae745ef : ConceptualEntity ⊏ₐₑ ConceptualLevel lzero
+st-229b34eb5b3f79d2-a04ea65b6ae745ef = polySubTypeOf-identity
 
 
 -- == Relations =======================

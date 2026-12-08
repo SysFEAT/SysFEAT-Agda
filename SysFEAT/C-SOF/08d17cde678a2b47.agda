@@ -18,8 +18,8 @@ open import Agda.Primitive
 open import SysFEAT.SOF.a04ea65b6ae745ef public -- ConceptualLevel
 open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
 
-Supplier : AbstractionCategoryType
-Supplier = AbstractionCategory
+Supplier : ConceptualizationFamily
+Supplier = ConceptualizationLevel
 
 
 --  Supplier withAspect ConceptualLevel

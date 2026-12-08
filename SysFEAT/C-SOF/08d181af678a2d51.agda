@@ -22,8 +22,8 @@ open import SysFEAT.C-SOF.08d17cde678a2b47 public -- Supplier
 open import SysFEAT.EA.4efc703b6ae4991a public -- CustomerSegment
 open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
 
-Customer : AbstractionCategoryType
-Customer = AbstractionCategory
+Customer : ConceptualizationFamily
+Customer = ConceptualizationLevel
 
 
 --  Customer is subTypeOf Supplier
