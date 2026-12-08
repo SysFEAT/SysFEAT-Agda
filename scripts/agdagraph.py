@@ -1,7 +1,8 @@
 """Shared Agda source parsing for the SysFEAT harness.
 
-Used by import-cycles.py and safe-audit.py. Keeps one definition of "what is a
-module", "what is an import" and "what is a comment".
+Used by apex-census.py, import-cycles.py and safe-audit.py. Keeps one
+definition of "what is a module", "what is an import", "what is a comment" and
+"what is the perimeter".
 """
 
 from __future__ import annotations
@@ -20,6 +21,27 @@ POSTULATE_RE = re.compile(r"(?:^|[^A-Za-z])postulate(?:[^A-Za-z]|$)")
 
 BLOCK_COMMENT_RE = re.compile(r"\{-.*?-\}", re.DOTALL)
 LINE_COMMENT_RE = re.compile(r"--.*$", re.MULTILINE)
+
+
+SCOPE_FILE = REPO_ROOT / "scripts" / "scope.txt"
+
+
+def default_scopes() -> list[str]:
+    """The perimeter, read from scripts/scope.txt.
+
+    One scope per line, '#' starts a comment. Missing or empty file falls back
+    to the historical perimeter so the harness never silently measures nothing.
+    """
+    try:
+        text = SCOPE_FILE.read_text(encoding="utf-8")
+    except OSError:
+        return ["UpperOntology", "SOF"]
+    scopes = []
+    for line in text.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line:
+            scopes.append(line)
+    return scopes or ["UpperOntology", "SOF"]
 
 
 def strip_comments(text: str) -> str:

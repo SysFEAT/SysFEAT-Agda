@@ -1,0 +1,397 @@
+scope,module,concept,name,declared_type,structure,carrier,lvl_k,lvl_base,carrier_root,root_level,chain_depth,declared_type_full,body
+UpperOntology,003302806ae27b7c,FourthOrderClass,FourthOrderClass,Set,alias,MetaClass,2,zero,Element,abs:2,4,Set (lsuc(lsuc (lsuc (lsuc (lsuc lzero))))),MetaClass (lsuc(lsuc(lzero)))
+UpperOntology,00ae5d3b667038fc,WholeLifeClass,WholeLifeClass,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+UpperOntology,0dd6b365690d316b,OrderedEntity,OrderedEntity,ClassOfOrderedEntity,alias,Entity,0,param,Element,u+0,2,(u : Level) → ClassOfOrderedEntity u,Entity u
+UpperOntology,0eb93b276855b2c1,Linkage,Element,Set,set,,0,,Element,u+0,0,(u : Level) → Set (lsuc u),Set u
+UpperOntology,0eb93b276855b2c1,Linkage,ClassOfElement,Element,alias,Element,1,param,Element,u+1,1,(u : Level) → Element (lsuc (lsuc u)),Element (lsuc u)
+UpperOntology,0eb93b4268549a66,Container,Container,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+UpperOntology,20702b2568e9694d,ClassOfElement,PowerInstanceHom,Set,alias,,0,other,PowerInstanceHom,u+0,0,∀ {u} (c : ClassOfElement u) (p : ClassOfElement (lsuc u)) → Set (lsuc (lsuc (lsuc u))),
+UpperOntology,20702bc568e969f4,ClassOfEntity & classOfRelation,ClassOfEntity,ClassOfElement,alias,ClassOfElement,0,param,Element,u+1,2,(u : Level) → ClassOfElement (lsuc u),ClassOfElement u
+UpperOntology,20702bc568e969f4,ClassOfEntity & classOfRelation,ClassOfRelationType,Set,alias,Linkage,6,param,Linkage,u+6,0,(u v : Level) → Set (lsuc (lsuc (lsuc (u ⊔ v)))),Linkage {lsuc (lsuc u)} {lsuc (lsuc v)} {lsuc (lsuc (u ⊔ v))}
+UpperOntology,220d23706ad71311,CategorizationSchema,CategorizationSchema,MetaClass,alias,FamilyMetaClass,0,param,Element,u+3,5,∀ (u : Level) → MetaClass (lsuc(lsuc u)),FamilyMetaClass u
+UpperOntology,23d5249e68510ff9,Element (Predication Substrate),Element,Set,set,,0,,Element,u+0,0,(u : Level) → Set (lsuc u),Set u
+UpperOntology,23d5249e68510ff9,Element (Predication Substrate),ClassOfElement,Element,alias,Element,1,param,Element,u+1,1,(u : Level) → Element (lsuc (lsuc u)),Element (lsuc u)
+UpperOntology,23d56d9868525869,AggregateEntityBlock,AggregateEntityBlock,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+UpperOntology,23d56d9868525869,AggregateEntityBlock,UnboundedMember,ClassOfMixedOrderEntity,alias,AggregateMember,0,param,Element,u+0,4,∀ (u : Level) → ClassOfMixedOrderEntity u,AggregateMember u
+UpperOntology,23d5a9ea68513ced,BuildingBlock,BuildingBlock,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+UpperOntology,23d5aa4868513f43,BlockCollection,BlockCollection,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+UpperOntology,23d5c494685141b5,BlockLexicalScope,BlockLexicalScope,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+UpperOntology,23d5c5ce68514283,AggregateBlock,AggregateBlock,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,(u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+UpperOntology,23d5c5ce68514283,AggregateBlock,AggregateMember,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,(u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+UpperOntology,23d5c5ce68514283,AggregateBlock,BlockMember,ClassOfMixedOrderEntity,alias,AggregateMember,0,param,Element,u+0,4,(u : Level) → ClassOfMixedOrderEntity u,AggregateMember u
+UpperOntology,23d5c5ce68514283,AggregateBlock,HierarchicalMember,ClassOfMixedOrderEntity,alias,AggregateMember,0,param,Element,u+0,4,(u : Level) → ClassOfMixedOrderEntity u,AggregateMember u
+UpperOntology,23d5c5fc685142de,ElementaryBlock,ElementaryBlock,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+UpperOntology,23d5eaba68515533,Ordering Connection,OrderingConnection,ClassOfMixedOrderEntity,alias,AggregateBlock,0,param,Element,u+0,4,∀ (u : Level) → ClassOfMixedOrderEntity u,AggregateBlock u
+UpperOntology,23d5eaba68515533,Ordering Connection,ConnectionAntecedent,Linkage,alias,make_Linkage,0,param,make_Linkage,u+0,0,∀ {u v}  → Linkage (OrderingConnection u) (BuildingBlock v),"make_Linkage (HomConnectionPoint {u} {v}) ""Connection Antecedent"" ""Antecedent Affordance"""
+UpperOntology,23d5eaba68515533,Ordering Connection,ConnectionConsequent,Linkage,alias,make_Linkage,0,param,make_Linkage,u+0,0,∀ {u v}  → Linkage (OrderingConnection u) (BuildingBlock v),"make_Linkage (HomConnectionPoint {u} {v}) ""Connection Consequent"" ""Consequent Affordance"""
+UpperOntology,23d5eaba68515533,Ordering Connection,ConnectionMember,ClassOfMixedOrderEntity,alias,AggregateMember,0,param,Element,u+0,4,∀ (u : Level) → ClassOfMixedOrderEntity u,AggregateMember u
+UpperOntology,267b6a126675a0b9,TemporalBounding,TemporalBounding,TemporalBoundingType,alias,Individual,0,none,Element,abs:0,5,TemporalBoundingType,Individual
+UpperOntology,28f07b2354be0d69,BoundedIndividual,BoundedIndividual,ClassOfBoundedIndividual,alias,Individual,0,none,Element,abs:0,5,ClassOfBoundedIndividual,Individual
+UpperOntology,28f07b2354be0d69,BoundedIndividual,AggregateHolonymy,AggregateHolonymyType,alias,Individual,0,none,Element,abs:0,5,AggregateHolonymyType,Individual
+UpperOntology,28f07b2354be0d69,BoundedIndividual,TemporalOrdering,TemporalOrderingType,alias,Individual,0,none,Element,abs:0,5,TemporalOrderingType,Individual
+UpperOntology,29cd2db0661546c4,IndividualState,IndividualState,StateClass,alias,BoundedIndividual,0,none,Element,abs:0,6,StateClass,BoundedIndividual
+UpperOntology,308c3b3868e9141e,ClassOfMixedOrderEntity,ClassOfMixedOrderEntity,MixedOrderMetaClass,alias,ClassOfEntity,0,param,Element,u+1,3,(u : Level) → MixedOrderMetaClass u,ClassOfEntity u
+UpperOntology,342f43ae66156429,StateClass,StateClass,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+UpperOntology,342f74b166156e02,WholeLifeIndividual,WholeLifeIndividual,WholeLifeClass,alias,BoundedIndividual,0,none,Element,abs:0,6,WholeLifeClass,BoundedIndividual
+UpperOntology,3492c53e619642ed,ClassOfBoundedIndividual,ClassOfBoundedIndividual,BoundedIndividualMetaClass,alias,ClassOfIndividual,0,none,Element,abs:0,6,BoundedIndividualMetaClass,ClassOfIndividual
+UpperOntology,3492c53e619642ed,ClassOfBoundedIndividual,TemporalOrderingType,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+UpperOntology,3492c53e619642ed,ClassOfBoundedIndividual,AggregateQualification,PropertyType,alias,Property,0,none,Element,abs:0,7,PropertyType,Property
+UpperOntology,3492c53e619642ed,ClassOfBoundedIndividual,AggregateHolonymyType,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+UpperOntology,37a0462f6aea4c24,NaturalPartitionOfClassOfEntity,NaturalPartitonOfClassOfEntity,ConceptClassPartition,alias,ClassOfEntity,0,param,Element,u+1,3,∀ (u : Level) → (ConceptClassPartition u),ClassOfEntity u
+UpperOntology,3aca52346aa6418d,AbstractEntity,AbstractEntity,ClassOfAbstractEntity,alias,FirstOrderEntity,0,none,Element,abs:0,4,ClassOfAbstractEntity,FirstOrderEntity
+UpperOntology,3aca55ee6aa645c2,ClassOfAbstractEntity,ClassOfAbstractEntity,AbstractEntityMetaClass,alias,FirstOrderClass,0,none,Element,abs:0,5,AbstractEntityMetaClass,FirstOrderClass
+UpperOntology,3aca564b6aa646ce,AbstractEntityMetaClass,AbstractEntityMetaClass,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+UpperOntology,3e525e406ab05b0d,CompositeProperty,CompositeProperty,CompositePropertyType,alias,Property,0,none,Element,abs:0,7,CompositePropertyType,Property
+UpperOntology,3e525e406ab05b0d,CompositeProperty,PropertyPart,AbstractEntityMetaClass,alias,ClassOfAbstractEntity,0,none,Element,abs:0,6,AbstractEntityMetaClass,ClassOfAbstractEntity
+UpperOntology,3e525f966ab05bd8,ElementaryProperty,ElementaryProperty,ElementaryPropertyType,alias,Property,0,none,Element,abs:0,7,ElementaryPropertyType,Property
+UpperOntology,3f066af36858706e,VocabularyBlock,VocabularyBlock,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+UpperOntology,4df9512266826e23,Individual,Individual,ClassOfIndividual,alias,FirstOrderEntity,0,none,Element,abs:0,4,ClassOfIndividual,FirstOrderEntity
+UpperOntology,526b679569de63eb,MixedOrder Element,MixedOrderElement,ClassOfElement,alias,Element,0,param,Element,u+0,1,∀ (u : Level) → ClassOfElement u,Element u
+UpperOntology,526b6bd869de64e4,OrderedElement,OrderedElement,Set,alias,Element,0,param,Element,u+0,1,(u : Level) → Set (lsuc u),Element u
+UpperOntology,542599db6aa21e06,ContainerPackage,ContainerPackage,ClassOfAbstractEntity,alias,AbstractEntity,0,none,Element,abs:0,5,ClassOfAbstractEntity,AbstractEntity
+UpperOntology,5425a2df6aa225cf,FirstOrderEntity (Level 1),FirstOrderEntity,FirstOrderClass,alias,OrderedEntity,0,zero,Element,abs:0,3,FirstOrderClass,OrderedEntity lzero
+UpperOntology,608767a668de7fb6,ClassOfClassOfIndividual,ClassOfClassOfIndividual,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+UpperOntology,60876d5c68de82f2,BoundedIndividualMetaClass,BoundedIndividualMetaClass,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+UpperOntology,629565166ad71b60,ConceptCategoryType,ConceptCategoryType,MetaClass,alias,MetaClass,0,param,Element,u+2,4,(u : Level) → MetaClass (lsuc u),MetaClass u
+UpperOntology,62a271056ace0f5c,ClassOfMixedOrderElement,ClassOfMixedOrderElement,Set,alias,ClassOfElement,0,param,Element,u+1,2,(u : Level) → Set (lsuc (lsuc u)),ClassOfElement u
+UpperOntology,62a273946ace10c3,Class of Ordered Element,ClassOfOrderedElement,Set,alias,ClassOfElement,0,param,Element,u+1,2,(u : Level) → Set (lsuc (lsuc u)),ClassOfElement u
+UpperOntology,67d36e746aa44590,Term,Term,AbstractEntityMetaClass,alias,ClassOfAbstractEntity,0,none,Element,abs:0,6,AbstractEntityMetaClass,ClassOfAbstractEntity
+UpperOntology,6aa8cbcb65b32971,ClassOfIndividual,ClassOfIndividual,ClassOfClassOfIndividual,alias,FirstOrderClass,0,none,Element,abs:0,5,ClassOfClassOfIndividual,FirstOrderClass
+UpperOntology,6ef572f868f1366f,MixedOrderEntity,MixedOrderEntity,ClassOfMixedOrderEntity,alias,Entity,0,param,Element,u+0,2,(u : Level) → ClassOfMixedOrderEntity u,Entity u
+UpperOntology,746ac18368905aa2,Property,Property,PropertyType,alias,ClassOfAbstractEntity,0,none,Element,abs:0,6,PropertyType,ClassOfAbstractEntity
+UpperOntology,7d35645c68f37329,ClassOfOrderedEntity,ClassOfOrderedEntity,OrderedMetaClass,alias,ClassOfEntity,0,param,Element,u+1,3,(u : Level) → OrderedMetaClass u,ClassOfEntity u
+UpperOntology,7d356ce368f37746,OrderedPartitionOfClassOfEntity,OrderedPartitonOfClassOfEntity,ConceptClassPartition,alias,ClassOfEntity,0,param,Element,u+1,3,∀ (u : Level) → (ConceptClassPartition u),ClassOfEntity u
+UpperOntology,7e34d3b16af13983,FamilyMetaClass,FamilyMetaClass,MetaClass,alias,MetaClass,1,param,Element,u+3,4,(u : Level) → MetaClass (lsuc(lsuc u)),MetaClass (lsuc u)
+UpperOntology,86b99dad6ac3265f,ElementaryPropertyType,ElementaryPropertyType,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+UpperOntology,86b99fec6ac32863,CompositePropertyType,CompositePropertyType,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+UpperOntology,86b9b1d46ac32bda,AspectOfEntity,AspectOfEntity,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+UpperOntology,87d3062666e33965,PropertyType,PropertyType,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+UpperOntology,8cfa941b6852781f,BoundedAggregate,BoundedAggregate,ClassOfMixedOrderEntity,alias,AggregateEntityBlock,0,param,Element,u+0,4,∀ (u : Level) → ClassOfMixedOrderEntity u,AggregateEntityBlock u
+UpperOntology,8cfa941b6852781f,BoundedAggregate,BoundedMember,ClassOfMixedOrderEntity,alias,AggregateMember,0,param,Element,u+0,4,∀ (u : Level) → ClassOfMixedOrderEntity u,AggregateMember u
+UpperOntology,8cfa941b6852781f,BoundedAggregate,OrderingConnector,ClassOfMixedOrderEntity,alias,AggregateMember,0,param,Element,u+0,4,∀ (u : Level) → ClassOfMixedOrderEntity u,AggregateMember u
+UpperOntology,8cfa942f68527849,UnboundedAggregate,UnboundedAggregate,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+UpperOntology,8d1fa46c6ae82899,ConceptClass,ConceptClass,ConceptMetaClass,alias,ClassOfEntity,0,param,Element,u+1,3,∀ (u : Level) → ConceptMetaClass u,ClassOfEntity u
+UpperOntology,9429979a66823f90,TemporalBoundingType,TemporalBoundingType,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+UpperOntology,a39aaa7f685e5118,LexicalScope,LexicalScope,ClassOfMixedOrderEntity,alias,AspectOfEntity,0,param,Element,u+0,4,(u : Level) → ClassOfMixedOrderEntity u,AspectOfEntity u
+UpperOntology,a599a7e46aa370fb,SecondOrderClass,SecondOrderClass,ThirdOrderClass,alias,MetaClass,0,zero,Element,abs:0,4,ThirdOrderClass,MetaClass lzero
+UpperOntology,ab11d1506b167717,Dictionary,Dictionary,ClassOfAbstractEntity,alias,AbstractEntity,0,none,Element,abs:0,5,ClassOfAbstractEntity,AbstractEntity
+UpperOntology,ad05c1986ae142c1,EnumeratedFamily,EnumeratedFamily,MetaClass,alias,FamilyMetaClass,0,param,Element,u+3,5,∀ (u : Level) → MetaClass (lsuc(lsuc u)),FamilyMetaClass u
+UpperOntology,b85efd0868df48b1,PropertyValue,PropertyValue,Property,alias,AbstractEntity,0,none,Element,abs:0,5,Property,AbstractEntity
+UpperOntology,bab6c7346ad70999,ThirdOrderClass,ThirdOrderClass,FourthOrderClass,alias,MetaClass,1,zero,Element,abs:1,4,FourthOrderClass,MetaClass (lsuc(lzero))
+UpperOntology,c0ad7e7a6b16875d,SpeechCommunity,SpeechCommunity,ClassOfAbstractEntity,alias,AbstractEntity,0,none,Element,abs:0,5,ClassOfAbstractEntity,AbstractEntity
+UpperOntology,c0ad88b36b1689fa,Vocabulary,Vocabulary,ClassOfAbstractEntity,alias,AbstractEntity,0,none,Element,abs:0,5,ClassOfAbstractEntity,AbstractEntity
+UpperOntology,c0ad97886b169dfa,CommunityVocabulary,CommunityVocabulary,ClassOfAbstractEntity,alias,AbstractEntity,0,none,Element,abs:0,5,ClassOfAbstractEntity,AbstractEntity
+UpperOntology,c463c6106aa23c35,FirstOrderClass (Level 1),FirstOrderClass,SecondOrderClass,alias,ClassOfOrderedEntity,0,zero,Element,abs:0,4,SecondOrderClass,ClassOfOrderedEntity lzero
+UpperOntology,c463c6106aa23c35,FirstOrderClass (Level 1),FirstOrderClassRelation,Linkage,alias,make_classOfRelation,0,other,make_classOfRelation,u+0,0,Linkage FirstOrderClass FirstOrderClass,"make_classOfRelation ""Root class of class of first order relation"" ""Related First Order Class"""
+UpperOntology,cd90d8756ae17cc9,ConceptClassPartition,ConceptClassPartition,Set,alias,EnumeratedFamily,0,param,Element,u+3,6,∀ (u : Level) → Set (lsuc (lsuc (lsuc u))),EnumeratedFamily u
+UpperOntology,d2b1093d6ab87cad,Name,Name,AbstractEntityMetaClass,alias,ClassOfAbstractEntity,0,none,Element,abs:0,6,AbstractEntityMetaClass,ClassOfAbstractEntity
+UpperOntology,d2b109d66ab87e76,Synonym,Synonym,AbstractEntityMetaClass,alias,ClassOfAbstractEntity,0,none,Element,abs:0,6,AbstractEntityMetaClass,ClassOfAbstractEntity
+UpperOntology,d2b1d3fd6ab779a3,Designation,Designation,AbstractEntityMetaClass,alias,ClassOfAbstractEntity,0,none,Element,abs:0,6,AbstractEntityMetaClass,ClassOfAbstractEntity
+UpperOntology,d2b1d72f6ab77a41,Language,Language,AbstractEntityMetaClass,alias,ClassOfAbstractEntity,0,none,Element,abs:0,6,AbstractEntityMetaClass,ClassOfAbstractEntity
+UpperOntology,d85f0b3a6afb699b,CategorizationFamily,CategorizationFamily,CategorizationSchema,alias,MetaClass,0,param,Element,u+2,4,∀ (u : Level) → CategorizationSchema u,MetaClass u
+UpperOntology,d9cce31f69371045,MixedOrderMetaClass,MixedOrderMetaClass,Set,alias,MetaClass,0,param,Element,u+2,4,(u : Level) → Set (lsuc (lsuc (lsuc u))),MetaClass u
+UpperOntology,d9cce4e96937128c,OrderedMetaClass,OrderedMetaClass,Set,alias,MetaClass,0,param,Element,u+2,4,(u : Level) → Set (lsuc (lsuc (lsuc u))),MetaClass u
+UpperOntology,dc9c0cbb6acd4ee9,N-Plus Order Entity,NPlusOrderEntity,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+UpperOntology,e27801e868f17024,MetaClass and metaRelation,MetaClass,ClassOfEntity,alias,ClassOfEntity,1,param,Element,u+2,3,(u : Level) → ClassOfEntity (lsuc (lsuc u)),ClassOfEntity (lsuc u)
+UpperOntology,e8b2f7c7673d36d1,Entity and Relation,Entity,Set,alias,Element,0,param,Element,u+0,1,(u : Level) → Set (lsuc u),Element u
+UpperOntology,e8b2f7c7673d36d1,Entity and Relation,Relation,Linkage,alias,make_Relation,0,other,make_Relation,u+0,0,∀ {u v} → Linkage (Entity u) (Entity v),"make_Relation ""Relation"" ""Related Entity"""
+UpperOntology,edc1f6b868f4546c,Power Class,PowerClass,MetaClass,alias,ClassOfEntity,0,param,Element,u+1,3,∀ (u : Level) → MetaClass u,ClassOfEntity u
+UpperOntology,f69619236a0f8dcd,IndividualCategory,IndividualCategory,Set,alias,MetaClass,0,param,Element,u+2,4,(u : Level) → Set (lsuc (lsuc (lsuc u))),MetaClass u
+UpperOntology,f88216e76af71a76,ConceptMetaClass,ConceptMetaClass,MetaClass,alias,MetaClass,0,param,Element,u+2,4,(u : Level) → MetaClass (lsuc u),MetaClass u
+UpperOntology,f882bd9d6afa3429,ConceptCategory,ConceptCategory,ConceptCategoryType,alias,ClassOfEntity,0,param,Element,u+1,3,(u : Level) → ConceptCategoryType u,ClassOfEntity u
+SOF,00330ec96ae27ee9,InformationDomainGroup,InformationDomainGroup,MetaClass,alias,MetaClass,1,param,Element,u+3,4,∀ (u : Level) → MetaClass (lsuc(lsuc u)),MetaClass (lsuc  u)
+SOF,00330ffb6ae2806c,InformationDomainMap,InformationDomainMap,MetaClass,alias,MetaClass,1,param,Element,u+3,4,∀ (u : Level) → MetaClass (lsuc(lsuc u)),MetaClass (lsuc  u)
+SOF,003315fd6ae286f1,InformationDomainFamily,InformationDomainFamily,MetaClass,alias,MetaClass,1,param,Element,u+3,4,∀ (u : Level) → MetaClass (lsuc(lsuc u)),MetaClass (lsuc  u)
+SOF,01ce05606859794a,InitiativeInstrument,InitiativeInstrument,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,01ce05f9685979d8,InitiativeBlock,InitiativeBlock,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,0520200666475f86,TimeboundInitiative,TimeboundInitiative,WholeLifeClass,alias,WholeLifeIndividual,0,none,Element,abs:0,7,WholeLifeClass,WholeLifeIndividual
+SOF,08570d835ed129a3,InitiativeMilestone,InitiativeMilestone,TemporalBoundingType,alias,TemporalBounding,0,none,Element,abs:0,6,TemporalBoundingType,TemporalBounding
+SOF,0c4559c86a033792,OperatingAsset,OperatingAsset,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,0e0c12ee6afb4347,SystemicFamily,SystemicFamily,AbstractionSchema,alias,AbstractionFamily,0,param,Element,u+2,7,∀ (u : Level) → AbstractionSchema u,AbstractionFamily u
+SOF,0e0c15616afb4b13,AssetCategoryFamily,AssetCategoryFamily,AssetCategorizationSchema,alias,CategorizationFamily,0,param,Element,u+2,5,∀ (u : Level) → AssetCategorizationSchema u,CategorizationFamily u
+SOF,0e55206a66f11ec5,RiskType,RiskType,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+SOF,0eb95d786855bbd9,ArchitectureLexicalScope,ArchitectureLexicalScope,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,0eb95db46855bdd5,ModelLexicalScope,ModelLexicalScope,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,0eb95dce6855be2e,ModelContainer,ModelContainer,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,0eb95e566855bed9,ModelBuildingBlock,ModelBuildingBlock,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,0eb95f1b6855bf64,ArchitectureContainer,ArchitectureContainer,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,0eb95f356855bf94,AssetBlock,AssetBlock,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,0eb960766855c180,ArchitectureBlockCollection,ArchitectureBlockCollection,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,0eb97aff6855cd23,ModelCategorizationBlock,ModelCategorizationBlock,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,0f641043685975c9,GovernanceBuildingBlock,GovernanceBuildingBlock,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,0f64116a68597a27,GovernanceContainer,GovernanceContainer,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,0ffeec41600be08a,Initiative,Initiative,ClassOfBoundedIndividual,alias,BoundedIndividual,0,none,Element,abs:0,6,ClassOfBoundedIndividual,BoundedIndividual
+SOF,0ffeec41600be08a,Initiative,CourseOfAction,AggregateHolonymyType,alias,AggregateHolonymy,0,none,Element,abs:0,6,AggregateHolonymyType,AggregateHolonymy
+SOF,0ffeec41600be08a,Initiative,InitiativeSubject,ClassOfHolonymy,alias,holonymyRelation,0,param,holonymyRelation,u+0,0,∀ (u : Level) → ClassOfHolonymy (lsuc(lsuc u)),holonymyRelation u
+SOF,173706265fe3f332,MeasurementInstrument,MeasurementInstrument,ClassOfBoundedIndividual,alias,BoundedIndividual,0,none,Element,abs:0,6,ClassOfBoundedIndividual,BoundedIndividual
+SOF,1737b50b5fe27cba,GovernanceEvent,GovernanceEvent,ClassOfIndividual,alias,Individual,0,none,Element,abs:0,5,ClassOfIndividual,Individual
+SOF,1737b76a5fe28204,GovernanceActivity,GovernanceActivity,WholeLifeClass,alias,WholeLifeIndividual,0,none,Element,abs:0,7,WholeLifeClass,WholeLifeIndividual
+SOF,1737b76a5fe28204,GovernanceActivity,GovernanceActivityPart,AggregateHolonymyType,alias,AggregateHolonymy,0,none,Element,abs:0,6,AggregateHolonymyType,AggregateHolonymy
+SOF,190c7429689664b5,Policy,Policy,AssetPropertyType,alias,AssetProperty,0,none,Element,abs:0,8,AssetPropertyType,AssetProperty
+SOF,190c74f868966584,BehavioralRule,BehavioralRule,AssetPropertyType,alias,AssetProperty,0,none,Element,abs:0,8,AssetPropertyType,AssetProperty
+SOF,190c74f868966584,BehavioralRule,PolicyDerivation,AbstractEntityMetaClass,alias,ClassOfAbstractEntity,0,none,Element,abs:0,6,AbstractEntityMetaClass,ClassOfAbstractEntity
+SOF,1a461b676afb4ec5,AssetCategory,AssetCategory,AssetCategoryType,alias,ConceptCategory,0,param,Element,u+1,4,∀ (u : Level) → AssetCategoryType u,ConceptCategory u
+SOF,1a461dd76afb55cd,ConceptualizationFamily,ConceptualizationFamily,AbstractionSchema,alias,AbstractionFamily,0,param,Element,u+2,7,∀ (u : Level) → AbstractionSchema u,AbstractionFamily u
+SOF,1a461f766afb5920,ResourceLevel,ResourceLevel,AbstractionCategoryType,alias,AbstractionCategory,0,param,Element,u+1,6,∀ (u : Level) → AbstractionCategoryType u,AbstractionCategory u
+SOF,1a461faf6afb5a0e,LogicalLevel,LogicalLevel,AbstractionCategoryType,alias,AbstractionCategory,0,param,Element,u+1,6,∀ (u : Level) → AbstractionCategoryType u,AbstractionCategory u
+SOF,1a4622d96afb62f2,PhysicalLevel,PhysicalLevel,AbstractionCategoryType,alias,AbstractionCategory,0,param,Element,u+1,6,∀ (u : Level) → AbstractionCategoryType u,AbstractionCategory u
+SOF,1a4623c86afb6437,AbstractionSchema,AbstractionSchema,MetaClass,alias,MetaClass,1,param,Element,u+3,4,∀ (u : Level) → MetaClass (lsuc(lsuc u)),MetaClass (lsuc  u)
+SOF,1a4623e76afb6497,AbstractionFamily,AbstractionFamily,AbstractionSchema,alias,AssetCategoryFamily,0,param,Element,u+2,6,∀ (u : Level) → AbstractionSchema u,AssetCategoryFamily u
+SOF,1a4643fa6afb786e,AbstractionCategoryType,AbstractionCategoryType,MetaClass,alias,MetaClass,0,param,Element,u+2,4,∀ (u : Level) → MetaClass (lsuc u),MetaClass u
+SOF,1a4645156afb79dd,AbstractionCategory,AbstractionCategory,AbstractionCategoryType,alias,AssetCategory,0,param,Element,u+1,5,∀ (u : Level) → AbstractionCategoryType u,AssetCategory u
+SOF,1a4648986afb7cd2,PolicyCategory,PolicyCategory,PolicyCategoryType,alias,ConceptCategory,0,param,Element,u+1,4,∀ (u : Level) → PolicyCategoryType u,ConceptCategory u
+SOF,21c5276e655759fb,OperatingConnection,OperatingConnection,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,21ed231d689c0679,ConditionProperty,ConditionProperty,AssetPropertyType,alias,AssetProperty,0,none,Element,abs:0,8,AssetPropertyType,AssetProperty
+SOF,21ed2aa6689c12ba,MeasureProperty,MeasureProperty,MeasurePropertyType,alias,ConditionProperty,0,none,Element,abs:0,9,MeasurePropertyType,ConditionProperty
+SOF,21ed58f3689c19f4,EnvironmentalProperty,EnvironmentalProperty,EnvironmentalPropertyType,alias,ConditionProperty,0,none,Element,abs:0,9,EnvironmentalPropertyType,ConditionProperty
+SOF,21ed5bf7689c1ca3,SetOfConditionProperties,SetOfConditionProperties,SetOfEnvironmentalConditionType,alias,ConditionProperty,0,none,Element,abs:0,9,SetOfEnvironmentalConditionType,ConditionProperty
+SOF,21ed5bf7689c1ca3,SetOfConditionProperties,CombinedProperty,AbstractEntityMetaClass,alias,ClassOfAbstractEntity,0,none,Element,abs:0,6,AbstractEntityMetaClass,ClassOfAbstractEntity
+SOF,24ae31b55ed1c66d,ServiceInterface,ServiceInterface,BehaviorMetaClass,alias,BehaviorType,0,none,Element,abs:0,9,BehaviorMetaClass,BehaviorType
+SOF,24ae31b55ed1c66d,ServiceInterface,SubServiceInterface,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,24ae31b55ed1c66d,ServiceInterface,FlowConnection,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,24ae31d75ed1c747,BehavioralEvent,BehavioralEvent,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,299e882b68488d2c,OperationalTransformation,OperationalTransformation,WholeLifeClass,alias,WholeLifeIndividual,0,none,Element,abs:0,7,WholeLifeClass,WholeLifeIndividual
+SOF,299e882b68488d2c,OperationalTransformation,SubjectOperatingAsset,ClassOfHolonymy,alias,HolonymyRelation,2,param,HolonymyRelation,u+2,0,∀ (u : Level) → ClassOfHolonymy (lsuc(lsuc u)),HolonymyRelation (lsuc (lsuc  u))
+SOF,299e895568488eb3,AssuranceInitiative,AssuranceInitiative,WholeLifeClass,alias,WholeLifeIndividual,0,none,Element,abs:0,7,WholeLifeClass,WholeLifeIndividual
+SOF,2cc9717155263b89,GovernanceCommittee,GovernanceCommittee,StateClass,alias,IndividualState,0,none,Element,abs:0,7,StateClass,IndividualState
+SOF,2cc9717155263b89,GovernanceCommittee,SubCommittee,AggregateHolonymyType,alias,AggregateHolonymy,0,none,Element,abs:0,6,AggregateHolonymyType,AggregateHolonymy
+SOF,2cc9717155263b89,GovernanceCommittee,Committeemember,AggregateHolonymyType,alias,AggregateHolonymy,0,none,Element,abs:0,6,AggregateHolonymyType,AggregateHolonymy
+SOF,2cc9718655263c44,IndividualStakeholder,IndividualStakeholder,StateClass,alias,IndividualState,0,none,Element,abs:0,7,StateClass,IndividualState
+SOF,30223b5c5ec90c01,OutcomeEvent,OutcomeEvent,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,30223b5c5ec90c01,OutcomeEvent,Outcome,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,31cf367c6ad16c33,PeriodType,PeriodType,AbstractEntityMetaClass,alias,ClassOfAbstractEntity,0,none,Element,abs:0,6,AbstractEntityMetaClass,ClassOfAbstractEntity
+SOF,31cf36be6ad16caa,Period,Period,PeriodType,alias,AbstractEntity,0,none,Element,abs:0,5,PeriodType,AbstractEntity
+SOF,333f35ee5dde0c8c,InteractionProcessType,InteractionProcessType,BehaviorMetaClass,alias,BehaviorType,0,none,Element,abs:0,9,BehaviorMetaClass,BehaviorType
+SOF,333f35ee5dde0c8c,InteractionProcessType,InteractionFlow,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,333f35ee5dde0c8c,InteractionProcessType,ScenarioParticipant,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,34bd440b61f104cb,WaiverEnd,WaiverEnd,TemporalBoundingType,alias,TemporalBounding,0,none,Element,abs:0,6,TemporalBoundingType,TemporalBounding
+SOF,366c3ea8675c13e2,AppraisalType,AppraisalType,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,366c4033675c1636,AssessmentType,AssessmentType,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,366c4627675c1aad,ResolutionType,ResolutionType,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,366c47e1675c1c07,DecisionType,DecisionType,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,366c4d5c675c2559,ArchitectureDecision,ArchitectureDecision,ClassOfIndividual,alias,Individual,0,none,Element,abs:0,5,ClassOfIndividual,Individual
+SOF,366c4dbc675c2776,ArchitectureDecisionType,ArchitectureDecisionType,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,37b7a5ab602606df,AssessmentProcess,AssessmentProcess,WholeLifeClass,alias,WholeLifeIndividual,0,none,Element,abs:0,7,WholeLifeClass,WholeLifeIndividual
+SOF,3a2f3b516796620e,WholeLifeAsset,WholeLifeAsset,WholeLifeAssetType,alias,IndividualAsset,0,none,Element,abs:0,7,WholeLifeAssetType,IndividualAsset
+SOF,3a2f3c44679664b5,AssetState,AssetState,AssetStateType,alias,IndividualAsset,0,none,Element,abs:0,7,AssetStateType,IndividualAsset
+SOF,3aca3fad6aa639da,Library,Library,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,3aca50c46aa63f3b,ReferenceDictionary,ReferenceDictionary,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,3b1bc7e968cdac60,MeasurementValue,MeasurementValue,MeasurePropertyType,alias,MeasureProperty,0,none,Element,abs:0,10,MeasurePropertyType,MeasureProperty
+SOF,3b539cbb551e4c2a,Assessment,Assessment,ClassOfIndividual,alias,Individual,0,none,Element,abs:0,5,ClassOfIndividual,Individual
+SOF,4356520b6a110f68,DataCategoryFamily,DataCategoryFamily,MetaClass,alias,MetaClass,1,param,Element,u+3,4,∀ (u : Level) → MetaClass (lsuc(lsuc u)),MetaClass (lsuc  u)
+SOF,4993655063907d35,ReviewNote,ReviewNote,ClassOfIndividual,alias,Individual,0,none,Element,abs:0,5,ClassOfIndividual,Individual
+SOF,4efc554c6ae4723f,MicroOperatingAsset,MicroOperatingAsset,AbstractionCategoryType,alias,AbstractionCategory,0,param,Element,u+1,6,∀ (u : Level) → AbstractionCategoryType u,AbstractionCategory u
+SOF,4efc6b346ae48db7,AssetCategoryType,AssetCategoryType,MetaClass,alias,MetaClass,0,param,Element,u+2,4,∀ (u : Level) → MetaClass (lsuc u),MetaClass u
+SOF,4efc6c5b6ae48f78,ConditionCategory,ConditionCategory,MetaClass,alias,MetaClass,0,param,Element,u+2,4,∀ (u : Level) → MetaClass (lsuc u),MetaClass u
+SOF,4efc76226ae49da5,MeasurementCategory,MeasurementCategory,MetaClass,alias,MetaClass,0,param,Element,u+2,4,∀ (u : Level) → MetaClass (lsuc u),MetaClass u
+SOF,4efc77266ae49efb,EnvironmentalCategory,EnvironmentalCategory,MetaClass,alias,MetaClass,0,param,Element,u+2,4,∀ (u : Level) → MetaClass (lsuc u),MetaClass u
+SOF,515c13db68953887,Capability,Capability,AssetPropertyType,alias,AssetProperty,0,none,Element,abs:0,8,AssetPropertyType,AssetProperty
+SOF,515c13db68953887,Capability,OutcomeProduction,SecondOrderClass,alias,FirstOrderClass,0,none,Element,abs:0,5,SecondOrderClass,FirstOrderClass
+SOF,515c13db68953887,Capability,CapabilityPart,AbstractEntityMetaClass,alias,ClassOfAbstractEntity,0,none,Element,abs:0,6,AbstractEntityMetaClass,ClassOfAbstractEntity
+SOF,515c6a856893324e,AssetProperty,AssetProperty,AssetPropertyType,alias,Property,0,none,Element,abs:0,7,AssetPropertyType,Property
+SOF,515c6b23689335c3,Directive,Directive,AssetPropertyType,alias,AssetProperty,0,none,Element,abs:0,8,AssetPropertyType,AssetProperty
+SOF,515c6b23689335c3,Directive,DirectiveSubject,SecondOrderClass,alias,FirstOrderClass,0,none,Element,abs:0,5,SecondOrderClass,FirstOrderClass
+SOF,582e785466f6b36f,DataRiskType,DataRiskType,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+SOF,5d5461906ae84234,ConceptualizationLevel,ConceptualizationLevel,OperatingAssetFamily,alias,Unknown,0,none,Unknown,u+0,0,OperatingAssetFamily,Unknown
+SOF,5e32ba416929b430,PolicityDecisionOption,PolicityDecisionOption,PolicyapplicabilityStatus,alias,PropertyValue,0,none,Element,abs:0,6,PolicyapplicabilityStatus,PropertyValue
+SOF,5e32baad6929b4e4,Applicable,Applicable,PolicyapplicabilityStatus,alias,PolicityDecisionOption,0,none,Element,abs:0,7,PolicyapplicabilityStatus,PolicityDecisionOption
+SOF,5e32bf586929baab,Nonapplicable,Nonapplicable,PolicyapplicabilityStatus,alias,PolicityDecisionOption,0,none,Element,abs:0,7,PolicyapplicabilityStatus,PolicityDecisionOption
+SOF,66628b5668dd5a25,AppraisalOption,AppraisalOption,PropertyType,alias,Property,0,none,Element,abs:0,7,PropertyType,Property
+SOF,66628bbe68dd5bef,GovernanceProperty,GovernanceProperty,PropertyType,alias,Property,0,none,Element,abs:0,7,PropertyType,Property
+SOF,6662916b68dd5f84,GovernanceInstrument,GovernanceInstrument,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,6662956168dd650c,AssessmentValue,AssessmentValue,PropertyType,alias,Property,0,none,Element,abs:0,7,PropertyType,Property
+SOF,6c5f808b68587e49,InformationLexicalScope,InformationLexicalScope,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,6c5f80e468587f06,InformationBlock,InformationBlock,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,6f9c71356a0f3116,MeasurementSchema,MeasurementSchema,MetaClass,alias,MetaClass,1,param,Element,u+3,4,∀ (u : Level) → MetaClass (lsuc(lsuc u)),MetaClass (lsuc  u)
+SOF,732799d364364423,PolicyDecision,PolicyDecision,ClassOfIndividual,alias,Individual,0,none,Element,abs:0,5,ClassOfIndividual,Individual
+SOF,7625fe5b5f6c92de,RemediationPlan,RemediationPlan,WholeLifeClass,alias,WholeLifeIndividual,0,none,Element,abs:0,7,WholeLifeClass,WholeLifeIndividual
+SOF,79368381561716a6,AgentType,AgentType,AgentMetaClass,alias,OperatingAssetType,0,none,Element,abs:0,8,AgentMetaClass,OperatingAssetType
+SOF,79368381561716a6,AgentType,InteractionChannel,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,79368381561716a6,AgentType,PerformedProcess,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,79368381561716a6,AgentType,AgentPart,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,79368381561716a6,AgentType,PerformedInteraction,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,79368381561716a6,AgentType,InformationStore,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,7e3474f06af36c2f,PolicyCategoryType,PolicyCategoryType,MetaClass,alias,MetaClass,0,param,Element,u+2,4,∀ (u : Level) → MetaClass (lsuc u),MetaClass u
+SOF,828885ab6ae86a83,LogicalResource,LogicalResource,ConceptualizationLevel,alias,ResourceLevel,0,param,Element,u+1,7,∀ (u : Level) → ConceptualizationLevel u,ResourceLevel u
+SOF,828885fa6ae86b23,PhysicalResource,PhysicalResource,ConceptualizationLevel,alias,ResourceLevel,0,param,Element,u+1,7,∀ (u : Level) → ConceptualizationLevel u,ResourceLevel u
+SOF,83f88fd567406e53,AssetPropertyType,AssetPropertyType,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+SOF,83f8933a67407206,GovernancePropertyType,GovernancePropertyType,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,855a8f436ae38fce,MezzoOperatingAsset,MezzoOperatingAsset,AbstractionCategoryType,alias,AbstractionCategory,0,param,Element,u+1,6,∀ (u : Level) → AbstractionCategoryType u,AbstractionCategory u
+SOF,855a946b6ae392c1,SystemicLevelFamily,SystemicLevelFamily,OperatingAssetFamily,alias,Unknown,0,none,Unknown,u+0,0,OperatingAssetFamily,Unknown
+SOF,8a37921c6ae72add,OperatingAssetFamily,OperatingAssetFamily,MetaClass,alias,ClassOfEntity,1,param,Element,u+2,3,∀ (u : Level) → MetaClass (lsuc u),ClassOfEntity (lsuc u)
+SOF,8d5e986f552e28d5,Location,Location,LocationType,alias,BoundedIndividual,0,none,Element,abs:0,6,LocationType,BoundedIndividual
+SOF,8f46e8eb64b7719a,KeyIndicator,KeyIndicator,ClassOfBoundedIndividual,alias,BoundedIndividual,0,none,Element,abs:0,6,ClassOfBoundedIndividual,BoundedIndividual
+SOF,8f46e8eb64b7719a,KeyIndicator,Measurement,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,9397b45268777e3b,ArchitectureBlock,ArchitectureBlock,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,9397c3d86877842f,PolicyAsset,PolicyAsset,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+SOF,952ea6c467285821,PolicyCategory,PolicyCategory,ThirdOrderClass,alias,PropertyType,0,none,Element,u+1,4,ThirdOrderClass,PropertyType
+SOF,97e09afa68dd69f1,ResolutionOutcome,ResolutionOutcome,PropertyType,alias,Property,0,none,Element,abs:0,7,PropertyType,Property
+SOF,97e09cde68dd6c0f,DecisionOutcome,DecisionOutcome,PropertyType,alias,Property,0,none,Element,abs:0,7,PropertyType,Property
+SOF,97e09d7e68dd6d87,ArchitectureDecisionOutcome,ArchitectureDecisionOutcome,PropertyType,alias,Property,0,none,Element,abs:0,7,PropertyType,Property
+SOF,97e0a09268dd70b6,PolicyDecisionType,PolicyDecisionType,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,97e0a19a68dd71de,PolicyapplicabilityStatus,PolicyapplicabilityStatus,PropertyType,alias,Property,0,none,Element,abs:0,7,PropertyType,Property
+SOF,986cd4ec5ffca3ac,BehaviorType,BehaviorType,BehaviorMetaClass,alias,OperatingAssetType,0,none,Element,abs:0,8,BehaviorMetaClass,OperatingAssetType
+SOF,986cd4ec5ffca3ac,BehaviorType,BehaviorParticipant,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,986cd4ec5ffca3ac,BehaviorType,BehaviorPart,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,9e3837e46192fcad,IndividualAgent,IndividualAgent,AgentType,alias,IndividualOperatingAsset,0,none,Element,abs:0,8,AgentType,IndividualOperatingAsset
+SOF,9e3837e46192fcad,IndividualAgent,AgentPart,AgentPart,alias,IndividualOperatingPart,0,none,Element,abs:0,6,AgentPart,IndividualOperatingPart
+SOF,9f61cf9166833fb7,IndividualOperatingAsset,IndividualOperatingAsset,AssetType,alias,IndividualAsset,0,none,Element,abs:0,7,AssetType,IndividualAsset
+SOF,9f61cf9166833fb7,IndividualOperatingAsset,IndividualOperatingPart,AggregateHolonymyType,alias,AggregateHolonymy,0,none,Element,abs:0,6,AggregateHolonymyType,AggregateHolonymy
+SOF,a04ea65b6ae745ef,ConceptualLevel,ConceptualLevel,AbstractionCategoryType,alias,AbstractionCategory,0,param,Element,u+1,6,∀ (u : Level) → AbstractionCategoryType u,AbstractionCategory u
+SOF,a04ea6866ae7465e,ConceptualizationLevel,ConceptualizationLevel,AbstractionCategoryType,alias,AbstractionCategory,0,param,Unknown,u+0,0,∀ (u : Level) → AbstractionCategoryType u,AbstractionCategory u
+SOF,a273b4f465b7a81f,IndividualProcess,IndividualProcess,ActionProcessType,alias,IndividualBehavior,0,none,Element,abs:0,9,ActionProcessType,IndividualBehavior
+SOF,a273b4f465b7a81f,IndividualProcess,IndividualProcessPart,BehaviorPart,alias,IndividualBehaviorPart,0,none,Element,abs:0,8,BehaviorPart,IndividualBehaviorPart
+SOF,a273b4f465b7a81f,IndividualProcess,ActiveParticipant,ActiveParticipant,alias,IndividualParticipant,0,none,Element,abs:0,7,ActiveParticipant,IndividualParticipant
+SOF,a371a43b5b865817,OperatingAssetType,OperatingAssetType,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+SOF,a371a43b5b865817,OperatingAssetType,RuleEnforcement,PropertyType,alias,Property,0,none,Element,abs:0,7,PropertyType,Property
+SOF,a371a43b5b865817,OperatingAssetType,OperatingAssetPart,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,a4a5b3f855585ce1,AssetType,AssetType,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+SOF,a4a5b3f855585ce1,AssetType,Risk,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+SOF,a4a5b3f855585ce1,AssetType,PolicyConformance,PropertyType,alias,Property,0,none,Element,abs:0,7,PropertyType,Property
+SOF,a88110996ad95aaf,AgentMetaClass,AgentMetaClass,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+SOF,a881197c6ad97047,BehaviorMetaClass,BehaviorMetaClass,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+SOF,a88122526ad9893a,PolicyFrameworkClass,PolicyFrameworkClass,AbstractEntityMetaClass,alias,ClassOfAbstractEntity,0,none,Element,abs:0,6,AbstractEntityMetaClass,ClassOfAbstractEntity
+SOF,bcdbc016617a55be,Appraisal,Appraisal,ClassOfIndividual,alias,Individual,0,none,Element,abs:0,5,ClassOfIndividual,Individual
+SOF,bcebd0175491272a,Stakeholder,Stakeholder,StateClass,alias,IndividualState,0,none,Element,abs:0,7,StateClass,IndividualState
+SOF,c189d5f068ae4d75,InformationProperty,InformationProperty,PropertyType,alias,Property,0,none,Element,abs:0,7,PropertyType,Property
+SOF,c189d5f068ae4d75,InformationProperty,SubInformationProperty,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,c721cde56afd55b8,CapabilityMap,CapabilityMap,MetaClass,alias,MetaClass,1,param,Element,u+3,4,∀ (u : Level) → MetaClass (lsuc(lsuc u)),MetaClass (lsuc  u)
+SOF,c7dad03f5ae92ae9,ResponsibleHumanEntity,ResponsibleHumanEntity,AgentType,alias,IndividualAgent,0,none,Element,abs:0,9,AgentType,IndividualAgent
+SOF,c80ac83967840ef1,WholeLifeAgentType,WholeLifeAgentType,AgentMetaClass,alias,AgentType,0,none,Element,abs:0,9,AgentMetaClass,AgentType
+SOF,c80ac8f367841131,AgentStateType,AgentStateType,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+SOF,c80acb82678413ac,AgentLifeCycleEvent,AgentLifeCycleEvent,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,ca3513af5fc59413,InteractionProcessTypeEnvironment,InteractionProcessTypeEnvironment,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+SOF,ca3513af5fc59413,InteractionProcessTypeEnvironment,ObjectFlow,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,ca3513af5fc59413,InteractionProcessTypeEnvironment,SubjectAgent,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,ca3513af5fc59413,InteractionProcessTypeEnvironment,PartnerAgent,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,ca3513af5fc59413,InteractionProcessTypeEnvironment,ScenarioParticipant,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,abs:0,6,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,ca35f48a5fc48686,OperatingEcoSystem,OperatingEcoSystem,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+SOF,ca35f48a5fc48686,OperatingEcoSystem,OperatingConnector,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,ca35f48a5fc48686,OperatingEcoSystem,EcosystemMember,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,cd90e5976ae187c0,InformationDomain,InformationDomain,MetaClass,alias,MetaClass,1,param,Element,u+3,4,∀ (u : Level) → MetaClass (lsuc(lsuc u)),MetaClass (lsuc  u)
+SOF,d321c226601262ae,EnduringInitiative,EnduringInitiative,WholeLifeClass,alias,WholeLifeIndividual,0,none,Element,abs:0,7,WholeLifeClass,WholeLifeIndividual
+SOF,d321c226601262ae,EnduringInitiative,Goal,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,d682ef5e56144e77,ActionProcessType,ActionProcessType,BehaviorMetaClass,alias,BehaviorType,0,none,Element,abs:0,9,BehaviorMetaClass,BehaviorType
+SOF,d682ef5e56144e77,ActionProcessType,SequenceFlow,TemporalOrderingType,alias,TemporalOrdering,0,none,Element,abs:0,6,TemporalOrderingType,TemporalOrdering
+SOF,d682ef5e56144e77,ActionProcessType,ObjectFlow,TemporalOrderingType,alias,TemporalOrdering,0,none,Element,u+0,3,TemporalOrderingType,TemporalOrdering
+SOF,d682ef5e56144e77,ActionProcessType,ProcessStore,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,d682ef5e56144e77,ActionProcessType,ActiveParticipant,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,7,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,d682ef5e56144e77,ActionProcessType,ProcessParticipant,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,d682ef5e56144e77,ActionProcessType,ProcessStep,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,d6cd0fd95ab9744b,AgentTypeEnvironment,AgentTypeEnvironment,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+SOF,d6cd0fd95ab9744b,AgentTypeEnvironment,ServiceChannel,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,d6cd0fd95ab9744b,AgentTypeEnvironment,ParticipantAgent,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,d6cd0fd95ab9744b,AgentTypeEnvironment,PerformedInteraction,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,d6cd0fd95ab9744b,AgentTypeEnvironment,SubjectAgent,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,d6cd0fd95ab9744b,AgentTypeEnvironment,PartnerAgent,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,d6cd116d5ab97525,InformationDomain,InformationDomain,MetaClass,alias,MetaClass,0,none,Element,u+3,4,MetaClass,MetaClass
+SOF,d6cd2cea5ab98e5f,InformationEntity,InformationEntity,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+SOF,d6cd2cea5ab98e5f,InformationEntity,QualifyingInformationProperty,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,d6cd2cea5ab98e5f,InformationEntity,InformationRelation,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,d745dbaa6aa3840b,ModelPackage,ModelPackage,ClassOfAbstractEntity,alias,AbstractEntity,0,none,Element,abs:0,5,ClassOfAbstractEntity,AbstractEntity
+SOF,d745e6ea6aa386e5,AnnotationBlock,AnnotationBlock,ClassOfAbstractEntity,alias,AbstractEntity,0,none,Element,abs:0,5,ClassOfAbstractEntity,AbstractEntity
+SOF,d745e8936aa388e0,DescriptionNote,DescriptionNote,ClassOfAbstractEntity,alias,AbstractEntity,0,none,Element,abs:0,5,ClassOfAbstractEntity,AbstractEntity
+SOF,d745e99d6aa38a7a,Tag,Tag,ClassOfAbstractEntity,alias,AbstractEntity,0,none,Element,abs:0,5,ClassOfAbstractEntity,AbstractEntity
+SOF,d745ed256aa38edc,InformationDictionary,InformationDictionary,ClassOfAbstractEntity,alias,AbstractEntity,0,none,Element,abs:0,5,ClassOfAbstractEntity,AbstractEntity
+SOF,d7f9fcc95f720ee0,Decision,Decision,ClassOfIndividual,alias,Individual,0,none,Element,abs:0,5,ClassOfIndividual,Individual
+SOF,d85fe7f86afa53a1,SystemicLevel,SystemicLevel,AbstractionCategoryType,alias,AbstractionCategory,0,param,Element,u+1,6,∀ (u : Level) → AbstractionCategoryType u,AbstractionCategory u
+SOF,ded830e46ae385d9,DataCatagory,DataCatagory,MetaClass,alias,MetaClass,0,param,Element,u+2,4,∀ (u : Level) → MetaClass (lsuc u),MetaClass u
+SOF,ded858a36ae39422,MacroOperatingAsset,MacroOperatingAsset,AbstractionCategoryType,alias,AbstractionCategory,0,param,Element,u+1,6,∀ (u : Level) → AbstractionCategoryType u,AbstractionCategory u
+SOF,e073084561d32165,Waiver,Waiver,ClassOfIndividual,alias,Individual,0,none,Element,abs:0,5,ClassOfIndividual,Individual
+SOF,e073f9c161d2104a,Resolution,Resolution,ClassOfIndividual,alias,Individual,0,none,Element,abs:0,5,ClassOfIndividual,Individual
+SOF,e073fc7f61d21747,Advise,Advise,ClassOfIndividual,alias,Individual,0,none,Element,abs:0,5,ClassOfIndividual,Individual
+SOF,e0e9b20b657864ec,TimeEvent,TimeEvent,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+SOF,e13ce1cd678f1111,WholeLifeAssetType,WholeLifeAssetType,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+SOF,e13ce269678f11ed,AssetStateType,AssetStateType,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+SOF,e53af71366e37de2,ConditionPropertyType,ConditionPropertyType,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+SOF,e53af74b66e37e5d,MeasurePropertyType,MeasurePropertyType,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+SOF,e53af85b66e37f78,EnvironmentalPropertyType,EnvironmentalPropertyType,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+SOF,e53af87666e37fcd,SetOfEnvironmentalConditionType,SetOfEnvironmentalConditionType,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+SOF,e6f250185f772ee1,InformationAsset,InformationAsset,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+SOF,e6f250185f772ee1,InformationAsset,DataRisk,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+SOF,e6f250185f772ee1,InformationAsset,InformationAssetRelationship,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,e78c5eb0661989f9,InitiativeStage,InitiativeStage,StateClass,alias,IndividualState,0,none,Element,abs:0,7,StateClass,IndividualState
+SOF,e78c5eb0661989f9,InitiativeStage,DesiredResult,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,e78c5eb0661989f9,InitiativeStage,StageObjective,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,e83018fb6ae53018,OperatingAssetCategory,OperatingAssetCategory,CategorizationFamily,alias,ConceptCategory,0,param,Element,u+1,4,∀ (u : Level) → CategorizationFamily u,ConceptCategory u
+SOF,e9af119866e86785,IndividualBehavior,IndividualBehavior,BehaviorType,alias,IndividualOperatingAsset,0,none,Element,abs:0,8,BehaviorType,IndividualOperatingAsset
+SOF,e9af119866e86785,IndividualBehavior,IndividualBehaviorPart,BehaviorPart,alias,IndividualOperatingPart,0,none,Element,abs:0,7,BehaviorPart,IndividualOperatingPart
+SOF,e9af119866e86785,IndividualBehavior,IndividualParticipant,AggregateHolonymyType,alias,AggregateHolonymy,0,none,Element,abs:0,6,AggregateHolonymyType,AggregateHolonymy
+SOF,e9af133166e86be3,IndividualEvent,IndividualEvent,BehavioralEvent,alias,TemporalBounding,0,none,Element,abs:0,6,BehavioralEvent,TemporalBounding
+SOF,ebcfaeac5ad76ed7,IndividualAsset,IndividualAsset,AssetType,alias,BoundedIndividual,0,none,Element,abs:0,6,AssetType,BoundedIndividual
+SOF,ef5df90463212593,LocationType,LocationType,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+SOF,f4be37465ee1cba6,Audit,Audit,WholeLifeClass,alias,WholeLifeIndividual,0,none,Element,abs:0,7,WholeLifeClass,WholeLifeIndividual
+SOF,f4be37465ee1cba6,Audit,AuditActivity,AggregateHolonymyType,alias,AggregateHolonymy,0,none,Element,abs:0,6,AggregateHolonymyType,AggregateHolonymy
+SOF,f4be37465ee1cba6,Audit,Finding,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+SOF,f69620466a0f9c2f,AssetCategorizationSchema,AssetCategorizationSchema,MetaClass,alias,MetaClass,1,param,Element,u+3,4,∀ (u : Level) → MetaClass (lsuc(lsuc u)),MetaClass (lsuc  u)
+SOF,ff0501b65b253fdd,GoverningTeam,GoverningTeam,WholeLifeClass,alias,WholeLifeIndividual,0,none,Element,abs:0,7,WholeLifeClass,WholeLifeIndividual
+C-SOF,0626070868b25f1d,StateConcept,StateConcept,StateConceptType,alias,ConceptualEntity,0,none,Element,abs:0,8,StateConceptType,ConceptualEntity
+C-SOF,0626079a68b25fd6,IndividualStateConcept,IndividualStateConcept,StateConcept,alias,AssetState,0,none,Element,abs:0,8,StateConcept,AssetState
+C-SOF,08d17cde678a2b47,BusinessPartner,BusinessPartner,AgentMetaClass,alias,AgentType,0,none,Element,abs:0,9,AgentMetaClass,AgentType
+C-SOF,08d180d4678a2c8f,Supplier,Supplier,AgentMetaClass,alias,AgentType,0,none,Element,abs:0,9,AgentMetaClass,AgentType
+C-SOF,08d181af678a2d51,Customer,Customer,AgentMetaClass,alias,AgentType,0,none,Element,abs:0,9,AgentMetaClass,AgentType
+C-SOF,0ce8306f6b187dc0,EventConcept,EventConcept,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,190c2cd368965534,ConceptProperty,ConceptProperty,PropertyType,alias,Property,0,none,Element,abs:0,7,PropertyType,Property
+C-SOF,203b8ff05a5f43fe,ConceptDomain,ConceptDomain,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+C-SOF,219162176786411d,ConceptualServiceInterface,ConceptualServiceInterface,BehaviorMetaClass,alias,BehaviorType,0,none,Element,abs:0,9,BehaviorMetaClass,BehaviorType
+C-SOF,219162176786411d,ConceptualServiceInterface,ConceptualFlow,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,21916383678642d1,ConceptualOutcomeEvent,ConceptualOutcomeEvent,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,21916383678642d1,ConceptualOutcomeEvent,ConceptualOutcome,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,21918fed6786592c,ConceptualEvent,ConceptualEvent,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,229b33d95b3f7993,ConceptView,ConceptView,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+C-SOF,229b33d95b3f7993,ConceptView,EmbeddingMember,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+C-SOF,229b33d95b3f7993,ConceptView,ReferencingMember,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+C-SOF,229b34eb5b3f79d2,ConceptualEntity,ConceptualEntity,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+C-SOF,229b34eb5b3f79d2,ConceptualEntity,ConceptAttribute,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+C-SOF,229b34eb5b3f79d2,ConceptualEntity,ConceptRelation,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,none,Element,u+0,3,ClassOfMixedOrderEntity,MixedOrderEntity
+C-SOF,2c9c867b6adb80c1,ConceptType,ConceptType,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+C-SOF,2c9c90e16adb8d02,ConceptualEntityType,ConceptualEntityType,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+C-SOF,2c9c92946adb8e75,StateConceptType,StateConceptType,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+C-SOF,346a3677655b5325,ConceptualIndividual,ConceptualIndividual,AssetType,alias,IndividualAsset,0,none,Element,abs:0,7,AssetType,IndividualAsset
+C-SOF,362fc4365b3c39b8,Concept,Concept,ConceptType,alias,ConceptualEntity,0,none,Element,abs:0,8,ConceptType,ConceptualEntity
+C-SOF,362ff6c05b3c47a3,IndividualConcept,IndividualConcept,Concept,alias,WholeLifeAsset,0,none,Element,abs:0,8,Concept,WholeLifeAsset
+C-SOF,40cd59906ade3231,EventConceptType,EventConceptType,ThirdOrderClass,alias,SecondOrderClass,0,none,Element,abs:0,5,ThirdOrderClass,SecondOrderClass
+C-SOF,4efc703b6ae4991a,CustomerSegment,CustomerSegment,MetaClass,alias,MetaClass,0,param,Element,u+2,4,∀ (u : Level) → MetaClass (lsuc u),MetaClass u
+C-SOF,57dfc5f555093444,ValueStream,ValueStream,BehaviorMetaClass,alias,BehaviorType,0,none,Element,abs:0,9,BehaviorMetaClass,BehaviorType
+C-SOF,57dfc5f555093444,ValueStream,ValueStreamFlow,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,57dfc5f555093444,ValueStream,RequiredCapability,PropertyType,alias,Property,0,none,Element,abs:0,7,PropertyType,Property
+C-SOF,57dfc5f555093444,ValueStream,ActivityDomainParticipant,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,57dfc5f555093444,ValueStream,ValueStreamStage,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,57dfc5f555093444,ValueStream,BusinessFunctionParticipant,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,57dfc5f555093444,ValueStream,ValueStreamStore,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,622b76b06ae334e6,ConceptDomainMap,ConceptDomainMap,MetaClass,alias,MetaClass,1,param,Element,u+3,4,∀ (u : Level) → MetaClass (lsuc(lsuc u)),MetaClass (lsuc  u)
+C-SOF,63828cb767e23ec9,ConceptualOperatingConnection,ConceptualOperatingConnection,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,67d3688d6aa43c12,BusinessDictionary,BusinessDictionary,ClassOfAbstractEntity,alias,AbstractEntity,0,none,Element,abs:0,5,ClassOfAbstractEntity,AbstractEntity
+C-SOF,6bf190796859b4ff,BusinessDictionaryBlock,BusinessDictionaryBlock,ClassOfMixedOrderEntity,alias,MixedOrderEntity,0,param,Element,u+0,3,∀ (u : Level) → ClassOfMixedOrderEntity u,MixedOrderEntity u
+C-SOF,7c4094d2552717db,BusinessFunction,BusinessFunction,AgentMetaClass,alias,AgentType,0,none,Element,abs:0,9,AgentMetaClass,AgentType
+C-SOF,7c4097c855271c8e,ConceptualEnvironment,ConceptualEnvironment,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+C-SOF,7c4097c855271c8e,ConceptualEnvironment,BusinessInteraction,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,7c4097c855271c8e,ConceptualEnvironment,PartnerSupplier,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,7c4097c855271c8e,ConceptualEnvironment,SubjectActivityDomain,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,7c4097c855271c8e,ConceptualEnvironment,Customer,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,9,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,7c40987055271d04,ConceptualAgent,ConceptualAgent,AgentMetaClass,alias,AgentType,0,none,Element,abs:0,9,AgentMetaClass,AgentType
+C-SOF,7c40987055271d04,ConceptualAgent,ConceptualInteractionChannel,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,7c40987055271d04,ConceptualAgent,ConceptualAgentPart,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,7c40987055271d04,ConceptualAgent,PerformedConceptualScenario,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,7c40987055271d04,ConceptualAgent,PerformedValueStream,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,7c40987055271d04,ConceptualAgent,ConceptualStore,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,855a863b6ae3778d,ConceptDomain,ConceptDomain,MetaClass,alias,MetaClass,1,param,Element,u+0,3,∀ (u : Level) → MetaClass (lsuc(lsuc u)),MetaClass (lsuc  u)
+C-SOF,855a872c6ae37d5b,ConceptDomainGroup,ConceptDomainGroup,MetaClass,alias,MetaClass,1,param,Element,u+3,4,∀ (u : Level) → MetaClass (lsuc(lsuc u)),MetaClass (lsuc  u)
+C-SOF,855a87506ae37dbc,ConceptDomainFamily,ConceptDomainFamily,MetaClass,alias,MetaClass,1,param,Element,u+3,4,∀ (u : Level) → MetaClass (lsuc(lsuc u)),MetaClass (lsuc  u)
+C-SOF,9810b060551137d0,OperatingDomain,OperatingDomain,AgentMetaClass,alias,AgentType,0,none,Element,abs:0,9,AgentMetaClass,AgentType
+C-SOF,9810b060551137d0,OperatingDomain,SubActivityDomain,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,c8b2238961e5385a,ConceptualOperatingAsset,ConceptualOperatingAsset,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+C-SOF,c8b2238961e5385a,ConceptualOperatingAsset,ConceptualRuleEnforcement,PropertyType,alias,Property,0,none,Element,abs:0,7,PropertyType,Property
+C-SOF,cb94ec53681855c2,ConceptualAsset,ConceptualAsset,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+C-SOF,dd268f2868a08150,BusinessCapability,BusinessCapability,AssetPropertyType,alias,AssetProperty,0,none,Element,abs:0,8,AssetPropertyType,AssetProperty
+C-SOF,dd268f2868a08150,BusinessCapability,InvolvedConceptualObject,SecondOrderClass,alias,FirstOrderClass,0,none,Element,abs:0,5,SecondOrderClass,FirstOrderClass
+C-SOF,dd269a5468a09a74,ConceptualBusinessRule,ConceptualBusinessRule,AssetPropertyType,alias,AssetProperty,0,none,Element,abs:0,8,AssetPropertyType,AssetProperty
+C-SOF,f97e3119632b25f8,ConceptualBehavior,ConceptualBehavior,BehaviorMetaClass,alias,BehaviorType,0,none,Element,abs:0,9,BehaviorMetaClass,BehaviorType
+C-SOF,f97e3119632b25f8,ConceptualBehavior,ConceptualParticipant,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,f97e3146632b266e,ConceptualInteractionScenario,ConceptualInteractionScenario,BehaviorMetaClass,alias,BehaviorType,0,none,Element,abs:0,9,BehaviorMetaClass,BehaviorType
+C-SOF,f97e3146632b266e,ConceptualInteractionScenario,BusinessFunctionParticipant,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,f97e3e30632b31c1,ConceptualEcosystem,ConceptualEcosystem,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+C-SOF,f97e3e30632b31c1,ConceptualEcosystem,ConceptualEcosystemMember,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,f97e4315632b38d5,ConceptualEnvironmentScenario,ConceptualEnvironmentScenario,BoundedIndividualMetaClass,alias,ClassOfBoundedIndividual,0,none,Element,abs:0,7,BoundedIndividualMetaClass,ClassOfBoundedIndividual
+C-SOF,f97e4315632b38d5,ConceptualEnvironmentScenario,SubjectActivityDomain,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,6,ClassOfClassOfIndividual,ClassOfIndividual
+C-SOF,f97e4315632b38d5,ConceptualEnvironmentScenario,BusinessPartner,ClassOfClassOfIndividual,alias,ClassOfIndividual,0,none,Element,abs:0,9,ClassOfClassOfIndividual,ClassOfIndividual

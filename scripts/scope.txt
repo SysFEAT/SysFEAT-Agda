@@ -1,0 +1,28 @@
+# The measurement and type-check perimeter, in one place.
+#
+# One scope per line; a scope is a directory under SysFEAT/. Everything after
+# '#' is a comment. Every harness entry point reads this file when no explicit
+# --scope / --scope= argument is given:
+#
+#   scripts/apex-census.py      scripts/import-cycles.py
+#   scripts/safe-audit.py       scripts/check.sh --each
+#   scripts/common.sh           (sysfeat_aggregators)
+#
+# Changing the perimeter means editing this file, not five call sites. An
+# explicit --scope still overrides it, which is how you measure one layer on
+# its own.
+#
+# History
+#   2026-12-09  C-SOF added. The conceptual declension of the SOF is where
+#               multiple inheritance actually appears -- ConceptualAgent is
+#               declared a subtype of both AgentType (SOF) and
+#               ConceptualOperatingAsset (C-SOF) -- so ADR-2a cannot be
+#               measured without it. Before this, the shell entry points
+#               defaulted to (UpperOntology SOF EA) and apex-census.py to
+#               (UpperOntology) alone: three different perimeters for one
+#               question. EA is dropped; it was never measured and no report
+#               rests on it.
+
+UpperOntology
+SOF
+C-SOF

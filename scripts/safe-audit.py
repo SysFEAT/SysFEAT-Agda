@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Invariant 8 — "keep --safe on every module that has no postulate".
 
+    python scripts/safe-audit.py                         # perimeter: scripts/scope.txt
     python scripts/safe-audit.py --scope UpperOntology
 
 Agda's --safe is TRANSITIVE: a --safe module may not import a module that is
@@ -24,6 +25,13 @@ from __future__ import annotations
 import argparse
 import sys
 
+import os
+
+# Run as `python -I scripts/...` too: -I drops the script directory from
+# sys.path, so put it back before importing the shared helper.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
 import agdagraph as ag
 
 
@@ -46,7 +54,8 @@ def main() -> int:
     ap.add_argument("--quiet", action="store_true", help="only print violations")
     args = ap.parse_args()
 
-    graph, where = ag.collect(args.scope)
+    scopes = args.scope or ag.default_scopes()
+    graph, where = ag.collect(scopes)
 
     own_postulate: dict[str, bool] = {}
     is_safe: dict[str, bool] = {}
@@ -70,7 +79,7 @@ def main() -> int:
             continue
         violations.append(name)
 
-    scope_label = ", ".join(args.scope) if args.scope else "all"
+    scope_label = ", ".join(scopes) if scopes else "all"
     print(f"modules: {len(where)}   scope: {scope_label}")
     print(f"  --safe already:            {ok}")
     print(f"  blocked by a postulate:    {blocked}")
