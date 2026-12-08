@@ -215,6 +215,65 @@ Error when handling error:
 forcer la page de code 65001, rendrait les diagnostics lisibles. À faire avant d'attaquer les 124
 échecs, sinon chaque message est à reconstituer à la main.
 
+## 10. Ce que la fusion de `SOF-Dev` gagne, chiffré
+
+Même périmètre, même commande, sur une fusion d'essai locale et non poussée de `origin/SOF-Dev`
+(`ff967ec`) dans `890a5f0` — fusion propre, sans conflit.
+
+| | `890a5f0` | `890a5f0` + `SOF-Dev` |
+|---|---:|---:|
+| **passed** | 161 | **186** |
+| **failed** | 124 | **92** |
+| skipped | 30 | 30 |
+| `NotInScope` | 40 | **5** |
+| `CyclicModuleDependency` | 22 | **6** |
+| `UnsolvedMetaVariables` | 19 | 15 |
+| `UnequalTerms` | 36 | 37 |
+| `UnequalSorts` | 3 | 3 |
+| `UnsolvedConstraints` | 3 | 3 |
+| `UnequalLevel` | 1 | 0 |
+| **`ClashingDefinition`** | **0** | **23** |
+
+Échecs par couche : `SOF` 86 → 54, `UpperOntology` 7 → 7, `C-SOF` 31 → 31.
+
+La fusion règle d'un coup la référence pendante `parentAssetScheme` (§8.1, 35 échecs) et seize des
+vingt-deux erreurs de cycle. Elle ne touche ni l'Upper Ontology ni C-SOF, ce qui est cohérent avec
+§8 : C-SOF hérite du SOF, donc il faut d'abord que le SOF soit sain.
+
+### Les 23 `ClashingDefinition` ne sont pas créés par la fusion : ils sont révélés
+
+Le cycle les masquait. Tant que le graphe d'imports était cyclique, Agda échouait en
+`CyclicModuleDependency` avant d'atteindre la vérification de portée ; le cycle rompu, les doublons
+latents remontent. Vérifié :
+
+```
+SysFEAT/SOF/ca3513af5fc59413.agda:36 error: [ClashingDefinition]
+Multiple definitions of ObjectFlow. Previous definition at
+SysFEAT/SOF/d682ef5e56144e77.agda:99
+```
+
+Et `ObjectFlow` figure dans l'anomalie « concepts définis dans plus d'un module » que le recensement
+signale depuis le début — paire `ca3513af5fc59413 / d682ef5e56144e77`, exactement les deux modules du
+clash. Sur les 23 modules qui clashent, 9 appartiennent directement à une paire de doublons du
+recensement ; les 14 autres sont surtout les modules du cycle Process/Agent de C-SOF
+(`ConceptualAgent`, `ConceptualBehavior`, `BusinessFunction`, `OperatingDomain`,
+`ConceptualServiceInterface`), qui cascadent depuis ces 9.
+
+Dix des dix-sept concepts dupliqués sont impliqués : `ActiveParticipant`,
+`BusinessFunctionParticipant`, `BusinessPartner`, `Customer`, `ObjectFlow`, `PartnerAgent`,
+`PerformedInteraction`, `ScenarioParticipant`, `SubjectActivityDomain`, `SubjectAgent`.
+
+### Ordre recommandé
+
+1. **Corriger l'encodage de la console** (§9), sinon chaque diagnostic est à reconstituer.
+2. **Fusionner `main` dans `SOF-Dev`, régénérer, puis fusionner en retour** — et non fusionner
+   `SOF-Dev` dans `main` tel quel. `SOF-Dev` a divergé avant l'achèvement de C-SOF ; la fusion
+   d'essai est nette, mais la régénération sur un `main` à jour est ce qui permettra de traiter les
+   doublons d'un seul geste.
+3. **Les doublons**, puisque c'est eux que la rupture du cycle met au jour : 17 concepts définis dans
+   plus d'un module.
+4. Puis les trois défauts du générateur de §8.
+
 ---
 
 *Mesuré le 2026-12-09 sur `origin/main` = `890a5f0`, dans un worktree détaché, hors de tout
