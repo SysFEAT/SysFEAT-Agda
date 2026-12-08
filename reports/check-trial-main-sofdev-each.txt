@@ -1,0 +1,216 @@
+== Every module (scope: UpperOntology SOF) ==
+  FAIL  SysFEAT/UpperOntology/37a0462f6aea4c24.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\UpperOntology\cd90d8756ae17cc9.agda:33.27-45: error: [UnequalSorts]
+  FAIL  SysFEAT/UpperOntology/7d356ce368f37746.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\UpperOntology\cd90d8756ae17cc9.agda:33.27-45: error: [UnequalSorts]
+  FAIL  SysFEAT/UpperOntology/cd90d8756ae17cc9.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\UpperOntology\cd90d8756ae17cc9.agda:33.27-45: error: [UnequalSorts]
+  FAIL  SysFEAT/UpperOntology/d2b1093d6ab87cad.agda
+        error: [UnsolvedConstraints]
+  FAIL  SysFEAT/UpperOntology/d2b109d66ab87e76.agda
+        error: [UnsolvedConstraints]
+  FAIL  SysFEAT/UpperOntology/d2b1d3fd6ab779a3.agda
+        error: [UnsolvedConstraints]
+  FAIL  SysFEAT/UpperOntology/f69619236a0f8dcd.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\UpperOntology\f69619236a0f8dcd.agda:24.78-98: error: [NotInScope]
+  FAIL  SysFEAT/SOF/00330ec96ae27ee9.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\003315fd6ae286f1.agda:19.1-48: error: [CyclicModuleDependency]
+  FAIL  SysFEAT/SOF/00330ffb6ae2806c.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\00330ec96ae27ee9.agda:18.1-48: error: [CyclicModuleDependency]
+  FAIL  SysFEAT/SOF/003315fd6ae286f1.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\00330ec96ae27ee9.agda:18.1-48: error: [CyclicModuleDependency]
+  FAIL  SysFEAT/SOF/0520200666475f86.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0ffeec41600be08a.agda:92.37-52: error: [NotInScope]
+  FAIL  SysFEAT/SOF/0eb95d786855bbd9.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0eb95db46855bdd5.agda:50.78-81: error: [UnsolvedMetaVariables]
+  FAIL  SysFEAT/SOF/0eb95db46855bdd5.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0eb95db46855bdd5.agda:50.78-81: error: [UnsolvedMetaVariables]
+  FAIL  SysFEAT/SOF/0eb95dce6855be2e.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0eb95db46855bdd5.agda:50.78-81: error: [UnsolvedMetaVariables]
+  FAIL  SysFEAT/SOF/0eb95f1b6855bf64.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0eb95db46855bdd5.agda:50.78-81: error: [UnsolvedMetaVariables]
+  FAIL  SysFEAT/SOF/0f64116a68597a27.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0eb95db46855bdd5.agda:50.78-81: error: [UnsolvedMetaVariables]
+  FAIL  SysFEAT/SOF/0ffeec41600be08a.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0ffeec41600be08a.agda:92.37-52: error: [NotInScope]
+  FAIL  SysFEAT/SOF/299e882b68488d2c.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0eb95db46855bdd5.agda:50.78-81: error: [UnsolvedMetaVariables]
+  FAIL  SysFEAT/SOF/299e895568488eb3.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0eb95db46855bdd5.agda:50.78-81: error: [UnsolvedMetaVariables]
+  FAIL  SysFEAT/SOF/366c3ea8675c13e2.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/366c4033675c1636.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/366c4627675c1aad.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/366c47e1675c1c07.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/366c4d5c675c2559.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/366c4dbc675c2776.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/3aca3fad6aa639da.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0eb95db46855bdd5.agda:50.78-81: error: [UnsolvedMetaVariables]
+  FAIL  SysFEAT/SOF/3aca50c46aa63f3b.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0eb95db46855bdd5.agda:50.78-81: error: [UnsolvedMetaVariables]
+  FAIL  SysFEAT/SOF/3b539cbb551e4c2a.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/5e32ba416929b430.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/5e32baad6929b4e4.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/5e32bf586929baab.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/66628b5668dd5a25.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/66628bbe68dd5bef.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/6662956168dd650c.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/6c5f808b68587e49.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0eb95db46855bdd5.agda:50.78-81: error: [UnsolvedMetaVariables]
+  FAIL  SysFEAT/SOF/732799d364364423.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/83f8933a67407206.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/8f46e8eb64b7719a.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\8f46e8eb64b7719a.agda:48.15-38: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/97e09afa68dd69f1.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/97e09cde68dd6c0f.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/97e09d7e68dd6d87.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/97e0a09268dd70b6.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/97e0a19a68dd71de.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/a273b4f465b7a81f.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\a273b4f465b7a81f.agda:72.1-18: error: [ClashingDefinition]
+  FAIL  SysFEAT/SOF/bcdbc016617a55be.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/c189d5f068ae4d75.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\e6f250185f772ee1.agda:114.32-55: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/c721cde56afd55b8.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0ffeec41600be08a.agda:92.37-52: error: [NotInScope]
+  FAIL  SysFEAT/SOF/ca3513af5fc59413.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\ca3513af5fc59413.agda:36.1-11: error: [ClashingDefinition]
+  FAIL  SysFEAT/SOF/d321c226601262ae.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0eb95db46855bdd5.agda:50.78-81: error: [UnsolvedMetaVariables]
+  FAIL  SysFEAT/SOF/d6cd0fd95ab9744b.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\ca3513af5fc59413.agda:36.1-11: error: [ClashingDefinition]
+  FAIL  SysFEAT/SOF/d6cd2cea5ab98e5f.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\e6f250185f772ee1.agda:114.32-55: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/d745dbaa6aa3840b.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0eb95db46855bdd5.agda:50.78-81: error: [UnsolvedMetaVariables]
+  FAIL  SysFEAT/SOF/d745ed256aa38edc.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0eb95db46855bdd5.agda:50.78-81: error: [UnsolvedMetaVariables]
+  FAIL  SysFEAT/SOF/d7f9fcc95f720ee0.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/e073084561d32165.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/e073f9c161d2104a.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/e073fc7f61d21747.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\83f8933a67407206.agda:21.26-49: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/e6f250185f772ee1.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\e6f250185f772ee1.agda:114.32-55: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/e78c5eb0661989f9.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0ffeec41600be08a.agda:92.37-52: error: [NotInScope]
+  FAIL  SysFEAT/SOF/f4be37465ee1cba6.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\f4be37465ee1cba6.agda:65.11-34: error: [UnequalTerms]
+  FAIL  SysFEAT/SOF/ff0501b65b253fdd.agda
+        C:\Users\Utente\AppData\Local\Temp\claude\s\133891189468\scratchpad\wt-trial\SysFEAT\SOF\0eb95db46855bdd5.agda:50.78-81: error: [UnsolvedMetaVariables]
+
+-- passed: 175   failed: 61   pending: 0   skipped: 28
+-- failures:
+     SysFEAT/UpperOntology/37a0462f6aea4c24.agda
+     SysFEAT/UpperOntology/7d356ce368f37746.agda
+     SysFEAT/UpperOntology/cd90d8756ae17cc9.agda
+     SysFEAT/UpperOntology/d2b1093d6ab87cad.agda
+     SysFEAT/UpperOntology/d2b109d66ab87e76.agda
+     SysFEAT/UpperOntology/d2b1d3fd6ab779a3.agda
+     SysFEAT/UpperOntology/f69619236a0f8dcd.agda
+     SysFEAT/SOF/00330ec96ae27ee9.agda
+     SysFEAT/SOF/00330ffb6ae2806c.agda
+     SysFEAT/SOF/003315fd6ae286f1.agda
+     SysFEAT/SOF/0520200666475f86.agda
+     SysFEAT/SOF/0eb95d786855bbd9.agda
+     SysFEAT/SOF/0eb95db46855bdd5.agda
+     SysFEAT/SOF/0eb95dce6855be2e.agda
+     SysFEAT/SOF/0eb95f1b6855bf64.agda
+     SysFEAT/SOF/0f64116a68597a27.agda
+     SysFEAT/SOF/0ffeec41600be08a.agda
+     SysFEAT/SOF/299e882b68488d2c.agda
+     SysFEAT/SOF/299e895568488eb3.agda
+     SysFEAT/SOF/366c3ea8675c13e2.agda
+     SysFEAT/SOF/366c4033675c1636.agda
+     SysFEAT/SOF/366c4627675c1aad.agda
+     SysFEAT/SOF/366c47e1675c1c07.agda
+     SysFEAT/SOF/366c4d5c675c2559.agda
+     SysFEAT/SOF/366c4dbc675c2776.agda
+     SysFEAT/SOF/3aca3fad6aa639da.agda
+     SysFEAT/SOF/3aca50c46aa63f3b.agda
+     SysFEAT/SOF/3b539cbb551e4c2a.agda
+     SysFEAT/SOF/5e32ba416929b430.agda
+     SysFEAT/SOF/5e32baad6929b4e4.agda
+     SysFEAT/SOF/5e32bf586929baab.agda
+     SysFEAT/SOF/66628b5668dd5a25.agda
+     SysFEAT/SOF/66628bbe68dd5bef.agda
+     SysFEAT/SOF/6662956168dd650c.agda
+     SysFEAT/SOF/6c5f808b68587e49.agda
+     SysFEAT/SOF/732799d364364423.agda
+     SysFEAT/SOF/83f8933a67407206.agda
+     SysFEAT/SOF/8f46e8eb64b7719a.agda
+     SysFEAT/SOF/97e09afa68dd69f1.agda
+     SysFEAT/SOF/97e09cde68dd6c0f.agda
+     SysFEAT/SOF/97e09d7e68dd6d87.agda
+     SysFEAT/SOF/97e0a09268dd70b6.agda
+     SysFEAT/SOF/97e0a19a68dd71de.agda
+     SysFEAT/SOF/a273b4f465b7a81f.agda
+     SysFEAT/SOF/bcdbc016617a55be.agda
+     SysFEAT/SOF/c189d5f068ae4d75.agda
+     SysFEAT/SOF/c721cde56afd55b8.agda
+     SysFEAT/SOF/ca3513af5fc59413.agda
+     SysFEAT/SOF/d321c226601262ae.agda
+     SysFEAT/SOF/d6cd0fd95ab9744b.agda
+     SysFEAT/SOF/d6cd2cea5ab98e5f.agda
+     SysFEAT/SOF/d745dbaa6aa3840b.agda
+     SysFEAT/SOF/d745ed256aa38edc.agda
+     SysFEAT/SOF/d7f9fcc95f720ee0.agda
+     SysFEAT/SOF/e073084561d32165.agda
+     SysFEAT/SOF/e073f9c161d2104a.agda
+     SysFEAT/SOF/e073fc7f61d21747.agda
+     SysFEAT/SOF/e6f250185f772ee1.agda
+     SysFEAT/SOF/e78c5eb0661989f9.agda
+     SysFEAT/SOF/f4be37465ee1cba6.agda
+     SysFEAT/SOF/ff0501b65b253fdd.agda
+-- skipped (scripts/exclusions.txt):
+     SysFEAT/UpperOntology/085717d25ed13f02.agda -- Past: concept not finalised yet
+     SysFEAT/UpperOntology/085717e35ed13f34.agda -- Today: concept not finalised yet
+     SysFEAT/UpperOntology/085717ea5ed13f63.agda -- Future: concept not finalised yet
+     SysFEAT/UpperOntology/0eb93b276855b2c1.agda -- Linkage: documentation-only duplicate of Element/ClassOfElement, ignored by decision
+     SysFEAT/UpperOntology/b85efd0868df48b1.agda -- Property Value: known bug (Individual not in scope), ignored for this work
+     SysFEAT/UpperOntology/sysfeat-domain-36166b8c6157b6b4.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-3616864f6157d242.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-3aca56b16aa64950.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-ae26f9c25acd52d4.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-c0ada1f76b16a875.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-e278fa2568f06541.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-f0fd779f65a18c5d.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-fb342c5665561f29.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-02af0a4b5a182417.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-0c450d696a031e95.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-36195a0461589079.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-69346af86005efa9.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-8350a1e86759fc48.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-83bb9d30619233b2.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-83bb9d706192357b.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-8d6d915c685f8689.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-ab6f0af4681b75db.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-ab6f7f85681a69f1.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-af4db12d62993434.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-c30bd1505a5d97f9.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-d6cd2c8b5ab98da5.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-dc0bed9d5ae95bc0.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-e073fb4561d211a3.agda -- domain aggregators: out of scope for the migration work on this branch
