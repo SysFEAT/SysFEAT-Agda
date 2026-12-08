@@ -134,6 +134,87 @@ pas. Deux sont dans C-SOF. À noter que `safe-audit.py` souffre toujours du déf
 - la régression `make_classOfRelation` de `6c19193` est toujours sur `main` (voir
   `P0a-rebaseline-c085461.md` §8)
 
+## 8. Type-check du périmètre
+
+```
+scripts/check.sh --each            (scope: UpperOntology SOF C-SOF)
+-- passed: 161   failed: 124   pending: 0   skipped: 30
+```
+
+Échecs : 86 dans `SOF`, 31 dans `C-SOF`, 7 dans `UpperOntology`. Par type : 40 `NotInScope`,
+36 `UnequalTerms`, 22 `CyclicModuleDependency`, 19 `UnsolvedMetaVariables`, 3 `UnsolvedConstraints`,
+3 `UnequalSorts`, 1 `UnequalLevel`.
+
+**Les 31 échecs de C-SOF sont tous signalés dans des fichiers du SOF, aucun dans un fichier de
+C-SOF.** C-SOF n'est pas cassé : il hérite. C'est le même constat que §5, vu depuis le type-checker.
+
+Ces chiffres portent sur `main`, qui n'a pas encore le correctif de bouclage de `origin/SOF-Dev`.
+Sur une fusion d'essai du même correctif dans `c085461`, les échecs du SOF étaient de 54 et les
+`CyclicModuleDependency` de 3, contre 86 et 22 ici. **Fusionner `SOF-Dev` est le premier geste
+utile.**
+
+### Trois défauts du générateur expliquent 75 des 124 échecs
+
+| module fautif | échecs | erreur |
+|---|---:|---|
+| `SOF/1a4643fa6afb786e` (`AbstractionCategoryType`) | 35 | `NotInScope` |
+| `SOF/83f8933a67407206` (`GovernancePropertyType`) | 25 | `UnequalTerms` |
+| `SOF/0eb95db46855bdd5` (`ModelLexicalScope`) | 15 | `UnsolvedMetaVariables` |
+
+**1. Référence pendante** (`1a4643fa6afb786e.agda:38`). Le postulat cible un nom qui n'existe pas :
+
+```agda
+postulate -- abstractionSchema is subTypeOf parentAssetScheme
+  st-1a4644336afb7927-8d1fa3b46ae827f6 : ∀ {u v} → abstractionSchema {u} {u ⊔ v} ⊏⋆ᵣ parentAssetScheme {u} {u ⊔ v}
+```
+
+`abstractionSchema` est déclaré ligne 34 du même module, mais **`parentAssetScheme` n'est déclaré
+nulle part dans `SysFEAT/`** — il n'apparaît que dans ce postulat et son commentaire. Une seule
+référence pendante coûte 35 échecs.
+
+**2. Argument de niveau manquant** (`83f8933a67407206.agda:21`). La forme
+
+```agda
+GovernancePropertyType : ClassOfMixedOrderEntity
+GovernancePropertyType = MixedOrderEntity
+```
+
+échoue en `UnequalTerms`, Agda rapportant `(u : Level)` : le type attend un argument de niveau que
+le corps ne passe pas. Ce n'est pas propre à ce concept — `Outcome` (`30223b5c5ec90c01`) a la même
+forme et échoue aussi. **37 concepts partagent cette forme exacte**, dans le SOF et dans C-SOF
+(`ConceptDomain`, `ConceptAttribute`, `ConceptRelation`, `EmbeddingMember`, `ReferencingMember`).
+À comparer avec `OperatingAsset`, dont le corps est `MixedOrderEntity u` et qui passe.
+
+**3. Implicite manquant** (`0eb95db46855bdd5.agda:50`). Le postulat n'instancie qu'un implicite sur
+deux :
+
+```agda
+scopedAnnotationBlock : ∀ {u}   → Linkage (ModelLexicalScope u) AnnotationBlock
+scopedBuildingBlock   : ∀ {u v} → Linkage (BlockLexicalScope u) (BuildingBlock v)
+
+postulate
+  st-… : ∀ {u} → scopedAnnotationBlock {u} ⊏⋆ᵣ scopedBuildingBlock {u}
+```
+
+`scopedBuildingBlock` prend `{u v}` ; le postulat ne donne que `{u}`, donc `v` reste non résolu.
+Le cas 1 montre la forme correcte, `{u} {u ⊔ v}`.
+
+## 9. Un correctif d'outillage à faire
+
+Agda ne peut pas écrire `→` ni `⊔` sur la page de code de cette console, ce qui **tronque les
+messages d'erreur** :
+
+```
+error: [UnequalTerms]
+(u : Level)
+Error when handling error:
+<stdout>: commitBuffer: invalid argument (cannot encode character '\8594')
+```
+
+`sysfeat_fix_encoding` dans `scripts/common.sh` n'y suffit pas. Passer `--transliterate` à Agda, ou
+forcer la page de code 65001, rendrait les diagnostics lisibles. À faire avant d'attaquer les 124
+échecs, sinon chaque message est à reconstituer à la main.
+
 ---
 
 *Mesuré le 2026-12-09 sur `origin/main` = `890a5f0`, dans un worktree détaché, hors de tout
