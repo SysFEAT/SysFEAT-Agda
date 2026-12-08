@@ -46,6 +46,10 @@ ConceptualParticipant = ClassOfIndividual
 st-6a7098be67875823-e0e86fad65789c43 : ConceptualParticipant ⊏ₑ BehaviorParticipant
 st-6a7098be67875823-e0e86fad65789c43 = polySubTypeOf-identity
 
+--  ConceptualParticipant is subTypeOf OperatingAssetPart
+st-6a7098be67875823-b776b8c668b04b35 : ConceptualParticipant ⊏ₑ OperatingAssetPart
+st-6a7098be67875823-b776b8c668b04b35 = polySubTypeOf-identity
+
 -- Membership relation
 membershipOfConceptualParticipant :  Linkage ConceptualBehavior ConceptualParticipant
 membershipOfConceptualParticipant = make_upwardNestingRelation "conceptualParticipant membership" "nested conceptualParticipant"

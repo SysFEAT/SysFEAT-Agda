@@ -29,7 +29,7 @@ open import SysFEAT.C-SOF.f97e3119632b25f8 public -- ConceptualBehavior
 open import SysFEAT.SOF.d682ef5e56144e77 public -- ActionProcessType
 open import SysFEAT.C-SOF.21916383678642d1 public -- ConceptualOutcomeEvent
 open import SysFEAT.C-SOF.dd268f2868a08150 public -- BusinessCapability
-open import SysFEAT.C-SOF.7c40987055271d04 public -- ConceptualAgent
+open import SysFEAT.C-SOF.9810b060551137d0 public -- OperatingDomain
 open import SysFEAT.C-SOF.7c4094d2552717db public -- BusinessFunction
 open import SysFEAT.C-SOF.203b8ff05a5f43fe public -- ConceptDomain
 
@@ -63,18 +63,18 @@ postulate -- specializedValueStream is subTypeOf specializedProcess
 Flow of resource or information between stages of a Value Stream.
 -}
 -- Aggregate Member : Value Stream Flow
-ValueStreamFlow : TemporalOrderingType
-ValueStreamFlow = TemporalOrdering
+ValueStreamFlow : ClassOfClassOfIndividual
+ValueStreamFlow = ClassOfIndividual
 
 
-
---  ValueStreamFlow is subTypeOf ValueStreamSequence
-st-2188e56d5ec84356-fd70bbb75fd93566 : ValueStreamFlow ⊏ₑ ValueStreamSequence
-st-2188e56d5ec84356-fd70bbb75fd93566 = polySubTypeOf-identity
 
 --  ValueStreamFlow is subTypeOf ObjectFlow
 st-2188e56d5ec84356-e4c0fff75ed0ec45 : ValueStreamFlow ⊏ₑ ObjectFlow
 st-2188e56d5ec84356-e4c0fff75ed0ec45 = polySubTypeOf-identity
+
+--  ValueStreamFlow is subTypeOf ValueStreamSequence
+st-2188e56d5ec84356-fd70bbb75fd93566 : ValueStreamFlow ⊏ₑ ValueStreamSequence
+st-2188e56d5ec84356-fd70bbb75fd93566 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfValueStreamFlow :  Linkage ValueStream ValueStreamFlow
@@ -137,16 +137,16 @@ membershipOfActivityDomainParticipant :  Linkage ValueStream ActivityDomainParti
 membershipOfActivityDomainParticipant = make_upwardNestingRelation "activityDomainParticipant membership" "nested activityDomainParticipant"
 
 -- Aggregation relation
-aggregationOfConceptualAgentActivityDomainParticipant :  Linkage ActivityDomainParticipant ConceptualAgent
-aggregationOfConceptualAgentActivityDomainParticipant = make_Relation "ConceptualAgent aggregation" "aggregated ConceptualAgent"
+3B4B3FD85EBC29BF :  Linkage ActivityDomainParticipant OperatingDomain
+3B4B3FD85EBC29BF = make_Relation "OperatingDomain aggregation" "aggregated OperatingDomain"
 
 {- activityDomainParticipant : derived relation obtained by composing
-   membershipOfActivityDomainParticipant and aggregationOfConceptualAgentActivityDomainParticipant
-   It directly links an Value Stream to the final aggregated ConceptualAgent
+   membershipOfActivityDomainParticipant and 3B4B3FD85EBC29BF
+   It directly links an Value Stream to the final aggregated OperatingDomain
    hiding the reifying ActivityDomainParticipant
 -}
-activityDomainParticipant : Linkage ValueStream ConceptualAgent
-activityDomainParticipant = membershipOfActivityDomainParticipant  ∘  aggregationOfConceptualAgentActivityDomainParticipant
+activityDomainParticipant : Linkage ValueStream OperatingDomain
+activityDomainParticipant = membershipOfActivityDomainParticipant  ∘  3B4B3FD85EBC29BF
 
 
 
@@ -163,6 +163,10 @@ ValueStreamStage = ClassOfIndividual
 --  ValueStreamStage is subTypeOf ProcessStep
 st-3b4b43635ebc30a5-8e1390925ebe3db7 : ValueStreamStage ⊏ₑ ProcessStep
 st-3b4b43635ebc30a5-8e1390925ebe3db7 = polySubTypeOf-identity
+
+--  ValueStreamStage is subTypeOf OperatingAssetPart
+st-3b4b43635ebc30a5-b776b8c668b04b35 : ValueStreamStage ⊏ₑ OperatingAssetPart
+st-3b4b43635ebc30a5-b776b8c668b04b35 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfValueStreamStage :  Linkage ValueStream ValueStreamStage

@@ -24,8 +24,8 @@ open import SysFEAT.C-SOF.08d180d4678a2c8f public -- Supplier
 open import SysFEAT.C-SOF.9810b060551137d0 public -- OperatingDomain
 open import SysFEAT.C-SOF.08d181af678a2d51 public -- Customer
 
-ConceptualEnvironment : AbstractionCategoryType
-ConceptualEnvironment = AbstractionCategory
+ConceptualEnvironment : BoundedIndividualMetaClass
+ConceptualEnvironment = ClassOfBoundedIndividual
 
 
 --  ConceptualEnvironment is subTypeOf ConceptualEcosystem
@@ -50,8 +50,8 @@ postulate -- specializedOperatingModelEnvironment is subTypeOf specializedOperat
 -- -------------------------------------------------------------------------------------------- 
 {- Business Interaction: -}
 -- Aggregate Member : Business Interaction
-BusinessInteraction : ClassOfMixedOrderEntity
-BusinessInteraction = MixedOrderEntity
+BusinessInteraction : ClassOfClassOfIndividual
+BusinessInteraction = ClassOfIndividual
 
 
 
@@ -108,8 +108,8 @@ partnerSupplier = membershipOfPartnerSupplier  ∘  aggregationOfSupplierPartner
 -- -------------------------------------------------------------------------------------------- 
 {- Subject Activity Domain: -}
 -- Aggregate Member : Subject Activity Domain
-SubjectActivityDomain : ClassOfMixedOrderEntity
-SubjectActivityDomain = MixedOrderEntity
+SubjectActivityDomain : ClassOfClassOfIndividual
+SubjectActivityDomain = ClassOfIndividual
 
 
 
@@ -142,8 +142,8 @@ subjectActivityDomain = membershipOfSubjectActivityDomain  ∘  aggregationOfOpe
 -- -------------------------------------------------------------------------------------------- 
 {- Customer: -}
 -- Aggregate Member : Customer
-Customer : ClassOfMixedOrderEntity
-Customer = MixedOrderEntity
+Customer : ClassOfClassOfIndividual
+Customer = ClassOfIndividual
 
 
 
