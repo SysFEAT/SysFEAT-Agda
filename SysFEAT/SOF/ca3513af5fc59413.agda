@@ -33,8 +33,8 @@ st-ca3513af5fc59413-ca35f48a5fc48686 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Object Flow: -}
 -- Aggregate Member : Object Flow
-ObjectFlow : ClassOfMixedOrderEntity
-ObjectFlow = MixedOrderEntity
+ObjectFlow : ClassOfClassOfIndividual
+ObjectFlow = ClassOfIndividual
 
 
 
@@ -65,8 +65,8 @@ objectFlow = membershipOfObjectFlow  ∘  aggregationOfOutcomeEventObjectFlow
 Agent Type that is the subject of the Interaction Process Type Environment.
 -}
 -- Aggregate Member : Subject Agent
-SubjectAgent : ClassOfMixedOrderEntity
-SubjectAgent = MixedOrderEntity
+SubjectAgent : ClassOfClassOfIndividual
+SubjectAgent = ClassOfIndividual
 
 
 
@@ -97,8 +97,8 @@ subjectAgent = membershipOfSubjectAgent  ∘  aggregationOfAgentTypeSubjectAgent
 Agent Types which are partners of the Subject Agent of an Interaction Process Type Environment.
 -}
 -- Aggregate Member : Partner Agent
-PartnerAgent : ClassOfMixedOrderEntity
-PartnerAgent = MixedOrderEntity
+PartnerAgent : ClassOfClassOfIndividual
+PartnerAgent = ClassOfIndividual
 
 
 
@@ -127,8 +127,8 @@ partnerAgent = membershipOfPartnerAgent  ∘  aggregationOfAgentTypePartnerAgent
 -- -------------------------------------------------------------------------------------------- 
 {- Scenario Participant: -}
 -- Aggregate Member : Scenario Participant
-ScenarioParticipant : ClassOfMixedOrderEntity
-ScenarioParticipant = MixedOrderEntity
+ScenarioParticipant : ClassOfClassOfIndividual
+ScenarioParticipant = ClassOfIndividual
 
 
 

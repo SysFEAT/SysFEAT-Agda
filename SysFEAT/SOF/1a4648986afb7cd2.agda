@@ -26,7 +26,5 @@ PolicyCategory u = ConceptCategory u
 st-1a4648986afb7cd2-f882bd9d6afa3429 : ∀ {u v} → PolicyCategory u ⊏⋆ₑ ConceptCategory v
 st-1a4648986afb7cd2-f882bd9d6afa3429 = trivialPolySubTypeOfEntity
 
-postulate -- PolicyCategory is PowerInstanceOf Policy Category Type
-  pi-1a4648bc6afb7d7c : ∀ {u} → PolicyCategory u  ∷ₚₑ PolicyCategoryType u 
 
 -- == Relations =======================

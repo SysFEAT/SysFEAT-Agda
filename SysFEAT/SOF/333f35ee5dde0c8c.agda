@@ -19,7 +19,7 @@ module SysFEAT.SOF.333f35ee5dde0c8c where -- ========== InteractionProcessType
 open import Agda.Primitive
 open import SysFEAT.SOF.986cd4ec5ffca3ac public -- BehaviorType
 open import SysFEAT.SOF.30223b5c5ec90c01 public -- OutcomeEvent
-open import SysFEAT.SOF.79368381561716a6 public -- AgentType
+open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
 
 InteractionProcessType : BehaviorMetaClass
 InteractionProcessType = BehaviorType
@@ -60,8 +60,8 @@ InteractionFlow = ClassOfIndividual
 st-7d33fa1762813f5c-2557481f6758a91a : InteractionFlow ⊏ₑ TemporalOrderingType
 st-7d33fa1762813f5c-2557481f6758a91a = polySubTypeOf-identity
 
---  InteractionFlow is subTypeOf BehaviorPart
-st-7d33fa1762813f5c-b776b92668b04c85 : InteractionFlow ⊏ₑ BehaviorPart
+--  InteractionFlow is subTypeOf BehaviorTypePart
+st-7d33fa1762813f5c-b776b92668b04c85 : InteractionFlow ⊏ₑ BehaviorTypePart
 st-7d33fa1762813f5c-b776b92668b04c85 = polySubTypeOf-identity
 
 -- Membership relation
@@ -101,15 +101,15 @@ membershipOfScenarioParticipant :  Linkage InteractionProcessType ScenarioPartic
 membershipOfScenarioParticipant = make_upwardNestingRelation "scenarioParticipant membership" "nested scenarioParticipant"
 
 -- Aggregation relation
-aggregationOfAgentTypeScenarioParticipant :  Linkage ScenarioParticipant AgentType
-aggregationOfAgentTypeScenarioParticipant = make_Relation "AgentType aggregation" "aggregated AgentType"
+07E737495ECCD836 :  Linkage ScenarioParticipant OperatingAssetType
+07E737495ECCD836 = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
 
 {- scenarioParticipant : derived relation obtained by composing
-   membershipOfScenarioParticipant and aggregationOfAgentTypeScenarioParticipant
-   It directly links an Interaction Process Type to the final aggregated AgentType
+   membershipOfScenarioParticipant and 07E737495ECCD836
+   It directly links an Interaction Process Type to the final aggregated OperatingAssetType
    hiding the reifying ScenarioParticipant
 -}
-scenarioParticipant : Linkage InteractionProcessType AgentType
-scenarioParticipant = membershipOfScenarioParticipant  ∘  aggregationOfAgentTypeScenarioParticipant
+scenarioParticipant : Linkage InteractionProcessType OperatingAssetType
+scenarioParticipant = membershipOfScenarioParticipant  ∘  07E737495ECCD836
 
 

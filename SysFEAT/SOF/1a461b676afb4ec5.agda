@@ -31,7 +31,5 @@ st-1a461b676afb4ec5-0eb97aff6855cd23 = trivialPolySubTypeOfEntity
 st-1a461b676afb4ec5-f882bd9d6afa3429 : ∀ {u v} → AssetCategory u ⊏⋆ₑ ConceptCategory v
 st-1a461b676afb4ec5-f882bd9d6afa3429 = trivialPolySubTypeOfEntity
 
-postulate -- AssetCategory is PowerInstanceOf Asset Category Type
-  pi-1a461b996afb5068 : ∀ {u} → AssetCategory u  ∷ₚₑ AssetCategoryType u 
 
 -- == Relations =======================

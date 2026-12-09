@@ -26,6 +26,7 @@ open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture A
 
 open import SysFEAT.SOF.e9af119866e86785 public -- Individual Behavior
 open import SysFEAT.SOF.e9af133166e86be3 public -- Individual Event
+open import SysFEAT.SOF.0ce825456b186602 public -- Service Interchange
 open import SysFEAT.SOF.21c5276e655759fb public -- Operating Connection
 open import SysFEAT.SOF.9e3837e46192fcad public -- Individual Agent
 open import SysFEAT.SOF.333f35ee5dde0c8c public -- Interaction Process Type

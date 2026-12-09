@@ -26,7 +26,5 @@ AbstractionCategory u = AssetCategory u
 st-1a4645156afb79dd-1a461b676afb4ec5 : ∀ {u v} → AbstractionCategory u ⊏⋆ₑ AssetCategory v
 st-1a4645156afb79dd-1a461b676afb4ec5 = trivialPolySubTypeOfEntity
 
-postulate -- AbstractionCategory is PowerInstanceOf Abstraction Category Type
-  pi-1a4645946afb7aa6 : ∀ {u} → AbstractionCategory u  ∷ₚₑ AbstractionCategoryType u 
 
 -- == Relations =======================

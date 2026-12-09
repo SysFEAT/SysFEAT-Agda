@@ -26,7 +26,5 @@ AbstractionFamily u = AssetCategoryFamily u
 st-1a4623e76afb6497-0e0c15616afb4b13 : ∀ {u v} → AbstractionFamily u ⊏⋆ₑ AssetCategoryFamily v
 st-1a4623e76afb6497-0e0c15616afb4b13 = trivialPolySubTypeOfEntity
 
-postulate -- AbstractionFamily is PowerInstanceOf Abstraction Schema
-  pi-1a4624766afb65f7 : ∀ {u} → AbstractionFamily u  ∷ₚₑ AbstractionSchema u 
 
 -- == Relations =======================

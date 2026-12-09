@@ -31,7 +31,5 @@ st-0e0c15616afb4b13-0eb97aff6855cd23 = trivialPolySubTypeOfEntity
 st-0e0c15616afb4b13-d85f0b3a6afb699b : ∀ {u v} → AssetCategoryFamily u ⊏⋆ₑ CategorizationFamily v
 st-0e0c15616afb4b13-d85f0b3a6afb699b = trivialPolySubTypeOfEntity
 
-postulate -- AssetCategoryFamily is PowerInstanceOf Asset Categorization Schema
-  pi-0e0c16ae6afb4be7 : ∀ {u} → AssetCategoryFamily u  ∷ₚₑ AssetCategorizationSchema u 
 
 -- == Relations =======================

@@ -29,8 +29,8 @@ open import SysFEAT.SOF.986cd4ec5ffca3ac public -- BehaviorType
 open import SysFEAT.UpperOntology.60876d5c68de82f2 public -- BoundedIndividualMetaClass
 open import SysFEAT.SOF.24ae31d75ed1c747 public -- BehavioralEvent
 open import SysFEAT.SOF.30223b5c5ec90c01 public -- OutcomeEvent
-open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomain
-open import SysFEAT.SOF.79368381561716a6 public -- AgentType
+open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
+open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
 
 ActionProcessType : BehaviorMetaClass
 ActionProcessType = BehaviorType
@@ -64,14 +64,14 @@ postulate -- realizedProces is subTypeOf realizedBehavior
 A Sequence Flow is used to show the order in which steps of a process will be performed. Each sequence flow has only one source and only one target. 
 -}
 -- Aggregate Member : Sequence Flow
-SequenceFlow : TemporalOrderingType
-SequenceFlow = TemporalOrdering
+SequenceFlow : ClassOfClassOfIndividual
+SequenceFlow = ClassOfIndividual
 
 
 
---  SequenceFlow is subTypeOf TemporalOrdering
-st-40d5416b5ee36739-255744cb6758a69e : SequenceFlow ⊏⋆ₑ TemporalOrdering
-st-40d5416b5ee36739-255744cb6758a69e = polySubTypeOf-identity
+--  SequenceFlow is subTypeOf TemporalOrderingType
+st-40d5416b5ee36739-2557481f6758a91a : SequenceFlow ⊏ₑ TemporalOrderingType
+st-40d5416b5ee36739-2557481f6758a91a = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfSequenceFlow :  Linkage ActionProcessType SequenceFlow
@@ -96,8 +96,8 @@ sequenceFlow = membershipOfSequenceFlow  ∘  aggregationOfBehavioralEventSequen
 Object Flow is a Sequence Flow that convey from its source 
 -}
 -- Aggregate Member : Object Flow
-ObjectFlow : TemporalOrderingType
-ObjectFlow = TemporalOrdering
+ObjectFlow : ClassOfClassOfIndividual
+ObjectFlow = ClassOfIndividual
 
 
 
@@ -125,13 +125,17 @@ objectFlow = membershipOfObjectFlow  ∘  aggregationOfOutcomeEventObjectFlow
 
 -- -------------------------------------------------------------------------------------------- 
 {- Process Store: 
-An Process Store references an Information Domain necessary for activities of the process.
+An Process Store references an Information Domain Class necessary for activities of the process.
 -}
 -- Aggregate Member : Process Store
-ProcessStore : ClassOfMixedOrderEntity
-ProcessStore = MixedOrderEntity
+ProcessStore : ClassOfClassOfIndividual
+ProcessStore = ClassOfIndividual
 
 
+
+--  ProcessStore is subTypeOf ClassOfIndividual
+st-e4c003255ed1f037-6aa8cbcb65b32971 : ProcessStore ⊏ₑ ClassOfIndividual
+st-e4c003255ed1f037-6aa8cbcb65b32971 = polySubTypeOf-identity
 
 --  ProcessStore withAspect UnboundedMember
 st-e4c003255ed1f037-8cfaf71a6852b042 : ProcessStore ⊏ₐₑ UnboundedMember (lsuc( lzero))
@@ -142,22 +146,22 @@ membershipOfProcessStore :  Linkage ActionProcessType ProcessStore
 membershipOfProcessStore = make_upwardNestingRelation "processStore membership" "nested processStore"
 
 -- Aggregation relation
-aggregationOfInformationDomainProcessStore :  Linkage ProcessStore InformationDomain
-aggregationOfInformationDomainProcessStore = make_Relation "InformationDomain aggregation" "aggregated InformationDomain"
+aggregationOfInformationDomainClassProcessStore :  Linkage ProcessStore InformationDomainClass
+aggregationOfInformationDomainClassProcessStore = make_Relation "InformationDomainClass aggregation" "aggregated InformationDomainClass"
 
 {- processStore : derived relation obtained by composing
-   membershipOfProcessStore and aggregationOfInformationDomainProcessStore
-   It directly links an Action Process Type to the final aggregated InformationDomain
+   membershipOfProcessStore and aggregationOfInformationDomainClassProcessStore
+   It directly links an Action Process Type to the final aggregated InformationDomainClass
    hiding the reifying ProcessStore
 -}
-processStore : Linkage ActionProcessType InformationDomain
-processStore = membershipOfProcessStore  ∘  aggregationOfInformationDomainProcessStore
+processStore : Linkage ActionProcessType InformationDomainClass
+processStore = membershipOfProcessStore  ∘  aggregationOfInformationDomainClassProcessStore
 
 
 
 -- -------------------------------------------------------------------------------------------- 
 {- Active Participant: 
-An Active Participant is a Process Participant indicating the role of an Agent Type actively engaged as an actor within a Action Process Type.
+An Active Participant is a Behavior Participant indicating the role of an Agent Type actively engaged as an actor within a Action Process Type.
 -}
 -- Aggregate Member : Active Participant
 ActiveParticipant : ClassOfClassOfIndividual
@@ -165,57 +169,25 @@ ActiveParticipant = ClassOfIndividual
 
 
 
---  ActiveParticipant is subTypeOf ProcessParticipant
-st-004b041f5ebd1119-fafb50d966460369 : ActiveParticipant ⊏ₑ ProcessParticipant
-st-004b041f5ebd1119-fafb50d966460369 = polySubTypeOf-identity
+--  ActiveParticipant is subTypeOf BehaviorParticipant
+st-004b041f5ebd1119-e0e86fad65789c43 : ActiveParticipant ⊏ₑ BehaviorParticipant
+st-004b041f5ebd1119-e0e86fad65789c43 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfActiveParticipant :  Linkage ActionProcessType ActiveParticipant
 membershipOfActiveParticipant = make_upwardNestingRelation "activeParticipant membership" "nested activeParticipant"
 
 -- Aggregation relation
-aggregationOfAgentTypeActiveParticipant :  Linkage ActiveParticipant AgentType
-aggregationOfAgentTypeActiveParticipant = make_Relation "AgentType aggregation" "aggregated AgentType"
+004B041F5EBD111D :  Linkage ActiveParticipant OperatingAssetType
+004B041F5EBD111D = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
 
 {- activeParticipant : derived relation obtained by composing
-   membershipOfActiveParticipant and aggregationOfAgentTypeActiveParticipant
-   It directly links an Action Process Type to the final aggregated AgentType
+   membershipOfActiveParticipant and 004B041F5EBD111D
+   It directly links an Action Process Type to the final aggregated OperatingAssetType
    hiding the reifying ActiveParticipant
 -}
-activeParticipant : Linkage ActionProcessType AgentType
-activeParticipant = membershipOfActiveParticipant  ∘  aggregationOfAgentTypeActiveParticipant
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Process Participant: 
-A Process Participant is the involvement of an in a .
--}
--- Aggregate Member : Process Participant
-ProcessParticipant : ClassOfClassOfIndividual
-ProcessParticipant = ClassOfIndividual
-
-
-
---  ProcessParticipant is subTypeOf BehaviorParticipant
-st-fafb50d966460369-e0e86fad65789c43 : ProcessParticipant ⊏ₑ BehaviorParticipant
-st-fafb50d966460369-e0e86fad65789c43 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfProcessParticipant :  Linkage ActionProcessType ProcessParticipant
-membershipOfProcessParticipant = make_upwardNestingRelation "processParticipant membership" "nested processParticipant"
-
--- Aggregation relation
-aggregationOfAgentTypeProcessParticipant :  Linkage ProcessParticipant AgentType
-aggregationOfAgentTypeProcessParticipant = make_Relation "AgentType aggregation" "aggregated AgentType"
-
-{- processParticipant : derived relation obtained by composing
-   membershipOfProcessParticipant and aggregationOfAgentTypeProcessParticipant
-   It directly links an Action Process Type to the final aggregated AgentType
-   hiding the reifying ProcessParticipant
--}
-processParticipant : Linkage ActionProcessType AgentType
-processParticipant = membershipOfProcessParticipant  ∘  aggregationOfAgentTypeProcessParticipant
+activeParticipant : Linkage ActionProcessType OperatingAssetType
+activeParticipant = membershipOfActiveParticipant  ∘  004B041F5EBD111D
 
 
 
@@ -229,8 +201,8 @@ ProcessStep = ClassOfIndividual
 
 
 
---  ProcessStep is subTypeOf BehaviorPart
-st-8e1390925ebe3db7-b776b92668b04c85 : ProcessStep ⊏ₑ BehaviorPart
+--  ProcessStep is subTypeOf BehaviorTypePart
+st-8e1390925ebe3db7-b776b92668b04c85 : ProcessStep ⊏ₑ BehaviorTypePart
 st-8e1390925ebe3db7-b776b92668b04c85 = polySubTypeOf-identity
 
 -- Membership relation
