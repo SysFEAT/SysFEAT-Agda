@@ -19,19 +19,19 @@ module SysFEAT.SOF.c189d5f068ae4d75 where -- ========== InformationProperty
 
 open import Agda.Primitive
 open import SysFEAT.SOF.e6f250185f772ee1 public -- InformationAsset
-open import SysFEAT.UpperOntology.746ac18368905aa2 public -- Property
+open import SysFEAT.UpperOntology.3e525e406ab05b0d public -- CompositeProperty
 
-InformationProperty : PropertyType
-InformationProperty = Property
+InformationProperty : CompositePropertyType
+InformationProperty = CompositeProperty
 
 
 --  InformationProperty is subTypeOf InformationAsset
 st-c189d5f068ae4d75-e6f250185f772ee1 : InformationProperty ⊏ₑ InformationAsset
 st-c189d5f068ae4d75-e6f250185f772ee1 = polySubTypeOf-identity
 
---  InformationProperty is subTypeOf Property
-st-c189d5f068ae4d75-746ac18368905aa2 : InformationProperty ⊏ₑ Property
-st-c189d5f068ae4d75-746ac18368905aa2 = polySubTypeOf-identity
+--  InformationProperty is subTypeOf CompositeProperty
+st-c189d5f068ae4d75-3e525e406ab05b0d : InformationProperty ⊏ₑ CompositeProperty
+st-c189d5f068ae4d75-3e525e406ab05b0d = polySubTypeOf-identity
 
 
 -- == Relations =======================
@@ -47,14 +47,14 @@ postulate -- specializedInformationProperty is subTypeOf specializedInformationA
 -- -------------------------------------------------------------------------------------------- 
 {- Sub Information Property: -}
 -- Aggregate Member : Sub Information Property
-SubInformationProperty : ClassOfMixedOrderEntity
-SubInformationProperty = MixedOrderEntity
+SubInformationProperty : AbstractEntityMetaClass
+SubInformationProperty = ClassOfAbstractEntity
 
 
 
---  SubInformationProperty is subTypeOf InformationAssetRelationship
-st-c189d78568ae4f12-18eb1f335fdb6e7f : SubInformationProperty ⊏ₑ InformationAssetRelationship
-st-c189d78568ae4f12-18eb1f335fdb6e7f = polySubTypeOf-identity
+--  SubInformationProperty is subTypeOf PropertyPart
+st-c189d78568ae4f12-3e5261066ab05e0f : SubInformationProperty ⊏⋆ₑ PropertyPart
+st-c189d78568ae4f12-3e5261066ab05e0f = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfSubInformationProperty :  Linkage InformationProperty SubInformationProperty

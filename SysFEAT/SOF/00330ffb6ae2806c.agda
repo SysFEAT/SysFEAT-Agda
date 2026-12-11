@@ -16,6 +16,7 @@ module SysFEAT.SOF.00330ffb6ae2806c where -- ========== InformationDomainMap
 
 open import Agda.Primitive
 open import SysFEAT.SOF.003315fd6ae286f1 public -- InformationDomainFamily
+open import SysFEAT.SOF.00330ec96ae27ee9 public -- InformationDomainGroup
 
 InformationDomainMap : ∀ (u : Level) → MetaClass (lsuc(lsuc u))
 InformationDomainMap u = MetaClass (lsuc  u)
@@ -27,3 +28,11 @@ st-00330ffb6ae2806c-003315fd6ae286f1 = trivialPolySubTypeOfEntity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Part Group: -}
+partGroup : ∀ {u v} →  Linkage (InformationDomainMap u) (InformationDomainGroup v)
+partGroup = make_classOfRelation "Part Group" "Part Group"
+
+postulate -- partGroup is subTypeOf informationFamilyPart
+  st-d94fd51c6b1b7677-0033168b6ae287f9  : ∀ {u v} → partGroup {u} {v}  ⊏⋆ᵣ  informationFamilyPart {u} {v}

@@ -49,14 +49,14 @@ postulate -- specializedInformationEntity is subTypeOf specializedInformationAss
 -- -------------------------------------------------------------------------------------------- 
 {- Qualifying Information Property: -}
 -- Aggregate Member : Qualifying Information Property
-QualifyingInformationProperty : ClassOfMixedOrderEntity
-QualifyingInformationProperty = MixedOrderEntity
+QualifyingInformationProperty : PropertyType
+QualifyingInformationProperty = Property
 
 
 
---  QualifyingInformationProperty is subTypeOf InformationAssetRelationship
-st-c189d89268ae51cd-18eb1f335fdb6e7f : QualifyingInformationProperty ⊏ₑ InformationAssetRelationship
-st-c189d89268ae51cd-18eb1f335fdb6e7f = polySubTypeOf-identity
+--  QualifyingInformationProperty is subTypeOf AggregateQualification
+st-c189d89268ae51cd-b83e30bc696f51e5 : QualifyingInformationProperty ⊏ₑ AggregateQualification
+st-c189d89268ae51cd-b83e30bc696f51e5 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfQualifyingInformationProperty :  Linkage InformationEntity QualifyingInformationProperty
@@ -81,14 +81,10 @@ qualifyingInformationProperty = membershipOfQualifyingInformationProperty  ∘  
 An Information Relation is a characteristic of an Information Entity that represents a relationships to other Information Entity(ies).
 -}
 -- Aggregate Member : Information Relation
-InformationRelation : ClassOfMixedOrderEntity
-InformationRelation = MixedOrderEntity
+InformationRelation : ClassOfClassOfIndividual
+InformationRelation = ClassOfIndividual
 
 
-
---  InformationRelation is subTypeOf InformationAssetRelationship
-st-dfa4e2305ebb4d2b-18eb1f335fdb6e7f : InformationRelation ⊏ₑ InformationAssetRelationship
-st-dfa4e2305ebb4d2b-18eb1f335fdb6e7f = polySubTypeOf-identity
 
 --  InformationRelation is subTypeOf AggregateHolonymyType
 st-dfa4e2305ebb4d2b-c2f2c83b66ea4d78 : InformationRelation ⊏ₑ AggregateHolonymyType
