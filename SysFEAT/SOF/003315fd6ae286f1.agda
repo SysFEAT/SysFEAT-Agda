@@ -16,7 +16,6 @@ module SysFEAT.SOF.003315fd6ae286f1 where -- ========== InformationDomainFamily
 
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.ad05c1986ae142c1 public -- EnumeratedFamily
-open import SysFEAT.SOF.00330ec96ae27ee9 public -- InformationDomainGroup
 
 InformationDomainFamily : ∀ (u : Level) → MetaClass (lsuc(lsuc u))
 InformationDomainFamily u = MetaClass (lsuc  u)
@@ -31,6 +30,6 @@ st-003315fd6ae286f1-ad05c1986ae142c1 = trivialPolySubTypeOfEntity
 
 -- -------------------------------------------------------------------------------------------- 
 {- Information Family Part: -}
-informationFamilyPart : ∀ {u v} →  Linkage (InformationDomainFamily u) (InformationDomainGroup v)
+informationFamilyPart : ∀ {u v} →  Linkage (InformationDomainFamily u) (InformationDomainFamily v)
 informationFamilyPart = make_classOfRelation "Information Family Part" "Information Family Part"
 

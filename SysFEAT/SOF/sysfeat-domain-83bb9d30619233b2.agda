@@ -13,8 +13,8 @@ Documentation : https://framework.sysfeat.com/pages/83bb9d30619233b2.htm
 {-# OPTIONS --cubical --guardedness #-}
 module SysFEAT.SOF.sysfeat-domain-83bb9d30619233b2 where -- ========== Governance Pattern
 
+open import SysFEAT.C-SOF.sysfeat-domain-19dc1a30555649d9 public -- Conceptual Operating Model
 open import SysFEAT.SOF.sysfeat-domain-83bb9d706192357b public -- Appraisal Pattern
-open import SysFEAT.EA.sysfeat-domain-d17029ff5be84c49 public -- Product & Customer Experience
 open import SysFEAT.SOF.sysfeat-domain-ab6f7f85681a69f1 public -- Architecture Packages
 open import SysFEAT.SOF.sysfeat-domain-af4db12d62993434 public -- Model Block Packaging
 open import SysFEAT.UpperOntology.sysfeat-domain-fb342c5665561f29 public -- 4D Composite Knowledge Graph

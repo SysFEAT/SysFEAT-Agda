@@ -105,35 +105,3 @@ dataRisk : Linkage InformationAsset DataRiskType
 dataRisk = membershipOfDataRisk  ∘  aggregationOfDataRiskTypeDataRisk
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Information Asset Relationship: 
-An Information Asset Relationship is a characteristic of an Information Asset.It can be either an Information Relation or a Property Component.
--}
--- Aggregate Member : Information Asset Relationship
-InformationAssetRelationship : ClassOfMixedOrderEntity
-InformationAssetRelationship = MixedOrderEntity
-
-
-
---  InformationAssetRelationship withAspect AggregateMember
-st-18eb1f335fdb6e7f-23d5ddef68514dba : InformationAssetRelationship ⊏ₐₑ AggregateMember (lsuc( lzero))
-st-18eb1f335fdb6e7f-23d5ddef68514dba = polySubTypeOf-identity
-
--- Membership relation
-membershipOfInformationAssetRelationship :  Linkage InformationAsset InformationAssetRelationship
-membershipOfInformationAssetRelationship = make_upwardNestingRelation "informationAssetRelationship membership" "nested informationAssetRelationship"
-
--- Aggregation relation
-aggregationOfInformationAssetInformationAssetRelationship :  Linkage InformationAssetRelationship InformationAsset
-aggregationOfInformationAssetInformationAssetRelationship = make_Relation "InformationAsset aggregation" "aggregated InformationAsset"
-
-{- informationAssetRelationship : derived relation obtained by composing
-   membershipOfInformationAssetRelationship and aggregationOfInformationAssetInformationAssetRelationship
-   It directly links an Information Asset to the final aggregated InformationAsset
-   hiding the reifying InformationAssetRelationship
--}
-informationAssetRelationship : Linkage InformationAsset InformationAsset
-informationAssetRelationship = membershipOfInformationAssetRelationship  ∘  aggregationOfInformationAssetInformationAssetRelationship
-
-
