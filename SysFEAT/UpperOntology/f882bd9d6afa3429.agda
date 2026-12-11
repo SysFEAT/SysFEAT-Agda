@@ -37,8 +37,8 @@ ConceptCategory u = ClassOfEntity u
 d85fde136afa497e : ∀ {u} → (ConceptCategory u) ⊏ₑ (ClassOfEntity u)
 d85fde136afa497e {u} = polySubTypeOf-identity
 
--- ConceptCategory isPowerInstanceOf SecondOrderClass
-f88217796af71b6f :  ∀ {u} → (ConceptCategory u) ∷ₚₑ (ConceptCategoryType u)
-f88217796af71b6f  = powerInstanceOfEntity-fromCoercion (λ A → Lift _ A)
+-- ConceptCategory isPowerInstanceOf ConceptCategoryType
+d85fe45c6afa4d94 :  ∀ {u} → (ConceptCategory u) ∷ₚₑ (ConceptCategoryType u)
+d85fe45c6afa4d94  = powerInstanceOfEntity-fromCoercion (λ A → Lift _ A)
 
 
