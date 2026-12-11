@@ -22,10 +22,10 @@ module SysFEAT.C-SOF.7c40987055271d04 where -- ========== ConceptualAgent
 open import Agda.Primitive
 open import SysFEAT.C-SOF.c8b2238961e5385a public -- ConceptualOperatingAsset
 open import SysFEAT.SOF.79368381561716a6 public -- AgentType
+open import SysFEAT.C-SOF.203b8ff05a5f43fe public -- ConceptDomainClass
 open import SysFEAT.C-SOF.219162176786411d public -- ConceptualServiceInterface
 open import SysFEAT.C-SOF.f97e3146632b266e public -- ConceptualInteractionScenario
 open import SysFEAT.C-SOF.57dfc5f555093444 public -- ValueStream
-open import SysFEAT.C-SOF.203b8ff05a5f43fe public -- ConceptDomain
 
 ConceptualAgent : AgentMetaClass
 ConceptualAgent = AgentType
@@ -43,14 +43,34 @@ st-7c40987055271d04-79368381561716a6 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Conceptual Agent: -}
-specializedConceptualAgent :  Linkage ConceptualAgent ConceptualAgent
-specializedConceptualAgent = make_subTypeOf "Specialized Conceptual Agent" "Specialized Conceptual Agent"
+{- Conceptual Store: -}
+-- Aggregate Member : Conceptual Store
+ConceptualStore : ClassOfClassOfIndividual
+ConceptualStore = ClassOfIndividual
 
-postulate -- specializedConceptualAgent is subTypeOf specializedConceptualAsset
-  st-325a37b466f34a9d-325a376066f34181  : specializedConceptualAgent  ⊏⋆ᵣ  specializedConceptualAsset
-postulate -- specializedConceptualAgent is subTypeOf specializedAgent
-  st-325a37b466f34a9d-2b5b440b66ed56d4  : specializedConceptualAgent  ⊏⋆ᵣ  specializedAgent
+
+
+--  ConceptualStore is subTypeOf InformationStore
+st-474e48a05ebc2424-f4bee5925ee1be5b : ConceptualStore ⊏ₑ InformationStore
+st-474e48a05ebc2424-f4bee5925ee1be5b = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfConceptualStore :  Linkage ConceptualAgent ConceptualStore
+membershipOfConceptualStore = make_upwardNestingRelation "conceptualStore membership" "nested conceptualStore"
+
+-- Aggregation relation
+aggregationOfConceptDomainClassConceptualStore :  Linkage ConceptualStore ConceptDomainClass
+aggregationOfConceptDomainClassConceptualStore = make_Relation "ConceptDomainClass aggregation" "aggregated ConceptDomainClass"
+
+{- conceptualStore : derived relation obtained by composing
+   membershipOfConceptualStore and aggregationOfConceptDomainClassConceptualStore
+   It directly links an Conceptual Agent to the final aggregated ConceptDomainClass
+   hiding the reifying ConceptualStore
+-}
+conceptualStore : Linkage ConceptualAgent ConceptDomainClass
+conceptualStore = membershipOfConceptualStore  ∘  aggregationOfConceptDomainClassConceptualStore
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Conceptual Interaction Channel: 
@@ -179,31 +199,11 @@ performedValueStream = membershipOfPerformedValueStream  ∘  aggregationOfValue
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Conceptual Store: -}
--- Aggregate Member : Conceptual Store
-ConceptualStore : ClassOfClassOfIndividual
-ConceptualStore = ClassOfIndividual
+{- Specialized Conceptual Agent: -}
+specializedConceptualAgent :  Linkage ConceptualAgent ConceptualAgent
+specializedConceptualAgent = make_subTypeOf "Specialized Conceptual Agent" "Specialized Conceptual Agent"
 
-
-
---  ConceptualStore is subTypeOf InformationStore
-st-474e48a05ebc2424-f4bee5925ee1be5b : ConceptualStore ⊏ₑ InformationStore
-st-474e48a05ebc2424-f4bee5925ee1be5b = polySubTypeOf-identity
-
--- Membership relation
-membershipOfConceptualStore :  Linkage ConceptualAgent ConceptualStore
-membershipOfConceptualStore = make_upwardNestingRelation "conceptualStore membership" "nested conceptualStore"
-
--- Aggregation relation
-aggregationOfConceptDomainConceptualStore :  Linkage ConceptualStore ConceptDomain
-aggregationOfConceptDomainConceptualStore = make_Relation "ConceptDomain aggregation" "aggregated ConceptDomain"
-
-{- conceptualStore : derived relation obtained by composing
-   membershipOfConceptualStore and aggregationOfConceptDomainConceptualStore
-   It directly links an Conceptual Agent to the final aggregated ConceptDomain
-   hiding the reifying ConceptualStore
--}
-conceptualStore : Linkage ConceptualAgent ConceptDomain
-conceptualStore = membershipOfConceptualStore  ∘  aggregationOfConceptDomainConceptualStore
-
-
+postulate -- specializedConceptualAgent is subTypeOf specializedConceptualAsset
+  st-325a37b466f34a9d-325a376066f34181  : specializedConceptualAgent  ⊏⋆ᵣ  specializedConceptualAsset
+postulate -- specializedConceptualAgent is subTypeOf specializedAgent
+  st-325a37b466f34a9d-2b5b440b66ed56d4  : specializedConceptualAgent  ⊏⋆ᵣ  specializedAgent

@@ -41,20 +41,44 @@ st-229b34eb5b3f79d2-d6cd2cea5ab98e5f = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Conceptual Entity: -}
-specializedConceptualEntity :  Linkage ConceptualEntity ConceptualEntity
-specializedConceptualEntity = make_subTypeOf "Specialized Conceptual Entity" "Specialized Conceptual Entity"
+{- Concept Relation: 
+Relationship between a source Conceptual Entity and a target Conceptual Entity.Relationsnhips can be between Concepts, between State Concepts or between Concepts and State Concepts.For instance, the  Butterfly  State Concept has a relationship with the  Wing  Concept.
+-}
+-- Aggregate Member : Concept Relation
+ConceptRelation : ClassOfClassOfIndividual
+ConceptRelation = ClassOfIndividual
 
-postulate -- specializedConceptualEntity is subTypeOf specializedInformationEntity
-  st-325a344766f33adf-325a37b966f34da2  : specializedConceptualEntity  ⊏⋆ᵣ  specializedInformationEntity
+
+
+--  ConceptRelation is subTypeOf InformationRelation
+st-f654f7e85ebb76fa-dfa4e2305ebb4d2b : ConceptRelation ⊏ₑ InformationRelation
+st-f654f7e85ebb76fa-dfa4e2305ebb4d2b = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfConceptRelation :  Linkage ConceptualEntity ConceptRelation
+membershipOfConceptRelation = make_upwardNestingRelation "conceptRelation membership" "nested conceptRelation"
+
+-- Aggregation relation
+aggregationOfConceptualEntityConceptRelation :  Linkage ConceptRelation ConceptualEntity
+aggregationOfConceptualEntityConceptRelation = make_Relation "ConceptualEntity aggregation" "aggregated ConceptualEntity"
+
+{- conceptRelation : derived relation obtained by composing
+   membershipOfConceptRelation and aggregationOfConceptualEntityConceptRelation
+   It directly links an Conceptual Entity to the final aggregated ConceptualEntity
+   hiding the reifying ConceptRelation
+-}
+conceptRelation : Linkage ConceptualEntity ConceptualEntity
+conceptRelation = membershipOfConceptRelation  ∘  aggregationOfConceptualEntityConceptRelation
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Concept Attribute: 
 Immutable characteristics of a Conceptual Entity.The default cardinality is [0..1] which means that Concept Property optional.
 -}
 -- Aggregate Member : Concept Attribute
-ConceptAttribute : ClassOfMixedOrderEntity
-ConceptAttribute = MixedOrderEntity
+ConceptAttribute : PropertyType
+ConceptAttribute = Property
 
 
 
@@ -81,33 +105,9 @@ conceptAttribute = membershipOfConceptAttribute  ∘  aggregationOfConceptProper
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Concept Relation: 
-Relationship between a source Conceptual Entity and a target Conceptual Entity.Relationsnhips can be between Concepts, between State Concepts or between Concepts and State Concepts.For instance, the  Butterfly  State Concept has a relationship with the  Wing  Concept.
--}
--- Aggregate Member : Concept Relation
-ConceptRelation : ClassOfMixedOrderEntity
-ConceptRelation = MixedOrderEntity
+{- Specialized Conceptual Entity: -}
+specializedConceptualEntity :  Linkage ConceptualEntity ConceptualEntity
+specializedConceptualEntity = make_subTypeOf "Specialized Conceptual Entity" "Specialized Conceptual Entity"
 
-
-
---  ConceptRelation is subTypeOf InformationRelation
-st-f654f7e85ebb76fa-dfa4e2305ebb4d2b : ConceptRelation ⊏ₑ InformationRelation
-st-f654f7e85ebb76fa-dfa4e2305ebb4d2b = polySubTypeOf-identity
-
--- Membership relation
-membershipOfConceptRelation :  Linkage ConceptualEntity ConceptRelation
-membershipOfConceptRelation = make_upwardNestingRelation "conceptRelation membership" "nested conceptRelation"
-
--- Aggregation relation
-aggregationOfConceptualEntityConceptRelation :  Linkage ConceptRelation ConceptualEntity
-aggregationOfConceptualEntityConceptRelation = make_Relation "ConceptualEntity aggregation" "aggregated ConceptualEntity"
-
-{- conceptRelation : derived relation obtained by composing
-   membershipOfConceptRelation and aggregationOfConceptualEntityConceptRelation
-   It directly links an Conceptual Entity to the final aggregated ConceptualEntity
-   hiding the reifying ConceptRelation
--}
-conceptRelation : Linkage ConceptualEntity ConceptualEntity
-conceptRelation = membershipOfConceptRelation  ∘  aggregationOfConceptualEntityConceptRelation
-
-
+postulate -- specializedConceptualEntity is subTypeOf specializedInformationEntity
+  st-325a344766f33adf-325a37b966f34da2  : specializedConceptualEntity  ⊏⋆ᵣ  specializedInformationEntity

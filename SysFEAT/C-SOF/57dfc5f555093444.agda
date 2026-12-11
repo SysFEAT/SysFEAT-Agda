@@ -27,11 +27,10 @@ module SysFEAT.C-SOF.57dfc5f555093444 where -- ========== ValueStream
 open import Agda.Primitive
 open import SysFEAT.C-SOF.f97e3119632b25f8 public -- ConceptualBehavior
 open import SysFEAT.SOF.d682ef5e56144e77 public -- ActionProcessType
+open import SysFEAT.C-SOF.21918fed6786592c public -- ConceptualEvent
 open import SysFEAT.C-SOF.21916383678642d1 public -- ConceptualOutcomeEvent
+open import SysFEAT.C-SOF.203b8ff05a5f43fe public -- ConceptDomainClass
 open import SysFEAT.C-SOF.dd268f2868a08150 public -- BusinessCapability
-open import SysFEAT.C-SOF.9810b060551137d0 public -- OperatingDomain
-open import SysFEAT.C-SOF.7c4094d2552717db public -- BusinessFunction
-open import SysFEAT.C-SOF.203b8ff05a5f43fe public -- ConceptDomain
 
 ValueStream : BehaviorMetaClass
 ValueStream = BehaviorType
@@ -49,6 +48,106 @@ st-57dfc5f555093444-d682ef5e56144e77 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Value Stage Sequence: 
+A sequence flow is used to show the order in which steps of a process will be performed. Each sequence flow has only one source and only one target. 
+-}
+-- Aggregate Member : Value Stage Sequence
+ValueStageSequence : ClassOfClassOfIndividual
+ValueStageSequence = ClassOfIndividual
+
+
+
+--  ValueStageSequence is subTypeOf SequenceFlow
+st-fd70bbb75fd93566-40d5416b5ee36739 : ValueStageSequence ⊏ₑ SequenceFlow
+st-fd70bbb75fd93566-40d5416b5ee36739 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfValueStageSequence :  Linkage ValueStream ValueStageSequence
+membershipOfValueStageSequence = make_upwardNestingRelation "valueStageSequence membership" "nested valueStageSequence"
+
+-- Aggregation relation
+aggregationOfConceptualEventValueStageSequence :  Linkage ValueStageSequence ConceptualEvent
+aggregationOfConceptualEventValueStageSequence = make_Relation "ConceptualEvent aggregation" "aggregated ConceptualEvent"
+
+{- valueStageSequence : derived relation obtained by composing
+   membershipOfValueStageSequence and aggregationOfConceptualEventValueStageSequence
+   It directly links an Value Stream to the final aggregated ConceptualEvent
+   hiding the reifying ValueStageSequence
+-}
+valueStageSequence : Linkage ValueStream ConceptualEvent
+valueStageSequence = membershipOfValueStageSequence  ∘  aggregationOfConceptualEventValueStageSequence
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Value Stage Flow: 
+Flow of resource or information between stages of a Value Stream.
+-}
+-- Aggregate Member : Value Stage Flow
+ValueStageFlow : ClassOfClassOfIndividual
+ValueStageFlow = ClassOfIndividual
+
+
+
+--  ValueStageFlow is subTypeOf ValueStageSequence
+st-2188e56d5ec84356-fd70bbb75fd93566 : ValueStageFlow ⊏ₑ ValueStageSequence
+st-2188e56d5ec84356-fd70bbb75fd93566 = polySubTypeOf-identity
+
+--  ValueStageFlow is subTypeOf ObjectFlow
+st-2188e56d5ec84356-e4c0fff75ed0ec45 : ValueStageFlow ⊏ₑ ObjectFlow
+st-2188e56d5ec84356-e4c0fff75ed0ec45 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfValueStageFlow :  Linkage ValueStream ValueStageFlow
+membershipOfValueStageFlow = make_upwardNestingRelation "valueStageFlow membership" "nested valueStageFlow"
+
+-- Aggregation relation
+aggregationOfConceptualOutcomeEventValueStageFlow :  Linkage ValueStageFlow ConceptualOutcomeEvent
+aggregationOfConceptualOutcomeEventValueStageFlow = make_Relation "ConceptualOutcomeEvent aggregation" "aggregated ConceptualOutcomeEvent"
+
+{- valueStageFlow : derived relation obtained by composing
+   membershipOfValueStageFlow and aggregationOfConceptualOutcomeEventValueStageFlow
+   It directly links an Value Stream to the final aggregated ConceptualOutcomeEvent
+   hiding the reifying ValueStageFlow
+-}
+valueStageFlow : Linkage ValueStream ConceptualOutcomeEvent
+valueStageFlow = membershipOfValueStageFlow  ∘  aggregationOfConceptualOutcomeEventValueStageFlow
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Value Stream Store: 
+Store of Business Objects that the Value Stream requires for the executing of its activities.
+-}
+-- Aggregate Member : Value Stream Store
+ValueStreamStore : ClassOfClassOfIndividual
+ValueStreamStore = ClassOfIndividual
+
+
+
+--  ValueStreamStore is subTypeOf ProcessStore
+st-48d14ae75ebc11bc-e4c003255ed1f037 : ValueStreamStore ⊏ₑ ProcessStore
+st-48d14ae75ebc11bc-e4c003255ed1f037 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfValueStreamStore :  Linkage ValueStream ValueStreamStore
+membershipOfValueStreamStore = make_upwardNestingRelation "valueStreamStore membership" "nested valueStreamStore"
+
+-- Aggregation relation
+aggregationOfConceptDomainClassValueStreamStore :  Linkage ValueStreamStore ConceptDomainClass
+aggregationOfConceptDomainClassValueStreamStore = make_Relation "ConceptDomainClass aggregation" "aggregated ConceptDomainClass"
+
+{- valueStreamStore : derived relation obtained by composing
+   membershipOfValueStreamStore and aggregationOfConceptDomainClassValueStreamStore
+   It directly links an Value Stream to the final aggregated ConceptDomainClass
+   hiding the reifying ValueStreamStore
+-}
+valueStreamStore : Linkage ValueStream ConceptDomainClass
+valueStreamStore = membershipOfValueStreamStore  ∘  aggregationOfConceptDomainClassValueStreamStore
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Specialized Value Stream: -}
 specializedValueStream :  Linkage ValueStream ValueStream
 specializedValueStream = make_subTypeOf "Specialized Value Stream" "Specialized Value Stream"
@@ -57,42 +156,6 @@ postulate -- specializedValueStream is subTypeOf specializedConceptualAsset
   st-325a376d66f34577-325a376066f34181  : specializedValueStream  ⊏⋆ᵣ  specializedConceptualAsset
 postulate -- specializedValueStream is subTypeOf specializedProcess
   st-325a376d66f34577-325a376e66f345e2  : specializedValueStream  ⊏⋆ᵣ  specializedProcess
-
--- -------------------------------------------------------------------------------------------- 
-{- Value Stream Flow: 
-Flow of resource or information between stages of a Value Stream.
--}
--- Aggregate Member : Value Stream Flow
-ValueStreamFlow : ClassOfClassOfIndividual
-ValueStreamFlow = ClassOfIndividual
-
-
-
---  ValueStreamFlow is subTypeOf ValueStreamSequence
-st-2188e56d5ec84356-fd70bbb75fd93566 : ValueStreamFlow ⊏ₑ ValueStreamSequence
-st-2188e56d5ec84356-fd70bbb75fd93566 = polySubTypeOf-identity
-
---  ValueStreamFlow is subTypeOf ObjectFlow
-st-2188e56d5ec84356-e4c0fff75ed0ec45 : ValueStreamFlow ⊏ₑ ObjectFlow
-st-2188e56d5ec84356-e4c0fff75ed0ec45 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfValueStreamFlow :  Linkage ValueStream ValueStreamFlow
-membershipOfValueStreamFlow = make_upwardNestingRelation "valueStreamFlow membership" "nested valueStreamFlow"
-
--- Aggregation relation
-aggregationOfConceptualOutcomeEventValueStreamFlow :  Linkage ValueStreamFlow ConceptualOutcomeEvent
-aggregationOfConceptualOutcomeEventValueStreamFlow = make_Relation "ConceptualOutcomeEvent aggregation" "aggregated ConceptualOutcomeEvent"
-
-{- valueStreamFlow : derived relation obtained by composing
-   membershipOfValueStreamFlow and aggregationOfConceptualOutcomeEventValueStreamFlow
-   It directly links an Value Stream to the final aggregated ConceptualOutcomeEvent
-   hiding the reifying ValueStreamFlow
--}
-valueStreamFlow : Linkage ValueStream ConceptualOutcomeEvent
-valueStreamFlow = membershipOfValueStreamFlow  ∘  aggregationOfConceptualOutcomeEventValueStreamFlow
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Required Capability: -}
@@ -121,38 +184,6 @@ aggregationOfBusinessCapabilityRequiredCapability = make_Relation "BusinessCapab
 -}
 requiredCapability : Linkage ValueStream BusinessCapability
 requiredCapability = membershipOfRequiredCapability  ∘  aggregationOfBusinessCapabilityRequiredCapability
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Activity Domain Participant: 
-Participation of a Operating Domain in a Value Stream.
--}
--- Aggregate Member : Activity Domain Participant
-ActivityDomainParticipant : ClassOfClassOfIndividual
-ActivityDomainParticipant = ClassOfIndividual
-
-
-
---  ActivityDomainParticipant is subTypeOf ValueStreamParticipant
-st-3b4b3fd85ebc29bb-3b4b3d365ebc2856 : ActivityDomainParticipant ⊏ₑ ValueStreamParticipant
-st-3b4b3fd85ebc29bb-3b4b3d365ebc2856 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfActivityDomainParticipant :  Linkage ValueStream ActivityDomainParticipant
-membershipOfActivityDomainParticipant = make_upwardNestingRelation "activityDomainParticipant membership" "nested activityDomainParticipant"
-
--- Aggregation relation
-3B4B3FD85EBC29BF :  Linkage ActivityDomainParticipant OperatingDomain
-3B4B3FD85EBC29BF = make_Relation "OperatingDomain aggregation" "aggregated OperatingDomain"
-
-{- activityDomainParticipant : derived relation obtained by composing
-   membershipOfActivityDomainParticipant and 3B4B3FD85EBC29BF
-   It directly links an Value Stream to the final aggregated OperatingDomain
-   hiding the reifying ActivityDomainParticipant
--}
-activityDomainParticipant : Linkage ValueStream OperatingDomain
-activityDomainParticipant = membershipOfActivityDomainParticipant  ∘  3B4B3FD85EBC29BF
 
 
 
@@ -189,69 +220,5 @@ aggregationOfValueStreamValueStreamStage = make_Relation "ValueStream aggregatio
 -}
 valueStreamStage : Linkage ValueStream ValueStream
 valueStreamStage = membershipOfValueStreamStage  ∘  aggregationOfValueStreamValueStreamStage
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Business Function Participant: 
-Participation of a Business Function in a Value Stream.
--}
--- Aggregate Member : Business Function Participant
-BusinessFunctionParticipant : ClassOfClassOfIndividual
-BusinessFunctionParticipant = ClassOfIndividual
-
-
-
---  BusinessFunctionParticipant is subTypeOf ValueStreamParticipant
-st-3b4b43c85ebc319d-3b4b3d365ebc2856 : BusinessFunctionParticipant ⊏ₑ ValueStreamParticipant
-st-3b4b43c85ebc319d-3b4b3d365ebc2856 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfBusinessFunctionParticipant :  Linkage ValueStream BusinessFunctionParticipant
-membershipOfBusinessFunctionParticipant = make_upwardNestingRelation "businessFunctionParticipant membership" "nested businessFunctionParticipant"
-
--- Aggregation relation
-aggregationOfBusinessFunctionBusinessFunctionParticipant :  Linkage BusinessFunctionParticipant BusinessFunction
-aggregationOfBusinessFunctionBusinessFunctionParticipant = make_Relation "BusinessFunction aggregation" "aggregated BusinessFunction"
-
-{- businessFunctionParticipant : derived relation obtained by composing
-   membershipOfBusinessFunctionParticipant and aggregationOfBusinessFunctionBusinessFunctionParticipant
-   It directly links an Value Stream to the final aggregated BusinessFunction
-   hiding the reifying BusinessFunctionParticipant
--}
-businessFunctionParticipant : Linkage ValueStream BusinessFunction
-businessFunctionParticipant = membershipOfBusinessFunctionParticipant  ∘  aggregationOfBusinessFunctionBusinessFunctionParticipant
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Value Stream Store: 
-Store of Business Objects that the Value Stream requires for the executing of its activities.
--}
--- Aggregate Member : Value Stream Store
-ValueStreamStore : ClassOfClassOfIndividual
-ValueStreamStore = ClassOfIndividual
-
-
-
---  ValueStreamStore is subTypeOf ProcessStore
-st-48d14ae75ebc11bc-e4c003255ed1f037 : ValueStreamStore ⊏ₑ ProcessStore
-st-48d14ae75ebc11bc-e4c003255ed1f037 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfValueStreamStore :  Linkage ValueStream ValueStreamStore
-membershipOfValueStreamStore = make_upwardNestingRelation "valueStreamStore membership" "nested valueStreamStore"
-
--- Aggregation relation
-aggregationOfConceptDomainValueStreamStore :  Linkage ValueStreamStore ConceptDomain
-aggregationOfConceptDomainValueStreamStore = make_Relation "ConceptDomain aggregation" "aggregated ConceptDomain"
-
-{- valueStreamStore : derived relation obtained by composing
-   membershipOfValueStreamStore and aggregationOfConceptDomainValueStreamStore
-   It directly links an Value Stream to the final aggregated ConceptDomain
-   hiding the reifying ValueStreamStore
--}
-valueStreamStore : Linkage ValueStream ConceptDomain
-valueStreamStore = membershipOfValueStreamStore  ∘  aggregationOfConceptDomainValueStreamStore
 
 

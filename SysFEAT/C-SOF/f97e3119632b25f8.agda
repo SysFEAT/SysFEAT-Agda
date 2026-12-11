@@ -17,7 +17,6 @@ module SysFEAT.C-SOF.f97e3119632b25f8 where -- ========== ConceptualBehavior
 open import Agda.Primitive
 open import SysFEAT.C-SOF.c8b2238961e5385a public -- ConceptualOperatingAsset
 open import SysFEAT.SOF.986cd4ec5ffca3ac public -- BehaviorType
-open import SysFEAT.C-SOF.7c40987055271d04 public -- ConceptualAgent
 
 ConceptualBehavior : BehaviorMetaClass
 ConceptualBehavior = BehaviorType
@@ -55,15 +54,15 @@ membershipOfConceptualParticipant :  Linkage ConceptualBehavior ConceptualPartic
 membershipOfConceptualParticipant = make_upwardNestingRelation "conceptualParticipant membership" "nested conceptualParticipant"
 
 -- Aggregation relation
-aggregationOfConceptualAgentConceptualParticipant :  Linkage ConceptualParticipant ConceptualAgent
-aggregationOfConceptualAgentConceptualParticipant = make_Relation "ConceptualAgent aggregation" "aggregated ConceptualAgent"
+6A7098BE67875833 :  Linkage ConceptualParticipant ConceptualOperatingAsset
+6A7098BE67875833 = make_Relation "ConceptualOperatingAsset aggregation" "aggregated ConceptualOperatingAsset"
 
 {- conceptualParticipant : derived relation obtained by composing
-   membershipOfConceptualParticipant and aggregationOfConceptualAgentConceptualParticipant
-   It directly links an Conceptual Behavior to the final aggregated ConceptualAgent
+   membershipOfConceptualParticipant and 6A7098BE67875833
+   It directly links an Conceptual Behavior to the final aggregated ConceptualOperatingAsset
    hiding the reifying ConceptualParticipant
 -}
-conceptualParticipant : Linkage ConceptualBehavior ConceptualAgent
-conceptualParticipant = membershipOfConceptualParticipant  ∘  aggregationOfConceptualAgentConceptualParticipant
+conceptualParticipant : Linkage ConceptualBehavior ConceptualOperatingAsset
+conceptualParticipant = membershipOfConceptualParticipant  ∘  6A7098BE67875833
 
 
