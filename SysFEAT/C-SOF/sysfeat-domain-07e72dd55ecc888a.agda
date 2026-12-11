@@ -37,9 +37,8 @@ open import SysFEAT.C-SOF.855a87506ae37dbc public -- Concept Domain Family
 open import SysFEAT.C-SOF.2c9c867b6adb80c1 public -- Concept Type
 open import SysFEAT.C-SOF.2c9c90e16adb8d02 public -- Conceptual Entity Type
 open import SysFEAT.C-SOF.2c9c92946adb8e75 public -- State Concept Type
-open import SysFEAT.C-SOF.203b8ff05a5f43fe public -- Concept Domain
+open import SysFEAT.C-SOF.203b8ff05a5f43fe public -- Concept Domain Class
 open import SysFEAT.UpperOntology.3f066af36858706e public -- Vocabulary Block
 open import SysFEAT.C-SOF.6bf190796859b4ff public -- Business Dictionary Block
-open import SysFEAT.UpperOntology.c0ad97886b169dfa public -- Community Vocabulary
 open import SysFEAT.C-SOF.346a3677655b5325 public -- Conceptual Individual
 open import SysFEAT.C-SOF.855a872c6ae37d5b public -- Concept Domain Group

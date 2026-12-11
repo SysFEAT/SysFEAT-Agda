@@ -17,7 +17,7 @@ module SysFEAT.C-SOF.f97e3146632b266e where -- ========== ConceptualInteractionS
 open import Agda.Primitive
 open import SysFEAT.C-SOF.f97e3119632b25f8 public -- ConceptualBehavior
 open import SysFEAT.SOF.333f35ee5dde0c8c public -- InteractionProcessType
-open import SysFEAT.C-SOF.7c4094d2552717db public -- BusinessFunction
+open import SysFEAT.C-SOF.c8b2238961e5385a public -- ConceptualOperatingAsset
 
 ConceptualInteractionScenario : BehaviorMetaClass
 ConceptualInteractionScenario = BehaviorType
@@ -51,15 +51,15 @@ membershipOfBusinessFunctionParticipant :  Linkage ConceptualInteractionScenario
 membershipOfBusinessFunctionParticipant = make_upwardNestingRelation "businessFunctionParticipant membership" "nested businessFunctionParticipant"
 
 -- Aggregation relation
-aggregationOfBusinessFunctionBusinessFunctionParticipant :  Linkage BusinessFunctionParticipant BusinessFunction
-aggregationOfBusinessFunctionBusinessFunctionParticipant = make_Relation "BusinessFunction aggregation" "aggregated BusinessFunction"
+f97E4064632B3561 :  Linkage BusinessFunctionParticipant ConceptualOperatingAsset
+f97E4064632B3561 = make_Relation "ConceptualOperatingAsset aggregation" "aggregated ConceptualOperatingAsset"
 
 {- businessFunctionParticipant : derived relation obtained by composing
-   membershipOfBusinessFunctionParticipant and aggregationOfBusinessFunctionBusinessFunctionParticipant
-   It directly links an Conceptual Interaction Scenario to the final aggregated BusinessFunction
+   membershipOfBusinessFunctionParticipant and f97E4064632B3561
+   It directly links an Conceptual Interaction Scenario to the final aggregated ConceptualOperatingAsset
    hiding the reifying BusinessFunctionParticipant
 -}
-businessFunctionParticipant : Linkage ConceptualInteractionScenario BusinessFunction
-businessFunctionParticipant = membershipOfBusinessFunctionParticipant  ∘  aggregationOfBusinessFunctionBusinessFunctionParticipant
+businessFunctionParticipant : Linkage ConceptualInteractionScenario ConceptualOperatingAsset
+businessFunctionParticipant = membershipOfBusinessFunctionParticipant  ∘  f97E4064632B3561
 
 

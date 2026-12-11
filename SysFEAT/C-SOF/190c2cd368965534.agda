@@ -21,8 +21,8 @@ module SysFEAT.C-SOF.190c2cd368965534 where -- ========== ConceptProperty
 open import Agda.Primitive
 open import SysFEAT.SOF.c189d5f068ae4d75 public -- InformationProperty
 
-ConceptProperty : PropertyType
-ConceptProperty = Property
+ConceptProperty : CompositePropertyType
+ConceptProperty = CompositeProperty
 
 
 --  ConceptProperty is subTypeOf InformationProperty

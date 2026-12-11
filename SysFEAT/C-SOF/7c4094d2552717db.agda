@@ -46,35 +46,3 @@ specializedBusinessFunction = make_subTypeOf "Specialized Business Function" "Sp
 
 postulate -- specializedBusinessFunction is subTypeOf specializedAgent
   st-325a380c66f35081-2b5b440b66ed56d4  : specializedBusinessFunction  ⊏⋆ᵣ  specializedAgent
-
--- -------------------------------------------------------------------------------------------- 
-{- sub-business function: 
-A sub-business function represents the role of a Business Function within a parent Business Function. 
--}
--- Aggregate Member : sub-business function
-subbusinessfunction : ClassOfClassOfIndividual
-subbusinessfunction = ClassOfIndividual
-
-
-
---  subbusinessfunction is subTypeOf ConceptualAgentPart
-st-4150b7705eccc24e-258c36965fd28288 : subbusinessfunction ⊏ₑ ConceptualAgentPart
-st-4150b7705eccc24e-258c36965fd28288 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfsubbusinessfunction :  Linkage BusinessFunction subbusinessfunction
-membershipOfsubbusinessfunction = make_upwardNestingRelation "subbusinessfunction membership" "nested subbusinessfunction"
-
--- Aggregation relation
-aggregationOfBusinessFunctionsubbusinessfunction :  Linkage subbusinessfunction BusinessFunction
-aggregationOfBusinessFunctionsubbusinessfunction = make_Relation "BusinessFunction aggregation" "aggregated BusinessFunction"
-
-{- subbusinessfunction : derived relation obtained by composing
-   membershipOfsubbusinessfunction and aggregationOfBusinessFunctionsubbusinessfunction
-   It directly links an Business Function to the final aggregated BusinessFunction
-   hiding the reifying subbusinessfunction
--}
-subbusinessfunction : Linkage BusinessFunction BusinessFunction
-subbusinessfunction = membershipOfsubbusinessfunction  ∘  aggregationOfBusinessFunctionsubbusinessfunction
-
-

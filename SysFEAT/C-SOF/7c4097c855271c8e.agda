@@ -19,8 +19,8 @@ module SysFEAT.C-SOF.7c4097c855271c8e where -- ========== ConceptualEnvironment
 open import Agda.Primitive
 open import SysFEAT.C-SOF.f97e3e30632b31c1 public -- ConceptualEcosystem
 open import SysFEAT.SOF.d6cd0fd95ab9744b public -- AgentTypeEnvironment
-open import SysFEAT.R-SOF.9dcea2655ec768ee public -- BusinessServiceInterface
 open import SysFEAT.C-SOF.08d180d4678a2c8f public -- Supplier
+open import SysFEAT.R-SOF.9dcea2655ec768ee public -- BusinessServiceInterface
 open import SysFEAT.C-SOF.9810b060551137d0 public -- OperatingDomain
 open import SysFEAT.C-SOF.08d181af678a2d51 public -- Customer
 
@@ -38,44 +38,6 @@ st-7c4097c855271c8e-d6cd0fd95ab9744b = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Operating Model Environment: -}
-specializedOperatingModelEnvironment :  Linkage ConceptualEnvironment ConceptualEnvironment
-specializedOperatingModelEnvironment = make_subTypeOf "Specialized Operating Model Environment" "Specialized Operating Model Environment"
-
-postulate -- specializedOperatingModelEnvironment is subTypeOf specializedOperatingEnvironment
-  st-325a375266f33e40-325a373d66f33dca  : specializedOperatingModelEnvironment  ⊏⋆ᵣ  specializedOperatingEnvironment
-
--- -------------------------------------------------------------------------------------------- 
-{- Business Interaction: -}
--- Aggregate Member : Business Interaction
-BusinessInteraction : ClassOfClassOfIndividual
-BusinessInteraction = ClassOfIndividual
-
-
-
---  BusinessInteraction is subTypeOf ServiceChannel
-st-1c3bfa59601c6817-80be29065fc2a83d : BusinessInteraction ⊏ₑ ServiceChannel
-st-1c3bfa59601c6817-80be29065fc2a83d = polySubTypeOf-identity
-
--- Membership relation
-membershipOfBusinessInteraction :  Linkage ConceptualEnvironment BusinessInteraction
-membershipOfBusinessInteraction = make_upwardNestingRelation "businessInteraction membership" "nested businessInteraction"
-
--- Aggregation relation
-aggregationOfBusinessServiceInterfaceBusinessInteraction :  Linkage BusinessInteraction BusinessServiceInterface
-aggregationOfBusinessServiceInterfaceBusinessInteraction = make_Relation "BusinessServiceInterface aggregation" "aggregated BusinessServiceInterface"
-
-{- businessInteraction : derived relation obtained by composing
-   membershipOfBusinessInteraction and aggregationOfBusinessServiceInterfaceBusinessInteraction
-   It directly links an Conceptual Environment to the final aggregated BusinessServiceInterface
-   hiding the reifying BusinessInteraction
--}
-businessInteraction : Linkage ConceptualEnvironment BusinessServiceInterface
-businessInteraction = membershipOfBusinessInteraction  ∘  aggregationOfBusinessServiceInterfaceBusinessInteraction
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Partner Supplier: -}
@@ -108,6 +70,36 @@ partnerSupplier = membershipOfPartnerSupplier  ∘  aggregationOfSupplierPartner
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Business Interaction: -}
+-- Aggregate Member : Business Interaction
+BusinessInteraction : ClassOfClassOfIndividual
+BusinessInteraction = ClassOfIndividual
+
+
+
+--  BusinessInteraction is subTypeOf ServiceChannel
+st-1c3bfa59601c6817-80be29065fc2a83d : BusinessInteraction ⊏ₑ ServiceChannel
+st-1c3bfa59601c6817-80be29065fc2a83d = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfBusinessInteraction :  Linkage ConceptualEnvironment BusinessInteraction
+membershipOfBusinessInteraction = make_upwardNestingRelation "businessInteraction membership" "nested businessInteraction"
+
+-- Aggregation relation
+aggregationOfBusinessServiceInterfaceBusinessInteraction :  Linkage BusinessInteraction BusinessServiceInterface
+aggregationOfBusinessServiceInterfaceBusinessInteraction = make_Relation "BusinessServiceInterface aggregation" "aggregated BusinessServiceInterface"
+
+{- businessInteraction : derived relation obtained by composing
+   membershipOfBusinessInteraction and aggregationOfBusinessServiceInterfaceBusinessInteraction
+   It directly links an Conceptual Environment to the final aggregated BusinessServiceInterface
+   hiding the reifying BusinessInteraction
+-}
+businessInteraction : Linkage ConceptualEnvironment BusinessServiceInterface
+businessInteraction = membershipOfBusinessInteraction  ∘  aggregationOfBusinessServiceInterfaceBusinessInteraction
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Subject Activity Domain: -}
 -- Aggregate Member : Subject Activity Domain
 SubjectActivityDomain : ClassOfClassOfIndividual
@@ -118,10 +110,6 @@ SubjectActivityDomain = ClassOfIndividual
 --  SubjectActivityDomain is subTypeOf SubjectAgent
 st-e8bfec375ebb805a-fa4ffc205ec86201 : SubjectActivityDomain ⊏ₑ SubjectAgent
 st-e8bfec375ebb805a-fa4ffc205ec86201 = polySubTypeOf-identity
-
---  SubjectActivityDomain is subTypeOf BusinessOperatingAgent
-st-e8bfec375ebb805a-1c3bf9f5601c673d : SubjectActivityDomain ⊏ₑ BusinessOperatingAgent
-st-e8bfec375ebb805a-1c3bf9f5601c673d = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfSubjectActivityDomain :  Linkage ConceptualEnvironment SubjectActivityDomain
@@ -170,3 +158,11 @@ customer : Linkage ConceptualEnvironment Customer
 customer = membershipOfCustomer  ∘  aggregationOfCustomerCustomer
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Operating Model Environment: -}
+specializedOperatingModelEnvironment :  Linkage ConceptualEnvironment ConceptualEnvironment
+specializedOperatingModelEnvironment = make_subTypeOf "Specialized Operating Model Environment" "Specialized Operating Model Environment"
+
+postulate -- specializedOperatingModelEnvironment is subTypeOf specializedOperatingEnvironment
+  st-325a375266f33e40-325a373d66f33dca  : specializedOperatingModelEnvironment  ⊏⋆ᵣ  specializedOperatingEnvironment

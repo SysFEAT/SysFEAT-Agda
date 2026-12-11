@@ -35,14 +35,6 @@ st-dd268f2868a08150-515c13db68953887 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Business Capability: -}
-specializedBusinessCapability :  Linkage BusinessCapability BusinessCapability
-specializedBusinessCapability = make_subTypeOf "Specialized Business Capability" "Specialized Business Capability"
-
-postulate -- specializedBusinessCapability is subTypeOf specializedCapability
-  st-dd268fb668a081e6-01f11e77689b6b10  : specializedBusinessCapability  ⊏⋆ᵣ  specializedCapability
-
--- -------------------------------------------------------------------------------------------- 
 {- Involved Conceptual Object: -}
 -- Aggregate Member : Involved Conceptual Object
 InvolvedConceptualObject : SecondOrderClass
@@ -71,3 +63,11 @@ involvedConceptualObject : Linkage BusinessCapability ConceptualAsset
 involvedConceptualObject = membershipOfInvolvedConceptualObject  ∘  dD2690DF68A08318
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Business Capability: -}
+specializedBusinessCapability :  Linkage BusinessCapability BusinessCapability
+specializedBusinessCapability = make_subTypeOf "Specialized Business Capability" "Specialized Business Capability"
+
+postulate -- specializedBusinessCapability is subTypeOf specializedCapability
+  st-dd268fb668a081e6-01f11e77689b6b10  : specializedBusinessCapability  ⊏⋆ᵣ  specializedCapability

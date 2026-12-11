@@ -34,18 +34,10 @@ st-229b33d95b3f7993-229b34eb5b3f79d2 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Base Type: -}
-baseType :  Linkage ConceptView ConceptualEntity
-baseType = make_subTypeOf "Base Type" "Base Type"
-
-postulate -- baseType is subTypeOf specializedClassOfIndividual
-  st-40cd57cc6ade30eb-e429632e66ec72ab  : baseType  ⊏⋆ᵣ  specializedClassOfIndividual
-
--- -------------------------------------------------------------------------------------------- 
 {- Embedding Member: -}
 -- Aggregate Member : Embedding Member
-EmbeddingMember : ClassOfMixedOrderEntity
-EmbeddingMember = MixedOrderEntity
+EmbeddingMember : ClassOfClassOfIndividual
+EmbeddingMember = ClassOfIndividual
 
 
 
@@ -74,8 +66,8 @@ embeddingMember = membershipOfEmbeddingMember  ∘  dFA4E11C5EBB489E
 -- -------------------------------------------------------------------------------------------- 
 {- Referencing Member: -}
 -- Aggregate Member : Referencing Member
-ReferencingMember : ClassOfMixedOrderEntity
-ReferencingMember = MixedOrderEntity
+ReferencingMember : ClassOfClassOfIndividual
+ReferencingMember = ClassOfIndividual
 
 
 
@@ -100,3 +92,11 @@ referencingMember : Linkage ConceptView ConceptualEntity
 referencingMember = membershipOfReferencingMember  ∘  dFA4E1325EBB492A
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Base Type: -}
+baseType :  Linkage ConceptView ConceptualEntity
+baseType = make_subTypeOf "Base Type" "Base Type"
+
+postulate -- baseType is subTypeOf specializedClassOfIndividual
+  st-40cd57cc6ade30eb-e429632e66ec72ab  : baseType  ⊏⋆ᵣ  specializedClassOfIndividual
