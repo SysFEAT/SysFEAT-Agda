@@ -1,0 +1,73 @@
+﻿{- ============================== 
+   Copyright (c) 2026 SysFEAT - Systemic Framework for Enterprise Architecture & Transformation
+   This work is released under the MIT License.
+   framework.sysfeat.com
+
+Class of Aggregate Individual: 
+
+
+Documentation : https://framework.sysfeat.com/pages/155152656b1d49d2.htm
+
+ - ============================== -}
+
+{-# OPTIONS --cubical --guardedness #-}
+
+module SysFEAT.UpperOntology.155152656b1d49d2 where -- ========== ClassOfAggregateIndividual
+
+open import Agda.Primitive
+open import SysFEAT.UpperOntology.23d56d9868525869 public -- AggregateEntityBlock
+open import SysFEAT.UpperOntology.6aa8cbcb65b32971 public -- ClassOfIndividual
+open import SysFEAT.UpperOntology.746ac18368905aa2 public -- Property
+
+ClassOfAggregateIndividual : IndividualMetaClass
+ClassOfAggregateIndividual = ClassOfIndividual
+
+
+--  ClassOfAggregateIndividual withAspect AggregateEntityBlock
+st-155152656b1d49d2-23d56d9868525869 : ClassOfAggregateIndividual ⊏ₐₑ AggregateEntityBlock (lsuc( lzero))
+st-155152656b1d49d2-23d56d9868525869 = polySubTypeOf-identity
+
+--  ClassOfAggregateIndividual is subTypeOf ClassOfIndividual
+st-155152656b1d49d2-6aa8cbcb65b32971 : ClassOfAggregateIndividual ⊏ₑ ClassOfIndividual
+st-155152656b1d49d2-6aa8cbcb65b32971 = polySubTypeOf-identity
+
+
+-- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Aggregate Qualification: 
+An Aggregate Qualification is a Qualifying Property that is refied as an Unbounded Member of a Class of Bounded Individual.Example:. The enforcement of a rule in a process (Rule Enforcement) is a refied Qualifying Property.
+-}
+-- Aggregate Member : Aggregate Qualification
+AggregateQualification : PropertyType
+AggregateQualification = Property
+
+
+
+--  AggregateQualification withAspect UnboundedMember
+st-b83e30bc696f51e5-8cfaf71a6852b042 : AggregateQualification ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-b83e30bc696f51e5-8cfaf71a6852b042 = polySubTypeOf-identity
+
+--  AggregateQualification is subTypeOf Property
+st-b83e30bc696f51e5-746ac18368905aa2 : AggregateQualification ⊏ₑ Property
+st-b83e30bc696f51e5-746ac18368905aa2 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfAggregateQualification :  Linkage ClassOfAggregateIndividual AggregateQualification
+membershipOfAggregateQualification = make_upwardNestingRelation "aggregateQualification membership" "nested aggregateQualification"
+
+-- Aggregation relation
+aggregationOfPropertyAggregateQualification :  Linkage AggregateQualification Property
+aggregationOfPropertyAggregateQualification = make_Relation "Property aggregation" "aggregated Property"
+
+{- aggregateQualification : derived relation obtained by composing
+   membershipOfAggregateQualification and aggregationOfPropertyAggregateQualification
+   It directly links an Class of Aggregate Individual to the final aggregated Property
+   hiding the reifying AggregateQualification
+-}
+aggregateQualification : Linkage ClassOfAggregateIndividual Property
+aggregateQualification = membershipOfAggregateQualification  ∘  aggregationOfPropertyAggregateQualification
+
+postulate -- aggregateQualification is subTypeOf subTypeOfEntity
+  st-b83e30bc696f51e5-8336837268e9448b  : aggregateQualification  ⊏⋆ᵣ  subTypeOfEntity {lzero}
+

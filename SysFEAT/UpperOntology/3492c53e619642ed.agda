@@ -23,22 +23,21 @@ module SysFEAT.UpperOntology.3492c53e619642ed where -- ========== ClassOfBounded
 
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.8cfa941b6852781f public -- BoundedAggregate
-open import SysFEAT.UpperOntology.6aa8cbcb65b32971 public -- ClassOfIndividual
+open import SysFEAT.UpperOntology.155152656b1d49d2 public -- ClassOfAggregateIndividual
 open import SysFEAT.UpperOntology.60876d5c68de82f2 public -- BoundedIndividualMetaClass
-open import SysFEAT.UpperOntology.746ac18368905aa2 public -- Property
 open import SysFEAT.UpperOntology.9429979a66823f90 public -- TemporalBoundingType
 
 ClassOfBoundedIndividual : BoundedIndividualMetaClass
-ClassOfBoundedIndividual = ClassOfIndividual
+ClassOfBoundedIndividual = ClassOfAggregateIndividual
 
 
 --  ClassOfBoundedIndividual withAspect BoundedAggregate
 st-3492c53e619642ed-8cfa941b6852781f : ClassOfBoundedIndividual ⊏ₐₑ BoundedAggregate (lsuc( lzero))
 st-3492c53e619642ed-8cfa941b6852781f = polySubTypeOf-identity
 
---  ClassOfBoundedIndividual is subTypeOf ClassOfIndividual
-st-3492c53e619642ed-6aa8cbcb65b32971 : ClassOfBoundedIndividual ⊏ₑ ClassOfIndividual
-st-3492c53e619642ed-6aa8cbcb65b32971 = polySubTypeOf-identity
+--  ClassOfBoundedIndividual is subTypeOf ClassOfAggregateIndividual
+st-3492c53e619642ed-155152656b1d49d2 : ClassOfBoundedIndividual ⊏ₑ ClassOfAggregateIndividual
+st-3492c53e619642ed-155152656b1d49d2 = polySubTypeOf-identity
 
 postulate -- ClassOfBoundedIndividual is PowerInstanceOf Bounded Individual MetaClass
   pi-328b393a66e32434 : ClassOfBoundedIndividual ∷ₚₑ BoundedIndividualMetaClass
@@ -46,42 +45,12 @@ postulate -- ClassOfBoundedIndividual is PowerInstanceOf Bounded Individual Meta
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Aggregate Qualification: 
-An Aggregate Qualification is a Qualifying Property that is refied as an Unbounded Member of a Class of Bounded Individual.Example:. The enforcement of a rule in a process (Rule Enforcement) is a refied Qualifying Property.
--}
--- Aggregate Member : Aggregate Qualification
-AggregateQualification : PropertyType
-AggregateQualification = Property
+{- Specialized Class of Bounded Individual: -}
+specializedClassOfBoundedIndividual :  Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
+specializedClassOfBoundedIndividual = make_subTypeOf "Class of Bounded Individual Specialization" "Specialized Class of Bounded Individual"
 
-
-
---  AggregateQualification withAspect UnboundedMember
-st-b83e30bc696f51e5-8cfaf71a6852b042 : AggregateQualification ⊏ₐₑ UnboundedMember (lsuc( lzero))
-st-b83e30bc696f51e5-8cfaf71a6852b042 = polySubTypeOf-identity
-
---  AggregateQualification is subTypeOf Property
-st-b83e30bc696f51e5-746ac18368905aa2 : AggregateQualification ⊏ₑ Property
-st-b83e30bc696f51e5-746ac18368905aa2 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfAggregateQualification :  Linkage ClassOfBoundedIndividual AggregateQualification
-membershipOfAggregateQualification = make_upwardNestingRelation "aggregateQualification membership" "nested aggregateQualification"
-
--- Aggregation relation
-aggregationOfPropertyAggregateQualification :  Linkage AggregateQualification Property
-aggregationOfPropertyAggregateQualification = make_Relation "Property aggregation" "aggregated Property"
-
-{- aggregateQualification : derived relation obtained by composing
-   membershipOfAggregateQualification and aggregationOfPropertyAggregateQualification
-   It directly links an Class of Bounded Individual to the final aggregated Property
-   hiding the reifying AggregateQualification
--}
-aggregateQualification : Linkage ClassOfBoundedIndividual Property
-aggregateQualification = membershipOfAggregateQualification  ∘  aggregationOfPropertyAggregateQualification
-
-postulate -- aggregateQualification is subTypeOf subTypeOfEntity
-  st-b83e30bc696f51e5-8336837268e9448b  : aggregateQualification  ⊏⋆ᵣ  subTypeOfEntity {lzero}
-
+postulate -- specializedClassOfBoundedIndividual is subTypeOf specializedClassOfIndividual
+  st-e53a627766e4b4cd-e429632e66ec72ab  : specializedClassOfBoundedIndividual  ⊏⋆ᵣ  specializedClassOfIndividual
 
 -- -------------------------------------------------------------------------------------------- 
 {- Aggregate Holonymy Type: 
@@ -154,11 +123,3 @@ temporalOrderingType : Linkage ClassOfBoundedIndividual TemporalBoundingType
 temporalOrderingType = membershipOfTemporalOrderingType  ∘  aggregationOfTemporalBoundingTypeTemporalOrderingType
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Class of Bounded Individual: -}
-specializedClassOfBoundedIndividual :  Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
-specializedClassOfBoundedIndividual = make_subTypeOf "Class of Bounded Individual Specialization" "Specialized Class of Bounded Individual"
-
-postulate -- specializedClassOfBoundedIndividual is subTypeOf specializedClassOfIndividual
-  st-e53a627766e4b4cd-e429632e66ec72ab  : specializedClassOfBoundedIndividual  ⊏⋆ᵣ  specializedClassOfIndividual

@@ -20,8 +20,8 @@ module SysFEAT.UpperOntology.6aa8cbcb65b32971 where -- ========== ClassOfIndivid
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.8d1fa46c6ae82899 public -- ConceptClass
 open import SysFEAT.UpperOntology.c463c6106aa23c35 public -- FirstOrderClass
-open import SysFEAT.UpperOntology.608767a668de7fb6 public -- IndividualMetaClass
 open import SysFEAT.UpperOntology.746ac18368905aa2 public -- Property
+open import SysFEAT.UpperOntology.608767a668de7fb6 public -- IndividualMetaClass
 
 ClassOfIndividual : IndividualMetaClass
 ClassOfIndividual = FirstOrderClass
@@ -41,16 +41,6 @@ postulate -- ClassOfIndividual is PowerInstanceOf Individual MetaClass
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Class of Individual: 
-Specialization relationship between Class of Individual.
--}
-specializedClassOfIndividual :  Linkage ClassOfIndividual ClassOfIndividual
-specializedClassOfIndividual = make_subTypeOf "Individual Class Specialization" "Specialized Class of Individual"
-
-postulate -- specializedClassOfIndividual is subTypeOf subTypeOfEntity
-  st-e429632e66ec72ab-8336837268e9448b  : specializedClassOfIndividual  ⊏⋆ᵣ  subTypeOfEntity {lzero}
-
--- -------------------------------------------------------------------------------------------- 
 {- Qualifying Property: 
 A SubTypeOfEntity from a Class of Bounded Individual to a Property that asserts all members of the Class of Bounded Individual  have  the Property.
 -}
@@ -59,3 +49,13 @@ qualifyingProperty = make_subTypeOf "Qualification" "Qualifying Property"
 
 postulate -- qualifyingProperty is subTypeOf subTypeOfEntity
   st-16621f9a689131e0-8336837268e9448b  : qualifyingProperty  ⊏⋆ᵣ  subTypeOfEntity {lzero}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Class of Individual: 
+Specialization relationship between Class of Individual.
+-}
+specializedClassOfIndividual :  Linkage ClassOfIndividual ClassOfIndividual
+specializedClassOfIndividual = make_subTypeOf "Individual Class Specialization" "Specialized Class of Individual"
+
+postulate -- specializedClassOfIndividual is subTypeOf subTypeOfEntity
+  st-e429632e66ec72ab-8336837268e9448b  : specializedClassOfIndividual  ⊏⋆ᵣ  subTypeOfEntity {lzero}
