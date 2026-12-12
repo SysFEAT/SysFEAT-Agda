@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Bounded Individual MetaClass: 
-A Bounded Individual MetaClass is a Class of Class of Individual which is the powertype of  Class of Bounded Individual . It means that all sub-types of Class of Bounded Individual are instances of Bounded Individual MetaClass.
+A Bounded Individual MetaClass is a Individual MetaClass which is the powertype of  Class of Bounded Individual . It means that all sub-types of Class of Bounded Individual are instances of Bounded Individual MetaClass.
 
 Documentation : https://framework.sysfeat.com/pages/60876d5c68de82f2.htm
 
@@ -15,14 +15,14 @@ Documentation : https://framework.sysfeat.com/pages/60876d5c68de82f2.htm
 module SysFEAT.UpperOntology.60876d5c68de82f2 where -- ========== BoundedIndividualMetaClass
 
 open import Agda.Primitive
-open import SysFEAT.UpperOntology.608767a668de7fb6 public -- ClassOfClassOfIndividual
+open import SysFEAT.UpperOntology.608767a668de7fb6 public -- IndividualMetaClass
 
 BoundedIndividualMetaClass : ThirdOrderClass
 BoundedIndividualMetaClass = SecondOrderClass
 
 
---  BoundedIndividualMetaClass is subTypeOf ClassOfClassOfIndividual
-st-60876d5c68de82f2-608767a668de7fb6 : BoundedIndividualMetaClass ⊏ₑ ClassOfClassOfIndividual
+--  BoundedIndividualMetaClass is subTypeOf IndividualMetaClass
+st-60876d5c68de82f2-608767a668de7fb6 : BoundedIndividualMetaClass ⊏ₑ IndividualMetaClass
 st-60876d5c68de82f2-608767a668de7fb6 = polySubTypeOf-identity
 
 

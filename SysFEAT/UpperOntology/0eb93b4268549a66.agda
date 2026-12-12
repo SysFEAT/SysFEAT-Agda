@@ -35,16 +35,6 @@ st-0eb93b4268549a66-23d5c494685141b5 = trivialPolySubTypeOfEntity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Packaged Building Block: 
-The set of Building Blocks packaged by a Container.
--}
-packagedBuildingBlock : ∀ {u v} →  Linkage (Container u) (BuildingBlock v)
-packagedBuildingBlock = make_nestingRelation "Building Block Packaging" "Packaged Building Block"
-
-postulate -- packagedBuildingBlock is subTypeOf scopedBuildingBlock
-  st-3346a99968784284-0eb946496854a02e  : ∀ {u v} → packagedBuildingBlock {u} {v}  ⊏⋆ᵣ  scopedBuildingBlock {u} {v}
-
--- -------------------------------------------------------------------------------------------- 
 {- Imported Container: 
 The Imported Container relationship extends the Block Lexical Scope of a Containerr to Building Blocksof the imported Container.
 -}
@@ -55,3 +45,13 @@ postulate -- importedContainer is subTypeOf referenceRelation
   st-0eb94b9b6854a563-23d5398f68511bc1  : ∀ {u v} → importedContainer {u} {v}  ⊏⋆ᵣ  referenceRelation {u} {v}
 postulate -- importedContainer is subTypeOf existentialIndependence
   st-0eb94b9b6854a563-cbfcee0c685359a7  : ∀ {u v} → importedContainer {u} {v}  ⊏⋆ᵣ  existentialIndependence {u} {v}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Packaged Building Block: 
+The set of Building Blocks packaged by a Container.
+-}
+packagedBuildingBlock : ∀ {u v} →  Linkage (Container u) (BuildingBlock v)
+packagedBuildingBlock = make_nestingRelation "Building Block Packaging" "Packaged Building Block"
+
+postulate -- packagedBuildingBlock is subTypeOf scopedBuildingBlock
+  st-3346a99968784284-0eb946496854a02e  : ∀ {u v} → packagedBuildingBlock {u} {v}  ⊏⋆ᵣ  scopedBuildingBlock {u} {v}

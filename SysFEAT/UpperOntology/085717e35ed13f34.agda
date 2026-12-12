@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Today: 
-
+Individual event representing Today.
 
 Documentation : https://framework.sysfeat.com/pages/085717e35ed13f34.htm
 

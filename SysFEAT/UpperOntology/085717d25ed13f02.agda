@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Past: 
-
+Individual Event representing the past.
 
 Documentation : https://framework.sysfeat.com/pages/085717d25ed13f02.htm
 

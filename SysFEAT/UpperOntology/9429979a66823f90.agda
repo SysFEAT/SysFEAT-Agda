@@ -18,7 +18,7 @@ open import Agda.Primitive
 open import SysFEAT.UpperOntology.6aa8cbcb65b32971 public -- ClassOfIndividual
 open import SysFEAT.UpperOntology.23d5eaba68515533 public -- OrderingConnection
 
-TemporalBoundingType : ClassOfClassOfIndividual
+TemporalBoundingType : IndividualMetaClass
 TemporalBoundingType = ClassOfIndividual
 
 
