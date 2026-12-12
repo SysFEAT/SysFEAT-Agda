@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Operating Asset Type: 
-An Operating Asset Type is a Functional Asset that describes the way Outcome Events are produced and consumed: how (Behavior Types) and by whom (Agent Types).Operating Asset Types fulfill Capability(ies) (Fulfilled Capability).As any Functional Architecture Asset, Operating Asset Types are subject to Policy Conformances. In addition, they define Rule Enforcements to indicate how Policy Conformances are met.
+An Operating Asset Type is a Functional Asset that describes the way Outcome Events are produced and consumed: how (Behavior Types) and by whom (Agent Types).Operating Asset Types fulfill Capability(ies) (Fulfilled Capability).As any Functional Architecture Asset, Operating Asset Types are subject to Policy Conformances. In addition, they define Rule Enforcements to indicate how Policy Conformances are met.Examples:. A type of building such as a skycraper.. A type of person such as a philosopher.. A type of activity such as a volcanic eruption.. A type of facility such as a Hospital
 
 Documentation : https://framework.sysfeat.com/pages/a371a43b5b865817.htm
 
@@ -18,6 +18,7 @@ module SysFEAT.SOF.a371a43b5b865817 where -- ========== OperatingAssetType
 
 open import Agda.Primitive
 open import SysFEAT.SOF.0c4559c86a033792 public -- OperatingAsset
+open import SysFEAT.UpperOntology.3492c53e619642ed public -- ClassOfBoundedIndividual
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.SOF.515c13db68953887 public -- Capability
 open import SysFEAT.SOF.190c74f868966584 public -- BehavioralRule
@@ -30,22 +31,16 @@ OperatingAssetType = ClassOfBoundedIndividual
 st-a371a43b5b865817-0c4559c86a033792 : OperatingAssetType ⊏ₐₑ OperatingAsset (lsuc( lzero))
 st-a371a43b5b865817-0c4559c86a033792 = polySubTypeOf-identity
 
+--  OperatingAssetType is subTypeOf ClassOfBoundedIndividual
+st-a371a43b5b865817-3492c53e619642ed : OperatingAssetType ⊏ₑ ClassOfBoundedIndividual
+st-a371a43b5b865817-3492c53e619642ed = polySubTypeOf-identity
+
 --  OperatingAssetType is subTypeOf AssetType
 st-a371a43b5b865817-a4a5b3f855585ce1 : OperatingAssetType ⊏ₑ AssetType
 st-a371a43b5b865817-a4a5b3f855585ce1 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Fulfilled Capability: 
-Capability(ies) fulfilled by an Agent Type and its Behavior Types.
--}
-fulfilledCapability :  Linkage OperatingAssetType Capability
-fulfilledCapability = make_subTypeOf "Fulfilled Capability" "Fulfilled Capability"
-
-postulate -- fulfilledCapability is subTypeOf assetTypeQualification
-  st-190c72c368966198-a04ea2346ae7302f  : fulfilledCapability  ⊏⋆ᵣ  assetTypeQualification
 
 -- -------------------------------------------------------------------------------------------- 
 {- Specialized Operating Asset: -}
@@ -64,6 +59,46 @@ realizedOperatingAsset = make_subTypeOf "Realized Operating Asset" "Realized Ope
 
 postulate -- realizedOperatingAsset is subTypeOf realizedFunctionalAsset
   st-7dc193da6849536c-7dc1907b684951ae  : realizedOperatingAsset  ⊏⋆ᵣ  realizedFunctionalAsset
+
+-- -------------------------------------------------------------------------------------------- 
+{- Fulfilled Capability: 
+Capability(ies) fulfilled by an Agent Type and its Behavior Types.
+-}
+fulfilledCapability :  Linkage OperatingAssetType Capability
+fulfilledCapability = make_subTypeOf "Fulfilled Capability" "Fulfilled Capability"
+
+postulate -- fulfilledCapability is subTypeOf assetTypeQualification
+  st-190c72c368966198-a04ea2346ae7302f  : fulfilledCapability  ⊏⋆ᵣ  assetTypeQualification
+
+-- -------------------------------------------------------------------------------------------- 
+{- Operating Asset Part: -}
+-- Aggregate Member : Operating Asset Part
+OperatingAssetPart : IndividualMetaClass
+OperatingAssetPart = ClassOfIndividual
+
+
+
+--  OperatingAssetPart is subTypeOf AggregateHolonymyType
+st-b776b8c668b04b35-c2f2c83b66ea4d78 : OperatingAssetPart ⊏ₑ AggregateHolonymyType
+st-b776b8c668b04b35-c2f2c83b66ea4d78 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfOperatingAssetPart :  Linkage OperatingAssetType OperatingAssetPart
+membershipOfOperatingAssetPart = make_upwardNestingRelation "operatingAssetPart membership" "nested operatingAssetPart"
+
+-- Aggregation relation
+aggregationOfOperatingAssetTypeOperatingAssetPart :  Linkage OperatingAssetPart OperatingAssetType
+aggregationOfOperatingAssetTypeOperatingAssetPart = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
+
+{- operatingAssetPart : derived relation obtained by composing
+   membershipOfOperatingAssetPart and aggregationOfOperatingAssetTypeOperatingAssetPart
+   It directly links an Operating Asset Type to the final aggregated OperatingAssetType
+   hiding the reifying OperatingAssetPart
+-}
+operatingAssetPart : Linkage OperatingAssetType OperatingAssetType
+operatingAssetPart = membershipOfOperatingAssetPart  ∘  aggregationOfOperatingAssetTypeOperatingAssetPart
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Rule Enforcement: 
@@ -94,35 +129,5 @@ aggregationOfBehavioralRuleRuleEnforcement = make_Relation "BehavioralRule aggre
 -}
 ruleEnforcement : Linkage OperatingAssetType BehavioralRule
 ruleEnforcement = membershipOfRuleEnforcement  ∘  aggregationOfBehavioralRuleRuleEnforcement
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Operating Asset Part: -}
--- Aggregate Member : Operating Asset Part
-OperatingAssetPart : ClassOfClassOfIndividual
-OperatingAssetPart = ClassOfIndividual
-
-
-
---  OperatingAssetPart is subTypeOf AggregateHolonymyType
-st-b776b8c668b04b35-c2f2c83b66ea4d78 : OperatingAssetPart ⊏ₑ AggregateHolonymyType
-st-b776b8c668b04b35-c2f2c83b66ea4d78 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfOperatingAssetPart :  Linkage OperatingAssetType OperatingAssetPart
-membershipOfOperatingAssetPart = make_upwardNestingRelation "operatingAssetPart membership" "nested operatingAssetPart"
-
--- Aggregation relation
-aggregationOfOperatingAssetTypeOperatingAssetPart :  Linkage OperatingAssetPart OperatingAssetType
-aggregationOfOperatingAssetTypeOperatingAssetPart = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
-
-{- operatingAssetPart : derived relation obtained by composing
-   membershipOfOperatingAssetPart and aggregationOfOperatingAssetTypeOperatingAssetPart
-   It directly links an Operating Asset Type to the final aggregated OperatingAssetType
-   hiding the reifying OperatingAssetPart
--}
-operatingAssetPart : Linkage OperatingAssetType OperatingAssetType
-operatingAssetPart = membershipOfOperatingAssetPart  ∘  aggregationOfOperatingAssetTypeOperatingAssetPart
 
 

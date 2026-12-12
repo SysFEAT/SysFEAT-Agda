@@ -103,7 +103,7 @@ CapabilityPart = ClassOfAbstractEntity
 
 
 --  CapabilityPart is subTypeOf PropertyPart
-st-01f11c59689b68fe-3e5261066ab05e0f : CapabilityPart ⊏⋆ₑ PropertyPart
+st-01f11c59689b68fe-3e5261066ab05e0f : CapabilityPart ⊏ₑ PropertyPart
 st-01f11c59689b68fe-3e5261066ab05e0f = polySubTypeOf-identity
 
 --  CapabilityPart withAspect UnboundedMember

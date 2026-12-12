@@ -24,8 +24,8 @@ open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnection
 open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
 
-OperatingEcoSystem : BoundedIndividualMetaClass
-OperatingEcoSystem = ClassOfBoundedIndividual
+OperatingEcoSystem : IndividualMetaClass
+OperatingEcoSystem = ClassOfIndividual
 
 
 --  OperatingEcoSystem is subTypeOf AssetType
@@ -42,7 +42,7 @@ st-ca35f48a5fc48686-0eb95f356855bf94 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Operating Connector: -}
 -- Aggregate Member : Operating Connector
-OperatingConnector : ClassOfClassOfIndividual
+OperatingConnector : IndividualMetaClass
 OperatingConnector = ClassOfIndividual
 
 
@@ -76,7 +76,7 @@ operatingConnector = membershipOfOperatingConnector  ∘  aggregationOfOperating
 -- -------------------------------------------------------------------------------------------- 
 {- Ecosystem Member: -}
 -- Aggregate Member : Ecosystem Member
-EcosystemMember : ClassOfClassOfIndividual
+EcosystemMember : IndividualMetaClass
 EcosystemMember = ClassOfIndividual
 
 

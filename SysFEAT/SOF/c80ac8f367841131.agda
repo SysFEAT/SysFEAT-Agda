@@ -15,16 +15,20 @@ Documentation : https://framework.sysfeat.com/pages/c80ac8f367841131.htm
 module SysFEAT.SOF.c80ac8f367841131 where -- ========== AgentStateType
 
 open import Agda.Primitive
-open import SysFEAT.SOF.e13ce269678f11ed public -- AssetStateType
 open import SysFEAT.SOF.79368381561716a6 public -- AgentType
+open import SysFEAT.UpperOntology.342f43ae66156429 public -- StateClass
 
-AgentStateType : BoundedIndividualMetaClass
-AgentStateType = ClassOfBoundedIndividual
+AgentStateType : AgentMetaClass
+AgentStateType = AgentType
 
 
---  AgentStateType is subTypeOf AssetStateType
-st-c80ac8f367841131-e13ce269678f11ed : AgentStateType ⊏ₑ AssetStateType
-st-c80ac8f367841131-e13ce269678f11ed = polySubTypeOf-identity
+--  AgentStateType is subTypeOf AgentType
+st-c80ac8f367841131-79368381561716a6 : AgentStateType ⊏ₑ AgentType
+st-c80ac8f367841131-79368381561716a6 = polySubTypeOf-identity
+
+--  AgentStateType is subTypeOf StateClass
+st-c80ac8f367841131-342f43ae66156429 : AgentStateType ⊏ₑ StateClass
+st-c80ac8f367841131-342f43ae66156429 = polySubTypeOf-identity
 
 
 -- == Relations =======================

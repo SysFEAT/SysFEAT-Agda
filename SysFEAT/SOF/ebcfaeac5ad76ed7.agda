@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Individual Asset: 
-An Individual Asset is an Individual which is used in the description of the enterprise and its systems.Individual Assets can be qualified by Condition Scale Values.
+An Individual Asset is an Individual which is used in the description of the enterprise and its systems.Individual Assets can be qualified by Condition Scale Values.Examples:. The Eiffel tower (31st March 1889 - ...).. William Shakespeare (23 April 1564 - 23 April 1616).. Confucius (685-758).. Mount Vesuvius eruption (Aug. 24-25, A.D. 79).. Oackland digital hospital (1994 - ...).. The registration process used at the Oackland digital hospital during the COVID-19 pandemic (17 March 2020 - 1 May 2020).
 
 Documentation : https://framework.sysfeat.com/pages/ebcfaeac5ad76ed7.htm
 
@@ -17,33 +17,30 @@ External references:
 module SysFEAT.SOF.ebcfaeac5ad76ed7 where -- ========== IndividualAsset
 
 open import Agda.Primitive
-open import SysFEAT.UpperOntology.28f07b2354be0d69 public -- BoundedIndividual
-open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
-open import SysFEAT.SOF.31cf36be6ad16caa public -- Period
+open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
+open import SysFEAT.UpperOntology.155154906b1d4c2c public -- AggregateIndividual
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.SOF.21ed231d689c0679 public -- ConditionProperty
 open import SysFEAT.SOF.8d5e986f552e28d5 public -- Location
+open import SysFEAT.SOF.31cf36be6ad16caa public -- Period
+open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 
 IndividualAsset : AssetType
-IndividualAsset = BoundedIndividual
+IndividualAsset = AggregateIndividual
 
 
---  IndividualAsset is subTypeOf BoundedIndividual
-st-ebcfaeac5ad76ed7-28f07b2354be0d69 : IndividualAsset ⊏ₑ BoundedIndividual
-st-ebcfaeac5ad76ed7-28f07b2354be0d69 = polySubTypeOf-identity
+--  IndividualAsset withAspect AssetBlock
+st-ebcfaeac5ad76ed7-0eb95f356855bf94 : IndividualAsset ⊏ₐₑ AssetBlock lzero
+st-ebcfaeac5ad76ed7-0eb95f356855bf94 = polySubTypeOf-identity
+
+--  IndividualAsset is subTypeOf AggregateIndividual
+st-ebcfaeac5ad76ed7-155154906b1d4c2c : IndividualAsset ⊏ₑ AggregateIndividual
+st-ebcfaeac5ad76ed7-155154906b1d4c2c = polySubTypeOf-identity
 
 postulate -- IndividualAsset is PowerInstanceOf Asset Type
   pi-12b0296966e9378b : IndividualAsset ∷ₚₑ AssetType
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- happens during: -}
-happensduring :  Linkage IndividualAsset Period
-happensduring = make_meronymyRelation "happens during" "happens during"
-
-postulate -- happensduring is subTypeOf meronymyRelation
-  st-391539766ad51c09-e818e86d6ad45d7a  : happensduring  ⊏⋆ᵣ  meronymyRelation
 
 -- -------------------------------------------------------------------------------------------- 
 {- Qualifying Asset Property: -}
@@ -70,3 +67,11 @@ locatedat = make_meronymyRelation "Located at" "Located at"
 
 postulate -- locatedat is subTypeOf meronymyRelation
   st-b3c3c99d6ad02557-e818e86d6ad45d7a  : locatedat  ⊏⋆ᵣ  meronymyRelation
+
+-- -------------------------------------------------------------------------------------------- 
+{- happens during: -}
+happensduring :  Linkage IndividualAsset Period
+happensduring = make_meronymyRelation "happens during" "happens during"
+
+postulate -- happensduring is subTypeOf meronymyRelation
+  st-391539766ad51c09-e818e86d6ad45d7a  : happensduring  ⊏⋆ᵣ  meronymyRelation

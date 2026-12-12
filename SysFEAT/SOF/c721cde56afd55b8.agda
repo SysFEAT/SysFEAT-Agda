@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Capability Map: 
-Top level assembly of Capabilitys and their dependencies which, together, specify a scope of added value (Outcome Events) pursued by Operational Transformations.
+A Capability Map is a family of Capabilitys which, altogether, define a functional scope pursued by Operational Transformations.
 
 Documentation : https://framework.sysfeat.com/pages/c721cde56afd55b8.htm
 

@@ -17,7 +17,7 @@ module SysFEAT.SOF.c80acb82678413ac where -- ========== AgentLifeCycleEvent
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.9429979a66823f90 public -- TemporalBoundingType
 
-AgentLifeCycleEvent : ClassOfClassOfIndividual
+AgentLifeCycleEvent : IndividualMetaClass
 AgentLifeCycleEvent = ClassOfIndividual
 
 

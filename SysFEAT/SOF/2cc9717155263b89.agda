@@ -30,36 +30,6 @@ st-2cc9717155263b89-bcebd0175491272a = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Sub-Committee: -}
--- Aggregate Member : Sub-Committee
-SubCommittee : AggregateHolonymyType
-SubCommittee = AggregateHolonymy
-
-
-
---  SubCommittee is subTypeOf AggregateHolonymy
-st-18a826a35eeb6934-c2f2c9a166ea50e2 : SubCommittee ⊏ₑ AggregateHolonymy
-st-18a826a35eeb6934-c2f2c9a166ea50e2 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfSubCommittee :  Linkage GovernanceCommittee SubCommittee
-membershipOfSubCommittee = make_upwardNestingRelation "subCommittee membership" "nested subCommittee"
-
--- Aggregation relation
-aggregationOfGovernanceCommitteeSubCommittee :  Linkage SubCommittee GovernanceCommittee
-aggregationOfGovernanceCommitteeSubCommittee = make_Relation "GovernanceCommittee aggregation" "aggregated GovernanceCommittee"
-
-{- subCommittee : derived relation obtained by composing
-   membershipOfSubCommittee and aggregationOfGovernanceCommitteeSubCommittee
-   It directly links an Governance Committee to the final aggregated GovernanceCommittee
-   hiding the reifying SubCommittee
--}
-subCommittee : Linkage GovernanceCommittee GovernanceCommittee
-subCommittee = membershipOfSubCommittee  ∘  aggregationOfGovernanceCommitteeSubCommittee
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Committee member: 
 Role of a person in a Governance Committee.
 -}
@@ -88,5 +58,35 @@ aggregationOfIndividualStakeholderCommitteemember = make_Relation "IndividualSta
 -}
 committeemember : Linkage GovernanceCommittee IndividualStakeholder
 committeemember = membershipOfCommitteemember  ∘  aggregationOfIndividualStakeholderCommitteemember
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Sub-Committee: -}
+-- Aggregate Member : Sub-Committee
+SubCommittee : AggregateHolonymyType
+SubCommittee = AggregateHolonymy
+
+
+
+--  SubCommittee is subTypeOf AggregateHolonymy
+st-18a826a35eeb6934-c2f2c9a166ea50e2 : SubCommittee ⊏ₑ AggregateHolonymy
+st-18a826a35eeb6934-c2f2c9a166ea50e2 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfSubCommittee :  Linkage GovernanceCommittee SubCommittee
+membershipOfSubCommittee = make_upwardNestingRelation "subCommittee membership" "nested subCommittee"
+
+-- Aggregation relation
+aggregationOfGovernanceCommitteeSubCommittee :  Linkage SubCommittee GovernanceCommittee
+aggregationOfGovernanceCommitteeSubCommittee = make_Relation "GovernanceCommittee aggregation" "aggregated GovernanceCommittee"
+
+{- subCommittee : derived relation obtained by composing
+   membershipOfSubCommittee and aggregationOfGovernanceCommitteeSubCommittee
+   It directly links an Governance Committee to the final aggregated GovernanceCommittee
+   hiding the reifying SubCommittee
+-}
+subCommittee : Linkage GovernanceCommittee GovernanceCommittee
+subCommittee = membershipOfSubCommittee  ∘  aggregationOfGovernanceCommitteeSubCommittee
 
 

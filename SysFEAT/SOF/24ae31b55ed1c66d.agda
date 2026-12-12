@@ -38,41 +38,11 @@ st-24ae31b55ed1c66d-21c5276e655759fb = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Sub Service Interface: -}
--- Aggregate Member : Sub Service Interface
-SubServiceInterface : ClassOfClassOfIndividual
-SubServiceInterface = ClassOfIndividual
-
-
-
---  SubServiceInterface is subTypeOf BehaviorTypePart
-st-f38134c7687e3c48-b776b92668b04c85 : SubServiceInterface ⊏ₑ BehaviorTypePart
-st-f38134c7687e3c48-b776b92668b04c85 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfSubServiceInterface :  Linkage ServiceInterface SubServiceInterface
-membershipOfSubServiceInterface = make_upwardNestingRelation "subServiceInterface membership" "nested subServiceInterface"
-
--- Aggregation relation
-aggregationOfServiceInterfaceSubServiceInterface :  Linkage SubServiceInterface ServiceInterface
-aggregationOfServiceInterfaceSubServiceInterface = make_Relation "ServiceInterface aggregation" "aggregated ServiceInterface"
-
-{- subServiceInterface : derived relation obtained by composing
-   membershipOfSubServiceInterface and aggregationOfServiceInterfaceSubServiceInterface
-   It directly links an Service Interface to the final aggregated ServiceInterface
-   hiding the reifying SubServiceInterface
--}
-subServiceInterface : Linkage ServiceInterface ServiceInterface
-subServiceInterface = membershipOfSubServiceInterface  ∘  aggregationOfServiceInterfaceSubServiceInterface
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Flow Connection: 
 A Flow Connection is an Outcome Event event that occurs between the consumer and the provider participant of a Service Interface.
 -}
 -- Aggregate Member : Flow Connection
-FlowConnection : ClassOfClassOfIndividual
+FlowConnection : IndividualMetaClass
 FlowConnection = ClassOfIndividual
 
 
@@ -96,5 +66,35 @@ aggregationOfOutcomeEventFlowConnection = make_Relation "OutcomeEvent aggregatio
 -}
 flowConnection : Linkage ServiceInterface OutcomeEvent
 flowConnection = membershipOfFlowConnection  ∘  aggregationOfOutcomeEventFlowConnection
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Sub Service Interface: -}
+-- Aggregate Member : Sub Service Interface
+SubServiceInterface : IndividualMetaClass
+SubServiceInterface = ClassOfIndividual
+
+
+
+--  SubServiceInterface is subTypeOf BehaviorTypePart
+st-f38134c7687e3c48-b776b92668b04c85 : SubServiceInterface ⊏ₑ BehaviorTypePart
+st-f38134c7687e3c48-b776b92668b04c85 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfSubServiceInterface :  Linkage ServiceInterface SubServiceInterface
+membershipOfSubServiceInterface = make_upwardNestingRelation "subServiceInterface membership" "nested subServiceInterface"
+
+-- Aggregation relation
+aggregationOfServiceInterfaceSubServiceInterface :  Linkage SubServiceInterface ServiceInterface
+aggregationOfServiceInterfaceSubServiceInterface = make_Relation "ServiceInterface aggregation" "aggregated ServiceInterface"
+
+{- subServiceInterface : derived relation obtained by composing
+   membershipOfSubServiceInterface and aggregationOfServiceInterfaceSubServiceInterface
+   It directly links an Service Interface to the final aggregated ServiceInterface
+   hiding the reifying SubServiceInterface
+-}
+subServiceInterface : Linkage ServiceInterface ServiceInterface
+subServiceInterface = membershipOfSubServiceInterface  ∘  aggregationOfServiceInterfaceSubServiceInterface
 
 

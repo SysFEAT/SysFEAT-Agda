@@ -16,7 +16,7 @@ module SysFEAT.SOF.c80ac83967840ef1 where -- ========== WholeLifeAgentType
 
 open import Agda.Primitive
 open import SysFEAT.SOF.79368381561716a6 public -- AgentType
-open import SysFEAT.SOF.e13ce1cd678f1111 public -- WholeLifeAssetType
+open import SysFEAT.UpperOntology.3492c53e619642ed public -- ClassOfBoundedIndividual
 
 WholeLifeAgentType : AgentMetaClass
 WholeLifeAgentType = AgentType
@@ -26,9 +26,9 @@ WholeLifeAgentType = AgentType
 st-c80ac83967840ef1-79368381561716a6 : WholeLifeAgentType ⊏ₑ AgentType
 st-c80ac83967840ef1-79368381561716a6 = polySubTypeOf-identity
 
---  WholeLifeAgentType is subTypeOf WholeLifeAssetType
-st-c80ac83967840ef1-e13ce1cd678f1111 : WholeLifeAgentType ⊏ₑ WholeLifeAssetType
-st-c80ac83967840ef1-e13ce1cd678f1111 = polySubTypeOf-identity
+--  WholeLifeAgentType is subTypeOf ClassOfBoundedIndividual
+st-c80ac83967840ef1-3492c53e619642ed : WholeLifeAgentType ⊏ₑ ClassOfBoundedIndividual
+st-c80ac83967840ef1-3492c53e619642ed = polySubTypeOf-identity
 
 
 -- == Relations =======================

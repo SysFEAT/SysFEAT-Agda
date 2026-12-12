@@ -16,11 +16,11 @@ module SysFEAT.SOF.ca3513af5fc59413 where -- ========== InteractionProcessTypeEn
 
 open import Agda.Primitive
 open import SysFEAT.SOF.ca35f48a5fc48686 public -- OperatingEcoSystem
-open import SysFEAT.SOF.30223b5c5ec90c01 public -- OutcomeEvent
 open import SysFEAT.SOF.79368381561716a6 public -- AgentType
+open import SysFEAT.SOF.30223b5c5ec90c01 public -- OutcomeEvent
 
-InteractionProcessTypeEnvironment : BoundedIndividualMetaClass
-InteractionProcessTypeEnvironment = ClassOfBoundedIndividual
+InteractionProcessTypeEnvironment : IndividualMetaClass
+InteractionProcessTypeEnvironment = ClassOfIndividual
 
 
 --  InteractionProcessTypeEnvironment is subTypeOf OperatingEcoSystem
@@ -31,32 +31,32 @@ st-ca3513af5fc59413-ca35f48a5fc48686 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Object Flow: -}
--- Aggregate Member : Object Flow
-ObjectFlow : ClassOfClassOfIndividual
-ObjectFlow = ClassOfIndividual
+{- Scenario Participant: -}
+-- Aggregate Member : Scenario Participant
+ScenarioParticipant : IndividualMetaClass
+ScenarioParticipant = ClassOfIndividual
 
 
 
---  ObjectFlow is subTypeOf OperatingConnector
-st-ca3519b05fc5a0b2-3d3f4b4062013550 : ObjectFlow ⊏ₑ OperatingConnector
-st-ca3519b05fc5a0b2-3d3f4b4062013550 = polySubTypeOf-identity
+--  ScenarioParticipant is subTypeOf EcosystemMember
+st-ca3518a45fc59e76-3d3f4aed6201346c : ScenarioParticipant ⊏ₑ EcosystemMember
+st-ca3518a45fc59e76-3d3f4aed6201346c = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfObjectFlow :  Linkage InteractionProcessTypeEnvironment ObjectFlow
-membershipOfObjectFlow = make_upwardNestingRelation "objectFlow membership" "nested objectFlow"
+membershipOfScenarioParticipant :  Linkage InteractionProcessTypeEnvironment ScenarioParticipant
+membershipOfScenarioParticipant = make_upwardNestingRelation "scenarioParticipant membership" "nested scenarioParticipant"
 
 -- Aggregation relation
-aggregationOfOutcomeEventObjectFlow :  Linkage ObjectFlow OutcomeEvent
-aggregationOfOutcomeEventObjectFlow = make_Relation "OutcomeEvent aggregation" "aggregated OutcomeEvent"
+aggregationOfAgentTypeScenarioParticipant :  Linkage ScenarioParticipant AgentType
+aggregationOfAgentTypeScenarioParticipant = make_Relation "AgentType aggregation" "aggregated AgentType"
 
-{- objectFlow : derived relation obtained by composing
-   membershipOfObjectFlow and aggregationOfOutcomeEventObjectFlow
-   It directly links an Interaction Process Type Environment to the final aggregated OutcomeEvent
-   hiding the reifying ObjectFlow
+{- scenarioParticipant : derived relation obtained by composing
+   membershipOfScenarioParticipant and aggregationOfAgentTypeScenarioParticipant
+   It directly links an Interaction Process Type Environment to the final aggregated AgentType
+   hiding the reifying ScenarioParticipant
 -}
-objectFlow : Linkage InteractionProcessTypeEnvironment OutcomeEvent
-objectFlow = membershipOfObjectFlow  ∘  aggregationOfOutcomeEventObjectFlow
+scenarioParticipant : Linkage InteractionProcessTypeEnvironment AgentType
+scenarioParticipant = membershipOfScenarioParticipant  ∘  aggregationOfAgentTypeScenarioParticipant
 
 
 
@@ -65,7 +65,7 @@ objectFlow = membershipOfObjectFlow  ∘  aggregationOfOutcomeEventObjectFlow
 Agent Type that is the subject of the Interaction Process Type Environment.
 -}
 -- Aggregate Member : Subject Agent
-SubjectAgent : ClassOfClassOfIndividual
+SubjectAgent : IndividualMetaClass
 SubjectAgent = ClassOfIndividual
 
 
@@ -97,7 +97,7 @@ subjectAgent = membershipOfSubjectAgent  ∘  aggregationOfAgentTypeSubjectAgent
 Agent Types which are partners of the Subject Agent of an Interaction Process Type Environment.
 -}
 -- Aggregate Member : Partner Agent
-PartnerAgent : ClassOfClassOfIndividual
+PartnerAgent : IndividualMetaClass
 PartnerAgent = ClassOfIndividual
 
 
@@ -125,31 +125,31 @@ partnerAgent = membershipOfPartnerAgent  ∘  aggregationOfAgentTypePartnerAgent
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Scenario Participant: -}
--- Aggregate Member : Scenario Participant
-ScenarioParticipant : ClassOfClassOfIndividual
-ScenarioParticipant = ClassOfIndividual
+{- Object Flow: -}
+-- Aggregate Member : Object Flow
+ObjectFlow : IndividualMetaClass
+ObjectFlow = ClassOfIndividual
 
 
 
---  ScenarioParticipant is subTypeOf EcosystemMember
-st-ca3518a45fc59e76-3d3f4aed6201346c : ScenarioParticipant ⊏ₑ EcosystemMember
-st-ca3518a45fc59e76-3d3f4aed6201346c = polySubTypeOf-identity
+--  ObjectFlow is subTypeOf OperatingConnector
+st-ca3519b05fc5a0b2-3d3f4b4062013550 : ObjectFlow ⊏ₑ OperatingConnector
+st-ca3519b05fc5a0b2-3d3f4b4062013550 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfScenarioParticipant :  Linkage InteractionProcessTypeEnvironment ScenarioParticipant
-membershipOfScenarioParticipant = make_upwardNestingRelation "scenarioParticipant membership" "nested scenarioParticipant"
+membershipOfObjectFlow :  Linkage InteractionProcessTypeEnvironment ObjectFlow
+membershipOfObjectFlow = make_upwardNestingRelation "objectFlow membership" "nested objectFlow"
 
 -- Aggregation relation
-aggregationOfAgentTypeScenarioParticipant :  Linkage ScenarioParticipant AgentType
-aggregationOfAgentTypeScenarioParticipant = make_Relation "AgentType aggregation" "aggregated AgentType"
+aggregationOfOutcomeEventObjectFlow :  Linkage ObjectFlow OutcomeEvent
+aggregationOfOutcomeEventObjectFlow = make_Relation "OutcomeEvent aggregation" "aggregated OutcomeEvent"
 
-{- scenarioParticipant : derived relation obtained by composing
-   membershipOfScenarioParticipant and aggregationOfAgentTypeScenarioParticipant
-   It directly links an Interaction Process Type Environment to the final aggregated AgentType
-   hiding the reifying ScenarioParticipant
+{- objectFlow : derived relation obtained by composing
+   membershipOfObjectFlow and aggregationOfOutcomeEventObjectFlow
+   It directly links an Interaction Process Type Environment to the final aggregated OutcomeEvent
+   hiding the reifying ObjectFlow
 -}
-scenarioParticipant : Linkage InteractionProcessTypeEnvironment AgentType
-scenarioParticipant = membershipOfScenarioParticipant  ∘  aggregationOfAgentTypeScenarioParticipant
+objectFlow : Linkage InteractionProcessTypeEnvironment OutcomeEvent
+objectFlow = membershipOfObjectFlow  ∘  aggregationOfOutcomeEventObjectFlow
 
 

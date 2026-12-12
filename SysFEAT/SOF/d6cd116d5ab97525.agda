@@ -19,7 +19,7 @@ open import SysFEAT.SOF.6c5f80e468587f06 public -- InformationBlock
 open import SysFEAT.UpperOntology.6aa8cbcb65b32971 public -- ClassOfIndividual
 open import SysFEAT.SOF.cd90e5976ae187c0 public -- InformationDomain
 
-InformationDomainClass : ClassOfClassOfIndividual
+InformationDomainClass : IndividualMetaClass
 InformationDomainClass = ClassOfIndividual
 
 
@@ -35,15 +35,15 @@ st-d6cd116d5ab97525-6aa8cbcb65b32971 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Information Domain: -}
-informationDomain : ∀ {u} →  Linkage InformationDomainClass (InformationDomain u)
-informationDomain = make_classOfRelation "Information Domain" "Information Domain"
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Specialized Information Domain: -}
 specializedInformationDomain :  Linkage InformationDomainClass InformationDomainClass
 specializedInformationDomain = make_subTypeOf "Specialized Information Domain" "Specialized Information Domain"
 
 postulate -- specializedInformationDomain is subTypeOf subTypeOfEntity
   st-325a380a66f34efb-8336837268e9448b  : specializedInformationDomain  ⊏⋆ᵣ  subTypeOfEntity {lzero}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Information Domain: -}
+informationDomain : ∀ {u} →  Linkage InformationDomainClass (InformationDomain u)
+informationDomain = make_classOfRelation "Information Domain" "Information Domain"
+

@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Individual Process: 
-Individual Process is the root instance of Action Process Type.
+Individual Process is the root instance of Action Process Type.Examples:. The first Plinian phase of the Mount Vesuvius eruption (18 to 20 hour, Aug. 24 A.D. 79), that projected a column of volcanic debris and hot gases.
 
 Documentation : https://framework.sysfeat.com/pages/a273b4f465b7a81f.htm
 
