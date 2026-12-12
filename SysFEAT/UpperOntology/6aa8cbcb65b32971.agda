@@ -20,10 +20,10 @@ module SysFEAT.UpperOntology.6aa8cbcb65b32971 where -- ========== ClassOfIndivid
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.8d1fa46c6ae82899 public -- ConceptClass
 open import SysFEAT.UpperOntology.c463c6106aa23c35 public -- FirstOrderClass
-open import SysFEAT.UpperOntology.608767a668de7fb6 public -- ClassOfClassOfIndividual
+open import SysFEAT.UpperOntology.608767a668de7fb6 public -- IndividualMetaClass
 open import SysFEAT.UpperOntology.746ac18368905aa2 public -- Property
 
-ClassOfIndividual : ClassOfClassOfIndividual
+ClassOfIndividual : IndividualMetaClass
 ClassOfIndividual = FirstOrderClass
 
 
@@ -35,20 +35,10 @@ st-6aa8cbcb65b32971-8d1fa46c6ae82899 = polySubTypeOf-identity
 st-6aa8cbcb65b32971-c463c6106aa23c35 : ClassOfIndividual ⊏ₑ FirstOrderClass
 st-6aa8cbcb65b32971-c463c6106aa23c35 = polySubTypeOf-identity
 
-postulate -- ClassOfIndividual is PowerInstanceOf Class of Class of Individual
-  pi-12fe19dc68ed0dfe : ClassOfIndividual ∷ₚₑ ClassOfClassOfIndividual
+postulate -- ClassOfIndividual is PowerInstanceOf Individual MetaClass
+  pi-12fe19dc68ed0dfe : ClassOfIndividual ∷ₚₑ IndividualMetaClass
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Qualifying Property: 
-A SubTypeOfEntity from a Class of Bounded Individual to a Property that asserts all members of the Class of Bounded Individual  have  the Property.
--}
-qualifyingProperty :  Linkage ClassOfIndividual Property
-qualifyingProperty = make_subTypeOf "Qualification" "Qualifying Property"
-
-postulate -- qualifyingProperty is subTypeOf subTypeOfEntity
-  st-16621f9a689131e0-8336837268e9448b  : qualifyingProperty  ⊏⋆ᵣ  subTypeOfEntity {lzero}
 
 -- -------------------------------------------------------------------------------------------- 
 {- Specialized Class of Individual: 
@@ -59,3 +49,13 @@ specializedClassOfIndividual = make_subTypeOf "Individual Class Specialization" 
 
 postulate -- specializedClassOfIndividual is subTypeOf subTypeOfEntity
   st-e429632e66ec72ab-8336837268e9448b  : specializedClassOfIndividual  ⊏⋆ᵣ  subTypeOfEntity {lzero}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Qualifying Property: 
+A SubTypeOfEntity from a Class of Bounded Individual to a Property that asserts all members of the Class of Bounded Individual  have  the Property.
+-}
+qualifyingProperty :  Linkage ClassOfIndividual Property
+qualifyingProperty = make_subTypeOf "Qualification" "Qualifying Property"
+
+postulate -- qualifyingProperty is subTypeOf subTypeOfEntity
+  st-16621f9a689131e0-8336837268e9448b  : qualifyingProperty  ⊏⋆ᵣ  subTypeOfEntity {lzero}

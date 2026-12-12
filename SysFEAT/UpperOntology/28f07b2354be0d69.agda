@@ -46,16 +46,38 @@ postulate -- BoundedIndividual is PowerInstanceOf Class of Bounded Individual
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Reference Holonymy: 
-Reference Holonymy is a non-reified Holonymy Relation where the composed Bounded Individual is referenced (Reference Relation) as a part of the source Bounded Individual.
--}
-referenceHolonymy :  Linkage BoundedIndividual BoundedIndividual
-referenceHolonymy = make_holonymyRelation "Reference Holonymy" "Reference Holonymy"
+{- Temporal Ordering: -}
+-- Aggregate Member : Temporal Ordering
+TemporalOrdering : TemporalOrderingType
+TemporalOrdering = Individual
 
-postulate -- referenceHolonymy is subTypeOf holonymyRelation
-  st-9653a95669701e02-f626f77b6ad475d4  : referenceHolonymy  ⊏⋆ᵣ  holonymyRelation
-postulate -- referenceHolonymy is subTypeOf referenceRelation
-  st-9653a95669701e02-23d5398f68511bc1  : referenceHolonymy  ⊏⋆ᵣ  referenceRelation {lzero} {lzero}
+
+
+--  TemporalOrdering is subTypeOf Individual
+st-255744cb6758a69e-4df9512266826e23 : TemporalOrdering ⊏ₑ Individual
+st-255744cb6758a69e-4df9512266826e23 = polySubTypeOf-identity
+
+--  TemporalOrdering withAspect OrderingConnector
+st-255744cb6758a69e-478a4a4468565425 : TemporalOrdering ⊏ₐₑ OrderingConnector lzero
+st-255744cb6758a69e-478a4a4468565425 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfTemporalOrdering :  Linkage BoundedIndividual TemporalOrdering
+membershipOfTemporalOrdering = make_upwardNestingRelation "temporalOrdering membership" "nested temporalOrdering"
+
+-- Aggregation relation
+aggregationOfTemporalBoundingTemporalOrdering :  Linkage TemporalOrdering TemporalBounding
+aggregationOfTemporalBoundingTemporalOrdering = make_Relation "TemporalBounding aggregation" "aggregated TemporalBounding"
+
+{- temporalOrdering : derived relation obtained by composing
+   membershipOfTemporalOrdering and aggregationOfTemporalBoundingTemporalOrdering
+   It directly links an Bounded Individual to the final aggregated TemporalBounding
+   hiding the reifying TemporalOrdering
+-}
+temporalOrdering : Linkage BoundedIndividual TemporalBounding
+temporalOrdering = membershipOfTemporalOrdering  ∘  aggregationOfTemporalBoundingTemporalOrdering
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Aggregate Holonymy: 
@@ -96,35 +118,13 @@ postulate -- aggregateHolonymy is subTypeOf holonymyRelation
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Temporal Ordering: -}
--- Aggregate Member : Temporal Ordering
-TemporalOrdering : TemporalOrderingType
-TemporalOrdering = Individual
-
-
-
---  TemporalOrdering is subTypeOf Individual
-st-255744cb6758a69e-4df9512266826e23 : TemporalOrdering ⊏ₑ Individual
-st-255744cb6758a69e-4df9512266826e23 = polySubTypeOf-identity
-
---  TemporalOrdering withAspect OrderingConnector
-st-255744cb6758a69e-478a4a4468565425 : TemporalOrdering ⊏ₐₑ OrderingConnector lzero
-st-255744cb6758a69e-478a4a4468565425 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfTemporalOrdering :  Linkage BoundedIndividual TemporalOrdering
-membershipOfTemporalOrdering = make_upwardNestingRelation "temporalOrdering membership" "nested temporalOrdering"
-
--- Aggregation relation
-aggregationOfTemporalBoundingTemporalOrdering :  Linkage TemporalOrdering TemporalBounding
-aggregationOfTemporalBoundingTemporalOrdering = make_Relation "TemporalBounding aggregation" "aggregated TemporalBounding"
-
-{- temporalOrdering : derived relation obtained by composing
-   membershipOfTemporalOrdering and aggregationOfTemporalBoundingTemporalOrdering
-   It directly links an Bounded Individual to the final aggregated TemporalBounding
-   hiding the reifying TemporalOrdering
+{- Reference Holonymy: 
+Reference Holonymy is a non-reified Holonymy Relation where the composed Bounded Individual is referenced (Reference Relation) as a part of the source Bounded Individual.
 -}
-temporalOrdering : Linkage BoundedIndividual TemporalBounding
-temporalOrdering = membershipOfTemporalOrdering  ∘  aggregationOfTemporalBoundingTemporalOrdering
+referenceHolonymy :  Linkage BoundedIndividual BoundedIndividual
+referenceHolonymy = make_holonymyRelation "Reference Holonymy" "Reference Holonymy"
 
-
+postulate -- referenceHolonymy is subTypeOf holonymyRelation
+  st-9653a95669701e02-f626f77b6ad475d4  : referenceHolonymy  ⊏⋆ᵣ  holonymyRelation
+postulate -- referenceHolonymy is subTypeOf referenceRelation
+  st-9653a95669701e02-23d5398f68511bc1  : referenceHolonymy  ⊏⋆ᵣ  referenceRelation {lzero} {lzero}

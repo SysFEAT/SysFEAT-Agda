@@ -34,7 +34,7 @@ open import SysFEAT.UpperOntology.4df9512266826e23 public -- Individual
 open import SysFEAT.UpperOntology.3e525e406ab05b0d public -- Composite Property
 open import SysFEAT.UpperOntology.00ae5d3b667038fc public -- Whole Life Class
 open import SysFEAT.UpperOntology.267b6a126675a0b9 public -- Temporal Bounding
-open import SysFEAT.UpperOntology.608767a668de7fb6 public -- Class of Class of Individual
+open import SysFEAT.UpperOntology.608767a668de7fb6 public -- Individual MetaClass
 open import SysFEAT.UpperOntology.60876d5c68de82f2 public -- Bounded Individual MetaClass
 open import SysFEAT.UpperOntology.342f74b166156e02 public -- Whole Life Individual
 open import SysFEAT.UpperOntology.9429979a66823f90 public -- Temporal Bounding Type
