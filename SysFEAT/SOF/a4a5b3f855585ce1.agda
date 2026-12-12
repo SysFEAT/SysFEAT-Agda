@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Asset Type: 
-An Asset Type is a Class of Individual which is used in the description of the enterprise and its systems, such as Action Process Typees, Department Types, Applications, Location Types, Period Types.Functional Assets encompasse all Asset Types used to describe why and how systems operate/function. This includes the Operating Eco-System where system operates to fulfill these purposes (Agent Types and their  Behavior Types).Asset Type include:1. Blocks defining results of Behavior Types of the enterprise or its sub-systems, that benefit to it internal or external customers : Outcome Event,2. Blocks used to describe information: Information Asset.3. Blocks used to describe how the enterprise operates: Operating Asset Types (Agent Type, Behavior Type, Service Interface).All Functional Assets are constrained by Policys and are exposed to Risk Types.
+An Asset Type is a Class of Individual which is used in the description of the enterprise and its systems, such as Action Process Types, Department Types, Applications,Asset Types encompasse all Asset Types used to describe why and how systems operate/function. This includes the Operating Eco-System where system operates to fulfill these purposes (Agent Types and their  Behavior Types).Asset Type include:1. Blocks signaling results of Behavior Types of the enterprise or its sub-systems, that benefit to it internal or external customers : Outcome Event,2. Blocks used to describe information: Information Asset.3. Blocks used to describe how the enterprise operates: Operating Asset Types (Agent Type, Behavior Type, Service Interface).All Functional Assets are constrained by Policys and are exposed to Risk Types.
 
 Documentation : https://framework.sysfeat.com/pages/a4a5b3f855585ce1.htm
 
@@ -25,59 +25,61 @@ module SysFEAT.SOF.a4a5b3f855585ce1 where -- ========== AssetType
 
 open import Agda.Primitive
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
-open import SysFEAT.UpperOntology.3492c53e619642ed public -- ClassOfBoundedIndividual
-open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
-open import SysFEAT.SOF.e53af71366e37de2 public -- ConditionPropertyType
-open import SysFEAT.UpperOntology.60876d5c68de82f2 public -- BoundedIndividualMetaClass
-open import SysFEAT.SOF.4efc6b346ae48db7 public -- AssetCategoryType
-open import SysFEAT.SOF.f69620466a0f9c2f public -- AssetCategorizationSchema
-open import SysFEAT.SOF.0e55206a66f11ec5 public -- RiskType
+open import SysFEAT.UpperOntology.155152656b1d49d2 public -- ClassOfAggregateIndividual
 open import SysFEAT.SOF.190c7429689664b5 public -- Policy
+open import SysFEAT.SOF.e53af71366e37de2 public -- ConditionPropertyType
+open import SysFEAT.SOF.4efc6b346ae48db7 public -- AssetCategoryType
+open import SysFEAT.UpperOntology.60876d5c68de82f2 public -- BoundedIndividualMetaClass
+open import SysFEAT.SOF.0e55206a66f11ec5 public -- RiskType
+open import SysFEAT.SOF.f69620466a0f9c2f public -- AssetCategorizationSchema
+open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 
-AssetType : BoundedIndividualMetaClass
-AssetType = ClassOfBoundedIndividual
+AssetType : IndividualMetaClass
+AssetType = ClassOfIndividual
 
 
 --  AssetType withAspect AssetBlock
 st-a4a5b3f855585ce1-0eb95f356855bf94 : AssetType ⊏ₐₑ AssetBlock (lsuc( lzero))
 st-a4a5b3f855585ce1-0eb95f356855bf94 = polySubTypeOf-identity
 
---  AssetType is subTypeOf ClassOfBoundedIndividual
-st-a4a5b3f855585ce1-3492c53e619642ed : AssetType ⊏ₑ ClassOfBoundedIndividual
-st-a4a5b3f855585ce1-3492c53e619642ed = polySubTypeOf-identity
+--  AssetType is subTypeOf ClassOfAggregateIndividual
+st-a4a5b3f855585ce1-155152656b1d49d2 : AssetType ⊏ₑ ClassOfAggregateIndividual
+st-a4a5b3f855585ce1-155152656b1d49d2 = polySubTypeOf-identity
 
 
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Asset Type Qualification: 
-Qualification of an Asset Type by an Asset Property.
+{- Policy Conformance: 
+A Policy Conformance is the conformity requirement that applies a Functional Asset.
 -}
-assetTypeQualification :  Linkage AssetType AssetProperty
-assetTypeQualification = make_subTypeOf "Asset Type Qualification" "Asset Type Qualification"
+-- Aggregate Member : Policy Conformance
+PolicyConformance : PropertyType
+PolicyConformance = Property
 
-postulate -- assetTypeQualification is subTypeOf qualifyingProperty
-  st-a04ea2346ae7302f-16621f9a689131e0  : assetTypeQualification  ⊏⋆ᵣ  qualifyingProperty
 
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Asset: 
-A specialization of Asset Types.
+
+--  PolicyConformance is subTypeOf AggregateQualification
+st-01f1189f689b641d-b83e30bc696f51e5 : PolicyConformance ⊏ₑ AggregateQualification
+st-01f1189f689b641d-b83e30bc696f51e5 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfPolicyConformance :  Linkage AssetType PolicyConformance
+membershipOfPolicyConformance = make_upwardNestingRelation "policyConformance membership" "nested policyConformance"
+
+-- Aggregation relation
+aggregationOfPolicyPolicyConformance :  Linkage PolicyConformance Policy
+aggregationOfPolicyPolicyConformance = make_Relation "Policy aggregation" "aggregated Policy"
+
+{- policyConformance : derived relation obtained by composing
+   membershipOfPolicyConformance and aggregationOfPolicyPolicyConformance
+   It directly links an Asset Type to the final aggregated Policy
+   hiding the reifying PolicyConformance
 -}
-specializedAsset :  Linkage AssetType AssetType
-specializedAsset = make_subTypeOf "Specialized Asset" "Specialized Asset"
+policyConformance : Linkage AssetType Policy
+policyConformance = membershipOfPolicyConformance  ∘  aggregationOfPolicyPolicyConformance
 
-postulate -- specializedAsset is subTypeOf specializedClassOfBoundedIndividual
-  st-12b0287266e936d5-e53a627766e4b4cd  : specializedAsset  ⊏⋆ᵣ  specializedClassOfBoundedIndividual
 
--- -------------------------------------------------------------------------------------------- 
-{- Realized Functional Asset: 
-A kind of specialization between an implementing Functional Asset and its abstract Realized Functional Asset.Realization relationships are the foundation to establish the mapping between Functional Assets that belong to different Conceptualization Levels.
--}
-realizedFunctionalAsset :  Linkage AssetType AssetType
-realizedFunctionalAsset = make_subTypeOf "Realized Functional Asset" "Realized Functional Asset"
-
-postulate -- realizedFunctionalAsset is subTypeOf specializedClassOfIndividual
-  st-7dc1907b684951ae-e429632e66ec72ab  : realizedFunctionalAsset  ⊏⋆ᵣ  specializedClassOfIndividual
 
 -- -------------------------------------------------------------------------------------------- 
 {- Applicable Condition Type: 
@@ -94,14 +96,6 @@ assetCategorization = make_subTypeOf "Asset Categorization" "Asset Categorizatio
 
 postulate -- assetCategorization is subTypeOf conceptCategorization
   st-4efc6b426ae48e32-8d1fcd3c6ae82f99  : ∀ {u} → assetCategorization {u}  ⊏⋆ᵣ  conceptCategorization {lzero} {u}
-
--- -------------------------------------------------------------------------------------------- 
-{- Applicable Asset Scheme: -}
-applicableAssetScheme : ∀ {u} →  Linkage AssetType (AssetCategorizationSchema u)
-applicableAssetScheme = make_classOfRelation "Applicable Asset Scheme" "Applicable Asset Scheme"
-
-postulate -- applicableAssetScheme is subTypeOf applicableScheme
-  st-f69620606a0f9c94-d85ffebc6afa62f1  : ∀ {u} → applicableAssetScheme {u}  ⊏⋆ᵣ  applicableScheme {lzero} {u}
 
 -- -------------------------------------------------------------------------------------------- 
 {- Risk: 
@@ -140,35 +134,39 @@ risk = membershipOfRisk  ∘  aggregationOfRiskTypeRisk
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Policy Conformance: 
-A Policy Conformance is the conformity requirement that applies a Functional Asset.
+{- Applicable Asset Scheme: -}
+applicableAssetScheme : ∀ {u} →  Linkage AssetType (AssetCategorizationSchema u)
+applicableAssetScheme = make_classOfRelation "Applicable Asset Scheme" "Applicable Asset Scheme"
+
+postulate -- applicableAssetScheme is subTypeOf applicableScheme
+  st-f69620606a0f9c94-d85ffebc6afa62f1  : ∀ {u} → applicableAssetScheme {u}  ⊏⋆ᵣ  applicableScheme {lzero} {u}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Functional Asset: 
+A kind of specialization between an implementing Functional Asset and its abstract Realized Functional Asset.Realization relationships are the foundation to establish the mapping between Functional Assets that belong to different Conceptualization Levels.
 -}
--- Aggregate Member : Policy Conformance
-PolicyConformance : PropertyType
-PolicyConformance = Property
+realizedFunctionalAsset :  Linkage AssetType AssetType
+realizedFunctionalAsset = make_subTypeOf "Realized Functional Asset" "Realized Functional Asset"
 
+postulate -- realizedFunctionalAsset is subTypeOf specializedClassOfIndividual
+  st-7dc1907b684951ae-e429632e66ec72ab  : realizedFunctionalAsset  ⊏⋆ᵣ  specializedClassOfIndividual
 
-
---  PolicyConformance is subTypeOf AggregateQualification
-st-01f1189f689b641d-b83e30bc696f51e5 : PolicyConformance ⊏ₑ AggregateQualification
-st-01f1189f689b641d-b83e30bc696f51e5 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfPolicyConformance :  Linkage AssetType PolicyConformance
-membershipOfPolicyConformance = make_upwardNestingRelation "policyConformance membership" "nested policyConformance"
-
--- Aggregation relation
-aggregationOfPolicyPolicyConformance :  Linkage PolicyConformance Policy
-aggregationOfPolicyPolicyConformance = make_Relation "Policy aggregation" "aggregated Policy"
-
-{- policyConformance : derived relation obtained by composing
-   membershipOfPolicyConformance and aggregationOfPolicyPolicyConformance
-   It directly links an Asset Type to the final aggregated Policy
-   hiding the reifying PolicyConformance
+-- -------------------------------------------------------------------------------------------- 
+{- Asset Type Qualification: 
+Qualification of an Asset Type by an Asset Property.
 -}
-policyConformance : Linkage AssetType Policy
-policyConformance = membershipOfPolicyConformance  ∘  aggregationOfPolicyPolicyConformance
+assetTypeQualification :  Linkage AssetType AssetProperty
+assetTypeQualification = make_subTypeOf "Asset Type Qualification" "Asset Type Qualification"
 
-postulate -- policyConformance is subTypeOf assetTypeQualification
-  st-01f1189f689b641d-a04ea2346ae7302f  : policyConformance  ⊏⋆ᵣ  assetTypeQualification
+postulate -- assetTypeQualification is subTypeOf qualifyingProperty
+  st-a04ea2346ae7302f-16621f9a689131e0  : assetTypeQualification  ⊏⋆ᵣ  qualifyingProperty
 
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Asset: 
+A specialization of Asset Types.
+-}
+specializedAsset :  Linkage AssetType AssetType
+specializedAsset = make_subTypeOf "Specialized Asset" "Specialized Asset"
+
+postulate -- specializedAsset is subTypeOf specializedClassOfBoundedIndividual
+  st-12b0287266e936d5-e53a627766e4b4cd  : specializedAsset  ⊏⋆ᵣ  specializedClassOfBoundedIndividual

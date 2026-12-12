@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Behavior MetaClass: 
-
+The Meta-Class of Behavior Types.
 
 Documentation : https://framework.sysfeat.com/pages/a881197c6ad97047.htm
 

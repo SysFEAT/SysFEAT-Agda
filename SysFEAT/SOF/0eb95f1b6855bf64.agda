@@ -35,12 +35,14 @@ st-0eb95f1b6855bf64-0eb95dce6855be2e = trivialPolySubTypeOfEntity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Included Architecture Dictionary: -}
-includedArchitectureDictionary : ∀ {u v} →  Linkage (ArchitectureContainer u) (ArchitectureContainer v)
-includedArchitectureDictionary = make_nestingRelation "Included Architecture Dictionary" "Included Architecture Dictionary"
+{- Imported Architecture Container: 
+The Imported Architecture Container relationship extends the lexical scope of an Architecture Container to Asset Blocks of the imported Architecture Container.
+-}
+importedArchitectureContainer : ∀ {u v} →  Linkage (ArchitectureContainer u) (ArchitectureContainer v)
+importedArchitectureContainer = make_Relation "Imported Architecture Container" "Imported Architecture Container"
 
-postulate -- includedArchitectureDictionary is subTypeOf nestingRelation
-  st-0f6416aa685987e1-02a506a968540333  : ∀ {u v} → includedArchitectureDictionary {u} {v}  ⊏⋆ᵣ  nestingRelation {u} {v}
+postulate -- importedArchitectureContainer is subTypeOf importedModelContainer
+  st-0eb984ce6855d3ca-0eb97ce26855cf57  : ∀ {u v} → importedArchitectureContainer {u} {v}  ⊏⋆ᵣ  importedModelContainer {u} {u ⊔ v}
 
 -- -------------------------------------------------------------------------------------------- 
 {- Packaged Asset Block: 
@@ -55,11 +57,9 @@ postulate -- packagedAssetBlock is subTypeOf scopedArchitectureBlock
   st-9397bbda687781e0-0eb95f9a6855c081  : ∀ {u v} → packagedAssetBlock {u} {v}  ⊏⋆ᵣ  scopedArchitectureBlock {u} {v}
 
 -- -------------------------------------------------------------------------------------------- 
-{- Imported Architecture Container: 
-The Imported Architecture Container relationship extends the lexical scope of an Architecture Container to Asset Blocks of the imported Architecture Container.
--}
-importedArchitectureContainer : ∀ {u v} →  Linkage (ArchitectureContainer u) (ArchitectureContainer v)
-importedArchitectureContainer = make_Relation "Imported Architecture Container" "Imported Architecture Container"
+{- Included Architecture Dictionary: -}
+includedArchitectureDictionary : ∀ {u v} →  Linkage (ArchitectureContainer u) (ArchitectureContainer v)
+includedArchitectureDictionary = make_nestingRelation "Included Architecture Dictionary" "Included Architecture Dictionary"
 
-postulate -- importedArchitectureContainer is subTypeOf importedModelContainer
-  st-0eb984ce6855d3ca-0eb97ce26855cf57  : ∀ {u v} → importedArchitectureContainer {u} {v}  ⊏⋆ᵣ  importedModelContainer {u} {u ⊔ v}
+postulate -- includedArchitectureDictionary is subTypeOf nestingRelation
+  st-0f6416aa685987e1-02a506a968540333  : ∀ {u v} → includedArchitectureDictionary {u} {v}  ⊏⋆ᵣ  nestingRelation {u} {v}

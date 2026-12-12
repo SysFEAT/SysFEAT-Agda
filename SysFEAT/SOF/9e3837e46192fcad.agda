@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Individual Agent: 
-An Individual Agent is an Individual Operating Asset that exists in space/time and that is able to participate actively to Action Process Typees and/or to conduct Action Process Typees.
+An Individual Agent is an Individual Operating Asset that exists in space/time and that is able to participate actively to Action Process Typees and/or to conduct Action Process Types.Examples:. The state of the Eiffel tower during the 1900 World Fair, with its improved elevators and electric illuminations (Apr 14, 1900 - Nov 12, 1900).. William Shakespeare in its early theatrical career (1592-1600).. Confucius in its early childhood.. Oackland digital hospital after its renovation (2022 - ...).
 
 Documentation : https://framework.sysfeat.com/pages/9e3837e46192fcad.htm
 

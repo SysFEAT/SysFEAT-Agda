@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Agent MetaClass: 
-The Agent MetaClass of Agent Type.
+The Meta-Class of Agent Types.
 
 Documentation : https://framework.sysfeat.com/pages/a88110996ad95aaf.htm
 

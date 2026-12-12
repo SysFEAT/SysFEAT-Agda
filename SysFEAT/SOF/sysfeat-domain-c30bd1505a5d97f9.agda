@@ -29,8 +29,6 @@ open import SysFEAT.SOF.ebcfaeac5ad76ed7 public -- Individual Asset
 open import SysFEAT.SOF.515c6a856893324e public -- Asset Property
 open import SysFEAT.SOF.4efc6b346ae48db7 public -- Asset Category Type
 open import SysFEAT.SOF.f69620466a0f9c2f public -- Asset Categorization Schema
-open import SysFEAT.SOF.3a2f3b516796620e public -- Whole Life Asset
-open import SysFEAT.SOF.3a2f3c44679664b5 public -- Asset State
 open import SysFEAT.SOF.31cf36be6ad16caa public -- Period
 open import SysFEAT.SOF.31cf367c6ad16c33 public -- Period Type
 open import SysFEAT.SOF.1a4648986afb7cd2 public -- Policy Category
@@ -44,8 +42,6 @@ open import SysFEAT.SOF.515c6b23689335c3 public -- Directive
 open import SysFEAT.SOF.190c7429689664b5 public -- Policy
 open import SysFEAT.SOF.190c74f868966584 public -- Behavioral Rule
 open import SysFEAT.SOF.0e55206a66f11ec5 public -- Risk Type
-open import SysFEAT.SOF.e13ce1cd678f1111 public -- Whole Life Asset Type
-open import SysFEAT.SOF.e13ce269678f11ed public -- Asset State Type
 open import SysFEAT.SOF.21ed2aa6689c12ba public -- Measure Property
 open import SysFEAT.SOF.21ed58f3689c19f4 public -- Environmental Property
 open import SysFEAT.SOF.21ed5bf7689c1ca3 public -- Set of Condition Properties

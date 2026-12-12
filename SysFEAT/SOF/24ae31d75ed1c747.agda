@@ -24,9 +24,9 @@ open import Agda.Primitive
 open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnection
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.UpperOntology.9429979a66823f90 public -- TemporalBoundingType
-open import SysFEAT.UpperOntology.608767a668de7fb6 public -- ClassOfClassOfIndividual
+open import SysFEAT.UpperOntology.608767a668de7fb6 public -- IndividualMetaClass
 
-BehavioralEvent : ClassOfClassOfIndividual
+BehavioralEvent : IndividualMetaClass
 BehavioralEvent = ClassOfIndividual
 
 

@@ -37,6 +37,38 @@ stateOfInitiative = make_meronymyRelation "State of Initiative" "State of Initia
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Stage Objective: 
+A Desired Result is a statement about a state or condition of Initiative Subjects of an Initiative Stage that can be obtained within this specified stage.
+-}
+-- Aggregate Member : Stage Objective
+StageObjective : ClassOfMixedOrderEntity
+StageObjective = MixedOrderEntity
+
+
+
+--  StageObjective is subTypeOf DesiredResult
+st-a56ba723689c4c95-a56ba5d1689c4ba1 : StageObjective ⊏ₑ DesiredResult
+st-a56ba723689c4c95-a56ba5d1689c4ba1 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfStageObjective :  Linkage InitiativeStage StageObjective
+membershipOfStageObjective = make_upwardNestingRelation "stageObjective membership" "nested stageObjective"
+
+-- Aggregation relation
+aggregationOfAssetPropertyStageObjective :  Linkage StageObjective AssetProperty
+aggregationOfAssetPropertyStageObjective = make_Relation "AssetProperty aggregation" "aggregated AssetProperty"
+
+{- stageObjective : derived relation obtained by composing
+   membershipOfStageObjective and aggregationOfAssetPropertyStageObjective
+   It directly links an Initiative Stage to the final aggregated AssetProperty
+   hiding the reifying StageObjective
+-}
+stageObjective : Linkage InitiativeStage AssetProperty
+stageObjective = membershipOfStageObjective  ∘  aggregationOfAssetPropertyStageObjective
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Desired Result: -}
 -- Aggregate Member : Desired Result
 DesiredResult : ClassOfMixedOrderEntity
@@ -67,37 +99,5 @@ aggregationOfAssetPropertyDesiredResult = make_Relation "AssetProperty aggregati
 -}
 desiredResult : Linkage InitiativeStage AssetProperty
 desiredResult = membershipOfDesiredResult  ∘  aggregationOfAssetPropertyDesiredResult
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Stage Objective: 
-A Desired Result is a statement about a state or condition of Initiative Subjects of an Initiative Stage that can be obtained within this specified stage.
--}
--- Aggregate Member : Stage Objective
-StageObjective : ClassOfMixedOrderEntity
-StageObjective = MixedOrderEntity
-
-
-
---  StageObjective is subTypeOf DesiredResult
-st-a56ba723689c4c95-a56ba5d1689c4ba1 : StageObjective ⊏ₑ DesiredResult
-st-a56ba723689c4c95-a56ba5d1689c4ba1 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfStageObjective :  Linkage InitiativeStage StageObjective
-membershipOfStageObjective = make_upwardNestingRelation "stageObjective membership" "nested stageObjective"
-
--- Aggregation relation
-aggregationOfAssetPropertyStageObjective :  Linkage StageObjective AssetProperty
-aggregationOfAssetPropertyStageObjective = make_Relation "AssetProperty aggregation" "aggregated AssetProperty"
-
-{- stageObjective : derived relation obtained by composing
-   membershipOfStageObjective and aggregationOfAssetPropertyStageObjective
-   It directly links an Initiative Stage to the final aggregated AssetProperty
-   hiding the reifying StageObjective
--}
-stageObjective : Linkage InitiativeStage AssetProperty
-stageObjective = membershipOfStageObjective  ∘  aggregationOfAssetPropertyStageObjective
 
 

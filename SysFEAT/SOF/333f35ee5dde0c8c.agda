@@ -33,14 +33,6 @@ st-333f35ee5dde0c8c-986cd4ec5ffca3ac = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Scenario: -}
-specializedScenario :  Linkage InteractionProcessType InteractionProcessType
-specializedScenario = make_subTypeOf "Specialized Scenario" "Specialized Scenario"
-
-postulate -- specializedScenario is subTypeOf specializedBehavior
-  st-325a373a66f33d61-2b5b452d66ed5855  : specializedScenario  ⊏⋆ᵣ  specializedBehavior
-
--- -------------------------------------------------------------------------------------------- 
 {- Realized Scenario: -}
 realizedScenario :  Linkage InteractionProcessType InteractionProcessType
 realizedScenario = make_subTypeOf "Realized Scenario" "Realized Scenario"
@@ -51,7 +43,7 @@ postulate -- realizedScenario is subTypeOf realizedBehavior
 -- -------------------------------------------------------------------------------------------- 
 {- Interaction Flow: -}
 -- Aggregate Member : Interaction Flow
-InteractionFlow : ClassOfClassOfIndividual
+InteractionFlow : IndividualMetaClass
 InteractionFlow = ClassOfIndividual
 
 
@@ -83,11 +75,19 @@ interactionFlow = membershipOfInteractionFlow  ∘  aggregationOfOutcomeEventInt
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Scenario: -}
+specializedScenario :  Linkage InteractionProcessType InteractionProcessType
+specializedScenario = make_subTypeOf "Specialized Scenario" "Specialized Scenario"
+
+postulate -- specializedScenario is subTypeOf specializedBehavior
+  st-325a373a66f33d61-2b5b452d66ed5855  : specializedScenario  ⊏⋆ᵣ  specializedBehavior
+
+-- -------------------------------------------------------------------------------------------- 
 {- Scenario Participant: 
 A Scenario Participant is a Behavior Participant engaged in Interaction Flow the context of an Interaction Process Type.
 -}
 -- Aggregate Member : Scenario Participant
-ScenarioParticipant : ClassOfClassOfIndividual
+ScenarioParticipant : IndividualMetaClass
 ScenarioParticipant = ClassOfIndividual
 
 
