@@ -19,8 +19,8 @@ open import SysFEAT.SOF.a04ea65b6ae745ef public -- ConceptualLevel
 open import SysFEAT.SOF.ca35f48a5fc48686 public -- OperatingEcoSystem
 open import SysFEAT.C-SOF.7c40987055271d04 public -- ConceptualAgent
 
-ConceptualEcosystem : BoundedIndividualMetaClass
-ConceptualEcosystem = ClassOfBoundedIndividual
+ConceptualEcosystem : IndividualMetaClass
+ConceptualEcosystem = ClassOfIndividual
 
 
 --  ConceptualEcosystem withAspect ConceptualLevel
@@ -37,7 +37,7 @@ st-f97e3e30632b31c1-ca35f48a5fc48686 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Conceptual Ecosystem Member: -}
 -- Aggregate Member : Conceptual Ecosystem Member
-ConceptualEcosystemMember : ClassOfClassOfIndividual
+ConceptualEcosystemMember : IndividualMetaClass
 ConceptualEcosystemMember = ClassOfIndividual
 
 

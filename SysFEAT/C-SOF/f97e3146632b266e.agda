@@ -37,7 +37,7 @@ st-f97e3146632b266e-333f35ee5dde0c8c = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Business Function Participant: -}
 -- Aggregate Member : Business Function Participant
-BusinessFunctionParticipant : ClassOfClassOfIndividual
+BusinessFunctionParticipant : IndividualMetaClass
 BusinessFunctionParticipant = ClassOfIndividual
 
 

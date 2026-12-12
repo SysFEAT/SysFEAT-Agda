@@ -36,7 +36,7 @@ st-f97e3119632b25f8-986cd4ec5ffca3ac = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Conceptual Participant: -}
 -- Aggregate Member : Conceptual Participant
-ConceptualParticipant : ClassOfClassOfIndividual
+ConceptualParticipant : IndividualMetaClass
 ConceptualParticipant = ClassOfIndividual
 
 

@@ -18,8 +18,8 @@ open import Agda.Primitive
 open import SysFEAT.SOF.a04ea65b6ae745ef public -- ConceptualLevel
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 
-ConceptualAsset : BoundedIndividualMetaClass
-ConceptualAsset = ClassOfBoundedIndividual
+ConceptualAsset : IndividualMetaClass
+ConceptualAsset = ClassOfIndividual
 
 
 --  ConceptualAsset withAspect ConceptualLevel

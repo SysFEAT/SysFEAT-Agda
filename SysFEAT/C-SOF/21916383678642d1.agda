@@ -19,7 +19,7 @@ open import SysFEAT.C-SOF.21918fed6786592c public -- ConceptualEvent
 open import SysFEAT.SOF.30223b5c5ec90c01 public -- OutcomeEvent
 open import SysFEAT.C-SOF.cb94ec53681855c2 public -- ConceptualAsset
 
-ConceptualOutcomeEvent : ClassOfClassOfIndividual
+ConceptualOutcomeEvent : IndividualMetaClass
 ConceptualOutcomeEvent = ClassOfIndividual
 
 
@@ -39,7 +39,7 @@ st-21916383678642d1-30223b5c5ec90c01 = polySubTypeOf-identity
 The changed state of a Conceptual Object that is signaled as being an Conceptual Outcome Event.A Conceptual Outcome  is a Conceptual Object or a state of a Conceptual Object that is th subject of a transaction.A Conceptual Outcome is the result of a Conceptual Behavior of a producer Conceptual Agent and is signaled as an Conceptual Outcome Event that benefits (value) to a consumer Conceptual Agent.
 -}
 -- Aggregate Member : Conceptual Outcome
-ConceptualOutcome : ClassOfClassOfIndividual
+ConceptualOutcome : IndividualMetaClass
 ConceptualOutcome = ClassOfIndividual
 
 

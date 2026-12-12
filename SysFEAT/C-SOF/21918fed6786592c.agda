@@ -18,7 +18,7 @@ open import Agda.Primitive
 open import SysFEAT.C-SOF.63828cb767e23ec9 public -- ConceptualOperatingConnection
 open import SysFEAT.SOF.24ae31d75ed1c747 public -- BehavioralEvent
 
-ConceptualEvent : ClassOfClassOfIndividual
+ConceptualEvent : IndividualMetaClass
 ConceptualEvent = ClassOfIndividual
 
 

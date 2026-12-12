@@ -68,17 +68,17 @@ conceptualRuleEnforcement = membershipOfConceptualRuleEnforcement  ∘  aggregat
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Conceptual Asset: -}
-specializedConceptualAsset :  Linkage ConceptualOperatingAsset ConceptualOperatingAsset
-specializedConceptualAsset = make_subTypeOf "Specialized Conceptual Asset" "Specialized Conceptual Asset"
-
-postulate -- specializedConceptualAsset is subTypeOf specializedOperatingAsset
-  st-325a376066f34181-6a70772167873276  : specializedConceptualAsset  ⊏⋆ᵣ  specializedOperatingAsset
-
--- -------------------------------------------------------------------------------------------- 
 {- Fulfilled Business Capability: -}
 fulfilledBusinessCapability :  Linkage ConceptualOperatingAsset BusinessCapability
 fulfilledBusinessCapability = make_subTypeOf "Fulfilled Business Capability" "Fulfilled Business Capability"
 
 postulate -- fulfilledBusinessCapability is subTypeOf fulfilledCapability
   st-dd26906b68a0829d-190c72c368966198  : fulfilledBusinessCapability  ⊏⋆ᵣ  fulfilledCapability
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Conceptual Asset: -}
+specializedConceptualAsset :  Linkage ConceptualOperatingAsset ConceptualOperatingAsset
+specializedConceptualAsset = make_subTypeOf "Specialized Conceptual Asset" "Specialized Conceptual Asset"
+
+postulate -- specializedConceptualAsset is subTypeOf specializedOperatingAsset
+  st-325a376066f34181-6a70772167873276  : specializedConceptualAsset  ⊏⋆ᵣ  specializedOperatingAsset
