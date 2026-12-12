@@ -20,12 +20,12 @@ open import Agda.Primitive
 open import SysFEAT.C-SOF.f97e3e30632b31c1 public -- ConceptualEcosystem
 open import SysFEAT.SOF.d6cd0fd95ab9744b public -- AgentTypeEnvironment
 open import SysFEAT.C-SOF.08d180d4678a2c8f public -- Supplier
-open import SysFEAT.R-SOF.9dcea2655ec768ee public -- BusinessServiceInterface
 open import SysFEAT.C-SOF.9810b060551137d0 public -- OperatingDomain
+open import SysFEAT.R-SOF.9dcea2655ec768ee public -- BusinessServiceInterface
 open import SysFEAT.C-SOF.08d181af678a2d51 public -- Customer
 
-ConceptualEnvironment : BoundedIndividualMetaClass
-ConceptualEnvironment = ClassOfBoundedIndividual
+ConceptualEnvironment : IndividualMetaClass
+ConceptualEnvironment = ClassOfIndividual
 
 
 --  ConceptualEnvironment is subTypeOf ConceptualEcosystem
@@ -40,9 +40,17 @@ st-7c4097c855271c8e-d6cd0fd95ab9744b = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Operating Model Environment: -}
+specializedOperatingModelEnvironment :  Linkage ConceptualEnvironment ConceptualEnvironment
+specializedOperatingModelEnvironment = make_subTypeOf "Specialized Operating Model Environment" "Specialized Operating Model Environment"
+
+postulate -- specializedOperatingModelEnvironment is subTypeOf specializedOperatingEnvironment
+  st-325a375266f33e40-325a373d66f33dca  : specializedOperatingModelEnvironment  ⊏⋆ᵣ  specializedOperatingEnvironment
+
+-- -------------------------------------------------------------------------------------------- 
 {- Partner Supplier: -}
 -- Aggregate Member : Partner Supplier
-PartnerSupplier : ClassOfClassOfIndividual
+PartnerSupplier : IndividualMetaClass
 PartnerSupplier = ClassOfIndividual
 
 
@@ -70,39 +78,9 @@ partnerSupplier = membershipOfPartnerSupplier  ∘  aggregationOfSupplierPartner
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Business Interaction: -}
--- Aggregate Member : Business Interaction
-BusinessInteraction : ClassOfClassOfIndividual
-BusinessInteraction = ClassOfIndividual
-
-
-
---  BusinessInteraction is subTypeOf ServiceChannel
-st-1c3bfa59601c6817-80be29065fc2a83d : BusinessInteraction ⊏ₑ ServiceChannel
-st-1c3bfa59601c6817-80be29065fc2a83d = polySubTypeOf-identity
-
--- Membership relation
-membershipOfBusinessInteraction :  Linkage ConceptualEnvironment BusinessInteraction
-membershipOfBusinessInteraction = make_upwardNestingRelation "businessInteraction membership" "nested businessInteraction"
-
--- Aggregation relation
-aggregationOfBusinessServiceInterfaceBusinessInteraction :  Linkage BusinessInteraction BusinessServiceInterface
-aggregationOfBusinessServiceInterfaceBusinessInteraction = make_Relation "BusinessServiceInterface aggregation" "aggregated BusinessServiceInterface"
-
-{- businessInteraction : derived relation obtained by composing
-   membershipOfBusinessInteraction and aggregationOfBusinessServiceInterfaceBusinessInteraction
-   It directly links an Conceptual Environment to the final aggregated BusinessServiceInterface
-   hiding the reifying BusinessInteraction
--}
-businessInteraction : Linkage ConceptualEnvironment BusinessServiceInterface
-businessInteraction = membershipOfBusinessInteraction  ∘  aggregationOfBusinessServiceInterfaceBusinessInteraction
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Subject Activity Domain: -}
 -- Aggregate Member : Subject Activity Domain
-SubjectActivityDomain : ClassOfClassOfIndividual
+SubjectActivityDomain : IndividualMetaClass
 SubjectActivityDomain = ClassOfIndividual
 
 
@@ -130,9 +108,39 @@ subjectActivityDomain = membershipOfSubjectActivityDomain  ∘  aggregationOfOpe
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Business Interaction: -}
+-- Aggregate Member : Business Interaction
+BusinessInteraction : IndividualMetaClass
+BusinessInteraction = ClassOfIndividual
+
+
+
+--  BusinessInteraction is subTypeOf ServiceChannel
+st-1c3bfa59601c6817-80be29065fc2a83d : BusinessInteraction ⊏ₑ ServiceChannel
+st-1c3bfa59601c6817-80be29065fc2a83d = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfBusinessInteraction :  Linkage ConceptualEnvironment BusinessInteraction
+membershipOfBusinessInteraction = make_upwardNestingRelation "businessInteraction membership" "nested businessInteraction"
+
+-- Aggregation relation
+aggregationOfBusinessServiceInterfaceBusinessInteraction :  Linkage BusinessInteraction BusinessServiceInterface
+aggregationOfBusinessServiceInterfaceBusinessInteraction = make_Relation "BusinessServiceInterface aggregation" "aggregated BusinessServiceInterface"
+
+{- businessInteraction : derived relation obtained by composing
+   membershipOfBusinessInteraction and aggregationOfBusinessServiceInterfaceBusinessInteraction
+   It directly links an Conceptual Environment to the final aggregated BusinessServiceInterface
+   hiding the reifying BusinessInteraction
+-}
+businessInteraction : Linkage ConceptualEnvironment BusinessServiceInterface
+businessInteraction = membershipOfBusinessInteraction  ∘  aggregationOfBusinessServiceInterfaceBusinessInteraction
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Customer: -}
 -- Aggregate Member : Customer
-Customer : ClassOfClassOfIndividual
+Customer : IndividualMetaClass
 Customer = ClassOfIndividual
 
 
@@ -158,11 +166,3 @@ customer : Linkage ConceptualEnvironment Customer
 customer = membershipOfCustomer  ∘  aggregationOfCustomerCustomer
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Operating Model Environment: -}
-specializedOperatingModelEnvironment :  Linkage ConceptualEnvironment ConceptualEnvironment
-specializedOperatingModelEnvironment = make_subTypeOf "Specialized Operating Model Environment" "Specialized Operating Model Environment"
-
-postulate -- specializedOperatingModelEnvironment is subTypeOf specializedOperatingEnvironment
-  st-325a375266f33e40-325a373d66f33dca  : specializedOperatingModelEnvironment  ⊏⋆ᵣ  specializedOperatingEnvironment

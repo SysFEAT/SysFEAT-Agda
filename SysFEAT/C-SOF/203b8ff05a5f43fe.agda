@@ -19,7 +19,7 @@ open import SysFEAT.C-SOF.6bf190796859b4ff public -- BusinessDictionaryBlock
 open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
 open import SysFEAT.C-SOF.855a863b6ae3778d public -- ConceptDomain
 
-ConceptDomainClass : ClassOfClassOfIndividual
+ConceptDomainClass : IndividualMetaClass
 ConceptDomainClass = ClassOfIndividual
 
 

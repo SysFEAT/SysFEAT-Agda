@@ -52,7 +52,7 @@ st-57dfc5f555093444-d682ef5e56144e77 = polySubTypeOf-identity
 A sequence flow is used to show the order in which steps of a process will be performed. Each sequence flow has only one source and only one target. 
 -}
 -- Aggregate Member : Value Stage Sequence
-ValueStageSequence : ClassOfClassOfIndividual
+ValueStageSequence : IndividualMetaClass
 ValueStageSequence = ClassOfIndividual
 
 
@@ -84,7 +84,7 @@ valueStageSequence = membershipOfValueStageSequence  ∘  aggregationOfConceptua
 Flow of resource or information between stages of a Value Stream.
 -}
 -- Aggregate Member : Value Stage Flow
-ValueStageFlow : ClassOfClassOfIndividual
+ValueStageFlow : IndividualMetaClass
 ValueStageFlow = ClassOfIndividual
 
 
@@ -120,7 +120,7 @@ valueStageFlow = membershipOfValueStageFlow  ∘  aggregationOfConceptualOutcome
 Store of Business Objects that the Value Stream requires for the executing of its activities.
 -}
 -- Aggregate Member : Value Stream Store
-ValueStreamStore : ClassOfClassOfIndividual
+ValueStreamStore : IndividualMetaClass
 ValueStreamStore = ClassOfIndividual
 
 
@@ -192,7 +192,7 @@ requiredCapability = membershipOfRequiredCapability  ∘  aggregationOfBusinessC
 Involvment of a Value Stream as a step of a parent Value Stream.
 -}
 -- Aggregate Member : Value Stream Stage
-ValueStreamStage : ClassOfClassOfIndividual
+ValueStreamStage : IndividualMetaClass
 ValueStreamStage = ClassOfIndividual
 
 

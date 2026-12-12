@@ -39,7 +39,7 @@ st-219162176786411d-f97e3119632b25f8 = polySubTypeOf-identity
 A Conceptual Flow is an Conceptual Outcome Event event that occurs between the consumer and the provider participant of a Conceptual Service Interface.
 -}
 -- Aggregate Member : Conceptual Flow
-ConceptualFlow : ClassOfClassOfIndividual
+ConceptualFlow : IndividualMetaClass
 ConceptualFlow = ClassOfIndividual
 
 

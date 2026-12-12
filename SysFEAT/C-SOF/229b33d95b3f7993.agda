@@ -34,39 +34,9 @@ st-229b33d95b3f7993-229b34eb5b3f79d2 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Embedding Member: -}
--- Aggregate Member : Embedding Member
-EmbeddingMember : ClassOfClassOfIndividual
-EmbeddingMember = ClassOfIndividual
-
-
-
---  EmbeddingMember is subTypeOf ConceptRelation
-st-dfa4e11c5ebb489a-f654f7e85ebb76fa : EmbeddingMember ⊏ₑ ConceptRelation
-st-dfa4e11c5ebb489a-f654f7e85ebb76fa = polySubTypeOf-identity
-
--- Membership relation
-membershipOfEmbeddingMember :  Linkage ConceptView EmbeddingMember
-membershipOfEmbeddingMember = make_upwardNestingRelation "embeddingMember membership" "nested embeddingMember"
-
--- Aggregation relation
-dFA4E11C5EBB489E :  Linkage EmbeddingMember ConceptualEntity
-dFA4E11C5EBB489E = make_Relation "ConceptualEntity aggregation" "aggregated ConceptualEntity"
-
-{- embeddingMember : derived relation obtained by composing
-   membershipOfEmbeddingMember and dFA4E11C5EBB489E
-   It directly links an Concept View to the final aggregated ConceptualEntity
-   hiding the reifying EmbeddingMember
--}
-embeddingMember : Linkage ConceptView ConceptualEntity
-embeddingMember = membershipOfEmbeddingMember  ∘  dFA4E11C5EBB489E
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Referencing Member: -}
 -- Aggregate Member : Referencing Member
-ReferencingMember : ClassOfClassOfIndividual
+ReferencingMember : IndividualMetaClass
 ReferencingMember = ClassOfIndividual
 
 
@@ -90,6 +60,36 @@ dFA4E1325EBB492A = make_Relation "ConceptualEntity aggregation" "aggregated Conc
 -}
 referencingMember : Linkage ConceptView ConceptualEntity
 referencingMember = membershipOfReferencingMember  ∘  dFA4E1325EBB492A
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Embedding Member: -}
+-- Aggregate Member : Embedding Member
+EmbeddingMember : IndividualMetaClass
+EmbeddingMember = ClassOfIndividual
+
+
+
+--  EmbeddingMember is subTypeOf ConceptRelation
+st-dfa4e11c5ebb489a-f654f7e85ebb76fa : EmbeddingMember ⊏ₑ ConceptRelation
+st-dfa4e11c5ebb489a-f654f7e85ebb76fa = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfEmbeddingMember :  Linkage ConceptView EmbeddingMember
+membershipOfEmbeddingMember = make_upwardNestingRelation "embeddingMember membership" "nested embeddingMember"
+
+-- Aggregation relation
+dFA4E11C5EBB489E :  Linkage EmbeddingMember ConceptualEntity
+dFA4E11C5EBB489E = make_Relation "ConceptualEntity aggregation" "aggregated ConceptualEntity"
+
+{- embeddingMember : derived relation obtained by composing
+   membershipOfEmbeddingMember and dFA4E11C5EBB489E
+   It directly links an Concept View to the final aggregated ConceptualEntity
+   hiding the reifying EmbeddingMember
+-}
+embeddingMember : Linkage ConceptView ConceptualEntity
+embeddingMember = membershipOfEmbeddingMember  ∘  dFA4E11C5EBB489E
 
 
 

@@ -20,8 +20,8 @@ open import SysFEAT.SOF.ca3513af5fc59413 public -- InteractionProcessTypeEnviron
 open import SysFEAT.C-SOF.9810b060551137d0 public -- OperatingDomain
 open import SysFEAT.C-SOF.08d17cde678a2b47 public -- BusinessPartner
 
-ConceptualEnvironmentScenario : BoundedIndividualMetaClass
-ConceptualEnvironmentScenario = ClassOfBoundedIndividual
+ConceptualEnvironmentScenario : IndividualMetaClass
+ConceptualEnvironmentScenario = ClassOfIndividual
 
 
 --  ConceptualEnvironmentScenario is subTypeOf ConceptualEcosystem
@@ -38,7 +38,7 @@ st-f97e4315632b38d5-ca3513af5fc59413 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Subject Activity Domain: -}
 -- Aggregate Member : Subject Activity Domain
-SubjectActivityDomain : ClassOfClassOfIndividual
+SubjectActivityDomain : IndividualMetaClass
 SubjectActivityDomain = ClassOfIndividual
 
 
@@ -72,7 +72,7 @@ subjectActivityDomain = membershipOfSubjectActivityDomain  ∘  aggregationOfOpe
 -- -------------------------------------------------------------------------------------------- 
 {- Business Partner: -}
 -- Aggregate Member : Business Partner
-BusinessPartner : ClassOfClassOfIndividual
+BusinessPartner : IndividualMetaClass
 BusinessPartner = ClassOfIndividual
 
 

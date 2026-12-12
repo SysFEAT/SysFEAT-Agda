@@ -18,7 +18,7 @@ open import Agda.Primitive
 open import SysFEAT.UpperOntology.9429979a66823f90 public -- TemporalBoundingType
 open import SysFEAT.SOF.31cf367c6ad16c33 public -- PeriodType
 
-EventConcept : ClassOfClassOfIndividual
+EventConcept : IndividualMetaClass
 EventConcept = ClassOfIndividual
 
 

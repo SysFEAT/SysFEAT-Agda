@@ -17,7 +17,7 @@ module SysFEAT.C-SOF.63828cb767e23ec9 where -- ========== ConceptualOperatingCon
 open import Agda.Primitive
 open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnection
 
-ConceptualOperatingConnection : ClassOfClassOfIndividual
+ConceptualOperatingConnection : IndividualMetaClass
 ConceptualOperatingConnection = ClassOfIndividual
 
 
