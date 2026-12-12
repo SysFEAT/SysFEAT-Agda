@@ -31,7 +31,7 @@ st-4df9512266826e23-5425a2df6aa225cf : Individual ⊏ₑ FirstOrderEntity
 st-4df9512266826e23-5425a2df6aa225cf = polySubTypeOf-identity
 
 postulate -- Individual is PowerInstanceOf Class of Individual
-  pi-87c18c5566e8638a : Individual ∷ₚₑ ClassOfIndividual
+  pi-1551ac616b1d4e8a : Individual ∷ₚₑ ClassOfIndividual
 
 -- == Relations =======================
 
