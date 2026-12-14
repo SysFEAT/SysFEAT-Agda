@@ -15,7 +15,7 @@ Ce rapport mesure ce qu'il y a à factoriser.
 
 ---
 
-## 1. Le vocabulaire actuel : 18 opérateurs, 4 axes implicites
+## 1. Le vocabulaire actuel : 18 opérateurs, 5 axes non écrits
 
 ```
 ⊏ₑ 317   ⊏⋆ᵣ 209   ⊏⋆ₑ 105   ⊏ₐₑ 77   ∷ₚₑ 46
@@ -34,29 +34,37 @@ Les suffixes encodent **quatre axes orthogonaux**, empilés sans séparateur ni 
 | couche | `ₑ` | `Entity` au lieu de `Element` |
 | métaniveau | `ₘ` | `metaSubTypeOf` |
 | porteur | `ᵣ` | relation (`Linkage`) au lieu de concept |
-| relation de base | `ₐ` | `aspectOf` au lieu de `subTypeOf` |
+| sorte des porteurs | `ₐ` | source ordonnée → cible d'ordre mixte |
 
 Il faut donc décoder une coordonnée à cinq dimensions depuis une pile de diacritiques. `⊏ₘₑ` = méta +
-entité. `∷ᵣₚ` = relation + puissance. Rien ne dit l'ordre de lecture. **Les noms ne sont pas abscons par
-négligence : ils sont un système de coordonnées écrit sans axes.**
+entité. `∷ᵣₚ` = relation + puissance. Rien ne dit l'ordre de lecture.
 
-## 2. Deux axes sur cinq ne distinguent rien
+**Les noms ne sont pas abscons par négligence : ce sont les coordonnées d'un système dont les axes ne
+sont écrits nulle part.** Le remède n'est donc pas de renommer les opérateurs — c'est d'écrire le
+tableau (§3), et de faire porter la distinction par les étiquettes autant que par les types.
 
-### L'axe `⋆` : même corps, même étiquette
+## 2. Un seul axe est une vraie redondance — et une étiquette ment
+
+### L'axe `⋆` distingue bien, mais l'étiquette ne le dit pas
 
 ```agda
 polySubTypeOf = make_subTypeOf "Polymorphic Subtyping" "Super Class"   -- {u v}
 subTypeOf     = make_subTypeOf "Polymorphic Subtyping" "Super Class"   -- {u}
 ```
 
-**Corps identiques, étiquettes identiques** — les deux se disent « Polymorphic Subtyping », alors que
-`subTypeOf` est précisément celui qui ne l'est *pas*. `⊏` est `⊏⋆` restreint, et son étiquette ment sur
-ce qui le distingue. Idem pour `∷` / `∷⋆`, et pour `⊏ₑ` / `⊏⋆ₑ`.
+Les signatures diffèrent — `{u v}` contre `{u}` — et c'est une distinction **fonctionnelle** : sans
+contrainte d'univers d'un côté, mêmes univers de l'autre. Le commentaire du fichier le dit
+explicitement (`0eb93b276855b2c1.agda:52`, *« Strict subtyping (same universe) as a restriction of the
+polymorphic linkage »*).
 
-ADR-8c a déjà tranché : **une seule forme quantifiée**. Cet axe doit disparaître — la décision est
-prise, elle n'est pas exécutée.
+Mais les deux `Linkage` portent **la même étiquette**, et c'est celle du polymorphe. Or `label` est un
+champ de données : c'est lui que lisent un export, un rapport, un outil tiers. **Le type distingue les
+deux ; la donnée ne les distingue pas.** Et c'est le monomorphe qui se déclare « Polymorphic ».
 
-### L'axe `ₑ` : une chaîne d'alias de profondeur 4
+Même remarque de casse entre `aspectOf` (`"Aspect Subtyping"`) et `aspectOfEntity`
+(`"Aspect SubTyping"`), dès lors que les étiquettes sont comparées comme chaînes.
+
+### L'axe `ₑ` est une chaîne d'alias de profondeur 4
 
 ```agda
 Entity u               = Element u
@@ -65,52 +73,118 @@ ClassOfOrderedEntity u = ClassOfEntity u
 OrderedEntity u        = Entity u
 ```
 
-La couche `Entity` **est** la couche `Element`. Donc `⊏` et `⊏ₑ` relient les mêmes choses, et
-`⊏`, `⊏⋆`, `⊏ₑ`, `⊏⋆ₑ` sont **quatre noms pour une seule relation** — 438 témoins à eux quatre.
+Ici la redondance est réelle : la couche `Entity` **est** la couche `Element`, au sens de l'égalité
+définitionnelle. Chaque opérateur existe donc en double sans que rien ne sépare les deux exemplaires.
+C'est le seul des cinq axes qui ne porte aujourd'hui aucune information — repris au §4.a, où il se
+trouve que Tarski offre précisément de quoi lui en donner.
 
-C'est la maladie des 387 alias, mais appliquée au **noyau** et non aux concepts générés. Le même
-diagnostic vaut à deux étages.
+## 3. Correction — l'aspect **est** du sous-typage (j'avais tort)
 
-## 3. Un axe sur cinq est mal nommé, et c'est le plus trompeur
-
-```agda
-_⊏ₐₑ_ c1 c2 = c1 —⟨ aspectOfEntity ⟩→ c2
-```
-
-`⊏ₐₑ` ne délègue **pas** à `subTypeOf` mais à `aspectOfEntity`, et sa signature relie
-`ClassOfOrderedEntity` à `ClassOfMixedOrderEntity` — pas deux classes de même sorte. Vérification sur
-les cibles : `⊏ₑ` en vise 145 distinctes, `⊏ₐₑ` en vise 30, **intersection vide**. Les cibles de `⊏ₐₑ`
-sont des blocs et des membres (`AggregateEntityBlock`, `UnboundedMember`, `VocabularyBlock`,
-`ElementaryBlock`, `AssetBlock`), pas des taxons.
-
-**Ce n'est pas du sous-typage.** C'est de la décomposition structurelle, qui porte le glyphe `⊏` et
-hérite donc de ses lectures, de ses lemmes et de ses attentes de transitivité. 77 témoins sont rangés
-sous une relation qui n'est pas la leur. À corriger en priorité : c'est le seul point de cette liste
-qui soit une **erreur de sens**, et non une redondance.
-
-## 4. Le vocabulaire cible : 6 opérateurs, un seul axe
-
-Les axes `⋆`, `ₑ` et `ₘ` disparaissent — le premier par uniformisation de la quantification, le
-deuxième parce qu'il est un alias, le troisième parce que sous Tarski le métaniveau est la tour
-`Class ⟦ C ⟧ v` et non un opérateur. Reste un seul axe : **le porteur**.
-
-| relation | concepts | relations | témoins actuels |
-|---|---|---|---:|
-| sous-typage | `_⊑_` | `_⊑ᵣ_` | 438 + 209 |
-| aspect | `_⊰_` | — | 77 |
-| instanciation | `_∈_` | `_∈ᵣ_` | 7 + 1 |
-| instanciation de puissance | `_∈ᵖ_` | — | 47 |
-
-**18 → 6.** Un glyphe distinct pour l'aspect, parce que c'est une relation distincte. Un seul suffixe,
-dont la convention est énoncée : `ᵣ` = porte sur des relations, `ᵖ` = de puissance. Rien d'autre.
-
-Avec, pour le code généré, des alias écrits en toutes lettres — style que le corpus emploie déjà dans
-ses noms de témoins (`ClassOfEntity-isSubTypeOf-Entity`) :
+Ce paragraphe affirmait que `⊏ₐₑ` n'était pas du sous-typage. **C'est faux.** Vérification :
 
 ```agda
-_isSubTypeOf_ = _⊑_   ;   _isAspectOf_ = _⊰_
-_isInstanceOf_ = _∈_  ;   _isPowerInstanceOf_ = _∈ᵖ_
+-- Aspects are suptyping between a ClassOfOrderedElement and a ClassOfMixedOrderElement
+aspectOf       = make_subTypeOf "Aspect Subtyping" "Super Aspect"
+aspectOfEntity = make_subTypeOf "Aspect SubTyping" "Super Aspect"
 ```
+
+Construit par `make_subTypeOf`, étiqueté « Aspect Subtyping », et le commentaire source énonce la
+chose. `⊏ₐₑ` est du **sous-typage à travers une frontière de sorte** : d'une classe ordonnée vers une
+classe d'ordre mixte.
+
+Et l'argument que j'avançais contre — 145 cibles pour `⊏ₑ`, 30 pour `⊏ₐₑ`, intersection vide — est en
+réalité **ce que cette conception prédit**. Si `⊏ₐₑ` va d'ordonné vers ordre-mixte pendant que `⊏ₑ`
+reste intra-sorte, la disjonction des cibles est une conséquence, pas une anomalie. J'ai pris une
+confirmation pour une réfutation.
+
+### Les trois opérateurs forment donc une conception, pas une soupe
+
+| opérateur | contrainte | témoins |
+|---|---|---:|
+| `⊏⋆ₑ` | aucune — ni d'univers, ni de sorte de classe | 105 |
+| `⊏ₑ` | mêmes univers | 317 |
+| `⊏ₐₑ` | source ordonnée → cible d'ordre mixte | 77 |
+
+C'est un tableau à deux entrées : **{base, même-univers, aspect} × {concepts, relations}**, dont la
+colonne « relations » n'a aujourd'hui qu'une case remplie (`⊏⋆ᵣ`, 209 témoins) et attend `⊏ᵣ` et
+`⊏ₐᵣ`. Six cases, quatre remplies. Le vocabulaire est **prédictif** : on sait ce qui manque et où.
+
+### Ce qui reste néanmoins à corriger
+
+**Les étiquettes ne portent pas la distinction.** `subTypeOf` et `polySubTypeOf` se disent toutes deux
+`"Polymorphic Subtyping"`, alors que le commentaire de `UpperOntology/0eb93b276855b2c1.agda:52` dit
+bien *« Strict subtyping (same universe) as a restriction of the polymorphic linkage »*. Le champ
+`Linkage.label` est **une donnée** — c'est lui qu'un export ou un outil lit. Donc l'ontologie, en tant
+que donnée, ne distingue pas les deux, quand bien même le type les distingue.
+
+C'est d'autant plus dommage que la convention existe et qu'elle est respectée ailleurs : `aspectOf`
+s'étiquette correctement. Il manque seulement `"Univalent Subtyping"` (ou tout autre nom choisi) là où
+figure aujourd'hui un `"Polymorphic Subtyping"` dupliqué. À noter aussi : `aspectOf` écrit
+`"Aspect Subtyping"` et `aspectOfEntity` `"Aspect SubTyping"` — divergence de casse qui compte dès que
+les étiquettes sont comparées comme chaînes.
+
+**Et le recensement ne sait pas vérifier la conception.** `apex-census.py` compte les occurrences par
+opérateur et marque les témoins dégénérés, mais il ne contrôle pas qu'un témoin **respecte la
+contrainte de son opérateur** : que les deux côtés d'un `⊏ₑ` soient bien au même univers, que la source
+d'un `⊏ₐₑ` soit bien une classe ordonnée. Il ne peut donc pas distinguer un rétrécissement voulu d'un
+rétrécissement accidentel — et c'est précisément ce qu'il faudrait savoir avant de toucher à quoi que
+ce soit. **C'est le vrai manque outillage**, à ranger avec l'étape 5.b.
+
+## 4. Ce qui reste réellement à factoriser
+
+Le §3 ayant rendu au sous-typage ses trois formes, le compte « 18 → 6 » tombe. Voici ce qui subsiste,
+après correction, par ordre de solidité.
+
+### a. La duplication `Element` / `Entity` — réelle, et non adressée
+
+```agda
+Entity u               = Element u
+ClassOfEntity u        = ClassOfElement u
+ClassOfOrderedEntity u = ClassOfEntity u
+OrderedEntity u        = Entity u
+```
+
+Chaque opérateur existe en deux exemplaires : `⊏⋆`/`⊏⋆ₑ`, `⊏`/`⊏ₑ`, `⊏ₐ`/`⊏ₐₑ`, `∷`/`∷ₑ`, `∷ₚ`/`∷ₚₑ`.
+La lecture naturelle est une **façade** : `Element` est le noyau mathématique, `Entity` la couche
+ontologique — et les volumes la confirment (`⊏` 10 et `⊏⋆` 6 contre `⊏ₑ` 317 et `⊏⋆ₑ` 105 : le noyau
+est démontré, la façade est utilisée).
+
+Mais `Entity u = Element u` **exactement**, donc la façade n'en est pas une : deux noms, aucune
+frontière. Un lemme prouvé sur `Element` s'applique tel quel à `Entity`, et rien n'empêche un module
+ontologique d'appeler directement le noyau.
+
+C'est le point où Tarski change la donne : `Entity` pourrait devenir un **code** là où `Element` reste
+un type brut. La façade deviendrait réelle, et la duplication d'opérateurs cesserait d'être une
+duplication pour devenir un changement de registre. À trancher avec `isProp`, car c'est la même
+décision vue d'un autre côté.
+
+### b. L'axe `ₘ` — à qualifier
+
+`⊏ₘ` (4 témoins) et `⊏ₘₑ` (2) délèguent à `metaSubTypeOf`, `∷ₘ` (4) à `metaInstanceOf`. Six témoins en
+tout, soit le régime « démonstration » des autres opérateurs du noyau.
+
+Question ouverte, et je n'ai pas d'élément pour trancher : le métaniveau est-il une **quatrième ligne**
+du tableau du §3, au même titre que base / même-univers / aspect — ou bien est-il ce que la tour
+`Class ⟦ C ⟧ v` rendra structurel, auquel cas l'opérateur disparaît au profit d'un étage ? La réponse
+détermine si le tableau est en 3×2 ou en 4×2.
+
+### c. L'axe `⋆` — à confronter à l'ADR-8c
+
+Si `⋆` marque « sans contrainte d'univers » et son absence « même univers », l'axe est fonctionnel et
+doit rester. Mais l'ADR-8c a retenu « une seule forme quantifiée », ce qui semble le contraire.
+
+Il faut donc établir laquelle des deux lectures l'ADR visait : *une seule forme quantifiée par relation*
+(auquel cas `⊏ₑ` n'aurait pas lieu d'être) ou bien *une seule convention de quantification* (auquel cas
+`⊏ₑ` est une restriction documentée et l'ADR est respecté). Je ne tranche pas : c'est une question sur
+l'intention de l'ADR, pas sur le code.
+
+### d. Le tableau doit être écrit
+
+Le vrai livrable de ce chapitre n'est pas une réduction du nombre d'opérateurs : c'est le tableau du
+§3, posé dans `docs/keyword-kernel-API.md` (déjà au programme de P0.c), avec pour chaque opérateur sa
+contrainte, son étiquette et sa case. Aujourd'hui un lecteur ne peut décoder `⊏ₐₑ` qu'en ouvrant
+`7d35645c68f37329.agda` et en lisant un commentaire. C'est ce qui m'a fait écrire une fausseté au §3 :
+la conception est bonne, elle n'est simplement écrite nulle part.
 
 ## 5. Les lemmes : 14 noms d'échafaudage → un kit de 4
 
@@ -172,15 +246,19 @@ Le nom redit alors exactement l'énoncé, ce qui rend relisible un corpus de 789
 
 ## 7. Ordre de travail proposé
 
-1. **`⊏ₐₑ` → `⊰`** (77 témoins). Correction de sens, indépendante de Tarski, faisable tout de suite.
-2. **Supprimer l'axe `⋆`** (ADR-8c, déjà tranché) : fusionner `⊏`/`⊏⋆`, `∷`/`∷⋆`, `⊏ₑ`/`⊏⋆ₑ`.
-3. **Supprimer l'axe `ₑ`** : replier la couche `Entity` sur `Element`, ou l'inverse — c'est un alias.
-4. **Renommer les témoins** selon le schéma du §6, par le générateur.
-5. **Reconstruire les 508 échafaudages** sur le kit de 4 lemmes, une fois le noyau Tarski en place.
+1. **Écrire le tableau** des opérateurs dans `docs/keyword-kernel-API.md` : contrainte, étiquette, case.
+   Sans coût, et c'est le préalable à toute discussion sur le reste.
+2. **Corriger les étiquettes** : `subTypeOf` ne doit plus s'annoncer `"Polymorphic Subtyping"` ;
+   harmoniser `"Aspect Subtyping"` / `"Aspect SubTyping"`. Petit, et visible dans les exports.
+3. **Outiller la vérification** : `apex-census.py` doit contrôler que chaque témoin respecte la
+   contrainte de son opérateur (mêmes univers pour `⊏ₑ`, source ordonnée pour `⊏ₐₑ`). C'est ce qui
+   permettra de distinguer un rétrécissement voulu d'un accident — y compris pour les 508 échafaudages.
+4. **Trancher les points 4.b et 4.c** (axe méta, lecture de l'ADR-8c) — décisions, pas travaux.
+5. **Renommer les témoins** selon le schéma du §6, par le générateur.
+6. **Reconstruire les 508 échafaudages** sur le kit du §5, une fois le noyau Tarski en place et la
+   question `Element`/`Entity` (4.a) tranchée avec `isProp`.
 
-Les points 1 à 4 sont **indépendants de la décision `isProp`** et réduisent le corpus avant la
-migration. Le point 5 en dépend. Faire 1–4 d'abord rend la migration mesurable : on saura si un échec
-vient de Tarski ou d'une redondance qu'on traînait.
+Les points 1 à 3 sont indépendants de tout le reste et rendent la suite mesurable.
 
 ---
 
