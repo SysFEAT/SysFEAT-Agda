@@ -1,0 +1,16 @@
+== Every module (scope: UpperOntology) ==
+
+-- passed: 55   failed: 0   pending: 0   skipped: 12
+-- skipped (scripts/exclusions.txt):
+     SysFEAT/UpperOntology/085717d25ed13f02.agda -- Past: concept not finalised yet
+     SysFEAT/UpperOntology/085717e35ed13f34.agda -- Today: concept not finalised yet
+     SysFEAT/UpperOntology/085717ea5ed13f63.agda -- Future: concept not finalised yet
+     SysFEAT/UpperOntology/0eb93b276855b2c1.agda -- Linkage: documentation-only duplicate of Element/ClassOfElement, ignored by decision
+     SysFEAT/UpperOntology/b85efd0868df48b1.agda -- Property Value: known bug (Individual not in scope), ignored for this work
+     SysFEAT/UpperOntology/sysfeat-domain-36166b8c6157b6b4.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-3616864f6157d242.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-3aca56b16aa64950.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-ae26f9c25acd52d4.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-e278fa2568f06541.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-f0fd779f65a18c5d.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-fb342c5665561f29.agda -- domain aggregators: out of scope for the migration work on this branch

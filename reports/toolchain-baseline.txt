@@ -1,0 +1,21 @@
+== Agda ==
+  ok    binary: /c/cabal/bin/agda.exe
+  ok    version: 2.8.0
+
+== Agda libraries file ==
+  ok    libraries: C:\Users\Utente\AppData\Roaming/agda/libraries
+  ok    cubical registered
+  ok    standard-library registered
+
+== cubical pin ==
+  ok    checkout: /c/Users/Utente/cubical  (lib name: cubical-0.9)
+  WARN  commit: 5c1bccf5; the pinned af1f88a is UNKNOWN in this clone
+  WARN    the pin recorded in CLAUDE.md does not exist upstream - see open question
+
+== project library ==
+  ok    sysfeat.agda-lib present
+
+== python (import-cycles.py) ==
+  ok    py -> Python 3.14.2
+
+-- problems: 0   warnings: 2

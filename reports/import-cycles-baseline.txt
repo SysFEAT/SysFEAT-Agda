@@ -1,0 +1,156 @@
+modules: 731   internal import edges: 2405   scope: all
+
+CYCLE (22 modules):
+  sysfeat-domain-07e72dd55ecc888a SysFEAT/EA/sysfeat-domain-07e72dd55ecc888a.agda
+      -> sysfeat-domain-19dc1a30555649d9
+  sysfeat-domain-19dc1a30555649d9 SysFEAT/EA/sysfeat-domain-19dc1a30555649d9.agda
+      -> sysfeat-domain-07e72dd55ecc888a, sysfeat-domain-d17029ff5be84c49, sysfeat-domain-d670b6155ffe8bb1
+  sysfeat-domain-1ce356355c48c0e2 SysFEAT/EA/sysfeat-domain-1ce356355c48c0e2.agda
+      -> sysfeat-domain-255cd30862aa0da8, sysfeat-domain-c30bf8035a5dba7f, sysfeat-domain-c80a10c167853bca, sysfeat-domain-d670b6155ffe8bb1
+  sysfeat-domain-255cd30862aa0da8 SysFEAT/EA/sysfeat-domain-255cd30862aa0da8.agda
+      -> sysfeat-domain-2b58a67a5eec0662, sysfeat-domain-75ef50ab620fb787, sysfeat-domain-d160039d62e081a5, sysfeat-domain-d670b6155ffe8bb1
+  sysfeat-domain-25c09f1b61e2f2a0 SysFEAT/EA/sysfeat-domain-25c09f1b61e2f2a0.agda
+      -> sysfeat-domain-1ce356355c48c0e2, sysfeat-domain-255cd30862aa0da8, sysfeat-domain-325c30135eb0227e, sysfeat-domain-75ef50ab620fb787, sysfeat-domain-d670b6155ffe8bb1
+  sysfeat-domain-2b58a67a5eec0662 SysFEAT/EA/sysfeat-domain-2b58a67a5eec0662.agda
+      -> sysfeat-domain-07e72dd55ecc888a, sysfeat-domain-d670b6155ffe8bb1
+  sysfeat-domain-325c30135eb0227e SysFEAT/EA/sysfeat-domain-325c30135eb0227e.agda
+      -> sysfeat-domain-25c09f1b61e2f2a0, sysfeat-domain-2b58a67a5eec0662
+  sysfeat-domain-70ba83a464213bcf SysFEAT/EA/sysfeat-domain-70ba83a464213bcf.agda
+      -> sysfeat-domain-25c09f1b61e2f2a0, sysfeat-domain-c2dbe1db5b026b30, sysfeat-domain-d160039d62e081a5
+  sysfeat-domain-75ef50ab620fb787 SysFEAT/EA/sysfeat-domain-75ef50ab620fb787.agda
+      -> sysfeat-domain-2b58a67a5eec0662
+  sysfeat-domain-76147feb6182230a SysFEAT/EA/sysfeat-domain-76147feb6182230a.agda
+      -> sysfeat-domain-1ce356355c48c0e2, sysfeat-domain-fe663fe061818293
+  sysfeat-domain-a951ee816194126b SysFEAT/EA/sysfeat-domain-a951ee816194126b.agda
+      -> sysfeat-domain-1ce356355c48c0e2, sysfeat-domain-c80a74e46785ad9f, sysfeat-domain-d160039d62e081a5, sysfeat-domain-d670b6155ffe8bb1
+  sysfeat-domain-c2dbe1db5b026b30 SysFEAT/EA/sysfeat-domain-c2dbe1db5b026b30.agda
+      -> sysfeat-domain-70ba83a464213bcf, sysfeat-domain-d160039d62e081a5
+  sysfeat-domain-c30bf8035a5dba7f SysFEAT/EA/sysfeat-domain-c30bf8035a5dba7f.agda
+      -> sysfeat-domain-1ce356355c48c0e2, sysfeat-domain-255cd30862aa0da8, sysfeat-domain-2b58a67a5eec0662, sysfeat-domain-d17029ff5be84c49, sysfeat-domain-d5e6d6b05c4648d8, sysfeat-domain-d670b6155ffe8bb1
+  sysfeat-domain-c80a10c167853bca SysFEAT/EA/sysfeat-domain-c80a10c167853bca.agda
+      -> sysfeat-domain-c80a74e46785ad9f, sysfeat-domain-d670b6155ffe8bb1
+  sysfeat-domain-c80a74e46785ad9f SysFEAT/EA/sysfeat-domain-c80a74e46785ad9f.agda
+      -> sysfeat-domain-255cd30862aa0da8, sysfeat-domain-70ba83a464213bcf, sysfeat-domain-75ef50ab620fb787, sysfeat-domain-c2dbe1db5b026b30, sysfeat-domain-c80a10c167853bca, sysfeat-domain-d160039d62e081a5, sysfeat-domain-d5e6d6b05c4648d8, sysfeat-domain-d5e6d6c25c464906, sysfeat-domain-d670b6155ffe8bb1
+  sysfeat-domain-d160039d62e081a5 SysFEAT/EA/sysfeat-domain-d160039d62e081a5.agda
+      -> sysfeat-domain-fe663f0d61817c3e
+  sysfeat-domain-d17029ff5be84c49 SysFEAT/EA/sysfeat-domain-d17029ff5be84c49.agda
+      -> sysfeat-domain-19dc1a30555649d9, sysfeat-domain-76147feb6182230a, sysfeat-domain-a951ee816194126b, sysfeat-domain-d670b6155ffe8bb1
+  sysfeat-domain-d5e6d6b05c4648d8 SysFEAT/EA/sysfeat-domain-d5e6d6b05c4648d8.agda
+      -> sysfeat-domain-1ce356355c48c0e2, sysfeat-domain-25c09f1b61e2f2a0, sysfeat-domain-c2dbe1db5b026b30, sysfeat-domain-c30bf8035a5dba7f, sysfeat-domain-d5e6d6c25c464906
+  sysfeat-domain-d5e6d6c25c464906 SysFEAT/EA/sysfeat-domain-d5e6d6c25c464906.agda
+      -> sysfeat-domain-25c09f1b61e2f2a0, sysfeat-domain-70ba83a464213bcf, sysfeat-domain-75ef50ab620fb787, sysfeat-domain-c2dbe1db5b026b30, sysfeat-domain-d160039d62e081a5, sysfeat-domain-d5e6d6b05c4648d8
+  sysfeat-domain-d670b6155ffe8bb1 SysFEAT/EA/sysfeat-domain-d670b6155ffe8bb1.agda
+      -> sysfeat-domain-19dc1a30555649d9, sysfeat-domain-2b58a67a5eec0662
+  sysfeat-domain-fe663f0d61817c3e SysFEAT/EA/sysfeat-domain-fe663f0d61817c3e.agda
+      -> sysfeat-domain-76147feb6182230a
+  sysfeat-domain-fe663fe061818293 SysFEAT/EA/sysfeat-domain-fe663fe061818293.agda
+      -> sysfeat-domain-19dc1a30555649d9, sysfeat-domain-76147feb6182230a
+
+CYCLE (6 modules):
+  219162176786411d     SysFEAT/EA/219162176786411d.agda
+      -> f97e3119632b25f8
+  57dfc5f555093444     SysFEAT/EA/57dfc5f555093444.agda
+      -> 7c4094d2552717db, 7c40987055271d04, f97e3119632b25f8
+  7c4094d2552717db     SysFEAT/EA/7c4094d2552717db.agda
+      -> 7c40987055271d04
+  7c40987055271d04     SysFEAT/EA/7c40987055271d04.agda
+      -> 219162176786411d, 57dfc5f555093444, f97e3146632b266e
+  f97e3119632b25f8     SysFEAT/EA/f97e3119632b25f8.agda
+      -> 7c40987055271d04
+  f97e3146632b266e     SysFEAT/EA/f97e3146632b266e.agda
+      -> 7c4094d2552717db, f97e3119632b25f8
+
+CYCLE (5 modules):
+  24ae31b55ed1c66d     SysFEAT/SOF/24ae31b55ed1c66d.agda
+      -> 986cd4ec5ffca3ac
+  333f35ee5dde0c8c     SysFEAT/SOF/333f35ee5dde0c8c.agda
+      -> 79368381561716a6, 986cd4ec5ffca3ac
+  79368381561716a6     SysFEAT/SOF/79368381561716a6.agda
+      -> 24ae31b55ed1c66d, 333f35ee5dde0c8c, d682ef5e56144e77
+  986cd4ec5ffca3ac     SysFEAT/SOF/986cd4ec5ffca3ac.agda
+      -> 79368381561716a6
+  d682ef5e56144e77     SysFEAT/SOF/d682ef5e56144e77.agda
+      -> 79368381561716a6, 986cd4ec5ffca3ac
+
+CYCLE (5 modules):
+  0185cd936221bd72     SysFEAT/EA/0185cd936221bd72.agda
+      -> e2ef091962147ad7
+  6a70c21067876cd8     SysFEAT/EA/6a70c21067876cd8.agda
+      -> 0185cd936221bd72
+  7d337d67628134c5     SysFEAT/EA/7d337d67628134c5.agda
+      -> 0185cd936221bd72, e2ef091962147ad7
+  e2ef091962147ad7     SysFEAT/EA/e2ef091962147ad7.agda
+      -> 6a70c21067876cd8, 7d337d67628134c5, e2ef095b62147bf9
+  e2ef095b62147bf9     SysFEAT/EA/e2ef095b62147bf9.agda
+      -> 0185cd936221bd72, e2ef091962147ad7
+
+CYCLE (4 modules):
+  230b35b461d8884d     SysFEAT/EA/230b35b461d8884d.agda
+      -> b4ebbf3e5ffdccdf, bcebd31f5491302c
+  7c40c3c85527466b     SysFEAT/EA/7c40c3c85527466b.agda
+      -> b4ebbf3e5ffdccdf, bcebd31f5491302c
+  b4ebbf3e5ffdccdf     SysFEAT/EA/b4ebbf3e5ffdccdf.agda
+      -> bcebd31f5491302c
+  bcebd31f5491302c     SysFEAT/EA/bcebd31f5491302c.agda
+      -> 230b35b461d8884d, 7c40c3c85527466b
+
+CYCLE (3 modules):
+  0cbd1fa663fe18ac     SysFEAT/EA/0cbd1fa663fe18ac.agda
+      -> 26b8382f5eeae265
+  26b8382f5eeae265     SysFEAT/EA/26b8382f5eeae265.agda
+      -> 97f89a8865ae5279
+  97f89a8865ae5279     SysFEAT/EA/97f89a8865ae5279.agda
+      -> 0cbd1fa663fe18ac
+
+CYCLE (3 modules):
+  2558338d5c6d1d1b     SysFEAT/EA/2558338d5c6d1d1b.agda
+      -> d6cd02865ab966e8
+  25c09cb461e2efd3     SysFEAT/EA/25c09cb461e2efd3.agda
+      -> d6cd02865ab966e8
+  d6cd02865ab966e8     SysFEAT/EA/d6cd02865ab966e8.agda
+      -> 2558338d5c6d1d1b, 25c09cb461e2efd3
+
+CYCLE (3 modules):
+  4c7883cd5fca4d5b     SysFEAT/EA/4c7883cd5fca4d5b.agda
+      -> bcebd8e9549144db
+  bcebd8e9549144db     SysFEAT/EA/bcebd8e9549144db.agda
+      -> d6a956495a395d28
+  d6a956495a395d28     SysFEAT/EA/d6a956495a395d28.agda
+      -> 4c7883cd5fca4d5b
+
+CYCLE (2 modules):
+  278675d65b252f4d     SysFEAT/EA/278675d65b252f4d.agda
+      -> 46194939560d374f
+  46194939560d374f     SysFEAT/EA/46194939560d374f.agda
+      -> 278675d65b252f4d
+
+CYCLE (2 modules):
+  46194ce9560d3ab8     SysFEAT/EA/46194ce9560d3ab8.agda
+      -> c30bdac25a5d9eaf
+  c30bdac25a5d9eaf     SysFEAT/EA/c30bdac25a5d9eaf.agda
+      -> 46194ce9560d3ab8
+
+CYCLE (2 modules):
+  076d15425a5e158c     SysFEAT/EA/076d15425a5e158c.agda
+      -> 6f4b93a15fd3b6bf
+  6f4b93a15fd3b6bf     SysFEAT/EA/6f4b93a15fd3b6bf.agda
+      -> 076d15425a5e158c
+
+CYCLE (2 modules):
+  46194ca7560d3a45     SysFEAT/EA/46194ca7560d3a45.agda
+      -> e4c0e7285ed0625d
+  e4c0e7285ed0625d     SysFEAT/EA/e4c0e7285ed0625d.agda
+      -> 46194ca7560d3a45
+
+CYCLE (2 modules):
+  362fc4365b3c39b8     SysFEAT/EA/362fc4365b3c39b8.agda
+      -> c39701c75747a173
+  c39701c75747a173     SysFEAT/EA/c39701c75747a173.agda
+      -> 362fc4365b3c39b8
+
+CYCLE (2 modules):
+  sysfeat-domain-02f70fdc600f4179 SysFEAT/SOF/sysfeat-domain-02f70fdc600f4179.agda
+      -> sysfeat-domain-c30bd1505a5d97f9
+  sysfeat-domain-c30bd1505a5d97f9 SysFEAT/SOF/sysfeat-domain-c30bd1505a5d97f9.agda
+      -> sysfeat-domain-02f70fdc600f4179
+
