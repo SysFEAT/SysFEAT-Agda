@@ -5,19 +5,20 @@
 module SysFEAT.Samples.Sample-Car where 
 
 open import Agda.Primitive
-open import SysFEAT.UpperOntology.f41700e868ee0f29 public -- First Order Entity 
+open import SysFEAT.SOF.9e3837e46192fcad public -- IndividualAgent
 
 -- ============================================================
 -- I. User type model (M1 Graph)
 -- ============================================================
-Car : FirstOrderClass
-Car = FirstOrderEntity
+Car : AgentType
+Car = IndividualAgent
 
-postulate
-  Engine : FirstOrderClass
+Engine : AgentType
+Engine = IndividualAgent
 
-  -- On définit le lien de composition à l'aide de l'holonymie
+postulate  -- On définit le lien de composition à l'aide de l'holonymie
   carComposedOfEngine : Car —⟨ classOfHolonymy ⟩→ Engine 
+
   
 -- ============================================================
 -- II. User instance model (M0 Graph)
