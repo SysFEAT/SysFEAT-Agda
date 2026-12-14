@@ -16,7 +16,7 @@ module SysFEAT.SOF.c721cde56afd55b8 where -- ========== CapabilityMap
 
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.ad05c1986ae142c1 public -- EnumeratedFamily
-open import SysFEAT.SOF.e78c5eb0661989f9 public -- InitiativeStage
+open import SysFEAT.SOF.515c13db68953887 public -- Capability
 
 CapabilityMap : ∀ (u : Level) → MetaClass (lsuc(lsuc u))
 CapabilityMap u = MetaClass (lsuc  u)
@@ -30,7 +30,11 @@ st-c721cde56afd55b8-ad05c1986ae142c1 = trivialPolySubTypeOfEntity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Initiative Stage: -}
-initiativeStage : ∀ {u} →  Linkage (CapabilityMap u) InitiativeStage
-initiativeStage = make_classOfRelation "Initiative Stage" "Initiative Stage"
+{- Member Capability: 
+The set of Capabilitys grouped by the map.
+-}
+memberCapability : ∀ {u} →  Linkage (CapabilityMap u) Capability
+memberCapability = make_classOfRelation "Member Capability" "Member Capability"
 
+postulate -- memberCapability is subTypeOf memberClass
+  st-c721ce0c6afd566b-c40ecc196ae113ff  : ∀ {u} → memberCapability {u}  ⊏⋆ᵣ  memberClass {u} {lzero}

@@ -22,8 +22,8 @@ open import SysFEAT.UpperOntology.23d5aa4868513f43 public -- BlockCollection
 open import SysFEAT.SOF.01ce05f9685979d8 public -- InitiativeBlock
 open import SysFEAT.UpperOntology.28f07b2354be0d69 public -- BoundedIndividual
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
-open import SysFEAT.SOF.c7dad03f5ae92ae9 public -- ResponsibleHumanEntity
 open import SysFEAT.R-SOF.fe1c250d678803b6 public -- IndividualResourceBehavior
+open import SysFEAT.SOF.c7dad03f5ae92ae9 public -- ResponsibleHumanEntity
 
 Initiative : ClassOfBoundedIndividual
 Initiative = BoundedIndividual
@@ -81,12 +81,6 @@ initiativeSubject {u} {w}  = membershipOfInitiativeSubject {u}   ∘  aggregatio
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Steering Authority: -}
-steeringAuthority :  Linkage Initiative ResponsibleHumanEntity
-steeringAuthority = make_holonymyRelation "Steering Authority" "Steering Authority"
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Course of Action: 
 A plan recognized by an enterprise as being essential to achieving its goals - i.e. a strategic specification of what the enterprise does. In other words, a Course of Action channels efforts towards Desired Results.Business Capabilities might be required by an Enterprise to conduct its Courses of Action.
 -}
@@ -116,4 +110,10 @@ aggregationOfIndividualResourceBehaviorCourseOfAction = make_Relation "Individua
 courseOfAction : Linkage Initiative IndividualResourceBehavior
 courseOfAction = membershipOfCourseOfAction  ∘  aggregationOfIndividualResourceBehaviorCourseOfAction
 
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Steering Authority: -}
+steeringAuthority :  Linkage Initiative ResponsibleHumanEntity
+steeringAuthority = make_holonymyRelation "Steering Authority" "Steering Authority"
 

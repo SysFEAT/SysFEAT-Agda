@@ -28,8 +28,9 @@ open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.UpperOntology.3e525e406ab05b0d public -- CompositeProperty
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
+open import SysFEAT.SOF.114418a56b1f3b6c public -- CapabilityMetaClass
 
-Capability : AssetPropertyType
+Capability : CapabilityMetaClass
 Capability = AssetProperty
 
 
@@ -45,6 +46,8 @@ st-515c13db68953887-515c6a856893324e = polySubTypeOf-identity
 st-515c13db68953887-3e525e406ab05b0d : Capability ⊏ₑ CompositeProperty
 st-515c13db68953887-3e525e406ab05b0d = polySubTypeOf-identity
 
+postulate -- Capability is PowerInstanceOf Capability MetaClass
+  pi-114418b16b1f3c22 : Capability ∷ₚₑ CapabilityMetaClass
 
 -- == Relations =======================
 

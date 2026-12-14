@@ -37,36 +37,6 @@ st-d6cd2cea5ab98e5f-3492c53e619642ed = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Qualifying Information Property: -}
--- Aggregate Member : Qualifying Information Property
-QualifyingInformationProperty : PropertyType
-QualifyingInformationProperty = Property
-
-
-
---  QualifyingInformationProperty is subTypeOf AggregateQualification
-st-c189d89268ae51cd-b83e30bc696f51e5 : QualifyingInformationProperty ⊏ₑ AggregateQualification
-st-c189d89268ae51cd-b83e30bc696f51e5 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfQualifyingInformationProperty :  Linkage InformationEntity QualifyingInformationProperty
-membershipOfQualifyingInformationProperty = make_upwardNestingRelation "qualifyingInformationProperty membership" "nested qualifyingInformationProperty"
-
--- Aggregation relation
-aggregationOfInformationPropertyQualifyingInformationProperty :  Linkage QualifyingInformationProperty InformationProperty
-aggregationOfInformationPropertyQualifyingInformationProperty = make_Relation "InformationProperty aggregation" "aggregated InformationProperty"
-
-{- qualifyingInformationProperty : derived relation obtained by composing
-   membershipOfQualifyingInformationProperty and aggregationOfInformationPropertyQualifyingInformationProperty
-   It directly links an Information Entity to the final aggregated InformationProperty
-   hiding the reifying QualifyingInformationProperty
--}
-qualifyingInformationProperty : Linkage InformationEntity InformationProperty
-qualifyingInformationProperty = membershipOfQualifyingInformationProperty  ∘  aggregationOfInformationPropertyQualifyingInformationProperty
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Information Relation: 
 An Information Relation is a characteristic of an Information Entity that represents a relationships to other Information Entity(ies).
 -}
@@ -107,3 +77,33 @@ specializedInformationEntity = make_subTypeOf "Specialized Information Entity" "
 
 postulate -- specializedInformationEntity is subTypeOf specializedInformationAsset
   st-325a37b966f34da2-325a372e66f33bca  : specializedInformationEntity  ⊏⋆ᵣ  specializedInformationAsset
+
+-- -------------------------------------------------------------------------------------------- 
+{- Qualifying Information Property: -}
+-- Aggregate Member : Qualifying Information Property
+QualifyingInformationProperty : PropertyType
+QualifyingInformationProperty = Property
+
+
+
+--  QualifyingInformationProperty is subTypeOf AggregateQualification
+st-c189d89268ae51cd-b83e30bc696f51e5 : QualifyingInformationProperty ⊏ₑ AggregateQualification
+st-c189d89268ae51cd-b83e30bc696f51e5 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfQualifyingInformationProperty :  Linkage InformationEntity QualifyingInformationProperty
+membershipOfQualifyingInformationProperty = make_upwardNestingRelation "qualifyingInformationProperty membership" "nested qualifyingInformationProperty"
+
+-- Aggregation relation
+aggregationOfInformationPropertyQualifyingInformationProperty :  Linkage QualifyingInformationProperty InformationProperty
+aggregationOfInformationPropertyQualifyingInformationProperty = make_Relation "InformationProperty aggregation" "aggregated InformationProperty"
+
+{- qualifyingInformationProperty : derived relation obtained by composing
+   membershipOfQualifyingInformationProperty and aggregationOfInformationPropertyQualifyingInformationProperty
+   It directly links an Information Entity to the final aggregated InformationProperty
+   hiding the reifying QualifyingInformationProperty
+-}
+qualifyingInformationProperty : Linkage InformationEntity InformationProperty
+qualifyingInformationProperty = membershipOfQualifyingInformationProperty  ∘  aggregationOfInformationPropertyQualifyingInformationProperty
+
+

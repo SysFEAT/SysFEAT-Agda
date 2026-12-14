@@ -47,8 +47,8 @@ FlowConnection = ClassOfIndividual
 
 
 
---  FlowConnection is subTypeOf BehaviorTypePart
-st-c561d7e4680f69ce-b776b92668b04c85 : FlowConnection ⊏ₑ BehaviorTypePart
+--  FlowConnection is subTypeOf BehaviorPartType
+st-c561d7e4680f69ce-b776b92668b04c85 : FlowConnection ⊏ₑ BehaviorPartType
 st-c561d7e4680f69ce-b776b92668b04c85 = polySubTypeOf-identity
 
 -- Membership relation
@@ -77,8 +77,8 @@ SubServiceInterface = ClassOfIndividual
 
 
 
---  SubServiceInterface is subTypeOf BehaviorTypePart
-st-f38134c7687e3c48-b776b92668b04c85 : SubServiceInterface ⊏ₑ BehaviorTypePart
+--  SubServiceInterface is subTypeOf BehaviorPartType
+st-f38134c7687e3c48-b776b92668b04c85 : SubServiceInterface ⊏ₑ BehaviorPartType
 st-f38134c7687e3c48-b776b92668b04c85 = polySubTypeOf-identity
 
 -- Membership relation

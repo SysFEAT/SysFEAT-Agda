@@ -26,11 +26,11 @@ module SysFEAT.SOF.d682ef5e56144e77 where -- ========== ActionProcessType
 
 open import Agda.Primitive
 open import SysFEAT.SOF.986cd4ec5ffca3ac public -- BehaviorType
-open import SysFEAT.UpperOntology.60876d5c68de82f2 public -- BoundedIndividualMetaClass
 open import SysFEAT.SOF.24ae31d75ed1c747 public -- BehavioralEvent
-open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
-open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
 open import SysFEAT.SOF.30223b5c5ec90c01 public -- OutcomeEvent
+open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
+open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
+open import SysFEAT.UpperOntology.60876d5c68de82f2 public -- BoundedIndividualMetaClass
 
 ActionProcessType : BehaviorMetaClass
 ActionProcessType = BehaviorType
@@ -44,54 +44,6 @@ st-d682ef5e56144e77-986cd4ec5ffca3ac = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Process Step: 
-A Process Step is a Process Activity  invoking another Action Process Type
--}
--- Aggregate Member : Process Step
-ProcessStep : IndividualMetaClass
-ProcessStep = ClassOfIndividual
-
-
-
---  ProcessStep is subTypeOf BehaviorTypePart
-st-8e1390925ebe3db7-b776b92668b04c85 : ProcessStep ⊏ₑ BehaviorTypePart
-st-8e1390925ebe3db7-b776b92668b04c85 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfProcessStep :  Linkage ActionProcessType ProcessStep
-membershipOfProcessStep = make_upwardNestingRelation "processStep membership" "nested processStep"
-
--- Aggregation relation
-aggregationOfActionProcessTypeProcessStep :  Linkage ProcessStep ActionProcessType
-aggregationOfActionProcessTypeProcessStep = make_Relation "ActionProcessType aggregation" "aggregated ActionProcessType"
-
-{- processStep : derived relation obtained by composing
-   membershipOfProcessStep and aggregationOfActionProcessTypeProcessStep
-   It directly links an Action Process Type to the final aggregated ActionProcessType
-   hiding the reifying ProcessStep
--}
-processStep : Linkage ActionProcessType ActionProcessType
-processStep = membershipOfProcessStep  ∘  aggregationOfActionProcessTypeProcessStep
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Process: -}
-specializedProcess :  Linkage ActionProcessType ActionProcessType
-specializedProcess = make_subTypeOf "Specialized Process" "Specialized Process"
-
-postulate -- specializedProcess is subTypeOf specializedBehavior
-  st-325a376e66f345e2-2b5b452d66ed5855  : specializedProcess  ⊏⋆ᵣ  specializedBehavior
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Proces: -}
-realizedProces :  Linkage ActionProcessType ActionProcessType
-realizedProces = make_subTypeOf "Realized Proces" "Realized Proces"
-
-postulate -- realizedProces is subTypeOf realizedBehavior
-  st-325a3a1466f35b22-2b5b45a466ed5920  : realizedProces  ⊏⋆ᵣ  realizedBehavior
-
--- -------------------------------------------------------------------------------------------- 
 {- Sequence Flow: 
 A Sequence Flow is used to show the order in which steps of a process will be performed. Each sequence flow has only one source and only one target. 
 -}
@@ -101,9 +53,9 @@ SequenceFlow = ClassOfIndividual
 
 
 
---  SequenceFlow is subTypeOf TemporalOrderingType
-st-40d5416b5ee36739-2557481f6758a91a : SequenceFlow ⊏ₑ TemporalOrderingType
-st-40d5416b5ee36739-2557481f6758a91a = polySubTypeOf-identity
+--  SequenceFlow is subTypeOf BehaviorOrdering
+st-40d5416b5ee36739-1144aedf6b1f49ca : SequenceFlow ⊏ₑ BehaviorOrdering
+st-40d5416b5ee36739-1144aedf6b1f49ca = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfSequenceFlow :  Linkage ActionProcessType SequenceFlow
@@ -120,6 +72,70 @@ aggregationOfBehavioralEventSequenceFlow = make_Relation "BehavioralEvent aggreg
 -}
 sequenceFlow : Linkage ActionProcessType BehavioralEvent
 sequenceFlow = membershipOfSequenceFlow  ∘  aggregationOfBehavioralEventSequenceFlow
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Object Flow: 
+Object Flow is a Sequence Flow that convey from its source 
+-}
+-- Aggregate Member : Object Flow
+ObjectFlow : IndividualMetaClass
+ObjectFlow = ClassOfIndividual
+
+
+
+--  ObjectFlow is subTypeOf SequenceFlow
+st-e4c0fff75ed0ec45-40d5416b5ee36739 : ObjectFlow ⊏ₑ SequenceFlow
+st-e4c0fff75ed0ec45-40d5416b5ee36739 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfObjectFlow :  Linkage ActionProcessType ObjectFlow
+membershipOfObjectFlow = make_upwardNestingRelation "objectFlow membership" "nested objectFlow"
+
+-- Aggregation relation
+aggregationOfOutcomeEventObjectFlow :  Linkage ObjectFlow OutcomeEvent
+aggregationOfOutcomeEventObjectFlow = make_Relation "OutcomeEvent aggregation" "aggregated OutcomeEvent"
+
+{- objectFlow : derived relation obtained by composing
+   membershipOfObjectFlow and aggregationOfOutcomeEventObjectFlow
+   It directly links an Action Process Type to the final aggregated OutcomeEvent
+   hiding the reifying ObjectFlow
+-}
+objectFlow : Linkage ActionProcessType OutcomeEvent
+objectFlow = membershipOfObjectFlow  ∘  aggregationOfOutcomeEventObjectFlow
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Active Participant: 
+An Active Participant is a Behavior Participant indicating the role of an Agent Type actively engaged as an actor within a Action Process Type.
+-}
+-- Aggregate Member : Active Participant
+ActiveParticipant : IndividualMetaClass
+ActiveParticipant = ClassOfIndividual
+
+
+
+--  ActiveParticipant is subTypeOf BehaviorParticipant
+st-004b041f5ebd1119-e0e86fad65789c43 : ActiveParticipant ⊏ₑ BehaviorParticipant
+st-004b041f5ebd1119-e0e86fad65789c43 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfActiveParticipant :  Linkage ActionProcessType ActiveParticipant
+membershipOfActiveParticipant = make_upwardNestingRelation "activeParticipant membership" "nested activeParticipant"
+
+-- Aggregation relation
+004B041F5EBD111D :  Linkage ActiveParticipant OperatingAssetType
+004B041F5EBD111D = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
+
+{- activeParticipant : derived relation obtained by composing
+   membershipOfActiveParticipant and 004B041F5EBD111D
+   It directly links an Action Process Type to the final aggregated OperatingAssetType
+   hiding the reifying ActiveParticipant
+-}
+activeParticipant : Linkage ActionProcessType OperatingAssetType
+activeParticipant = membershipOfActiveParticipant  ∘  004B041F5EBD111D
 
 
 
@@ -160,65 +176,49 @@ processStore = membershipOfProcessStore  ∘  aggregationOfInformationDomainClas
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Active Participant: 
-An Active Participant is a Behavior Participant indicating the role of an Agent Type actively engaged as an actor within a Action Process Type.
+{- Process Step: 
+A Process Step is a Process Activity  invoking another Action Process Type
 -}
--- Aggregate Member : Active Participant
-ActiveParticipant : IndividualMetaClass
-ActiveParticipant = ClassOfIndividual
+-- Aggregate Member : Process Step
+ProcessStep : IndividualMetaClass
+ProcessStep = ClassOfIndividual
 
 
 
---  ActiveParticipant is subTypeOf BehaviorParticipant
-st-004b041f5ebd1119-e0e86fad65789c43 : ActiveParticipant ⊏ₑ BehaviorParticipant
-st-004b041f5ebd1119-e0e86fad65789c43 = polySubTypeOf-identity
+--  ProcessStep is subTypeOf BehaviorPartType
+st-8e1390925ebe3db7-b776b92668b04c85 : ProcessStep ⊏ₑ BehaviorPartType
+st-8e1390925ebe3db7-b776b92668b04c85 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfActiveParticipant :  Linkage ActionProcessType ActiveParticipant
-membershipOfActiveParticipant = make_upwardNestingRelation "activeParticipant membership" "nested activeParticipant"
+membershipOfProcessStep :  Linkage ActionProcessType ProcessStep
+membershipOfProcessStep = make_upwardNestingRelation "processStep membership" "nested processStep"
 
 -- Aggregation relation
-004B041F5EBD111D :  Linkage ActiveParticipant OperatingAssetType
-004B041F5EBD111D = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
+aggregationOfActionProcessTypeProcessStep :  Linkage ProcessStep ActionProcessType
+aggregationOfActionProcessTypeProcessStep = make_Relation "ActionProcessType aggregation" "aggregated ActionProcessType"
 
-{- activeParticipant : derived relation obtained by composing
-   membershipOfActiveParticipant and 004B041F5EBD111D
-   It directly links an Action Process Type to the final aggregated OperatingAssetType
-   hiding the reifying ActiveParticipant
+{- processStep : derived relation obtained by composing
+   membershipOfProcessStep and aggregationOfActionProcessTypeProcessStep
+   It directly links an Action Process Type to the final aggregated ActionProcessType
+   hiding the reifying ProcessStep
 -}
-activeParticipant : Linkage ActionProcessType OperatingAssetType
-activeParticipant = membershipOfActiveParticipant  ∘  004B041F5EBD111D
+processStep : Linkage ActionProcessType ActionProcessType
+processStep = membershipOfProcessStep  ∘  aggregationOfActionProcessTypeProcessStep
 
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Object Flow: 
-Object Flow is a Sequence Flow that convey from its source 
--}
--- Aggregate Member : Object Flow
-ObjectFlow : IndividualMetaClass
-ObjectFlow = ClassOfIndividual
+{- Specialized Process: -}
+specializedProcess :  Linkage ActionProcessType ActionProcessType
+specializedProcess = make_subTypeOf "Specialized Process" "Specialized Process"
 
+postulate -- specializedProcess is subTypeOf specializedBehavior
+  st-325a376e66f345e2-2b5b452d66ed5855  : specializedProcess  ⊏⋆ᵣ  specializedBehavior
 
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Proces: -}
+realizedProces :  Linkage ActionProcessType ActionProcessType
+realizedProces = make_subTypeOf "Realized Proces" "Realized Proces"
 
---  ObjectFlow is subTypeOf SequenceFlow
-st-e4c0fff75ed0ec45-40d5416b5ee36739 : ObjectFlow ⊏ₑ SequenceFlow
-st-e4c0fff75ed0ec45-40d5416b5ee36739 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfObjectFlow :  Linkage ActionProcessType ObjectFlow
-membershipOfObjectFlow = make_upwardNestingRelation "objectFlow membership" "nested objectFlow"
-
--- Aggregation relation
-aggregationOfOutcomeEventObjectFlow :  Linkage ObjectFlow OutcomeEvent
-aggregationOfOutcomeEventObjectFlow = make_Relation "OutcomeEvent aggregation" "aggregated OutcomeEvent"
-
-{- objectFlow : derived relation obtained by composing
-   membershipOfObjectFlow and aggregationOfOutcomeEventObjectFlow
-   It directly links an Action Process Type to the final aggregated OutcomeEvent
-   hiding the reifying ObjectFlow
--}
-objectFlow : Linkage ActionProcessType OutcomeEvent
-objectFlow = membershipOfObjectFlow  ∘  aggregationOfOutcomeEventObjectFlow
-
-
+postulate -- realizedProces is subTypeOf realizedBehavior
+  st-325a3a1466f35b22-2b5b45a466ed5920  : realizedProces  ⊏⋆ᵣ  realizedBehavior

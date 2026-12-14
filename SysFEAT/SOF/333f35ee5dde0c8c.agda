@@ -41,6 +41,14 @@ postulate -- realizedScenario is subTypeOf realizedBehavior
   st-325a3a0e66f356d7-2b5b45a466ed5920  : realizedScenario  ⊏⋆ᵣ  realizedBehavior
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Scenario: -}
+specializedScenario :  Linkage InteractionProcessType InteractionProcessType
+specializedScenario = make_subTypeOf "Specialized Scenario" "Specialized Scenario"
+
+postulate -- specializedScenario is subTypeOf specializedBehavior
+  st-325a373a66f33d61-2b5b452d66ed5855  : specializedScenario  ⊏⋆ᵣ  specializedBehavior
+
+-- -------------------------------------------------------------------------------------------- 
 {- Interaction Flow: -}
 -- Aggregate Member : Interaction Flow
 InteractionFlow : IndividualMetaClass
@@ -48,13 +56,9 @@ InteractionFlow = ClassOfIndividual
 
 
 
---  InteractionFlow is subTypeOf TemporalOrderingType
-st-7d33fa1762813f5c-2557481f6758a91a : InteractionFlow ⊏ₑ TemporalOrderingType
-st-7d33fa1762813f5c-2557481f6758a91a = polySubTypeOf-identity
-
---  InteractionFlow is subTypeOf BehaviorTypePart
-st-7d33fa1762813f5c-b776b92668b04c85 : InteractionFlow ⊏ₑ BehaviorTypePart
-st-7d33fa1762813f5c-b776b92668b04c85 = polySubTypeOf-identity
+--  InteractionFlow is subTypeOf BehaviorOrdering
+st-7d33fa1762813f5c-1144aedf6b1f49ca : InteractionFlow ⊏ₑ BehaviorOrdering
+st-7d33fa1762813f5c-1144aedf6b1f49ca = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfInteractionFlow :  Linkage InteractionProcessType InteractionFlow
@@ -73,14 +77,6 @@ interactionFlow : Linkage InteractionProcessType OutcomeEvent
 interactionFlow = membershipOfInteractionFlow  ∘  aggregationOfOutcomeEventInteractionFlow
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Scenario: -}
-specializedScenario :  Linkage InteractionProcessType InteractionProcessType
-specializedScenario = make_subTypeOf "Specialized Scenario" "Specialized Scenario"
-
-postulate -- specializedScenario is subTypeOf specializedBehavior
-  st-325a373a66f33d61-2b5b452d66ed5855  : specializedScenario  ⊏⋆ᵣ  specializedBehavior
 
 -- -------------------------------------------------------------------------------------------- 
 {- Scenario Participant: 
