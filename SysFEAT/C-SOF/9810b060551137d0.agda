@@ -39,38 +39,6 @@ st-9810b060551137d0-7c40987055271d04 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Sub Activity Domain: 
-Usage of a Business Functional Area which is internal to the considered environment.
--}
--- Aggregate Member : Sub Activity Domain
-SubActivityDomain : IndividualMetaClass
-SubActivityDomain = ClassOfIndividual
-
-
-
---  SubActivityDomain is subTypeOf ConceptualAgentPart
-st-e8bfed275ebb82ac-258c36965fd28288 : SubActivityDomain ⊏ₑ ConceptualAgentPart
-st-e8bfed275ebb82ac-258c36965fd28288 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfSubActivityDomain :  Linkage OperatingDomain SubActivityDomain
-membershipOfSubActivityDomain = make_upwardNestingRelation "subActivityDomain membership" "nested subActivityDomain"
-
--- Aggregation relation
-aggregationOfOperatingDomainSubActivityDomain :  Linkage SubActivityDomain OperatingDomain
-aggregationOfOperatingDomainSubActivityDomain = make_Relation "OperatingDomain aggregation" "aggregated OperatingDomain"
-
-{- subActivityDomain : derived relation obtained by composing
-   membershipOfSubActivityDomain and aggregationOfOperatingDomainSubActivityDomain
-   It directly links an Operating Domain to the final aggregated OperatingDomain
-   hiding the reifying SubActivityDomain
--}
-subActivityDomain : Linkage OperatingDomain OperatingDomain
-subActivityDomain = membershipOfSubActivityDomain  ∘  aggregationOfOperatingDomainSubActivityDomain
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Sub Business Function: 
 A sub-business function represents the role of a business function as part of a parent Operating Domain.
 -}
@@ -99,6 +67,38 @@ aggregationOfBusinessFunctionSubBusinessFunction = make_Relation "BusinessFuncti
 -}
 subBusinessFunction : Linkage OperatingDomain BusinessFunction
 subBusinessFunction = membershipOfSubBusinessFunction  ∘  aggregationOfBusinessFunctionSubBusinessFunction
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Sub Activity Domain: 
+Usage of a Business Functional Area which is internal to the considered environment.
+-}
+-- Aggregate Member : Sub Activity Domain
+SubActivityDomain : IndividualMetaClass
+SubActivityDomain = ClassOfIndividual
+
+
+
+--  SubActivityDomain is subTypeOf ConceptualAgentPart
+st-e8bfed275ebb82ac-258c36965fd28288 : SubActivityDomain ⊏ₑ ConceptualAgentPart
+st-e8bfed275ebb82ac-258c36965fd28288 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfSubActivityDomain :  Linkage OperatingDomain SubActivityDomain
+membershipOfSubActivityDomain = make_upwardNestingRelation "subActivityDomain membership" "nested subActivityDomain"
+
+-- Aggregation relation
+aggregationOfOperatingDomainSubActivityDomain :  Linkage SubActivityDomain OperatingDomain
+aggregationOfOperatingDomainSubActivityDomain = make_Relation "OperatingDomain aggregation" "aggregated OperatingDomain"
+
+{- subActivityDomain : derived relation obtained by composing
+   membershipOfSubActivityDomain and aggregationOfOperatingDomainSubActivityDomain
+   It directly links an Operating Domain to the final aggregated OperatingDomain
+   hiding the reifying SubActivityDomain
+-}
+subActivityDomain : Linkage OperatingDomain OperatingDomain
+subActivityDomain = membershipOfSubActivityDomain  ∘  aggregationOfOperatingDomainSubActivityDomain
 
 
 

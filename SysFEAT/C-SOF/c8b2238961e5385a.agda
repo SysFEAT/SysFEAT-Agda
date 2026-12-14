@@ -19,8 +19,8 @@ module SysFEAT.C-SOF.c8b2238961e5385a where -- ========== ConceptualOperatingAss
 open import Agda.Primitive
 open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
 open import SysFEAT.C-SOF.cb94ec53681855c2 public -- ConceptualAsset
-open import SysFEAT.C-SOF.dd269a5468a09a74 public -- ConceptualBusinessRule
 open import SysFEAT.C-SOF.dd268f2868a08150 public -- BusinessCapability
+open import SysFEAT.C-SOF.dd269a5468a09a74 public -- ConceptualBusinessRule
 
 ConceptualOperatingAsset : BoundedIndividualMetaClass
 ConceptualOperatingAsset = ClassOfBoundedIndividual
@@ -36,6 +36,14 @@ st-c8b2238961e5385a-cb94ec53681855c2 = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Fulfilled Business Capability: -}
+fulfilledBusinessCapability :  Linkage ConceptualOperatingAsset BusinessCapability
+fulfilledBusinessCapability = make_subTypeOf "Fulfilled Business Capability" "Fulfilled Business Capability"
+
+postulate -- fulfilledBusinessCapability is subTypeOf fulfilledCapability
+  st-dd26906b68a0829d-190c72c368966198  : fulfilledBusinessCapability  ⊏⋆ᵣ  fulfilledCapability
 
 -- -------------------------------------------------------------------------------------------- 
 {- Conceptual Rule Enforcement: -}
@@ -66,14 +74,6 @@ conceptualRuleEnforcement : Linkage ConceptualOperatingAsset ConceptualBusinessR
 conceptualRuleEnforcement = membershipOfConceptualRuleEnforcement  ∘  aggregationOfConceptualBusinessRuleConceptualRuleEnforcement
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Fulfilled Business Capability: -}
-fulfilledBusinessCapability :  Linkage ConceptualOperatingAsset BusinessCapability
-fulfilledBusinessCapability = make_subTypeOf "Fulfilled Business Capability" "Fulfilled Business Capability"
-
-postulate -- fulfilledBusinessCapability is subTypeOf fulfilledCapability
-  st-dd26906b68a0829d-190c72c368966198  : fulfilledBusinessCapability  ⊏⋆ᵣ  fulfilledCapability
 
 -- -------------------------------------------------------------------------------------------- 
 {- Specialized Conceptual Asset: -}

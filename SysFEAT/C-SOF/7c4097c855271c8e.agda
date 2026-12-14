@@ -19,10 +19,10 @@ module SysFEAT.C-SOF.7c4097c855271c8e where -- ========== ConceptualEnvironment
 open import Agda.Primitive
 open import SysFEAT.C-SOF.f97e3e30632b31c1 public -- ConceptualEcosystem
 open import SysFEAT.SOF.d6cd0fd95ab9744b public -- AgentTypeEnvironment
-open import SysFEAT.C-SOF.08d180d4678a2c8f public -- Supplier
 open import SysFEAT.C-SOF.9810b060551137d0 public -- OperatingDomain
-open import SysFEAT.R-SOF.9dcea2655ec768ee public -- BusinessServiceInterface
 open import SysFEAT.C-SOF.08d181af678a2d51 public -- Customer
+open import SysFEAT.R-SOF.9dcea2655ec768ee public -- BusinessServiceInterface
+open import SysFEAT.C-SOF.08d180d4678a2c8f public -- Supplier
 
 ConceptualEnvironment : IndividualMetaClass
 ConceptualEnvironment = ClassOfIndividual
@@ -46,36 +46,6 @@ specializedOperatingModelEnvironment = make_subTypeOf "Specialized Operating Mod
 
 postulate -- specializedOperatingModelEnvironment is subTypeOf specializedOperatingEnvironment
   st-325a375266f33e40-325a373d66f33dca  : specializedOperatingModelEnvironment  ⊏⋆ᵣ  specializedOperatingEnvironment
-
--- -------------------------------------------------------------------------------------------- 
-{- Partner Supplier: -}
--- Aggregate Member : Partner Supplier
-PartnerSupplier : IndividualMetaClass
-PartnerSupplier = ClassOfIndividual
-
-
-
---  PartnerSupplier is subTypeOf ConceptualEcosystemMember
-st-46664f3464087702-f97e3fde632b3462 : PartnerSupplier ⊏ₑ ConceptualEcosystemMember
-st-46664f3464087702-f97e3fde632b3462 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfPartnerSupplier :  Linkage ConceptualEnvironment PartnerSupplier
-membershipOfPartnerSupplier = make_upwardNestingRelation "partnerSupplier membership" "nested partnerSupplier"
-
--- Aggregation relation
-aggregationOfSupplierPartnerSupplier :  Linkage PartnerSupplier Supplier
-aggregationOfSupplierPartnerSupplier = make_Relation "Supplier aggregation" "aggregated Supplier"
-
-{- partnerSupplier : derived relation obtained by composing
-   membershipOfPartnerSupplier and aggregationOfSupplierPartnerSupplier
-   It directly links an Conceptual Environment to the final aggregated Supplier
-   hiding the reifying PartnerSupplier
--}
-partnerSupplier : Linkage ConceptualEnvironment Supplier
-partnerSupplier = membershipOfPartnerSupplier  ∘  aggregationOfSupplierPartnerSupplier
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Subject Activity Domain: -}
@@ -104,6 +74,36 @@ aggregationOfOperatingDomainSubjectActivityDomain = make_Relation "OperatingDoma
 -}
 subjectActivityDomain : Linkage ConceptualEnvironment OperatingDomain
 subjectActivityDomain = membershipOfSubjectActivityDomain  ∘  aggregationOfOperatingDomainSubjectActivityDomain
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Customer: -}
+-- Aggregate Member : Customer
+Customer : IndividualMetaClass
+Customer = ClassOfIndividual
+
+
+
+--  Customer is subTypeOf PartnerAgent
+st-e8bfec5b5ebb80db-fa4ffc235ec86276 : Customer ⊏ₑ PartnerAgent
+st-e8bfec5b5ebb80db-fa4ffc235ec86276 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfCustomer :  Linkage ConceptualEnvironment Customer
+membershipOfCustomer = make_upwardNestingRelation "customer membership" "nested customer"
+
+-- Aggregation relation
+aggregationOfCustomerCustomer :  Linkage Customer Customer
+aggregationOfCustomerCustomer = make_Relation "Customer aggregation" "aggregated Customer"
+
+{- customer : derived relation obtained by composing
+   membershipOfCustomer and aggregationOfCustomerCustomer
+   It directly links an Conceptual Environment to the final aggregated Customer
+   hiding the reifying Customer
+-}
+customer : Linkage ConceptualEnvironment Customer
+customer = membershipOfCustomer  ∘  aggregationOfCustomerCustomer
 
 
 
@@ -138,31 +138,31 @@ businessInteraction = membershipOfBusinessInteraction  ∘  aggregationOfBusines
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Customer: -}
--- Aggregate Member : Customer
-Customer : IndividualMetaClass
-Customer = ClassOfIndividual
+{- Partner Supplier: -}
+-- Aggregate Member : Partner Supplier
+PartnerSupplier : IndividualMetaClass
+PartnerSupplier = ClassOfIndividual
 
 
 
---  Customer is subTypeOf PartnerAgent
-st-e8bfec5b5ebb80db-fa4ffc235ec86276 : Customer ⊏ₑ PartnerAgent
-st-e8bfec5b5ebb80db-fa4ffc235ec86276 = polySubTypeOf-identity
+--  PartnerSupplier is subTypeOf ConceptualEcosystemMember
+st-46664f3464087702-f97e3fde632b3462 : PartnerSupplier ⊏ₑ ConceptualEcosystemMember
+st-46664f3464087702-f97e3fde632b3462 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfCustomer :  Linkage ConceptualEnvironment Customer
-membershipOfCustomer = make_upwardNestingRelation "customer membership" "nested customer"
+membershipOfPartnerSupplier :  Linkage ConceptualEnvironment PartnerSupplier
+membershipOfPartnerSupplier = make_upwardNestingRelation "partnerSupplier membership" "nested partnerSupplier"
 
 -- Aggregation relation
-aggregationOfCustomerCustomer :  Linkage Customer Customer
-aggregationOfCustomerCustomer = make_Relation "Customer aggregation" "aggregated Customer"
+aggregationOfSupplierPartnerSupplier :  Linkage PartnerSupplier Supplier
+aggregationOfSupplierPartnerSupplier = make_Relation "Supplier aggregation" "aggregated Supplier"
 
-{- customer : derived relation obtained by composing
-   membershipOfCustomer and aggregationOfCustomerCustomer
-   It directly links an Conceptual Environment to the final aggregated Customer
-   hiding the reifying Customer
+{- partnerSupplier : derived relation obtained by composing
+   membershipOfPartnerSupplier and aggregationOfSupplierPartnerSupplier
+   It directly links an Conceptual Environment to the final aggregated Supplier
+   hiding the reifying PartnerSupplier
 -}
-customer : Linkage ConceptualEnvironment Customer
-customer = membershipOfCustomer  ∘  aggregationOfCustomerCustomer
+partnerSupplier : Linkage ConceptualEnvironment Supplier
+partnerSupplier = membershipOfPartnerSupplier  ∘  aggregationOfSupplierPartnerSupplier
 
 

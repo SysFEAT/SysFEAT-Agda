@@ -16,7 +16,6 @@ module SysFEAT.C-SOF.08d180d4678a2c8f where -- ========== Supplier
 
 open import Agda.Primitive
 open import SysFEAT.C-SOF.08d17cde678a2b47 public -- BusinessPartner
-open import SysFEAT.C-SOF.7c40987055271d04 public -- ConceptualAgent
 
 Supplier : AgentMetaClass
 Supplier = AgentType
@@ -28,9 +27,3 @@ st-08d180d4678a2c8f-08d17cde678a2b47 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- State of Conceptual Agent: -}
-stateOfConceptualAgent :  Linkage Supplier ConceptualAgent
-stateOfConceptualAgent = make_classOfMeronymy "State of Conceptual Agent" "State of Conceptual Agent"
-
