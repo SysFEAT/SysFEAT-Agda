@@ -38,7 +38,7 @@ st-3aca3fad6aa639da-d745dbaa6aa3840b = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Parent Library: -}
 parentLibrary :  Linkage Library Library
-parentLibrary = make_Relation "Library Basing" "Parent Library"
+parentLibrary = make_Relation "Parent Library" "Parent Library"
 
 postulate -- parentLibrary is subTypeOf parentModelPackage
   st-e7cb01db6a976047-e7cb000b6a975e4c  : parentLibrary  ⊏⋆ᵣ  parentModelPackage

@@ -16,8 +16,8 @@ module SysFEAT.SOF.299e882b68488d2c where -- ========== OperationalTransformatio
 
 open import Agda.Primitive
 open import SysFEAT.SOF.d321c226601262ae public -- EnduringInitiative
-open import SysFEAT.SOF.515c13db68953887 public -- Capability
 open import SysFEAT.SOF.c721cde56afd55b8 public -- CapabilityMap
+open import SysFEAT.SOF.515c13db68953887 public -- Capability
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 
 OperationalTransformation : WholeLifeClass
@@ -30,6 +30,12 @@ st-299e882b68488d2c-d321c226601262ae = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Functional Scope: -}
+functionalScope : ∀ {u} →  Linkage OperationalTransformation (CapabilityMap u)
+functionalScope = make_Relation "Functional Scope" "Functional Scope"
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Exhibited Capability: -}
@@ -59,12 +65,6 @@ d94F25816B1CAC62 = make_Relation "Capability aggregation" "aggregated Capability
 exhibitedCapability : Linkage OperationalTransformation Capability
 exhibitedCapability = membership  ∘  d94F25816B1CAC62
 
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Functional Scope: -}
-functionalScope : ∀ {u} →  Linkage OperationalTransformation (CapabilityMap u)
-functionalScope = make_Relation "Functional Scope" "Functional Scope"
 
 
 -- -------------------------------------------------------------------------------------------- 

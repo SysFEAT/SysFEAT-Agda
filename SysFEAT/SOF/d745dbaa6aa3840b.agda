@@ -41,7 +41,7 @@ st-d745dbaa6aa3840b-542599db6aa21e06 = polySubTypeOf-identity
 Existential Dependency that asserts the existence of a Model Package in a parent Model Package.
 -}
 parentModelPackage :  Linkage ModelPackage ModelPackage
-parentModelPackage = make_Relation "Model Package Basing" "Parent Model Package"
+parentModelPackage = make_Relation "Parent Model Package" "Parent Model Package"
 
 postulate -- parentModelPackage is subTypeOf parentPackage
   st-e7cb000b6a975e4c-e7cbfde76a965b64  : parentModelPackage  ⊏⋆ᵣ  parentPackage

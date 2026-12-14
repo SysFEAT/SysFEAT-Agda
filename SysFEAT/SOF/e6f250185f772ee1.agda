@@ -19,9 +19,9 @@ module SysFEAT.SOF.e6f250185f772ee1 where -- ========== InformationAsset
 open import Agda.Primitive
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.SOF.6c5f80e468587f06 public -- InformationBlock
-open import SysFEAT.SOF.582e785466f6b36f public -- DataRiskType
 open import SysFEAT.SOF.ded830e46ae385d9 public -- DataCatagory
 open import SysFEAT.SOF.4356520b6a110f68 public -- DataCategoryFamily
+open import SysFEAT.SOF.582e785466f6b36f public -- DataRiskType
 
 InformationAsset : IndividualMetaClass
 InformationAsset = ClassOfIndividual
@@ -37,6 +37,42 @@ st-e6f250185f772ee1-6c5f80e468587f06 = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Information Asset: -}
+realizedInformationAsset :  Linkage InformationAsset InformationAsset
+realizedInformationAsset = make_subTypeOf "Realized Information Asset" "Realized Information Asset"
+
+postulate -- realizedInformationAsset is subTypeOf subTypeOfEntity
+  st-325a3a0b66f354a7-8336837268e9448b  : realizedInformationAsset  ⊏⋆ᵣ  subTypeOfEntity {lzero}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Data Categorization: 
+Classification of an Information Asset as belonging to a Data Catagory.
+-}
+dataCategorization : ∀ {u} →  Linkage InformationAsset (DataCatagory u)
+dataCategorization = make_subTypeOf "Data Categorization" "Data Categorization"
+
+postulate -- dataCategorization is subTypeOf assetCategorization
+  st-ded838016ae3883c-4efc6b426ae48e32  : ∀ {u} → dataCategorization {u}  ⊏⋆ᵣ  assetCategorization {u}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Information Asset: -}
+specializedInformationAsset :  Linkage InformationAsset InformationAsset
+specializedInformationAsset = make_subTypeOf "Specialized Information Asset" "Specialized Information Asset"
+
+postulate -- specializedInformationAsset is subTypeOf subTypeOfEntity
+  st-325a372e66f33bca-8336837268e9448b  : specializedInformationAsset  ⊏⋆ᵣ  subTypeOfEntity {lzero}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Data Categorization Scheme: 
+Classification of an Information Asset as belonging to a Data Category Family.
+-}
+dataCategorizationScheme : ∀ {u} →  Linkage InformationAsset (DataCategoryFamily u)
+dataCategorizationScheme = make_classOfRelation "Data Categorization Scheme" "Data Categorization Scheme"
+
+postulate -- dataCategorizationScheme is subTypeOf applicableAssetScheme
+  st-435652586a111043-f69620606a0f9c94  : ∀ {u} → dataCategorizationScheme {u}  ⊏⋆ᵣ  applicableAssetScheme {u}
 
 -- -------------------------------------------------------------------------------------------- 
 {- Data Risk: 
@@ -69,39 +105,3 @@ dataRisk : Linkage InformationAsset DataRiskType
 dataRisk = membershipOfDataRisk  ∘  aggregationOfDataRiskTypeDataRisk
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Information Asset: -}
-realizedInformationAsset :  Linkage InformationAsset InformationAsset
-realizedInformationAsset = make_subTypeOf "Realized Information Asset" "Realized Information Asset"
-
-postulate -- realizedInformationAsset is subTypeOf subTypeOfEntity
-  st-325a3a0b66f354a7-8336837268e9448b  : realizedInformationAsset  ⊏⋆ᵣ  subTypeOfEntity {lzero}
-
--- -------------------------------------------------------------------------------------------- 
-{- Data Categorization: 
-Classification of an Information Asset as belonging to a Data Catagory.
--}
-dataCategorization : ∀ {u} →  Linkage InformationAsset (DataCatagory u)
-dataCategorization = make_subTypeOf "Data Categorization" "Data Categorization"
-
-postulate -- dataCategorization is subTypeOf assetCategorization
-  st-ded838016ae3883c-4efc6b426ae48e32  : ∀ {u} → dataCategorization {u}  ⊏⋆ᵣ  assetCategorization {u}
-
--- -------------------------------------------------------------------------------------------- 
-{- Data Categorization Scheme: 
-Classification of an Information Asset as belonging to a Data Category Family.
--}
-dataCategorizationScheme : ∀ {u} →  Linkage InformationAsset (DataCategoryFamily u)
-dataCategorizationScheme = make_classOfRelation "Data Categorization Scheme" "Data Categorization Scheme"
-
-postulate -- dataCategorizationScheme is subTypeOf applicableAssetScheme
-  st-435652586a111043-f69620606a0f9c94  : ∀ {u} → dataCategorizationScheme {u}  ⊏⋆ᵣ  applicableAssetScheme {u}
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Information Asset: -}
-specializedInformationAsset :  Linkage InformationAsset InformationAsset
-specializedInformationAsset = make_subTypeOf "Specialized Information Asset" "Specialized Information Asset"
-
-postulate -- specializedInformationAsset is subTypeOf subTypeOfEntity
-  st-325a372e66f33bca-8336837268e9448b  : specializedInformationAsset  ⊏⋆ᵣ  subTypeOfEntity {lzero}

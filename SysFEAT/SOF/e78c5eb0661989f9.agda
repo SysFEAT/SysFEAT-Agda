@@ -16,8 +16,8 @@ module SysFEAT.SOF.e78c5eb0661989f9 where -- ========== InitiativeStage
 
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.29cd2db0661546c4 public -- IndividualState
-open import SysFEAT.SOF.0ffeec41600be08a public -- Initiative
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
+open import SysFEAT.SOF.0ffeec41600be08a public -- Initiative
 
 InitiativeStage : StateClass
 InitiativeStage = IndividualState
@@ -29,12 +29,6 @@ st-e78c5eb0661989f9-29cd2db0661546c4 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- State of Initiative: -}
-stateOfInitiative :  Linkage InitiativeStage Initiative
-stateOfInitiative = make_meronymyRelation "State of Initiative" "State of Initiative"
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Stage Objective: 
@@ -66,6 +60,12 @@ aggregationOfAssetPropertyStageObjective = make_Relation "AssetProperty aggregat
 stageObjective : Linkage InitiativeStage AssetProperty
 stageObjective = membershipOfStageObjective  ∘  aggregationOfAssetPropertyStageObjective
 
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- State of Initiative: -}
+stateOfInitiative :  Linkage InitiativeStage Initiative
+stateOfInitiative = make_meronymyRelation "State of Initiative" "State of Initiative"
 
 
 -- -------------------------------------------------------------------------------------------- 

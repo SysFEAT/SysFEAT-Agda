@@ -37,7 +37,7 @@ postulate -- IndividualProcess is PowerInstanceOf Action Process Type
 -- -------------------------------------------------------------------------------------------- 
 {- Individual Process Part: -}
 -- Aggregate Member : Individual Process Part
-IndividualProcessPart : BehaviorTypePart
+IndividualProcessPart : BehaviorPartType
 IndividualProcessPart = IndividualBehaviorPart
 
 
