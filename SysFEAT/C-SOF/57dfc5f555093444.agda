@@ -116,6 +116,16 @@ valueStageFlow = membershipOfValueStageFlow  ∘  aggregationOfConceptualOutcome
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Value Stream: -}
+specializedValueStream :  Linkage ValueStream ValueStream
+specializedValueStream = make_subTypeOf "Specialized Value Stream" "Specialized Value Stream"
+
+postulate -- specializedValueStream is subTypeOf specializedConceptualAsset
+  st-325a376d66f34577-325a376066f34181  : specializedValueStream  ⊏⋆ᵣ  specializedConceptualAsset
+postulate -- specializedValueStream is subTypeOf specializedProcess
+  st-325a376d66f34577-325a376e66f345e2  : specializedValueStream  ⊏⋆ᵣ  specializedProcess
+
+-- -------------------------------------------------------------------------------------------- 
 {- Value Stream Store: 
 Store of Business Objects that the Value Stream requires for the executing of its activities.
 -}
@@ -144,46 +154,6 @@ aggregationOfConceptDomainClassValueStreamStore = make_Relation "ConceptDomainCl
 -}
 valueStreamStore : Linkage ValueStream ConceptDomainClass
 valueStreamStore = membershipOfValueStreamStore  ∘  aggregationOfConceptDomainClassValueStreamStore
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Value Stream: -}
-specializedValueStream :  Linkage ValueStream ValueStream
-specializedValueStream = make_subTypeOf "Specialized Value Stream" "Specialized Value Stream"
-
-postulate -- specializedValueStream is subTypeOf specializedConceptualAsset
-  st-325a376d66f34577-325a376066f34181  : specializedValueStream  ⊏⋆ᵣ  specializedConceptualAsset
-postulate -- specializedValueStream is subTypeOf specializedProcess
-  st-325a376d66f34577-325a376e66f345e2  : specializedValueStream  ⊏⋆ᵣ  specializedProcess
-
--- -------------------------------------------------------------------------------------------- 
-{- Required Capability: -}
--- Aggregate Member : Required Capability
-RequiredCapability : PropertyType
-RequiredCapability = Property
-
-
-
---  RequiredCapability is subTypeOf AggregateQualification
-st-dd2698e068a092ff-b83e30bc696f51e5 : RequiredCapability ⊏ₑ AggregateQualification
-st-dd2698e068a092ff-b83e30bc696f51e5 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfRequiredCapability :  Linkage ValueStream RequiredCapability
-membershipOfRequiredCapability = make_upwardNestingRelation "requiredCapability membership" "nested requiredCapability"
-
--- Aggregation relation
-aggregationOfBusinessCapabilityRequiredCapability :  Linkage RequiredCapability BusinessCapability
-aggregationOfBusinessCapabilityRequiredCapability = make_Relation "BusinessCapability aggregation" "aggregated BusinessCapability"
-
-{- requiredCapability : derived relation obtained by composing
-   membershipOfRequiredCapability and aggregationOfBusinessCapabilityRequiredCapability
-   It directly links an Value Stream to the final aggregated BusinessCapability
-   hiding the reifying RequiredCapability
--}
-requiredCapability : Linkage ValueStream BusinessCapability
-requiredCapability = membershipOfRequiredCapability  ∘  aggregationOfBusinessCapabilityRequiredCapability
 
 
 
@@ -220,5 +190,35 @@ aggregationOfValueStreamValueStreamStage = make_Relation "ValueStream aggregatio
 -}
 valueStreamStage : Linkage ValueStream ValueStream
 valueStreamStage = membershipOfValueStreamStage  ∘  aggregationOfValueStreamValueStreamStage
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Required Capability: -}
+-- Aggregate Member : Required Capability
+RequiredCapability : PropertyType
+RequiredCapability = Property
+
+
+
+--  RequiredCapability is subTypeOf AggregateQualification
+st-dd2698e068a092ff-b83e30bc696f51e5 : RequiredCapability ⊏ₑ AggregateQualification
+st-dd2698e068a092ff-b83e30bc696f51e5 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfRequiredCapability :  Linkage ValueStream RequiredCapability
+membershipOfRequiredCapability = make_upwardNestingRelation "requiredCapability membership" "nested requiredCapability"
+
+-- Aggregation relation
+aggregationOfBusinessCapabilityRequiredCapability :  Linkage RequiredCapability BusinessCapability
+aggregationOfBusinessCapabilityRequiredCapability = make_Relation "BusinessCapability aggregation" "aggregated BusinessCapability"
+
+{- requiredCapability : derived relation obtained by composing
+   membershipOfRequiredCapability and aggregationOfBusinessCapabilityRequiredCapability
+   It directly links an Value Stream to the final aggregated BusinessCapability
+   hiding the reifying RequiredCapability
+-}
+requiredCapability : Linkage ValueStream BusinessCapability
+requiredCapability = membershipOfRequiredCapability  ∘  aggregationOfBusinessCapabilityRequiredCapability
 
 

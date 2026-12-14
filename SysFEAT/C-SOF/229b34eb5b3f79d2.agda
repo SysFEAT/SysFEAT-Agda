@@ -41,14 +41,6 @@ st-229b34eb5b3f79d2-d6cd2cea5ab98e5f = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Conceptual Entity: -}
-specializedConceptualEntity :  Linkage ConceptualEntity ConceptualEntity
-specializedConceptualEntity = make_subTypeOf "Specialized Conceptual Entity" "Specialized Conceptual Entity"
-
-postulate -- specializedConceptualEntity is subTypeOf specializedInformationEntity
-  st-325a344766f33adf-325a37b966f34da2  : specializedConceptualEntity  ⊏⋆ᵣ  specializedInformationEntity
-
--- -------------------------------------------------------------------------------------------- 
 {- Concept Relation: 
 Relationship between a source Conceptual Entity and a target Conceptual Entity.Relationsnhips can be between Concepts, between State Concepts or between Concepts and State Concepts.For instance, the  Butterfly  State Concept has a relationship with the  Wing  Concept.
 -}
@@ -79,6 +71,14 @@ conceptRelation : Linkage ConceptualEntity ConceptualEntity
 conceptRelation = membershipOfConceptRelation  ∘  aggregationOfConceptualEntityConceptRelation
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Conceptual Entity: -}
+specializedConceptualEntity :  Linkage ConceptualEntity ConceptualEntity
+specializedConceptualEntity = make_subTypeOf "Specialized Conceptual Entity" "Specialized Conceptual Entity"
+
+postulate -- specializedConceptualEntity is subTypeOf specializedInformationEntity
+  st-325a344766f33adf-325a37b966f34da2  : specializedConceptualEntity  ⊏⋆ᵣ  specializedInformationEntity
 
 -- -------------------------------------------------------------------------------------------- 
 {- Concept Attribute: 

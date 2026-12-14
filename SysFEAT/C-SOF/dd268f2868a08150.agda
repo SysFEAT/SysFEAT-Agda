@@ -23,8 +23,8 @@ open import Agda.Primitive
 open import SysFEAT.SOF.515c13db68953887 public -- Capability
 open import SysFEAT.C-SOF.cb94ec53681855c2 public -- ConceptualAsset
 
-BusinessCapability : AssetPropertyType
-BusinessCapability = AssetProperty
+BusinessCapability : CapabilityMetaClass
+BusinessCapability = Capability
 
 
 --  BusinessCapability is subTypeOf Capability

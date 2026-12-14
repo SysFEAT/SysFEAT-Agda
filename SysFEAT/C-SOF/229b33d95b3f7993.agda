@@ -64,6 +64,14 @@ referencingMember = membershipOfReferencingMember  ∘  dFA4E1325EBB492A
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Base Type: -}
+baseType :  Linkage ConceptView ConceptualEntity
+baseType = make_subTypeOf "Base Type" "Base Type"
+
+postulate -- baseType is subTypeOf specializedClassOfIndividual
+  st-40cd57cc6ade30eb-e429632e66ec72ab  : baseType  ⊏⋆ᵣ  specializedClassOfIndividual
+
+-- -------------------------------------------------------------------------------------------- 
 {- Embedding Member: -}
 -- Aggregate Member : Embedding Member
 EmbeddingMember : IndividualMetaClass
@@ -92,11 +100,3 @@ embeddingMember : Linkage ConceptView ConceptualEntity
 embeddingMember = membershipOfEmbeddingMember  ∘  dFA4E11C5EBB489E
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Base Type: -}
-baseType :  Linkage ConceptView ConceptualEntity
-baseType = make_subTypeOf "Base Type" "Base Type"
-
-postulate -- baseType is subTypeOf specializedClassOfIndividual
-  st-40cd57cc6ade30eb-e429632e66ec72ab  : baseType  ⊏⋆ᵣ  specializedClassOfIndividual
