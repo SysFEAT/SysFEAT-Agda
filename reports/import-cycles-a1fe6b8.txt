@@ -1,0 +1,40 @@
+modules: 307   internal import edges: 997   scope: UpperOntology, SOF, C-SOF
+
+CYCLE (12 modules):
+  sysfeat-domain-02af0a4b5a182417 SysFEAT/SOF/sysfeat-domain-02af0a4b5a182417.agda
+      -> sysfeat-domain-0c450d696a031e95, sysfeat-domain-36166b8c6157b6b4, sysfeat-domain-ab6f7f85681a69f1, sysfeat-domain-c30bd1505a5d97f9, sysfeat-domain-d6cd2c8b5ab98da5, sysfeat-domain-fb342c5665561f29
+  sysfeat-domain-0c450d696a031e95 SysFEAT/SOF/sysfeat-domain-0c450d696a031e95.agda
+      -> sysfeat-domain-ab6f7f85681a69f1, sysfeat-domain-c30bd1505a5d97f9
+  sysfeat-domain-8d6d915c685f8689 SysFEAT/SOF/sysfeat-domain-8d6d915c685f8689.agda
+      -> sysfeat-domain-ab6f7f85681a69f1, sysfeat-domain-af4db12d62993434
+  sysfeat-domain-ab6f7f85681a69f1 SysFEAT/SOF/sysfeat-domain-ab6f7f85681a69f1.agda
+      -> sysfeat-domain-3aca56b16aa64950, sysfeat-domain-af4db12d62993434
+  sysfeat-domain-af4db12d62993434 SysFEAT/SOF/sysfeat-domain-af4db12d62993434.agda
+      -> sysfeat-domain-36166b8c6157b6b4, sysfeat-domain-3aca56b16aa64950, sysfeat-domain-e278fa2568f06541, sysfeat-domain-f0fd779f65a18c5d
+  sysfeat-domain-c30bd1505a5d97f9 SysFEAT/SOF/sysfeat-domain-c30bd1505a5d97f9.agda
+      -> sysfeat-domain-02af0a4b5a182417, sysfeat-domain-3aca56b16aa64950, sysfeat-domain-ab6f7f85681a69f1, sysfeat-domain-af4db12d62993434, sysfeat-domain-d6cd2c8b5ab98da5, sysfeat-domain-e278fa2568f06541, sysfeat-domain-fb342c5665561f29
+  sysfeat-domain-d6cd2c8b5ab98da5 SysFEAT/SOF/sysfeat-domain-d6cd2c8b5ab98da5.agda
+      -> sysfeat-domain-8d6d915c685f8689, sysfeat-domain-c30bd1505a5d97f9, sysfeat-domain-e278fa2568f06541, sysfeat-domain-fb342c5665561f29
+  sysfeat-domain-36166b8c6157b6b4 SysFEAT/UpperOntology/sysfeat-domain-36166b8c6157b6b4.agda
+      -> sysfeat-domain-e278fa2568f06541, sysfeat-domain-f0fd779f65a18c5d
+  sysfeat-domain-3aca56b16aa64950 SysFEAT/UpperOntology/sysfeat-domain-3aca56b16aa64950.agda
+      -> sysfeat-domain-e278fa2568f06541
+  sysfeat-domain-e278fa2568f06541 SysFEAT/UpperOntology/sysfeat-domain-e278fa2568f06541.agda
+      -> sysfeat-domain-0c450d696a031e95
+  sysfeat-domain-f0fd779f65a18c5d SysFEAT/UpperOntology/sysfeat-domain-f0fd779f65a18c5d.agda
+      -> sysfeat-domain-3aca56b16aa64950, sysfeat-domain-e278fa2568f06541
+  sysfeat-domain-fb342c5665561f29 SysFEAT/UpperOntology/sysfeat-domain-fb342c5665561f29.agda
+      -> sysfeat-domain-36166b8c6157b6b4, sysfeat-domain-3aca56b16aa64950, sysfeat-domain-e278fa2568f06541, sysfeat-domain-f0fd779f65a18c5d
+
+CYCLE (2 modules):
+  855a872c6ae37d5b     SysFEAT/C-SOF/855a872c6ae37d5b.agda
+      -> 855a87506ae37dbc
+  855a87506ae37dbc     SysFEAT/C-SOF/855a87506ae37dbc.agda
+      -> 855a872c6ae37d5b
+
+CYCLE (2 modules):
+  sysfeat-domain-07e72dd55ecc888a SysFEAT/C-SOF/sysfeat-domain-07e72dd55ecc888a.agda
+      -> sysfeat-domain-c0ada1f76b16a875
+  sysfeat-domain-c0ada1f76b16a875 SysFEAT/UpperOntology/sysfeat-domain-c0ada1f76b16a875.agda
+      -> sysfeat-domain-07e72dd55ecc888a
+
