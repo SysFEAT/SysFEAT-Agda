@@ -24,8 +24,8 @@ module SysFEAT.UpperOntology.3492c53e619642ed where -- ========== ClassOfBounded
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.8cfa941b6852781f public -- BoundedAggregate
 open import SysFEAT.UpperOntology.155152656b1d49d2 public -- ClassOfAggregateIndividual
-open import SysFEAT.UpperOntology.60876d5c68de82f2 public -- BoundedIndividualMetaClass
 open import SysFEAT.UpperOntology.9429979a66823f90 public -- TemporalBoundingType
+open import SysFEAT.UpperOntology.60876d5c68de82f2 public -- BoundedIndividualMetaClass
 
 ClassOfBoundedIndividual : BoundedIndividualMetaClass
 ClassOfBoundedIndividual = ClassOfAggregateIndividual
@@ -45,9 +45,43 @@ postulate -- ClassOfBoundedIndividual is PowerInstanceOf Bounded Individual Meta
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Temporal Ordering Type: -}
+-- Aggregate Member : Temporal Ordering Type
+TemporalOrderingType : IndividualMetaClass
+TemporalOrderingType = ClassOfIndividual
+
+
+
+--  TemporalOrderingType withAspect OrderingConnector
+st-2557481f6758a91a-478a4a4468565425 : TemporalOrderingType ⊏ₐₑ OrderingConnector (lsuc( lzero))
+st-2557481f6758a91a-478a4a4468565425 = polySubTypeOf-identity
+
+--  TemporalOrderingType is subTypeOf ClassOfIndividual
+st-2557481f6758a91a-6aa8cbcb65b32971 : TemporalOrderingType ⊏ₑ ClassOfIndividual
+st-2557481f6758a91a-6aa8cbcb65b32971 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfTemporalOrderingType :  Linkage ClassOfBoundedIndividual TemporalOrderingType
+membershipOfTemporalOrderingType = make_upwardNestingRelation "temporalOrderingType membership" "nested temporalOrderingType"
+
+-- Aggregation relation
+aggregationOfTemporalBoundingTypeTemporalOrderingType :  Linkage TemporalOrderingType TemporalBoundingType
+aggregationOfTemporalBoundingTypeTemporalOrderingType = make_Relation "TemporalBoundingType aggregation" "aggregated TemporalBoundingType"
+
+{- temporalOrderingType : derived relation obtained by composing
+   membershipOfTemporalOrderingType and aggregationOfTemporalBoundingTypeTemporalOrderingType
+   It directly links an Class of Bounded Individual to the final aggregated TemporalBoundingType
+   hiding the reifying TemporalOrderingType
+-}
+temporalOrderingType : Linkage ClassOfBoundedIndividual TemporalBoundingType
+temporalOrderingType = membershipOfTemporalOrderingType  ∘  aggregationOfTemporalBoundingTypeTemporalOrderingType
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Specialized Class of Bounded Individual: -}
 specializedClassOfBoundedIndividual :  Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
-specializedClassOfBoundedIndividual = make_subTypeOf "Class of Bounded Individual Specialization" "Specialized Class of Bounded Individual"
+specializedClassOfBoundedIndividual = make_subTypeOf "Specialized Class of Bounded Individual" "Specialized Class of Bounded Individual"
 
 postulate -- specializedClassOfBoundedIndividual is subTypeOf specializedClassOfIndividual
   st-e53a627766e4b4cd-e429632e66ec72ab  : specializedClassOfBoundedIndividual  ⊏⋆ᵣ  specializedClassOfIndividual
@@ -62,13 +96,13 @@ AggregateHolonymyType = ClassOfIndividual
 
 
 
---  AggregateHolonymyType is subTypeOf ClassOfIndividual
-st-c2f2c83b66ea4d78-6aa8cbcb65b32971 : AggregateHolonymyType ⊏ₑ ClassOfIndividual
-st-c2f2c83b66ea4d78-6aa8cbcb65b32971 = polySubTypeOf-identity
-
 --  AggregateHolonymyType withAspect BoundedMember
 st-c2f2c83b66ea4d78-0eb999956855e070 : AggregateHolonymyType ⊏ₐₑ BoundedMember (lsuc( lzero))
 st-c2f2c83b66ea4d78-0eb999956855e070 = polySubTypeOf-identity
+
+--  AggregateHolonymyType is subTypeOf ClassOfIndividual
+st-c2f2c83b66ea4d78-6aa8cbcb65b32971 : AggregateHolonymyType ⊏ₑ ClassOfIndividual
+st-c2f2c83b66ea4d78-6aa8cbcb65b32971 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfAggregateHolonymyType :  Linkage ClassOfBoundedIndividual AggregateHolonymyType
@@ -88,38 +122,4 @@ aggregateHolonymyType = membershipOfAggregateHolonymyType  ∘  aggregationOfCla
 
 postulate -- aggregateHolonymyType is subTypeOf classOfHolonymy
   st-c2f2c83b66ea4d78-f62600496ad57ec3  : aggregateHolonymyType  ⊏⋆ᵣ  classOfHolonymy
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Temporal Ordering Type: -}
--- Aggregate Member : Temporal Ordering Type
-TemporalOrderingType : IndividualMetaClass
-TemporalOrderingType = ClassOfIndividual
-
-
-
---  TemporalOrderingType is subTypeOf ClassOfIndividual
-st-2557481f6758a91a-6aa8cbcb65b32971 : TemporalOrderingType ⊏ₑ ClassOfIndividual
-st-2557481f6758a91a-6aa8cbcb65b32971 = polySubTypeOf-identity
-
---  TemporalOrderingType withAspect OrderingConnector
-st-2557481f6758a91a-478a4a4468565425 : TemporalOrderingType ⊏ₐₑ OrderingConnector (lsuc( lzero))
-st-2557481f6758a91a-478a4a4468565425 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfTemporalOrderingType :  Linkage ClassOfBoundedIndividual TemporalOrderingType
-membershipOfTemporalOrderingType = make_upwardNestingRelation "temporalOrderingType membership" "nested temporalOrderingType"
-
--- Aggregation relation
-aggregationOfTemporalBoundingTypeTemporalOrderingType :  Linkage TemporalOrderingType TemporalBoundingType
-aggregationOfTemporalBoundingTypeTemporalOrderingType = make_Relation "TemporalBoundingType aggregation" "aggregated TemporalBoundingType"
-
-{- temporalOrderingType : derived relation obtained by composing
-   membershipOfTemporalOrderingType and aggregationOfTemporalBoundingTypeTemporalOrderingType
-   It directly links an Class of Bounded Individual to the final aggregated TemporalBoundingType
-   hiding the reifying TemporalOrderingType
--}
-temporalOrderingType : Linkage ClassOfBoundedIndividual TemporalBoundingType
-temporalOrderingType = membershipOfTemporalOrderingType  ∘  aggregationOfTemporalBoundingTypeTemporalOrderingType
-
 

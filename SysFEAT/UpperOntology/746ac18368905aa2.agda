@@ -42,7 +42,7 @@ postulate -- Property is PowerInstanceOf Property Type
 Specialization relationship between Property(ies).
 -}
 specializedProperty :  Linkage Property Property
-specializedProperty = make_subTypeOf "Property Specialization" "Specialized Property"
+specializedProperty = make_subTypeOf "Property Type Specialization" "Specialized Property"
 
 postulate -- specializedProperty is subTypeOf subTypeOfEntity
   st-1662112a68925f90-8336837268e9448b  : specializedProperty  ⊏⋆ᵣ  subTypeOfEntity {lzero}
