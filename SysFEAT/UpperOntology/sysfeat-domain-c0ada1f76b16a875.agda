@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Terminology: 
-The domain defined the concept used for designation and synonymy that a given Vocabulary uses for naming concepts of an ontology.
+The Terminology domain defined the concepts used for Designation and synonymy that a given Vocabulary uses for naming concepts of an ontology.
 
 Documentation : https://framework.sysfeat.com/pages/c0ada1f76b16a875.htm
 

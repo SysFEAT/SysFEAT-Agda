@@ -15,20 +15,20 @@ Documentation : https://framework.sysfeat.com/pages/9429979a66823f90.htm
 module SysFEAT.UpperOntology.9429979a66823f90 where -- ========== TemporalBoundingType
 
 open import Agda.Primitive
-open import SysFEAT.UpperOntology.6aa8cbcb65b32971 public -- ClassOfIndividual
 open import SysFEAT.UpperOntology.23d5eaba68515533 public -- OrderingConnection
+open import SysFEAT.UpperOntology.6aa8cbcb65b32971 public -- ClassOfIndividual
 
 TemporalBoundingType : IndividualMetaClass
 TemporalBoundingType = ClassOfIndividual
 
 
---  TemporalBoundingType is subTypeOf ClassOfIndividual
-st-9429979a66823f90-6aa8cbcb65b32971 : TemporalBoundingType ⊏ₑ ClassOfIndividual
-st-9429979a66823f90-6aa8cbcb65b32971 = polySubTypeOf-identity
-
 --  TemporalBoundingType withAspect OrderingConnection
 st-9429979a66823f90-23d5eaba68515533 : TemporalBoundingType ⊏ₐₑ OrderingConnection (lsuc( lzero))
 st-9429979a66823f90-23d5eaba68515533 = polySubTypeOf-identity
+
+--  TemporalBoundingType is subTypeOf ClassOfIndividual
+st-9429979a66823f90-6aa8cbcb65b32971 : TemporalBoundingType ⊏ₑ ClassOfIndividual
+st-9429979a66823f90-6aa8cbcb65b32971 = polySubTypeOf-identity
 
 
 -- == Relations =======================
