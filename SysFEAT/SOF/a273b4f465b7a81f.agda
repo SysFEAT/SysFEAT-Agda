@@ -18,8 +18,8 @@ module SysFEAT.SOF.a273b4f465b7a81f where -- ========== IndividualProcess
 
 open import Agda.Primitive
 open import SysFEAT.SOF.e9af119866e86785 public -- IndividualBehavior
-open import SysFEAT.SOF.d682ef5e56144e77 public -- ActionProcessType
 open import SysFEAT.SOF.9e3837e46192fcad public -- IndividualAgent
+open import SysFEAT.SOF.d682ef5e56144e77 public -- ActionProcessType
 
 IndividualProcess : ActionProcessType
 IndividualProcess = IndividualBehavior
@@ -33,36 +33,6 @@ postulate -- IndividualProcess is PowerInstanceOf Action Process Type
   pi-a44facab6749d875 : IndividualProcess ∷ₚₑ ActionProcessType
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Individual Process Part: -}
--- Aggregate Member : Individual Process Part
-IndividualProcessPart : BehaviorPartType
-IndividualProcessPart = IndividualBehaviorPart
-
-
-
---  IndividualProcessPart is subTypeOf IndividualBehaviorPart
-st-ffb903ac68d37181-ffb9011b68d36c96 : IndividualProcessPart ⊏ₑ IndividualBehaviorPart
-st-ffb903ac68d37181-ffb9011b68d36c96 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfIndividualProcessPart :  Linkage IndividualProcess IndividualProcessPart
-membershipOfIndividualProcessPart = make_upwardNestingRelation "individualProcessPart membership" "nested individualProcessPart"
-
--- Aggregation relation
-aggregationOfIndividualProcessIndividualProcessPart :  Linkage IndividualProcessPart IndividualProcess
-aggregationOfIndividualProcessIndividualProcessPart = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
-
-{- individualProcessPart : derived relation obtained by composing
-   membershipOfIndividualProcessPart and aggregationOfIndividualProcessIndividualProcessPart
-   It directly links an Individual Process to the final aggregated IndividualProcess
-   hiding the reifying IndividualProcessPart
--}
-individualProcessPart : Linkage IndividualProcess IndividualProcess
-individualProcessPart = membershipOfIndividualProcessPart  ∘  aggregationOfIndividualProcessIndividualProcessPart
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Active Participant: 
@@ -93,5 +63,35 @@ aggregationOfIndividualAgentActiveParticipant = make_Relation "IndividualAgent a
 -}
 activeParticipant : Linkage IndividualProcess IndividualAgent
 activeParticipant = membershipOfActiveParticipant  ∘  aggregationOfIndividualAgentActiveParticipant
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Individual Process Part: -}
+-- Aggregate Member : Individual Process Part
+IndividualProcessPart : BehaviorPartType
+IndividualProcessPart = IndividualBehaviorPart
+
+
+
+--  IndividualProcessPart is subTypeOf IndividualBehaviorPart
+st-ffb903ac68d37181-ffb9011b68d36c96 : IndividualProcessPart ⊏ₑ IndividualBehaviorPart
+st-ffb903ac68d37181-ffb9011b68d36c96 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfIndividualProcessPart :  Linkage IndividualProcess IndividualProcessPart
+membershipOfIndividualProcessPart = make_upwardNestingRelation "individualProcessPart membership" "nested individualProcessPart"
+
+-- Aggregation relation
+aggregationOfIndividualProcessIndividualProcessPart :  Linkage IndividualProcessPart IndividualProcess
+aggregationOfIndividualProcessIndividualProcessPart = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
+
+{- individualProcessPart : derived relation obtained by composing
+   membershipOfIndividualProcessPart and aggregationOfIndividualProcessIndividualProcessPart
+   It directly links an Individual Process to the final aggregated IndividualProcess
+   hiding the reifying IndividualProcessPart
+-}
+individualProcessPart : Linkage IndividualProcess IndividualProcess
+individualProcessPart = membershipOfIndividualProcessPart  ∘  aggregationOfIndividualProcessIndividualProcessPart
 
 

@@ -19,9 +19,9 @@ module SysFEAT.SOF.0eb95dce6855be2e where -- ========== ModelContainer
 open import Agda.Primitive
 open import SysFEAT.SOF.0eb95db46855bdd5 public -- ModelLexicalScope
 open import SysFEAT.UpperOntology.0eb93b4268549a66 public -- Container
-open import SysFEAT.SOF.0eb97aff6855cd23 public -- ModelCategorizationBlock
-open import SysFEAT.SOF.0eb95e566855bed9 public -- ModelBuildingBlock
 open import SysFEAT.SOF.d745e99d6aa38a7a public -- Tag
+open import SysFEAT.SOF.0eb95e566855bed9 public -- ModelBuildingBlock
+open import SysFEAT.SOF.0eb97aff6855cd23 public -- ModelCategorizationBlock
 
 ModelContainer : ∀ (u : Level) → ClassOfMixedOrderEntity u
 ModelContainer u = MixedOrderEntity u
@@ -39,12 +39,14 @@ st-0eb95dce6855be2e-0eb93b4268549a66 = trivialPolySubTypeOfEntity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Packaged Categorization Block: -}
-packagedCategorizationBlock : ∀ {u v} →  Linkage (ModelContainer u) (ModelCategorizationBlock v)
-packagedCategorizationBlock = make_nestingRelation "Packaged Categorization Block" "Packaged Categorization Block"
+{- Packaged Tag: 
+The set of Tags packaged by a Model Container.
+-}
+packagedTag : ∀ {u} →  Linkage (ModelContainer u) Tag
+packagedTag = make_nestingRelation "Packaged Tag" "Packaged Tag"
 
-postulate -- packagedCategorizationBlock is subTypeOf scopedModelBlock
-  st-0eb97c566855cef7-0eb96a306855c816  : ∀ {u v} → packagedCategorizationBlock {u} {v}  ⊏⋆ᵣ  scopedModelBlock {u} {v}
+postulate -- packagedTag is subTypeOf scopedAnnotationBlock
+  st-3346c67e68785433-0eb97bc46855ce52  : ∀ {u} → packagedTag {u}  ⊏⋆ᵣ  scopedAnnotationBlock {u}
 
 -- -------------------------------------------------------------------------------------------- 
 {- Packaged Model Block: 
@@ -59,11 +61,9 @@ postulate -- packagedModelBlock is subTypeOf scopedModelBlock
   st-3346b0ad687846e9-0eb96a306855c816  : ∀ {u v} → packagedModelBlock {u} {v}  ⊏⋆ᵣ  scopedModelBlock {u} {v}
 
 -- -------------------------------------------------------------------------------------------- 
-{- Packaged Tag: 
-The set of Tags packaged by a Model Container.
--}
-packagedTag : ∀ {u} →  Linkage (ModelContainer u) Tag
-packagedTag = make_nestingRelation "Packaged Tag" "Packaged Tag"
+{- Packaged Categorization Block: -}
+packagedCategorizationBlock : ∀ {u v} →  Linkage (ModelContainer u) (ModelCategorizationBlock v)
+packagedCategorizationBlock = make_nestingRelation "Packaged Categorization Block" "Packaged Categorization Block"
 
-postulate -- packagedTag is subTypeOf scopedAnnotationBlock
-  st-3346c67e68785433-0eb97bc46855ce52  : ∀ {u} → packagedTag {u}  ⊏⋆ᵣ  scopedAnnotationBlock {u}
+postulate -- packagedCategorizationBlock is subTypeOf scopedModelBlock
+  st-0eb97c566855cef7-0eb96a306855c816  : ∀ {u v} → packagedCategorizationBlock {u} {v}  ⊏⋆ᵣ  scopedModelBlock {u} {v}

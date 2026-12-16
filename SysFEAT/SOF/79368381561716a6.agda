@@ -28,9 +28,9 @@ open import Agda.Primitive
 open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
 open import SysFEAT.SOF.333f35ee5dde0c8c public -- InteractionProcessType
 open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
-open import SysFEAT.SOF.a88110996ad95aaf public -- AgentMetaClass
 open import SysFEAT.SOF.d682ef5e56144e77 public -- ActionProcessType
 open import SysFEAT.SOF.24ae31b55ed1c66d public -- ServiceInterface
+open import SysFEAT.SOF.a88110996ad95aaf public -- AgentMetaClass
 
 AgentType : AgentMetaClass
 AgentType = OperatingAssetType
@@ -87,13 +87,13 @@ InformationStore = ClassOfIndividual
 
 
 
---  InformationStore is subTypeOf ClassOfIndividual
-st-f4bee5925ee1be5b-6aa8cbcb65b32971 : InformationStore ⊏ₑ ClassOfIndividual
-st-f4bee5925ee1be5b-6aa8cbcb65b32971 = polySubTypeOf-identity
-
 --  InformationStore withAspect UnboundedMember
 st-f4bee5925ee1be5b-8cfaf71a6852b042 : InformationStore ⊏ₐₑ UnboundedMember (lsuc( lzero))
 st-f4bee5925ee1be5b-8cfaf71a6852b042 = polySubTypeOf-identity
+
+--  InformationStore is subTypeOf ClassOfIndividual
+st-f4bee5925ee1be5b-6aa8cbcb65b32971 : InformationStore ⊏ₑ ClassOfIndividual
+st-f4bee5925ee1be5b-6aa8cbcb65b32971 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfInformationStore :  Linkage AgentType InformationStore
@@ -110,6 +110,38 @@ aggregationOfInformationDomainClassInformationStore = make_Relation "Information
 -}
 informationStore : Linkage AgentType InformationDomainClass
 informationStore = membershipOfInformationStore  ∘  aggregationOfInformationDomainClassInformationStore
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Performed Process: 
+A Performed Process is a Action Process Type operated by an Agent Type.
+-}
+-- Aggregate Member : Performed Process
+PerformedProcess : IndividualMetaClass
+PerformedProcess = ClassOfIndividual
+
+
+
+--  PerformedProcess is subTypeOf OperatingAssetPart
+st-004b03b15ebd0fdb-b776b8c668b04b35 : PerformedProcess ⊏ₑ OperatingAssetPart
+st-004b03b15ebd0fdb-b776b8c668b04b35 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfPerformedProcess :  Linkage AgentType PerformedProcess
+membershipOfPerformedProcess = make_upwardNestingRelation "performedProcess membership" "nested performedProcess"
+
+-- Aggregation relation
+aggregationOfActionProcessTypePerformedProcess :  Linkage PerformedProcess ActionProcessType
+aggregationOfActionProcessTypePerformedProcess = make_Relation "ActionProcessType aggregation" "aggregated ActionProcessType"
+
+{- performedProcess : derived relation obtained by composing
+   membershipOfPerformedProcess and aggregationOfActionProcessTypePerformedProcess
+   It directly links an Agent Type to the final aggregated ActionProcessType
+   hiding the reifying PerformedProcess
+-}
+performedProcess : Linkage AgentType ActionProcessType
+performedProcess = membershipOfPerformedProcess  ∘  aggregationOfActionProcessTypePerformedProcess
 
 
 
@@ -146,54 +178,6 @@ agentTypePart = membershipOfAgentTypePart  ∘  aggregationOfAgentTypeAgentTypeP
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Realized Agent: -}
-realizedAgent :  Linkage AgentType AgentType
-realizedAgent = make_subTypeOf "Realized Agent" "Realized Agent"
-
-postulate -- realizedAgent is subTypeOf realizedOperatingAsset
-  st-2b5b449f66ed57a2-7dc193da6849536c  : realizedAgent  ⊏⋆ᵣ  realizedOperatingAsset
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Agent: -}
-specializedAgent :  Linkage AgentType AgentType
-specializedAgent = make_subTypeOf "Specialized Agent" "Specialized Agent"
-
-postulate -- specializedAgent is subTypeOf specializedOperatingAsset
-  st-2b5b440b66ed56d4-6a70772167873276  : specializedAgent  ⊏⋆ᵣ  specializedOperatingAsset
-
--- -------------------------------------------------------------------------------------------- 
-{- Performed Process: 
-A Performed Process is a Action Process Type operated by an Agent Type.
--}
--- Aggregate Member : Performed Process
-PerformedProcess : IndividualMetaClass
-PerformedProcess = ClassOfIndividual
-
-
-
---  PerformedProcess is subTypeOf OperatingAssetPart
-st-004b03b15ebd0fdb-b776b8c668b04b35 : PerformedProcess ⊏ₑ OperatingAssetPart
-st-004b03b15ebd0fdb-b776b8c668b04b35 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfPerformedProcess :  Linkage AgentType PerformedProcess
-membershipOfPerformedProcess = make_upwardNestingRelation "performedProcess membership" "nested performedProcess"
-
--- Aggregation relation
-aggregationOfActionProcessTypePerformedProcess :  Linkage PerformedProcess ActionProcessType
-aggregationOfActionProcessTypePerformedProcess = make_Relation "ActionProcessType aggregation" "aggregated ActionProcessType"
-
-{- performedProcess : derived relation obtained by composing
-   membershipOfPerformedProcess and aggregationOfActionProcessTypePerformedProcess
-   It directly links an Agent Type to the final aggregated ActionProcessType
-   hiding the reifying PerformedProcess
--}
-performedProcess : Linkage AgentType ActionProcessType
-performedProcess = membershipOfPerformedProcess  ∘  aggregationOfActionProcessTypePerformedProcess
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Interaction Channel: -}
 -- Aggregate Member : Interaction Channel
 InteractionChannel : IndividualMetaClass
@@ -222,3 +206,19 @@ interactionChannel : Linkage AgentType ServiceInterface
 interactionChannel = membershipOfInteractionChannel  ∘  aggregationOfServiceInterfaceInteractionChannel
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Agent: -}
+specializedAgent :  Linkage AgentType AgentType
+specializedAgent = make_subTypeOf "Specialized Agent" "Specialized Agent"
+
+postulate -- specializedAgent is subTypeOf specializedOperatingAsset
+  st-2b5b440b66ed56d4-6a70772167873276  : specializedAgent  ⊏⋆ᵣ  specializedOperatingAsset
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Agent: -}
+realizedAgent :  Linkage AgentType AgentType
+realizedAgent = make_subTypeOf "Realized Agent" "Realized Agent"
+
+postulate -- realizedAgent is subTypeOf realizedOperatingAsset
+  st-2b5b449f66ed57a2-7dc193da6849536c  : realizedAgent  ⊏⋆ᵣ  realizedOperatingAsset

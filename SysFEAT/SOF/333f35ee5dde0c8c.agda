@@ -33,22 +33,6 @@ st-333f35ee5dde0c8c-986cd4ec5ffca3ac = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Realized Scenario: -}
-realizedScenario :  Linkage InteractionProcessType InteractionProcessType
-realizedScenario = make_subTypeOf "Realized Scenario" "Realized Scenario"
-
-postulate -- realizedScenario is subTypeOf realizedBehavior
-  st-325a3a0e66f356d7-2b5b45a466ed5920  : realizedScenario  ⊏⋆ᵣ  realizedBehavior
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Scenario: -}
-specializedScenario :  Linkage InteractionProcessType InteractionProcessType
-specializedScenario = make_subTypeOf "Specialized Scenario" "Specialized Scenario"
-
-postulate -- specializedScenario is subTypeOf specializedBehavior
-  st-325a373a66f33d61-2b5b452d66ed5855  : specializedScenario  ⊏⋆ᵣ  specializedBehavior
-
--- -------------------------------------------------------------------------------------------- 
 {- Interaction Flow: -}
 -- Aggregate Member : Interaction Flow
 InteractionFlow : IndividualMetaClass
@@ -77,6 +61,14 @@ interactionFlow : Linkage InteractionProcessType OutcomeEvent
 interactionFlow = membershipOfInteractionFlow  ∘  aggregationOfOutcomeEventInteractionFlow
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Scenario: -}
+realizedScenario :  Linkage InteractionProcessType InteractionProcessType
+realizedScenario = make_subTypeOf "Realized Scenario" "Realized Scenario"
+
+postulate -- realizedScenario is subTypeOf realizedBehavior
+  st-325a3a0e66f356d7-2b5b45a466ed5920  : realizedScenario  ⊏⋆ᵣ  realizedBehavior
 
 -- -------------------------------------------------------------------------------------------- 
 {- Scenario Participant: 
@@ -109,3 +101,11 @@ scenarioParticipant : Linkage InteractionProcessType OperatingAssetType
 scenarioParticipant = membershipOfScenarioParticipant  ∘  07E737495ECCD836
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Scenario: -}
+specializedScenario :  Linkage InteractionProcessType InteractionProcessType
+specializedScenario = make_subTypeOf "Specialized Scenario" "Specialized Scenario"
+
+postulate -- specializedScenario is subTypeOf specializedBehavior
+  st-325a373a66f33d61-2b5b452d66ed5855  : specializedScenario  ⊏⋆ᵣ  specializedBehavior

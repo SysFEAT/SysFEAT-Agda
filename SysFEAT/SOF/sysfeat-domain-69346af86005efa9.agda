@@ -26,6 +26,7 @@ open import SysFEAT.SOF.c7dad03f5ae92ae9 public -- Responsible Human Entity
 open import SysFEAT.SOF.e78c5eb0661989f9 public -- Initiative Stage
 open import SysFEAT.SOF.0520200666475f86 public -- Time-bound Initiative
 open import SysFEAT.SOF.d321c226601262ae public -- Enduring Initiative
+open import SysFEAT.SOF.7cb27f9a6b224e89 public -- Class of Initiative
 open import SysFEAT.SOF.299e882b68488d2c public -- Operational Transformation
 open import SysFEAT.SOF.299e895568488eb3 public -- Assurance Initiative
 open import SysFEAT.SOF.08570d835ed129a3 public -- Initiative Milestone
