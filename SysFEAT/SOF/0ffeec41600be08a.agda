@@ -22,10 +22,12 @@ open import SysFEAT.UpperOntology.23d5aa4868513f43 public -- BlockCollection
 open import SysFEAT.SOF.01ce05f9685979d8 public -- InitiativeBlock
 open import SysFEAT.UpperOntology.28f07b2354be0d69 public -- BoundedIndividual
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
-open import SysFEAT.R-SOF.fe1c250d678803b6 public -- IndividualResourceBehavior
+open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
+open import SysFEAT.SOF.7cb27f9a6b224e89 public -- ClassOfInitiative
 open import SysFEAT.SOF.c7dad03f5ae92ae9 public -- ResponsibleHumanEntity
+open import SysFEAT.R-SOF.fe1c250d678803b6 public -- IndividualResourceBehavior
 
-Initiative : ClassOfBoundedIndividual
+Initiative : ClassOfInitiative
 Initiative = BoundedIndividual
 
 
@@ -41,6 +43,8 @@ st-0ffeec41600be08a-01ce05f9685979d8 = polySubTypeOf-identity
 st-0ffeec41600be08a-28f07b2354be0d69 : Initiative ⊏ₑ BoundedIndividual
 st-0ffeec41600be08a-28f07b2354be0d69 = polySubTypeOf-identity
 
+postulate -- Initiative is PowerInstanceOf Class of Initiative
+  pi-7cb27fb76b224f41 : Initiative ∷ₚₑ ClassOfInitiative
 
 -- == Relations =======================
 
@@ -49,18 +53,18 @@ st-0ffeec41600be08a-28f07b2354be0d69 = polySubTypeOf-identity
 Set of Asset Blocks that are the subject of changes undertaken by an Initiative.
 -}
 -- Aggregate Member : Initiative Subject
-InitiativeSubject : ∀ (u : Level) → ClassOfHolonymy (lsuc(lsuc u))
-InitiativeSubject u = HolonymyRelation (lsuc (lsuc  u))
+InitiativeSubject : ∀ (u : Level) → ClassOfMixedOrderEntity u
+InitiativeSubject u = MixedOrderEntity u
 
 
-
---  InitiativeSubject is subTypeOf ReferenceHolonymy
-st-0f642fd06859b0d5-9653a95669701e02 : ∀ {u v} → InitiativeSubject u ⊏⋆ₑ ReferenceHolonymy (lsuc(lsuc( v)))
-st-0f642fd06859b0d5-9653a95669701e02 = trivialPolySubTypeOfEntity
 
 --  InitiativeSubject is subTypeOf UnboundedMember
 st-0f642fd06859b0d5-8cfaf71a6852b042 : ∀ {u v} → InitiativeSubject u ⊏⋆ₑ UnboundedMember v
 st-0f642fd06859b0d5-8cfaf71a6852b042 = trivialPolySubTypeOfEntity
+
+--  InitiativeSubject is subTypeOf MixedOrderEntity
+st-0f642fd06859b0d5-6ef572f868f1366f : ∀ {u v} → InitiativeSubject u ⊏⋆ₑ MixedOrderEntity v
+st-0f642fd06859b0d5-6ef572f868f1366f = trivialPolySubTypeOfEntity
 
 -- Membership relation
 membershipOfInitiativeSubject : ∀ {u} →  Linkage Initiative (InitiativeSubject u)
@@ -75,10 +79,54 @@ aggregationOfAssetBlockInitiativeSubject = make_Relation "AssetBlock aggregation
    It directly links an Initiative to the final aggregated AssetBlock
    hiding the reifying InitiativeSubject
 -}
-initiativeSubject : ∀ {u w} → Linkage Initiative (AssetBlock w)
-initiativeSubject {u} {w}  = membershipOfInitiativeSubject {u}   ∘  aggregationOfAssetBlockInitiativeSubject {w} 
+initiativeSubject : ∀ {w} → Linkage Initiative (AssetBlock w)
+initiativeSubject {w}  = membershipOfInitiativeSubject  ∘  aggregationOfAssetBlockInitiativeSubject {w} 
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Desired Result: -}
+-- Aggregate Member : Desired Result
+DesiredResult : AssetPropertyType
+DesiredResult = AssetProperty
+
+
+
+--  DesiredResult withAspect UnboundedMember
+st-a56ba5d1689c4ba1-8cfaf71a6852b042 : DesiredResult ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-a56ba5d1689c4ba1-8cfaf71a6852b042 = polySubTypeOf-identity
+
+--  DesiredResult is subTypeOf AssetProperty
+st-a56ba5d1689c4ba1-515c6a856893324e : DesiredResult ⊏ₑ AssetProperty
+st-a56ba5d1689c4ba1-515c6a856893324e = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfDesiredResult :  Linkage Initiative DesiredResult
+membershipOfDesiredResult = make_upwardNestingRelation "desiredResult membership" "nested desiredResult"
+
+-- Aggregation relation
+aggregationOfAssetPropertyDesiredResult :  Linkage DesiredResult AssetProperty
+aggregationOfAssetPropertyDesiredResult = make_Relation "AssetProperty aggregation" "aggregated AssetProperty"
+
+{- desiredResult : derived relation obtained by composing
+   membershipOfDesiredResult and aggregationOfAssetPropertyDesiredResult
+   It directly links an Initiative to the final aggregated AssetProperty
+   hiding the reifying DesiredResult
+-}
+desiredResult : Linkage Initiative AssetProperty
+desiredResult = membershipOfDesiredResult  ∘  aggregationOfAssetPropertyDesiredResult
+
+postulate -- desiredResult is subTypeOf qualifyingAssetProperty
+  st-a56ba5d1689c4ba1-190c414968965640  : desiredResult  ⊏⋆ᵣ  qualifyingAssetProperty
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Steering Authority: -}
+steeringAuthority :  Linkage Initiative ResponsibleHumanEntity
+steeringAuthority = make_holonymyRelation "Steering Authority" "Steering Authority"
+
+postulate -- steeringAuthority is subTypeOf referenceHolonymy
+  st-b2f2d64d5f47e364-9653a95669701e02  : steeringAuthority  ⊏⋆ᵣ  referenceHolonymy
 
 -- -------------------------------------------------------------------------------------------- 
 {- Course of Action: 
@@ -110,10 +158,4 @@ aggregationOfIndividualResourceBehaviorCourseOfAction = make_Relation "Individua
 courseOfAction : Linkage Initiative IndividualResourceBehavior
 courseOfAction = membershipOfCourseOfAction  ∘  aggregationOfIndividualResourceBehaviorCourseOfAction
 
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Steering Authority: -}
-steeringAuthority :  Linkage Initiative ResponsibleHumanEntity
-steeringAuthority = make_holonymyRelation "Steering Authority" "Steering Authority"
 

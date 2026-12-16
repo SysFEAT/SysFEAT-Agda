@@ -45,13 +45,13 @@ Outcome = ClassOfIndividual
 
 
 
---  Outcome is subTypeOf ClassOfIndividual
-st-af41ed1265ea77e5-6aa8cbcb65b32971 : Outcome ⊏ₑ ClassOfIndividual
-st-af41ed1265ea77e5-6aa8cbcb65b32971 = polySubTypeOf-identity
-
 --  Outcome withAspect UnboundedMember
 st-af41ed1265ea77e5-8cfaf71a6852b042 : Outcome ⊏ₐₑ UnboundedMember (lsuc( lzero))
 st-af41ed1265ea77e5-8cfaf71a6852b042 = polySubTypeOf-identity
+
+--  Outcome is subTypeOf ClassOfIndividual
+st-af41ed1265ea77e5-6aa8cbcb65b32971 : Outcome ⊏ₑ ClassOfIndividual
+st-af41ed1265ea77e5-6aa8cbcb65b32971 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfOutcome :  Linkage OutcomeEvent Outcome

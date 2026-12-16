@@ -77,13 +77,13 @@ OperatingConnector = ClassOfIndividual
 
 
 
---  OperatingConnector is subTypeOf ClassOfIndividual
-st-3d3f4b4062013550-6aa8cbcb65b32971 : OperatingConnector ⊏ₑ ClassOfIndividual
-st-3d3f4b4062013550-6aa8cbcb65b32971 = polySubTypeOf-identity
-
 --  OperatingConnector withAspect OrderingConnector
 st-3d3f4b4062013550-478a4a4468565425 : OperatingConnector ⊏ₐₑ OrderingConnector (lsuc( lzero))
 st-3d3f4b4062013550-478a4a4468565425 = polySubTypeOf-identity
+
+--  OperatingConnector is subTypeOf ClassOfIndividual
+st-3d3f4b4062013550-6aa8cbcb65b32971 : OperatingConnector ⊏ₑ ClassOfIndividual
+st-3d3f4b4062013550-6aa8cbcb65b32971 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfOperatingConnector :  Linkage OperatingEcoSystem OperatingConnector

@@ -15,26 +15,19 @@ Documentation : https://framework.sysfeat.com/pages/c80ac8f367841131.htm
 module SysFEAT.SOF.c80ac8f367841131 where -- ========== AgentStateType
 
 open import Agda.Primitive
-open import SysFEAT.SOF.79368381561716a6 public -- AgentType
 open import SysFEAT.UpperOntology.342f43ae66156429 public -- StateClass
+open import SysFEAT.SOF.79368381561716a6 public -- AgentType
 
 AgentStateType : AgentMetaClass
 AgentStateType = AgentType
 
 
---  AgentStateType is subTypeOf AgentType
-st-c80ac8f367841131-79368381561716a6 : AgentStateType ⊏ₑ AgentType
-st-c80ac8f367841131-79368381561716a6 = polySubTypeOf-identity
-
 --  AgentStateType is subTypeOf StateClass
 st-c80ac8f367841131-342f43ae66156429 : AgentStateType ⊏ₑ StateClass
 st-c80ac8f367841131-342f43ae66156429 = polySubTypeOf-identity
 
+--  AgentStateType is stateOf AgentType
+st-c80ac8f367841131-79368381561716a6 : AgentStateType ⊏ₑ AgentType
+st-c80ac8f367841131-79368381561716a6 = polySubTypeOf-identity
 
--- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- State of Agent Type: -}
-stateOfAgentType :  Linkage AgentStateType AgentType
-stateOfAgentType = make_classOfMeronymy "State of Agent Type" "State of Agent Type"
 

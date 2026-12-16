@@ -27,8 +27,8 @@ open import Agda.Primitive
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.UpperOntology.3e525e406ab05b0d public -- CompositeProperty
-open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.SOF.114418a56b1f3b6c public -- CapabilityMetaClass
+open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 
 Capability : CapabilityMetaClass
 Capability = AssetProperty
@@ -69,13 +69,13 @@ OutcomeProduction = FirstOrderClass
 
 
 
---  OutcomeProduction is subTypeOf FirstOrderClass
-st-01f11a37689b6677-c463c6106aa23c35 : OutcomeProduction ⊏ₑ FirstOrderClass
-st-01f11a37689b6677-c463c6106aa23c35 = polySubTypeOf-identity
-
 --  OutcomeProduction withAspect UnboundedMember
 st-01f11a37689b6677-8cfaf71a6852b042 : OutcomeProduction ⊏ₐₑ UnboundedMember (lsuc( lzero))
 st-01f11a37689b6677-8cfaf71a6852b042 = polySubTypeOf-identity
+
+--  OutcomeProduction is subTypeOf FirstOrderClass
+st-01f11a37689b6677-c463c6106aa23c35 : OutcomeProduction ⊏ₑ FirstOrderClass
+st-01f11a37689b6677-c463c6106aa23c35 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfOutcomeProduction :  Linkage Capability OutcomeProduction

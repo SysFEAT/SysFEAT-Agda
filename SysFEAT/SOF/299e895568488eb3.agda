@@ -17,8 +17,8 @@ module SysFEAT.SOF.299e895568488eb3 where -- ========== AssuranceInitiative
 open import Agda.Primitive
 open import SysFEAT.SOF.d321c226601262ae public -- EnduringInitiative
 
-AssuranceInitiative : WholeLifeClass
-AssuranceInitiative = WholeLifeIndividual
+AssuranceInitiative : ClassOfInitiative
+AssuranceInitiative = Initiative
 
 
 --  AssuranceInitiative is subTypeOf EnduringInitiative

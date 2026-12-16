@@ -22,11 +22,11 @@ open import Agda.Primitive
 open import SysFEAT.SOF.0f64116a68597a27 public -- GovernanceContainer
 open import SysFEAT.SOF.0f641043685975c9 public -- GovernanceBuildingBlock
 open import SysFEAT.UpperOntology.342f74b166156e02 public -- WholeLifeIndividual
-open import SysFEAT.SOF.2cc9717155263b89 public -- GovernanceCommittee
-open import SysFEAT.SOF.0ffeec41600be08a public -- Initiative
 open import SysFEAT.SOF.173706265fe3f332 public -- MeasurementInstrument
+open import SysFEAT.SOF.2cc9717155263b89 public -- GovernanceCommittee
 open import SysFEAT.SOF.1737b50b5fe27cba public -- GovernanceEvent
 open import SysFEAT.SOF.f4be37465ee1cba6 public -- Audit
+open import SysFEAT.SOF.0ffeec41600be08a public -- Initiative
 
 GoverningTeam : WholeLifeClass
 GoverningTeam = WholeLifeIndividual
@@ -48,40 +48,20 @@ st-ff0501b65b253fdd-342f74b166156e02 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Team Committee: -}
-teamCommittee :  Linkage GoverningTeam GovernanceCommittee
-teamCommittee = make_holonymyRelation "Team Committee" "Team Committee"
-
-postulate -- teamCommittee is subTypeOf referenceHolonymy
-  st-b0d7b34f5ea02f2c-9653a95669701e02  : teamCommittee  ⊏⋆ᵣ  referenceHolonymy
-
--- -------------------------------------------------------------------------------------------- 
-{- Governed Initiative: -}
-governedInitiative :  Linkage GoverningTeam Initiative
-governedInitiative = make_holonymyRelation "Governed Initiative" "Governed Initiative"
-
-postulate -- governedInitiative is subTypeOf referenceHolonymy
-  st-18a81ed15eeb5d60-9653a95669701e02  : governedInitiative  ⊏⋆ᵣ  referenceHolonymy
-postulate -- governedInitiative is subTypeOf existentialDependency
-  st-18a81ed15eeb5d60-cbfce7da685358e9  : governedInitiative  ⊏⋆ᵣ  existentialDependency {lzero} {lzero}
-
--- -------------------------------------------------------------------------------------------- 
-{- Sub-Team: -}
-subTeam :  Linkage GoverningTeam GoverningTeam
-subTeam = make_holonymyRelation "Sub-Team" "Sub-Team"
-
-postulate -- subTeam is subTypeOf nestingRelation
-  st-ac98b16e60a38cbc-02a506a968540333  : subTeam  ⊏⋆ᵣ  nestingRelation {lzero} {lzero}
-postulate -- subTeam is subTypeOf holonymyRelation
-  st-ac98b16e60a38cbc-f626f77b6ad475d4  : subTeam  ⊏⋆ᵣ  holonymyRelation
-
--- -------------------------------------------------------------------------------------------- 
 {- Recorded Measure: -}
 recordedMeasure :  Linkage GoverningTeam MeasurementInstrument
 recordedMeasure = make_holonymyRelation "Recorded Measure" "Recorded Measure"
 
 postulate -- recordedMeasure is subTypeOf packagedGovernanceBlock
   st-3d9074d55ffcf128-0f6410c668597695  : recordedMeasure  ⊏⋆ᵣ  packagedGovernanceBlock {lzero} {lzero}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Team Committee: -}
+teamCommittee :  Linkage GoverningTeam GovernanceCommittee
+teamCommittee = make_holonymyRelation "Team Committee" "Team Committee"
+
+postulate -- teamCommittee is subTypeOf referenceHolonymy
+  st-b0d7b34f5ea02f2c-9653a95669701e02  : teamCommittee  ⊏⋆ᵣ  referenceHolonymy
 
 -- -------------------------------------------------------------------------------------------- 
 {- Packaged Team Event: -}
@@ -96,3 +76,23 @@ postulate -- packagedTeamEvent is subTypeOf packagedGovernanceBlock
 packagedTeamActivity :  Linkage GoverningTeam Audit
 packagedTeamActivity = make_nestingRelation "Packaged Team Activity" "Packaged Team Activity"
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Sub-Team: -}
+subTeam :  Linkage GoverningTeam GoverningTeam
+subTeam = make_holonymyRelation "Sub-Team" "Sub-Team"
+
+postulate -- subTeam is subTypeOf nestingRelation
+  st-ac98b16e60a38cbc-02a506a968540333  : subTeam  ⊏⋆ᵣ  nestingRelation {lzero} {lzero}
+postulate -- subTeam is subTypeOf holonymyRelation
+  st-ac98b16e60a38cbc-f626f77b6ad475d4  : subTeam  ⊏⋆ᵣ  holonymyRelation
+
+-- -------------------------------------------------------------------------------------------- 
+{- Governed Initiative: -}
+governedInitiative :  Linkage GoverningTeam Initiative
+governedInitiative = make_holonymyRelation "Governed Initiative" "Governed Initiative"
+
+postulate -- governedInitiative is subTypeOf referenceHolonymy
+  st-18a81ed15eeb5d60-9653a95669701e02  : governedInitiative  ⊏⋆ᵣ  referenceHolonymy
+postulate -- governedInitiative is subTypeOf existentialDependency
+  st-18a81ed15eeb5d60-cbfce7da685358e9  : governedInitiative  ⊏⋆ᵣ  existentialDependency {lzero} {lzero}

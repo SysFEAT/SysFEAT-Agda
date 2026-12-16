@@ -24,8 +24,8 @@ open import Agda.Primitive
 open import SysFEAT.SOF.9397c3d86877842f public -- PolicyAsset
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.UpperOntology.3e525e406ab05b0d public -- CompositeProperty
-open import SysFEAT.SOF.7e3474f06af36c2f public -- PolicyCategoryType
 open import SysFEAT.UpperOntology.3492c53e619642ed public -- ClassOfBoundedIndividual
+open import SysFEAT.SOF.7e3474f06af36c2f public -- PolicyCategoryType
 open import SysFEAT.SOF.83f88fd567406e53 public -- AssetPropertyType
 
 Directive : AssetPropertyType
@@ -48,12 +48,12 @@ st-515c6b23689335c3-3e525e406ab05b0d = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Policy Categorization: -}
-policyCategorization : ∀ {u} →  Linkage Directive (PolicyCategoryType u)
-policyCategorization = make_subTypeOf "Policy Categorization" "Policy Categorization"
+{- Specialized Directive: -}
+specializedDirective :  Linkage Directive Directive
+specializedDirective = make_subTypeOf "Specialized Directive" "Specialized Directive"
 
-postulate -- policyCategorization is subTypeOf conceptCategorization
-  st-7e3475256af36cd1-8d1fcd3c6ae82f99  : ∀ {u} → policyCategorization {u}  ⊏⋆ᵣ  conceptCategorization {lzero} {u}
+postulate -- specializedDirective is subTypeOf specializedProperty
+  st-190c79c26896690d-1662112a68925f90  : specializedDirective  ⊏⋆ᵣ  specializedProperty
 
 -- -------------------------------------------------------------------------------------------- 
 {- Directive Subject: 
@@ -65,13 +65,13 @@ DirectiveSubject = FirstOrderClass
 
 
 
---  DirectiveSubject is subTypeOf FirstOrderClass
-st-190c75cc689666a9-c463c6106aa23c35 : DirectiveSubject ⊏ₑ FirstOrderClass
-st-190c75cc689666a9-c463c6106aa23c35 = polySubTypeOf-identity
-
 --  DirectiveSubject withAspect UnboundedMember
 st-190c75cc689666a9-8cfaf71a6852b042 : DirectiveSubject ⊏ₐₑ UnboundedMember (lsuc( lzero))
 st-190c75cc689666a9-8cfaf71a6852b042 = polySubTypeOf-identity
+
+--  DirectiveSubject is subTypeOf FirstOrderClass
+st-190c75cc689666a9-c463c6106aa23c35 : DirectiveSubject ⊏ₑ FirstOrderClass
+st-190c75cc689666a9-c463c6106aa23c35 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfDirectiveSubject :  Linkage Directive DirectiveSubject
@@ -92,12 +92,12 @@ directiveSubject = membershipOfDirectiveSubject  ∘  aggregationOfClassOfBounde
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Directive: -}
-specializedDirective :  Linkage Directive Directive
-specializedDirective = make_subTypeOf "Specialized Directive" "Specialized Directive"
+{- Policy Categorization: -}
+policyCategorization : ∀ {u} →  Linkage Directive (PolicyCategoryType u)
+policyCategorization = make_subTypeOf "Policy Categorization" "Policy Categorization"
 
-postulate -- specializedDirective is subTypeOf specializedProperty
-  st-190c79c26896690d-1662112a68925f90  : specializedDirective  ⊏⋆ᵣ  specializedProperty
+postulate -- policyCategorization is subTypeOf conceptCategorization
+  st-7e3475256af36cd1-8d1fcd3c6ae82f99  : ∀ {u} → policyCategorization {u}  ⊏⋆ᵣ  conceptCategorization {lzero} {u}
 
 -- -------------------------------------------------------------------------------------------- 
 {- Realized Directive: -}

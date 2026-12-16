@@ -22,8 +22,8 @@ open import SysFEAT.SOF.e78c5eb0661989f9 public -- InitiativeStage
 open import SysFEAT.SOF.01ce05606859794a public -- InitiativeInstrument
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 
-EnduringInitiative : WholeLifeClass
-EnduringInitiative = WholeLifeIndividual
+EnduringInitiative : ClassOfInitiative
+EnduringInitiative = Initiative
 
 
 --  EnduringInitiative withAspect ModelContainer
@@ -40,6 +40,16 @@ st-d321c226601262ae-342f74b166156e02 = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Sub-Initiative: -}
+subInitiative :  Linkage EnduringInitiative EnduringInitiative
+subInitiative = make_holonymyRelation "Sub-Initiative" "Sub-Initiative"
+
+postulate -- subInitiative is subTypeOf holonymyRelation
+  st-5b7a0ecf61f5650a-f626f77b6ad475d4  : subInitiative  ⊏⋆ᵣ  holonymyRelation
+postulate -- subInitiative is subTypeOf scopedModelBlock
+  st-5b7a0ecf61f5650a-0eb96a306855c816  : subInitiative  ⊏⋆ᵣ  scopedModelBlock {lzero} {lzero}
 
 -- -------------------------------------------------------------------------------------------- 
 {- Dependent Initiative: -}
@@ -62,16 +72,6 @@ postulate -- roadmap is subTypeOf holonymyRelation
   st-29df685860086c52-f626f77b6ad475d4  : roadmap  ⊏⋆ᵣ  holonymyRelation
 
 -- -------------------------------------------------------------------------------------------- 
-{- Sub-Initiative: -}
-subInitiative :  Linkage EnduringInitiative EnduringInitiative
-subInitiative = make_holonymyRelation "Sub-Initiative" "Sub-Initiative"
-
-postulate -- subInitiative is subTypeOf holonymyRelation
-  st-5b7a0ecf61f5650a-f626f77b6ad475d4  : subInitiative  ⊏⋆ᵣ  holonymyRelation
-postulate -- subInitiative is subTypeOf scopedModelBlock
-  st-5b7a0ecf61f5650a-0eb96a306855c816  : subInitiative  ⊏⋆ᵣ  scopedModelBlock {lzero} {lzero}
-
--- -------------------------------------------------------------------------------------------- 
 {- Packaged Initiative Resource: -}
 packagedInitiativeResource : ∀ {u} →  Linkage EnduringInitiative (InitiativeInstrument u)
 packagedInitiativeResource = make_nestingRelation "Packaged Initiative Resource" "Packaged Initiative Resource"
@@ -84,8 +84,8 @@ postulate -- packagedInitiativeResource is subTypeOf packagedModelBlock
 A Goal is a statement about an Asset Property of  Initiative Subjects of an Enduring Initiative that cannot be obtained within a specified period, but which can be obtained over a longer time period.
 -}
 -- Aggregate Member : Goal
-Goal : ClassOfMixedOrderEntity
-Goal = MixedOrderEntity
+Goal : AssetPropertyType
+Goal = AssetProperty
 
 
 
