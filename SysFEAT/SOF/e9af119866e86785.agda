@@ -19,8 +19,8 @@ module SysFEAT.SOF.e9af119866e86785 where -- ========== IndividualBehavior
 
 open import Agda.Primitive
 open import SysFEAT.SOF.9f61cf9166833fb7 public -- IndividualOperatingAsset
-open import SysFEAT.SOF.9e3837e46192fcad public -- IndividualAgent
 open import SysFEAT.SOF.986cd4ec5ffca3ac public -- BehaviorType
+open import SysFEAT.SOF.9e3837e46192fcad public -- IndividualAgent
 
 IndividualBehavior : BehaviorType
 IndividualBehavior = IndividualOperatingAsset
@@ -34,38 +34,6 @@ postulate -- IndividualBehavior is PowerInstanceOf Behavior Type
   pi-64ad804568ce5bef : IndividualBehavior ∷ₚₑ BehaviorType
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Individual Behavior Part: 
-An Individual Behavior Part is the Aggregate Holonymy of an Individual Behavior in a parent Individual Behavior.
--}
--- Aggregate Member : Individual Behavior Part
-IndividualBehaviorPart : BehaviorPartType
-IndividualBehaviorPart = IndividualOperatingPart
-
-
-
---  IndividualBehaviorPart is subTypeOf IndividualOperatingPart
-st-ffb9011b68d36c96-d8ee780d68d224c2 : IndividualBehaviorPart ⊏ₑ IndividualOperatingPart
-st-ffb9011b68d36c96-d8ee780d68d224c2 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfIndividualBehaviorPart :  Linkage IndividualBehavior IndividualBehaviorPart
-membershipOfIndividualBehaviorPart = make_upwardNestingRelation "individualBehaviorPart membership" "nested individualBehaviorPart"
-
--- Aggregation relation
-aggregationOfIndividualBehaviorIndividualBehaviorPart :  Linkage IndividualBehaviorPart IndividualBehavior
-aggregationOfIndividualBehaviorIndividualBehaviorPart = make_Relation "IndividualBehavior aggregation" "aggregated IndividualBehavior"
-
-{- individualBehaviorPart : derived relation obtained by composing
-   membershipOfIndividualBehaviorPart and aggregationOfIndividualBehaviorIndividualBehaviorPart
-   It directly links an Individual Behavior to the final aggregated IndividualBehavior
-   hiding the reifying IndividualBehaviorPart
--}
-individualBehaviorPart : Linkage IndividualBehavior IndividualBehavior
-individualBehaviorPart = membershipOfIndividualBehaviorPart  ∘  aggregationOfIndividualBehaviorIndividualBehaviorPart
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Individual Participant: 
@@ -96,5 +64,37 @@ aggregationOfIndividualAgentIndividualParticipant = make_Relation "IndividualAge
 -}
 individualParticipant : Linkage IndividualBehavior IndividualAgent
 individualParticipant = membershipOfIndividualParticipant  ∘  aggregationOfIndividualAgentIndividualParticipant
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Individual Behavior Part: 
+An Individual Behavior Part is the Aggregate Holonymy of an Individual Behavior in a parent Individual Behavior.
+-}
+-- Aggregate Member : Individual Behavior Part
+IndividualBehaviorPart : BehaviorPartType
+IndividualBehaviorPart = IndividualOperatingPart
+
+
+
+--  IndividualBehaviorPart is subTypeOf IndividualOperatingPart
+st-ffb9011b68d36c96-d8ee780d68d224c2 : IndividualBehaviorPart ⊏ₑ IndividualOperatingPart
+st-ffb9011b68d36c96-d8ee780d68d224c2 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfIndividualBehaviorPart :  Linkage IndividualBehavior IndividualBehaviorPart
+membershipOfIndividualBehaviorPart = make_upwardNestingRelation "individualBehaviorPart membership" "nested individualBehaviorPart"
+
+-- Aggregation relation
+aggregationOfIndividualBehaviorIndividualBehaviorPart :  Linkage IndividualBehaviorPart IndividualBehavior
+aggregationOfIndividualBehaviorIndividualBehaviorPart = make_Relation "IndividualBehavior aggregation" "aggregated IndividualBehavior"
+
+{- individualBehaviorPart : derived relation obtained by composing
+   membershipOfIndividualBehaviorPart and aggregationOfIndividualBehaviorIndividualBehaviorPart
+   It directly links an Individual Behavior to the final aggregated IndividualBehavior
+   hiding the reifying IndividualBehaviorPart
+-}
+individualBehaviorPart : Linkage IndividualBehavior IndividualBehavior
+individualBehaviorPart = membershipOfIndividualBehaviorPart  ∘  aggregationOfIndividualBehaviorIndividualBehaviorPart
 
 

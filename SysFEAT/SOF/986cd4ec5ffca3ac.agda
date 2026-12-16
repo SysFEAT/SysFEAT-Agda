@@ -76,36 +76,12 @@ behaviorOrdering = membershipOfBehaviorOrdering  ∘  aggregationOfBehavioralEve
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Behavior Part Type: 
-A composed Behavior Type that is a part of the parent Behavior Type.
--}
--- Aggregate Member : Behavior Part Type
-BehaviorPartType : IndividualMetaClass
-BehaviorPartType = ClassOfIndividual
+{- Specialized Behavior: -}
+specializedBehavior :  Linkage BehaviorType BehaviorType
+specializedBehavior = make_subTypeOf "Specialized Behavior" "Specialized Behavior"
 
-
-
---  BehaviorPartType is subTypeOf OperatingAssetPart
-st-b776b92668b04c85-b776b8c668b04b35 : BehaviorPartType ⊏ₑ OperatingAssetPart
-st-b776b92668b04c85-b776b8c668b04b35 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfBehaviorPartType :  Linkage BehaviorType BehaviorPartType
-membershipOfBehaviorPartType = make_upwardNestingRelation "behaviorPartType membership" "nested behaviorPartType"
-
--- Aggregation relation
-aggregationOfBehaviorTypeBehaviorPartType :  Linkage BehaviorPartType BehaviorType
-aggregationOfBehaviorTypeBehaviorPartType = make_Relation "BehaviorType aggregation" "aggregated BehaviorType"
-
-{- behaviorPartType : derived relation obtained by composing
-   membershipOfBehaviorPartType and aggregationOfBehaviorTypeBehaviorPartType
-   It directly links an Behavior Type to the final aggregated BehaviorType
-   hiding the reifying BehaviorPartType
--}
-behaviorPartType : Linkage BehaviorType BehaviorType
-behaviorPartType = membershipOfBehaviorPartType  ∘  aggregationOfBehaviorTypeBehaviorPartType
-
-
+postulate -- specializedBehavior is subTypeOf specializedOperatingAsset
+  st-2b5b452d66ed5855-6a70772167873276  : specializedBehavior  ⊏⋆ᵣ  specializedOperatingAsset
 
 -- -------------------------------------------------------------------------------------------- 
 {- Realized Behavior: -}
@@ -148,9 +124,33 @@ behaviorParticipant = membershipOfBehaviorParticipant  ∘  aggregationOfOperati
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Behavior: -}
-specializedBehavior :  Linkage BehaviorType BehaviorType
-specializedBehavior = make_subTypeOf "Specialized Behavior" "Specialized Behavior"
+{- Behavior Part Type: 
+A composed Behavior Type that is a part of the parent Behavior Type.
+-}
+-- Aggregate Member : Behavior Part Type
+BehaviorPartType : IndividualMetaClass
+BehaviorPartType = ClassOfIndividual
 
-postulate -- specializedBehavior is subTypeOf specializedOperatingAsset
-  st-2b5b452d66ed5855-6a70772167873276  : specializedBehavior  ⊏⋆ᵣ  specializedOperatingAsset
+
+
+--  BehaviorPartType is subTypeOf OperatingAssetPart
+st-b776b92668b04c85-b776b8c668b04b35 : BehaviorPartType ⊏ₑ OperatingAssetPart
+st-b776b92668b04c85-b776b8c668b04b35 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfBehaviorPartType :  Linkage BehaviorType BehaviorPartType
+membershipOfBehaviorPartType = make_upwardNestingRelation "behaviorPartType membership" "nested behaviorPartType"
+
+-- Aggregation relation
+aggregationOfBehaviorTypeBehaviorPartType :  Linkage BehaviorPartType BehaviorType
+aggregationOfBehaviorTypeBehaviorPartType = make_Relation "BehaviorType aggregation" "aggregated BehaviorType"
+
+{- behaviorPartType : derived relation obtained by composing
+   membershipOfBehaviorPartType and aggregationOfBehaviorTypeBehaviorPartType
+   It directly links an Behavior Type to the final aggregated BehaviorType
+   hiding the reifying BehaviorPartType
+-}
+behaviorPartType : Linkage BehaviorType BehaviorType
+behaviorPartType = membershipOfBehaviorPartType  ∘  aggregationOfBehaviorTypeBehaviorPartType
+
+

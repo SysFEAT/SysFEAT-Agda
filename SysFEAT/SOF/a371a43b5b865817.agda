@@ -74,14 +74,6 @@ operatingAssetConnector = membershipOfOperatingAssetConnector  ∘  11441A416B1F
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Realized Operating Asset: -}
-realizedOperatingAsset :  Linkage OperatingAssetType OperatingAssetType
-realizedOperatingAsset = make_subTypeOf "Realized Operating Asset" "Realized Operating Asset"
-
-postulate -- realizedOperatingAsset is subTypeOf realizedAsset
-  st-7dc193da6849536c-7dc1907b684951ae  : realizedOperatingAsset  ⊏⋆ᵣ  realizedAsset
-
--- -------------------------------------------------------------------------------------------- 
 {- Specialized Operating Asset: -}
 specializedOperatingAsset :  Linkage OperatingAssetType OperatingAssetType
 specializedOperatingAsset = make_subTypeOf "Specialized Operating Asset" "Specialized Operating Asset"
@@ -100,6 +92,14 @@ fulfilledCapability = make_subTypeOf "Fulfilled Capability" "Fulfilled Capabilit
 
 postulate -- fulfilledCapability is subTypeOf assetTypeQualification
   st-190c72c368966198-a04ea2346ae7302f  : fulfilledCapability  ⊏⋆ᵣ  assetTypeQualification
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Operating Asset: -}
+realizedOperatingAsset :  Linkage OperatingAssetType OperatingAssetType
+realizedOperatingAsset = make_subTypeOf "Realized Operating Asset" "Realized Operating Asset"
+
+postulate -- realizedOperatingAsset is subTypeOf realizedAsset
+  st-7dc193da6849536c-7dc1907b684951ae  : realizedOperatingAsset  ⊏⋆ᵣ  realizedAsset
 
 -- -------------------------------------------------------------------------------------------- 
 {- Operating Asset Part: -}

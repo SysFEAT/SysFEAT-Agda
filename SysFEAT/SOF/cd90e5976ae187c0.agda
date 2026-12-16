@@ -38,4 +38,4 @@ memberInformationAsset : ∀ {u} →  Linkage (InformationDomain u) InformationA
 memberInformationAsset = make_classOfRelation "Member Information Asset" "Member Information Asset"
 
 postulate -- memberInformationAsset is subTypeOf memberClass
-  st-cd90e5d46ae18892-c40ecc196ae113ff  : ∀ {u} → memberInformationAsset {u}  ⊏⋆ᵣ  memberClass {u} {lzero}
+  st-cd90e5d46ae18892-c40ecc196ae113ff  : ∀ {u} → memberInformationAsset {u} ⊏⋆ᵣ  memberClass {u} {u}

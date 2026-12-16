@@ -39,7 +39,7 @@ scopedAnnotationBlock : ∀ {u} →  Linkage (ModelLexicalScope u) AnnotationBlo
 scopedAnnotationBlock = make_nestingRelation "Scoped Annotation Block" "Scoped Annotation Block"
 
 postulate -- scopedAnnotationBlock is subTypeOf scopedBuildingBlock
-  st-0eb97bc46855ce52-0eb946496854a02e  : ∀ {u} → scopedAnnotationBlock {u} ⊏⋆ᵣ  scopedBuildingBlock {u} {u}
+  st-0eb97bc46855ce52-0eb946496854a02e  : ∀ {u} → scopedAnnotationBlock {u}  ⊏⋆ᵣ  scopedBuildingBlock {u} {u}
 
 -- -------------------------------------------------------------------------------------------- 
 {- Nested Description Note: -}
