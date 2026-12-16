@@ -20,6 +20,7 @@ module SysFEAT.UpperOntology.342f74b166156e02 where -- ========== WholeLifeIndiv
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.28f07b2354be0d69 public -- BoundedIndividual
 open import SysFEAT.UpperOntology.00ae5d3b667038fc public -- WholeLifeClass
+open import SysFEAT.UpperOntology.29cd2db0661546c4 public -- IndividualState
 
 WholeLifeIndividual : WholeLifeClass
 WholeLifeIndividual = BoundedIndividual
@@ -33,3 +34,13 @@ postulate -- WholeLifeIndividual is PowerInstanceOf Whole Life Class
   pi-12b0239266e931e9 : WholeLifeIndividual ∷ₚₑ WholeLifeClass
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Temporal Holonymy: 
+Temporal Holonymy is a non-reified Holonymy Relation where the composed Individual State is referenced (Reference Relation) as a temporal part  of the source Bounded Individual.
+-}
+temporalHolonymy :  Linkage WholeLifeIndividual IndividualState
+temporalHolonymy = make_holonymyRelation "Temporal Holonymy" "Temporal Holonymy"
+
+postulate -- temporalHolonymy is subTypeOf holonymyRelation
+  st-8c56b07e6b22976a-f626f77b6ad475d4  : temporalHolonymy  ⊏⋆ᵣ  holonymyRelation

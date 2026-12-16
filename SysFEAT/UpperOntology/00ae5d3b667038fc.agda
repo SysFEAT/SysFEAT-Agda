@@ -16,6 +16,7 @@ module SysFEAT.UpperOntology.00ae5d3b667038fc where -- ========== WholeLifeClass
 
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.3492c53e619642ed public -- ClassOfBoundedIndividual
+open import SysFEAT.UpperOntology.342f43ae66156429 public -- StateClass
 
 WholeLifeClass : BoundedIndividualMetaClass
 WholeLifeClass = ClassOfBoundedIndividual
@@ -27,3 +28,13 @@ st-00ae5d3b667038fc-3492c53e619642ed = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Temporal Holonomy Type: 
+The powertype of Temporal Holonymy
+-}
+temporalHolonomyType :  Linkage WholeLifeClass StateClass
+temporalHolonomyType = make_classOfHolonymy "Temporal Holonomy Type" "Temporal Holonomy Type"
+
+postulate -- temporalHolonomyType is subTypeOf classOfHolonymy
+  st-bffbd0416b222f2b-f62600496ad57ec3  : temporalHolonomyType  ⊏⋆ᵣ  classOfHolonymy
