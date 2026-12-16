@@ -60,42 +60,6 @@ postulate -- specializedCapability is subTypeOf specializedProperty
   st-01f11e77689b6b10-1662112a68925f90  : specializedCapability  ⊏⋆ᵣ  specializedProperty
 
 -- -------------------------------------------------------------------------------------------- 
-{- Outcome Production: 
-Asset Type or state of Asset Type that  Operating Asset Types having the Capability are capable to produce.
--}
--- Aggregate Member : Outcome Production
-OutcomeProduction : SecondOrderClass
-OutcomeProduction = FirstOrderClass
-
-
-
---  OutcomeProduction withAspect UnboundedMember
-st-01f11a37689b6677-8cfaf71a6852b042 : OutcomeProduction ⊏ₐₑ UnboundedMember (lsuc( lzero))
-st-01f11a37689b6677-8cfaf71a6852b042 = polySubTypeOf-identity
-
---  OutcomeProduction is subTypeOf FirstOrderClass
-st-01f11a37689b6677-c463c6106aa23c35 : OutcomeProduction ⊏ₑ FirstOrderClass
-st-01f11a37689b6677-c463c6106aa23c35 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfOutcomeProduction :  Linkage Capability OutcomeProduction
-membershipOfOutcomeProduction = make_upwardNestingRelation "outcomeProduction membership" "nested outcomeProduction"
-
--- Aggregation relation
-aggregationOfAssetTypeOutcomeProduction :  Linkage OutcomeProduction AssetType
-aggregationOfAssetTypeOutcomeProduction = make_Relation "AssetType aggregation" "aggregated AssetType"
-
-{- outcomeProduction : derived relation obtained by composing
-   membershipOfOutcomeProduction and aggregationOfAssetTypeOutcomeProduction
-   It directly links an Capability to the final aggregated AssetType
-   hiding the reifying OutcomeProduction
--}
-outcomeProduction : Linkage Capability AssetType
-outcomeProduction = membershipOfOutcomeProduction  ∘  aggregationOfAssetTypeOutcomeProduction
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Capability Part: 
 Sub-Capability with a capability.Sub-Capabilities can have dependencies whereby a dependent capability needs the outcome of a required capability for one of its outcome to be delivered. 
 -}
@@ -128,5 +92,41 @@ aggregationOfCapabilityCapabilityPart = make_Relation "Capability aggregation" "
 -}
 capabilityPart : Linkage Capability Capability
 capabilityPart = membershipOfCapabilityPart  ∘  aggregationOfCapabilityCapabilityPart
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Outcome Production: 
+Asset Type or state of Asset Type that  Operating Asset Types having the Capability are capable to produce.
+-}
+-- Aggregate Member : Outcome Production
+OutcomeProduction : SecondOrderClass
+OutcomeProduction = FirstOrderClass
+
+
+
+--  OutcomeProduction withAspect UnboundedMember
+st-01f11a37689b6677-8cfaf71a6852b042 : OutcomeProduction ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-01f11a37689b6677-8cfaf71a6852b042 = polySubTypeOf-identity
+
+--  OutcomeProduction is subTypeOf FirstOrderClass
+st-01f11a37689b6677-c463c6106aa23c35 : OutcomeProduction ⊏ₑ FirstOrderClass
+st-01f11a37689b6677-c463c6106aa23c35 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfOutcomeProduction :  Linkage Capability OutcomeProduction
+membershipOfOutcomeProduction = make_upwardNestingRelation "outcomeProduction membership" "nested outcomeProduction"
+
+-- Aggregation relation
+aggregationOfAssetTypeOutcomeProduction :  Linkage OutcomeProduction AssetType
+aggregationOfAssetTypeOutcomeProduction = make_Relation "AssetType aggregation" "aggregated AssetType"
+
+{- outcomeProduction : derived relation obtained by composing
+   membershipOfOutcomeProduction and aggregationOfAssetTypeOutcomeProduction
+   It directly links an Capability to the final aggregated AssetType
+   hiding the reifying OutcomeProduction
+-}
+outcomeProduction : Linkage Capability AssetType
+outcomeProduction = membershipOfOutcomeProduction  ∘  aggregationOfAssetTypeOutcomeProduction
 
 

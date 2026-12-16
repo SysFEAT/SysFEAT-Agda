@@ -19,8 +19,8 @@ open import SysFEAT.UpperOntology.29cd2db0661546c4 public -- IndividualState
 open import SysFEAT.SOF.0ffeec41600be08a public -- Initiative
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 
-InitiativeStage : ClassOfInitiative
-InitiativeStage = Initiative
+InitiativeStage : StateClass
+InitiativeStage = IndividualState
 
 
 --  InitiativeStage is subTypeOf IndividualState
@@ -39,8 +39,8 @@ st-e78c5eb0661989f9-0ffeec41600be08a = polySubTypeOf-identity
 A Desired Result is a statement about a state or condition of Initiative Subjects of an Initiative Stage that can be obtained within this specified stage.
 -}
 -- Aggregate Member : Stage Objective
-StageObjective : AssetPropertyType
-StageObjective = AssetProperty
+StageObjective : PropertyType
+StageObjective = Property
 
 
 

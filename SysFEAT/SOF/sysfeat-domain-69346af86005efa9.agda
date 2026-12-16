@@ -29,6 +29,7 @@ open import SysFEAT.SOF.d321c226601262ae public -- Enduring Initiative
 open import SysFEAT.SOF.7cb27f9a6b224e89 public -- Class of Initiative
 open import SysFEAT.SOF.299e882b68488d2c public -- Operational Transformation
 open import SysFEAT.SOF.299e895568488eb3 public -- Assurance Initiative
+open import SysFEAT.SOF.8c56963a6b227296 public -- Transformation Stage
 open import SysFEAT.SOF.08570d835ed129a3 public -- Initiative Milestone
 open import SysFEAT.SOF.01ce05f9685979d8 public -- Initiative Block
 open import SysFEAT.SOF.c721cde56afd55b8 public -- Capability Map

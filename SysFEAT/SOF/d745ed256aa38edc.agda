@@ -35,16 +35,6 @@ st-d745ed256aa38edc-d745dbaa6aa3840b = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Imported Information Dictionary: 
-The Imported Information Dictionary relationship extends the Information Lexical Scope of an Information Dictionary to Information Blocks of the imported Information Dictionary.
--}
-importedInformationDictionary :  Linkage InformationDictionary InformationDictionary
-importedInformationDictionary = make_Relation "Imported Information Dictionary" "Imported Information Dictionary"
-
-postulate -- importedInformationDictionary is subTypeOf importedModelContainer
-  st-0f64145168598226-0eb97ce26855cf57  : importedInformationDictionary  ⊏⋆ᵣ  importedModelContainer {lsuc(lsuc(lzero))} {lsuc(lsuc(lzero))}
-
--- -------------------------------------------------------------------------------------------- 
 {- Packaged Information Block: 
 The set of Information Blocks packaged by an Information Dictionary.
 -}
@@ -55,3 +45,13 @@ postulate -- packagedInformationBlock is subTypeOf packagedAssetBlock
   st-c0ad8c416b168f58-9397bbda687781e0  : ∀ {u} → packagedInformationBlock {u}  ⊏⋆ᵣ  packagedAssetBlock {lzero} {u}
 postulate -- packagedInformationBlock is subTypeOf scopedInformationBlock
   st-c0ad8c416b168f58-6c5f82aa68588092  : ∀ {u} → packagedInformationBlock {u}  ⊏⋆ᵣ  scopedInformationBlock {lzero} {u}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Imported Information Dictionary: 
+The Imported Information Dictionary relationship extends the Information Lexical Scope of an Information Dictionary to Information Blocks of the imported Information Dictionary.
+-}
+importedInformationDictionary :  Linkage InformationDictionary InformationDictionary
+importedInformationDictionary = make_Relation "Imported Information Dictionary" "Imported Information Dictionary"
+
+postulate -- importedInformationDictionary is subTypeOf importedModelContainer
+  st-0f64145168598226-0eb97ce26855cf57  : importedInformationDictionary  ⊏⋆ᵣ  importedModelContainer {lsuc(lsuc(lzero))} {lsuc(lsuc(lzero))}
