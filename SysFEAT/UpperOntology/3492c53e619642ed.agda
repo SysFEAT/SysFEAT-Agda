@@ -79,14 +79,6 @@ temporalOrderingType = membershipOfTemporalOrderingType  ∘  aggregationOfTempo
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Class of Bounded Individual: -}
-specializedClassOfBoundedIndividual :  Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
-specializedClassOfBoundedIndividual = make_subTypeOf "Specialized Class of Bounded Individual" "Specialized Class of Bounded Individual"
-
-postulate -- specializedClassOfBoundedIndividual is subTypeOf specializedClassOfIndividual
-  st-e53a627766e4b4cd-e429632e66ec72ab  : specializedClassOfBoundedIndividual  ⊏⋆ᵣ  specializedClassOfIndividual
-
--- -------------------------------------------------------------------------------------------- 
 {- Aggregate Holonymy Type: 
 An Aggregate Holonymy Type is a reified flavor of Composition Type whereby the referenced Class of Individual is aggregated in its parent (whole) Class of Bounded Individual.Example:1) A Process Step is the reification of the composition of a child process in a parent process.2) 
 -}
@@ -123,3 +115,11 @@ aggregateHolonymyType = membershipOfAggregateHolonymyType  ∘  aggregationOfCla
 postulate -- aggregateHolonymyType is subTypeOf classOfHolonymy
   st-c2f2c83b66ea4d78-f62600496ad57ec3  : aggregateHolonymyType  ⊏⋆ᵣ  classOfHolonymy
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Class of Bounded Individual: -}
+specializedClassOfBoundedIndividual :  Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
+specializedClassOfBoundedIndividual = make_subTypeOf "Specialized Class of Bounded Individual" "Specialized Class of Bounded Individual"
+
+postulate -- specializedClassOfBoundedIndividual is subTypeOf specializedClassOfIndividual
+  st-e53a627766e4b4cd-e429632e66ec72ab  : specializedClassOfBoundedIndividual  ⊏⋆ᵣ  specializedClassOfIndividual
