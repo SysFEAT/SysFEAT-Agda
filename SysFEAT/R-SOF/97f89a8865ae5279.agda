@@ -16,19 +16,19 @@ module SysFEAT.R-SOF.97f89a8865ae5279 where -- ========== TechnologyBehavior
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.d16006d362e085f2 public -- TechnologyOperatingAsset
-open import SysFEAT.R-SOF.0185cd936221bd72 public -- ResourceBehavior
+open import SysFEAT.R-SOF.0185cd936221bd72 public -- ResourceBehaviorType
 open import SysFEAT.R-SOF.0cbd1fa663fe18ac public -- TechnologySystem
 
-TechnologyBehavior : BoundedIndividualMetaClass
-TechnologyBehavior = ClassOfBoundedIndividual
+TechnologyBehavior : ResourceBehaviorMetaClass
+TechnologyBehavior = ResourceBehaviorType
 
 
 --  TechnologyBehavior is subTypeOf TechnologyOperatingAsset
 st-97f89a8865ae5279-d16006d362e085f2 : TechnologyBehavior ⊏ₑ TechnologyOperatingAsset
 st-97f89a8865ae5279-d16006d362e085f2 = polySubTypeOf-identity
 
---  TechnologyBehavior is subTypeOf ResourceBehavior
-st-97f89a8865ae5279-0185cd936221bd72 : TechnologyBehavior ⊏ₑ ResourceBehavior
+--  TechnologyBehavior is subTypeOf ResourceBehaviorType
+st-97f89a8865ae5279-0185cd936221bd72 : TechnologyBehavior ⊏ₑ ResourceBehaviorType
 st-97f89a8865ae5279-0185cd936221bd72 = polySubTypeOf-identity
 
 

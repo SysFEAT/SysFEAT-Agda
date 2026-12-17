@@ -17,8 +17,8 @@ module SysFEAT.R-SOF.2b6f332061bae622 where -- ========== BusinessResourceEcosys
 open import Agda.Primitive
 open import SysFEAT.R-SOF.f8e64b51621dd3f3 public -- ResourceOperatingEcosystem
 open import SysFEAT.C-SOF.7c4097c855271c8e public -- ConceptualEnvironment
-open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnection
 open import SysFEAT.R-SOF.62466ea661b80d09 public -- BusinessOperatingAsset
+open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnection
 
 
 
@@ -33,34 +33,6 @@ st-2b6f332061bae622-f8e64b51621dd3f3 = polySubTypeOf-identity
 {- Realized Conceptual Environment: -}
 realizedConceptualEnvironment :  Linkage BusinessResourceEcosystem ConceptualEnvironment
 realizedConceptualEnvironment = make_subTypeOf "Realized Conceptual Environment" "Realized Conceptual Environment"
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Business Ecosystem Connection: -}
--- Aggregate Member : Business Ecosystem Connection
-
-
-
---  BusinessEcosystemConnection is subTypeOf ResourceEcosystemConnection
-st-f8e7db56621f0cef-f8e7b91f621f01e9 : BusinessEcosystemConnection ⊏ₑ ResourceEcosystemConnection
-st-f8e7db56621f0cef-f8e7b91f621f01e9 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfBusinessEcosystemConnection :  Linkage BusinessResourceEcosystem BusinessEcosystemConnection
-membershipOfBusinessEcosystemConnection = make_upwardNestingRelation "businessEcosystemConnection membership" "nested businessEcosystemConnection"
-
--- Aggregation relation
-aggregationOfOperatingConnectionBusinessEcosystemConnection :  Linkage BusinessEcosystemConnection OperatingConnection
-aggregationOfOperatingConnectionBusinessEcosystemConnection = make_Relation "OperatingConnection aggregation" "aggregated OperatingConnection"
-
-{- businessEcosystemConnection : derived relation obtained by composing
-   membershipOfBusinessEcosystemConnection and aggregationOfOperatingConnectionBusinessEcosystemConnection
-   It directly links an Business Resource Ecosystem to the final aggregated OperatingConnection
-   hiding the reifying BusinessEcosystemConnection
--}
-businessEcosystemConnection : Linkage BusinessResourceEcosystem OperatingConnection
-businessEcosystemConnection = membershipOfBusinessEcosystemConnection  ∘  aggregationOfOperatingConnectionBusinessEcosystemConnection
-
 
 
 -- -------------------------------------------------------------------------------------------- 
@@ -88,5 +60,33 @@ aggregationOfBusinessOperatingAssetResourceEcosystemPart = make_Relation "Busine
 -}
 resourceEcosystemPart : Linkage BusinessResourceEcosystem BusinessOperatingAsset
 resourceEcosystemPart = membershipOfResourceEcosystemPart  ∘  aggregationOfBusinessOperatingAssetResourceEcosystemPart
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Business Ecosystem Connection: -}
+-- Aggregate Member : Business Ecosystem Connection
+
+
+
+--  BusinessEcosystemConnection is subTypeOf ResourceEcosystemConnection
+st-f8e7db56621f0cef-f8e7b91f621f01e9 : BusinessEcosystemConnection ⊏ₑ ResourceEcosystemConnection
+st-f8e7db56621f0cef-f8e7b91f621f01e9 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfBusinessEcosystemConnection :  Linkage BusinessResourceEcosystem BusinessEcosystemConnection
+membershipOfBusinessEcosystemConnection = make_upwardNestingRelation "businessEcosystemConnection membership" "nested businessEcosystemConnection"
+
+-- Aggregation relation
+aggregationOfOperatingConnectionBusinessEcosystemConnection :  Linkage BusinessEcosystemConnection OperatingConnection
+aggregationOfOperatingConnectionBusinessEcosystemConnection = make_Relation "OperatingConnection aggregation" "aggregated OperatingConnection"
+
+{- businessEcosystemConnection : derived relation obtained by composing
+   membershipOfBusinessEcosystemConnection and aggregationOfOperatingConnectionBusinessEcosystemConnection
+   It directly links an Business Resource Ecosystem to the final aggregated OperatingConnection
+   hiding the reifying BusinessEcosystemConnection
+-}
+businessEcosystemConnection : Linkage BusinessResourceEcosystem OperatingConnection
+businessEcosystemConnection = membershipOfBusinessEcosystemConnection  ∘  aggregationOfOperatingConnectionBusinessEcosystemConnection
 
 

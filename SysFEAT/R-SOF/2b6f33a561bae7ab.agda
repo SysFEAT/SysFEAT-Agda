@@ -20,8 +20,8 @@ open import SysFEAT.R-SOF.f8e62fc5621fdcf4 public -- ResourceOperatingEnvironmen
 open import SysFEAT.C-SOF.7c4097c855271c8e public -- ConceptualEnvironment
 open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
 
-BusinessAgentEnvironment : BoundedIndividualMetaClass
-BusinessAgentEnvironment = ClassOfBoundedIndividual
+BusinessAgentEnvironment : IndividualMetaClass
+BusinessAgentEnvironment = ClassOfIndividual
 
 
 --  BusinessAgentEnvironment is subTypeOf BusinessResourceEcosystem
@@ -36,14 +36,6 @@ st-2b6f33a561bae7ab-f8e62fc5621fdcf4 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Resource Agent Environment: -}
-specializedResourceAgentEnvironment :  Linkage BusinessAgentEnvironment BusinessAgentEnvironment
-specializedResourceAgentEnvironment = make_subTypeOf "Specialized Resource Agent Environment" "Specialized Resource Agent Environment"
-
-postulate -- specializedResourceAgentEnvironment is subTypeOf specializedEnterpriseEnvironment
-  st-325a376966f34463-325a377166f34785  : specializedResourceAgentEnvironment  ⊏⋆ᵣ  specializedEnterpriseEnvironment
-
--- -------------------------------------------------------------------------------------------- 
 {- Realized Logical Environment: -}
 realizedLogicalEnvironment :  Linkage BusinessAgentEnvironment ConceptualEnvironment
 realizedLogicalEnvironment = make_subTypeOf "Realized Logical Environment" "Realized Logical Environment"
@@ -52,10 +44,18 @@ postulate -- realizedLogicalEnvironment is subTypeOf realizedEnterpriseEnvironme
   st-325a3a1366f35a5e-325a3a1766f35d1f  : realizedLogicalEnvironment  ⊏⋆ᵣ  realizedEnterpriseEnvironment
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Resource Agent Environment: -}
+specializedResourceAgentEnvironment :  Linkage BusinessAgentEnvironment BusinessAgentEnvironment
+specializedResourceAgentEnvironment = make_subTypeOf "Specialized Resource Agent Environment" "Specialized Resource Agent Environment"
+
+postulate -- specializedResourceAgentEnvironment is subTypeOf specializedEnterpriseEnvironment
+  st-325a376966f34463-325a377166f34785  : specializedResourceAgentEnvironment  ⊏⋆ᵣ  specializedEnterpriseEnvironment
+
+-- -------------------------------------------------------------------------------------------- 
 {- Partner Resource Agent: -}
 -- Aggregate Member : Partner Resource Agent
-PartnerResourceAgent : ClassOfMixedOrderEntity
-PartnerResourceAgent = MixedOrderEntity
+PartnerResourceAgent : IndividualMetaClass
+PartnerResourceAgent = ClassOfIndividual
 
 
 
@@ -88,8 +88,8 @@ partnerResourceAgent = membershipOfPartnerResourceAgent  ∘  aggregationOfBusin
 -- -------------------------------------------------------------------------------------------- 
 {- Subject Resource Agent: -}
 -- Aggregate Member : Subject Resource Agent
-SubjectResourceAgent : ClassOfMixedOrderEntity
-SubjectResourceAgent = MixedOrderEntity
+SubjectResourceAgent : IndividualMetaClass
+SubjectResourceAgent = ClassOfIndividual
 
 
 

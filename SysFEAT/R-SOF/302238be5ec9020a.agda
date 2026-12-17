@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Information Outcome Event: 
-An Information Outcome Event is a Business Outcome Event that signals the happening of a change in the state of Data Assets, produced by Business Systems for the benefits of an internal or external party.Example: - Order received- Payment rejected
+An Information Outcome Event is a Business Outcome Event that signals the happening of a change in the state of Data Asset Types, produced by Business Systems for the benefits of an internal or external party.Example: - Order received- Payment rejected
 
 Documentation : https://framework.sysfeat.com/pages/302238be5ec9020a.htm
 
@@ -19,10 +19,10 @@ module SysFEAT.R-SOF.302238be5ec9020a where -- ========== InformationOutcomeEven
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.9dcea4535ec76e6c public -- BusinessOutcomeEvent
-open import SysFEAT.S-SOF.6d2b7c935fbb6270 public -- DataAsset
+open import SysFEAT.R-SOF.6d2b7c935fbb6270 public -- DataAssetType
 
-InformationOutcomeEvent : BoundedIndividualMetaClass
-InformationOutcomeEvent = ClassOfBoundedIndividual
+InformationOutcomeEvent : IndividualMetaClass
+InformationOutcomeEvent = ClassOfIndividual
 
 
 --  InformationOutcomeEvent is subTypeOf BusinessOutcomeEvent
@@ -35,8 +35,8 @@ st-302238be5ec9020a-9dcea4535ec76e6c = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Information Outcome: -}
 -- Aggregate Member : Information Outcome
-InformationOutcome : ClassOfMixedOrderEntity
-InformationOutcome = MixedOrderEntity
+InformationOutcome : IndividualMetaClass
+InformationOutcome = ClassOfIndividual
 
 
 
@@ -49,15 +49,15 @@ membershipOfInformationOutcome :  Linkage InformationOutcomeEvent InformationOut
 membershipOfInformationOutcome = make_upwardNestingRelation "informationOutcome membership" "nested informationOutcome"
 
 -- Aggregation relation
-aggregationOfDataAssetInformationOutcome :  Linkage InformationOutcome DataAsset
-aggregationOfDataAssetInformationOutcome = make_Relation "DataAsset aggregation" "aggregated DataAsset"
+aggregationOfDataAssetTypeInformationOutcome :  Linkage InformationOutcome DataAssetType
+aggregationOfDataAssetTypeInformationOutcome = make_Relation "DataAssetType aggregation" "aggregated DataAssetType"
 
 {- informationOutcome : derived relation obtained by composing
-   membershipOfInformationOutcome and aggregationOfDataAssetInformationOutcome
-   It directly links an Information Outcome Event to the final aggregated DataAsset
+   membershipOfInformationOutcome and aggregationOfDataAssetTypeInformationOutcome
+   It directly links an Information Outcome Event to the final aggregated DataAssetType
    hiding the reifying InformationOutcome
 -}
-informationOutcome : Linkage InformationOutcomeEvent DataAsset
-informationOutcome = membershipOfInformationOutcome  ∘  aggregationOfDataAssetInformationOutcome
+informationOutcome : Linkage InformationOutcomeEvent DataAssetType
+informationOutcome = membershipOfInformationOutcome  ∘  aggregationOfDataAssetTypeInformationOutcome
 
 

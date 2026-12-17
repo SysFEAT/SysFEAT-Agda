@@ -18,8 +18,8 @@ open import Agda.Primitive
 open import SysFEAT.R-SOF.dd265414689f5987 public -- ResourceCapability
 open import SysFEAT.C-SOF.dd268f2868a08150 public -- BusinessCapability
 
-BusinessResourceCapability : AssetPropertyType
-BusinessResourceCapability = AssetProperty
+BusinessResourceCapability : CapabilityMetaClass
+BusinessResourceCapability = Capability
 
 
 --  BusinessResourceCapability is subTypeOf ResourceCapability
@@ -28,14 +28,6 @@ st-dd26288968a05d00-dd265414689f5987 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Business Capability: -}
-realizedBusinessCapability :  Linkage BusinessResourceCapability BusinessCapability
-realizedBusinessCapability = make_subTypeOf "Realized Business Capability" "Realized Business Capability"
-
-postulate -- realizedBusinessCapability is subTypeOf specializedProperty
-  st-dd2682fc68a1bb2d-1662112a68925f90  : realizedBusinessCapability  ⊏⋆ᵣ  specializedProperty
 
 -- -------------------------------------------------------------------------------------------- 
 {- Specialized Business Resource Capability: -}
@@ -54,7 +46,7 @@ BusinessResourceCapabilityPart = ClassOfAbstractEntity
 
 
 --  BusinessResourceCapabilityPart is subTypeOf ResourceCapabilityPart
-st-dd27af0168a10530-dd262bf968a05e2c : BusinessResourceCapabilityPart ⊏⋆ₑ ResourceCapabilityPart
+st-dd27af0168a10530-dd262bf968a05e2c : BusinessResourceCapabilityPart ⊏ₑ ResourceCapabilityPart
 st-dd27af0168a10530-dd262bf968a05e2c = polySubTypeOf-identity
 
 -- Membership relation
@@ -74,3 +66,11 @@ businessResourceCapabilityPart : Linkage BusinessResourceCapability BusinessReso
 businessResourceCapabilityPart = membershipOfBusinessResourceCapabilityPart  ∘  aggregationOfBusinessResourceCapabilityBusinessResourceCapabilityPart
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Business Capability: -}
+realizedBusinessCapability :  Linkage BusinessResourceCapability BusinessCapability
+realizedBusinessCapability = make_subTypeOf "Realized Business Capability" "Realized Business Capability"
+
+postulate -- realizedBusinessCapability is subTypeOf specializedProperty
+  st-dd2682fc68a1bb2d-1662112a68925f90  : realizedBusinessCapability  ⊏⋆ᵣ  specializedProperty

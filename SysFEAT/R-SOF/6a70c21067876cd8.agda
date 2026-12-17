@@ -16,19 +16,19 @@ module SysFEAT.R-SOF.6a70c21067876cd8 where -- ========== ResourceServiceInterfa
 
 open import Agda.Primitive
 open import SysFEAT.SOF.24ae31b55ed1c66d public -- ServiceInterface
-open import SysFEAT.R-SOF.0185cd936221bd72 public -- ResourceBehavior
+open import SysFEAT.R-SOF.0185cd936221bd72 public -- ResourceBehaviorType
 open import SysFEAT.R-SOF.6a70c0b36787698c public -- ResourceOutcomeEvent
 
-ResourceServiceInterface : BehaviorMetaClass
-ResourceServiceInterface = BehaviorType
+ResourceServiceInterface : ResourceBehaviorMetaClass
+ResourceServiceInterface = ResourceBehaviorType
 
 
 --  ResourceServiceInterface is subTypeOf ServiceInterface
 st-6a70c21067876cd8-24ae31b55ed1c66d : ResourceServiceInterface ⊏ₑ ServiceInterface
 st-6a70c21067876cd8-24ae31b55ed1c66d = polySubTypeOf-identity
 
---  ResourceServiceInterface is subTypeOf ResourceBehavior
-st-6a70c21067876cd8-0185cd936221bd72 : ResourceServiceInterface ⊏ₑ ResourceBehavior
+--  ResourceServiceInterface is subTypeOf ResourceBehaviorType
+st-6a70c21067876cd8-0185cd936221bd72 : ResourceServiceInterface ⊏ₑ ResourceBehaviorType
 st-6a70c21067876cd8-0185cd936221bd72 = polySubTypeOf-identity
 
 
@@ -37,7 +37,7 @@ st-6a70c21067876cd8-0185cd936221bd72 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Resource Flow Connection: -}
 -- Aggregate Member : Resource Flow Connection
-ResourceFlowConnection : ClassOfClassOfIndividual
+ResourceFlowConnection : IndividualMetaClass
 ResourceFlowConnection = ClassOfIndividual
 
 

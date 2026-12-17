@@ -16,8 +16,8 @@ module SysFEAT.R-SOF.sysfeat-domain-255cd30862aa0da8 where -- ========== SOF - B
 open import SysFEAT.S-SOF.sysfeat-domain-75ef50ab620fb787 public -- EA Pattern - Physical Data Domain
 open import SysFEAT.SOF.sysfeat-domain-02af0a4b5a182417 public -- System Operating Framework - SOF
 open import SysFEAT.R-SOF.sysfeat-domain-d670b6155ffe8bb1 public -- SOF - Business Resource Operating Pattern (B-SOF)
-open import SysFEAT.R-SOF.sysfeat-domain-d160039d62e081a5 public -- EA Pattern - Technology Operating Pattern
-open import SysFEAT.S-SOF.sysfeat-domain-2b58a67a5eec0662 public -- EA Pattern - Data Domain
+open import SysFEAT.R-SOF.sysfeat-domain-d160039d62e081a5 public -- SOF - Technology Operating Pattern - T-SOF
+open import SysFEAT.R-SOF.sysfeat-domain-2b58a67a5eec0662 public -- Data Domain
 open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets
 
 open import SysFEAT.R-SOF.23bf9a5368ad2bdd public -- System Rule

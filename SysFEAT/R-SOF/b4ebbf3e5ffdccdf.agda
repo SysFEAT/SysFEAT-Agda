@@ -16,35 +16,25 @@ module SysFEAT.R-SOF.b4ebbf3e5ffdccdf where -- ========== BusinessBehavior
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.62466ea661b80d09 public -- BusinessOperatingAsset
-open import SysFEAT.R-SOF.0185cd936221bd72 public -- ResourceBehavior
+open import SysFEAT.R-SOF.0185cd936221bd72 public -- ResourceBehaviorType
 open import SysFEAT.R-SOF.82a9892166ec3b89 public -- ProcessFamily
 open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
-open import SysFEAT.S-SOF.325c32165eb02a4a public -- DataDomain
+open import SysFEAT.R-SOF.325c32165eb02a4a public -- DataDomainClass
 
-BusinessBehavior : BoundedIndividualMetaClass
-BusinessBehavior = ClassOfBoundedIndividual
+BusinessBehavior : ResourceBehaviorMetaClass
+BusinessBehavior = ResourceBehaviorType
 
 
 --  BusinessBehavior is subTypeOf BusinessOperatingAsset
 st-b4ebbf3e5ffdccdf-62466ea661b80d09 : BusinessBehavior ⊏ₑ BusinessOperatingAsset
 st-b4ebbf3e5ffdccdf-62466ea661b80d09 = polySubTypeOf-identity
 
---  BusinessBehavior is subTypeOf ResourceBehavior
-st-b4ebbf3e5ffdccdf-0185cd936221bd72 : BusinessBehavior ⊏ₑ ResourceBehavior
+--  BusinessBehavior is subTypeOf ResourceBehaviorType
+st-b4ebbf3e5ffdccdf-0185cd936221bd72 : BusinessBehavior ⊏ₑ ResourceBehaviorType
 st-b4ebbf3e5ffdccdf-0185cd936221bd72 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Business Resource Behavior: -}
-specializedBusinessResourceBehavior :  Linkage BusinessBehavior BusinessBehavior
-specializedBusinessResourceBehavior = make_subTypeOf "Specialized Business Resource Behavior" "Specialized Business Resource Behavior"
-
-postulate -- specializedBusinessResourceBehavior is subTypeOf specializedResourceBehavior
-  st-325a37b666f34b83-325a376866f343d3  : specializedBusinessResourceBehavior  ⊏⋆ᵣ  specializedResourceBehavior
-postulate -- specializedBusinessResourceBehavior is subTypeOf specializedResourceAsset
-  st-325a37b666f34b83-325a380e66f351f6  : specializedBusinessResourceBehavior  ⊏⋆ᵣ  specializedResourceAsset
 
 -- -------------------------------------------------------------------------------------------- 
 {- Supported Process Family: -}
@@ -53,41 +43,9 @@ supportedProcessFamily = make_instanceOf "Supported Process Family" "Supported P
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Resource Behavior Participant: 
-A Resource Behavior Participant refers to the participation of a Business Agent Type in a Business Behavior as an actor of the Business Behavior.
--}
--- Aggregate Member : Resource Behavior Participant
-ResourceBehaviorParticipant : ClassOfClassOfIndividual
-ResourceBehaviorParticipant = ClassOfIndividual
-
-
-
---  ResourceBehaviorParticipant is subTypeOf ResourceBehaviorParticipant
-st-e0e87af46578a950-e0e874626578a341 : ResourceBehaviorParticipant ⊏ₑ ResourceBehaviorParticipant
-st-e0e87af46578a950-e0e874626578a341 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfResourceBehaviorParticipant :  Linkage BusinessBehavior ResourceBehaviorParticipant
-membershipOfResourceBehaviorParticipant = make_upwardNestingRelation "resourceBehaviorParticipant membership" "nested resourceBehaviorParticipant"
-
--- Aggregation relation
-aggregationOfBusinessAgentTypeResourceBehaviorParticipant :  Linkage ResourceBehaviorParticipant BusinessAgentType
-aggregationOfBusinessAgentTypeResourceBehaviorParticipant = make_Relation "BusinessAgentType aggregation" "aggregated BusinessAgentType"
-
-{- resourceBehaviorParticipant : derived relation obtained by composing
-   membershipOfResourceBehaviorParticipant and aggregationOfBusinessAgentTypeResourceBehaviorParticipant
-   It directly links an Business Behavior to the final aggregated BusinessAgentType
-   hiding the reifying ResourceBehaviorParticipant
--}
-resourceBehaviorParticipant : Linkage BusinessBehavior BusinessAgentType
-resourceBehaviorParticipant = membershipOfResourceBehaviorParticipant  ∘  aggregationOfBusinessAgentTypeResourceBehaviorParticipant
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Business Behavior Part: -}
 -- Aggregate Member : Business Behavior Part
-BusinessBehaviorPart : ClassOfClassOfIndividual
+BusinessBehaviorPart : IndividualMetaClass
 BusinessBehaviorPart = ClassOfIndividual
 
 
@@ -115,10 +73,52 @@ businessBehaviorPart = membershipOfBusinessBehaviorPart  ∘  aggregationOfBusin
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Business Resource Behavior: -}
+specializedBusinessResourceBehavior :  Linkage BusinessBehavior BusinessBehavior
+specializedBusinessResourceBehavior = make_subTypeOf "Specialized Business Resource Behavior" "Specialized Business Resource Behavior"
+
+postulate -- specializedBusinessResourceBehavior is subTypeOf specializedResourceBehavior
+  st-325a37b666f34b83-325a376866f343d3  : specializedBusinessResourceBehavior  ⊏⋆ᵣ  specializedResourceBehavior
+postulate -- specializedBusinessResourceBehavior is subTypeOf specializedResourceAsset
+  st-325a37b666f34b83-325a380e66f351f6  : specializedBusinessResourceBehavior  ⊏⋆ᵣ  specializedResourceAsset
+
+-- -------------------------------------------------------------------------------------------- 
+{- Resource Behavior Participant: 
+A Resource Behavior Participant refers to the participation of a Business Agent Type in a Business Behavior as an actor of the Business Behavior.
+-}
+-- Aggregate Member : Resource Behavior Participant
+ResourceBehaviorParticipant : IndividualMetaClass
+ResourceBehaviorParticipant = ClassOfIndividual
+
+
+
+--  ResourceBehaviorParticipant is subTypeOf ResourceBehaviorParticipant
+st-e0e87af46578a950-e0e874626578a341 : ResourceBehaviorParticipant ⊏ₑ ResourceBehaviorParticipant
+st-e0e87af46578a950-e0e874626578a341 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfResourceBehaviorParticipant :  Linkage BusinessBehavior ResourceBehaviorParticipant
+membershipOfResourceBehaviorParticipant = make_upwardNestingRelation "resourceBehaviorParticipant membership" "nested resourceBehaviorParticipant"
+
+-- Aggregation relation
+aggregationOfBusinessAgentTypeResourceBehaviorParticipant :  Linkage ResourceBehaviorParticipant BusinessAgentType
+aggregationOfBusinessAgentTypeResourceBehaviorParticipant = make_Relation "BusinessAgentType aggregation" "aggregated BusinessAgentType"
+
+{- resourceBehaviorParticipant : derived relation obtained by composing
+   membershipOfResourceBehaviorParticipant and aggregationOfBusinessAgentTypeResourceBehaviorParticipant
+   It directly links an Business Behavior to the final aggregated BusinessAgentType
+   hiding the reifying ResourceBehaviorParticipant
+-}
+resourceBehaviorParticipant : Linkage BusinessBehavior BusinessAgentType
+resourceBehaviorParticipant = membershipOfResourceBehaviorParticipant  ∘  aggregationOfBusinessAgentTypeResourceBehaviorParticipant
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Business Data Store: -}
 -- Aggregate Member : Business Data Store
-BusinessDataStore : ClassOfMixedOrderEntity
-BusinessDataStore = MixedOrderEntity
+BusinessDataStore : IndividualMetaClass
+BusinessDataStore = ClassOfIndividual
 
 
 
@@ -131,15 +131,15 @@ membershipOfBusinessDataStore :  Linkage BusinessBehavior BusinessDataStore
 membershipOfBusinessDataStore = make_upwardNestingRelation "businessDataStore membership" "nested businessDataStore"
 
 -- Aggregation relation
-aggregationOfDataDomainBusinessDataStore :  Linkage BusinessDataStore DataDomain
-aggregationOfDataDomainBusinessDataStore = make_Relation "DataDomain aggregation" "aggregated DataDomain"
+aggregationOfDataDomainClassBusinessDataStore :  Linkage BusinessDataStore DataDomainClass
+aggregationOfDataDomainClassBusinessDataStore = make_Relation "DataDomainClass aggregation" "aggregated DataDomainClass"
 
 {- businessDataStore : derived relation obtained by composing
-   membershipOfBusinessDataStore and aggregationOfDataDomainBusinessDataStore
-   It directly links an Business Behavior to the final aggregated DataDomain
+   membershipOfBusinessDataStore and aggregationOfDataDomainClassBusinessDataStore
+   It directly links an Business Behavior to the final aggregated DataDomainClass
    hiding the reifying BusinessDataStore
 -}
-businessDataStore : Linkage BusinessBehavior DataDomain
-businessDataStore = membershipOfBusinessDataStore  ∘  aggregationOfDataDomainBusinessDataStore
+businessDataStore : Linkage BusinessBehavior DataDomainClass
+businessDataStore = membershipOfBusinessDataStore  ∘  aggregationOfDataDomainClassBusinessDataStore
 
 

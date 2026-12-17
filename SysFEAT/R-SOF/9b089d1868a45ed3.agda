@@ -17,8 +17,8 @@ module SysFEAT.R-SOF.9b089d1868a45ed3 where -- ========== PhysicalCapability
 open import Agda.Primitive
 open import SysFEAT.R-SOF.dd26288968a05d00 public -- BusinessResourceCapability
 
-PhysicalCapability : AssetPropertyType
-PhysicalCapability = AssetProperty
+PhysicalCapability : CapabilityMetaClass
+PhysicalCapability = Capability
 
 
 --  PhysicalCapability is subTypeOf BusinessResourceCapability
@@ -27,14 +27,6 @@ st-9b089d1868a45ed3-dd26288968a05d00 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Physical Capability: -}
-specializedPhysicalCapability :  Linkage PhysicalCapability PhysicalCapability
-specializedPhysicalCapability = make_subTypeOf "Specialized Physical Capability" "Specialized Physical Capability"
-
-postulate -- specializedPhysicalCapability is subTypeOf specializedBusinessResourceCapability
-  st-9b089da068a45f91-dd2683b668a1bbb3  : specializedPhysicalCapability  ⊏⋆ᵣ  specializedBusinessResourceCapability
 
 -- -------------------------------------------------------------------------------------------- 
 {- Physical Capability Part: -}
@@ -65,3 +57,11 @@ physicalCapabilityPart : Linkage PhysicalCapability PhysicalCapability
 physicalCapabilityPart = membershipOfPhysicalCapabilityPart  ∘  aggregationOfPhysicalCapabilityPhysicalCapabilityPart
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Physical Capability: -}
+specializedPhysicalCapability :  Linkage PhysicalCapability PhysicalCapability
+specializedPhysicalCapability = make_subTypeOf "Specialized Physical Capability" "Specialized Physical Capability"
+
+postulate -- specializedPhysicalCapability is subTypeOf specializedBusinessResourceCapability
+  st-9b089da068a45f91-dd2683b668a1bbb3  : specializedPhysicalCapability  ⊏⋆ᵣ  specializedBusinessResourceCapability

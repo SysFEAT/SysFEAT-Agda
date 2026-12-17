@@ -16,7 +16,7 @@ module SysFEAT.R-SOF.c80a3bc867858386 where -- ========== IndividualNaturalResou
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.fe1c231267880201 public -- IndividualResourceAgent
-open import SysFEAT.R-SOF.3b1bb56c68cd9bfa public -- IndividualPhysicalResourceAgent
+open import SysFEAT.R-SOF.3b1bb56c68cd9bfa public -- IndividualPhysicalResource
 open import SysFEAT.R-SOF.861987db6372446e public -- NaturalResourceType
 
 IndividualNaturalResource : NaturalResourceType
@@ -27,8 +27,8 @@ IndividualNaturalResource = IndividualResourceAgent
 st-c80a3bc867858386-fe1c231267880201 : IndividualNaturalResource ⊏ₑ IndividualResourceAgent
 st-c80a3bc867858386-fe1c231267880201 = polySubTypeOf-identity
 
---  IndividualNaturalResource is subTypeOf IndividualPhysicalResourceAgent
-st-c80a3bc867858386-3b1bb56c68cd9bfa : IndividualNaturalResource ⊏ₑ IndividualPhysicalResourceAgent
+--  IndividualNaturalResource is subTypeOf IndividualPhysicalResource
+st-c80a3bc867858386-3b1bb56c68cd9bfa : IndividualNaturalResource ⊏ₑ IndividualPhysicalResource
 st-c80a3bc867858386-3b1bb56c68cd9bfa = polySubTypeOf-identity
 
 postulate -- IndividualNaturalResource is PowerInstanceOf Natural Resource Type

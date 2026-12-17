@@ -15,15 +15,15 @@ Documentation : https://framework.sysfeat.com/pages/62ff75f363765899.htm
 module SysFEAT.R-SOF.62ff75f363765899 where -- ========== IndividualBusinessAsset
 
 open import Agda.Primitive
-open import SysFEAT.R-SOF.fe1c24fa6788036e public -- IndividualResourceAsset
+open import SysFEAT.R-SOF.fe1c24fa6788036e public -- IndividualResourceOperatingAsset
 open import SysFEAT.R-SOF.62466ea661b80d09 public -- BusinessOperatingAsset
 
 IndividualBusinessAsset : BusinessOperatingAsset
-IndividualBusinessAsset = IndividualResourceAsset
+IndividualBusinessAsset = IndividualResourceOperatingAsset
 
 
---  IndividualBusinessAsset is subTypeOf IndividualResourceAsset
-st-62ff75f363765899-fe1c24fa6788036e : IndividualBusinessAsset ⊏ₑ IndividualResourceAsset
+--  IndividualBusinessAsset is subTypeOf IndividualResourceOperatingAsset
+st-62ff75f363765899-fe1c24fa6788036e : IndividualBusinessAsset ⊏ₑ IndividualResourceOperatingAsset
 st-62ff75f363765899-fe1c24fa6788036e = polySubTypeOf-identity
 
 postulate -- IndividualBusinessAsset is PowerInstanceOf Business Operating Asset

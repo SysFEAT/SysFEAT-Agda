@@ -3,8 +3,8 @@
    This work is released under the MIT License.
    framework.sysfeat.com
 
-Individual Resource Asset: 
-An Individual Resource Asset is a Functional Asset that describes the way Outcomes are produced and consumed: how (Individual Processes) and by whom (Individual Agents).
+Individual Resource Operating Asset: 
+An Individual Resource Operating Asset is an Individual Operating Asset that describes the way Outcomes are produced and consumed: how (Individual Processes) and by whom (Individual Agents).
 
 Documentation : https://framework.sysfeat.com/pages/fe1c24fa6788036e.htm
 
@@ -12,28 +12,36 @@ Documentation : https://framework.sysfeat.com/pages/fe1c24fa6788036e.htm
 
 {-# OPTIONS --cubical --guardedness #-}
 
-module SysFEAT.R-SOF.fe1c24fa6788036e where -- ========== IndividualResourceAsset
+module SysFEAT.R-SOF.fe1c24fa6788036e where -- ========== IndividualResourceOperatingAsset
 
 open import Agda.Primitive
+open import SysFEAT.R-SOF.7991e0146b236379 public -- IndividualResourceAsset
 open import SysFEAT.SOF.9f61cf9166833fb7 public -- IndividualOperatingAsset
 open import SysFEAT.R-SOF.dd265414689f5987 public -- ResourceCapability
+open import SysFEAT.R-SOF.f8e61da0621db6fa public -- ResourceOperatingAssetType
 
-IndividualResourceAsset : AssetType
-IndividualResourceAsset = IndividualAsset
+IndividualResourceOperatingAsset : ResourceOperatingAssetType
+IndividualResourceOperatingAsset = IndividualResourceAsset
 
 
---  IndividualResourceAsset is subTypeOf IndividualOperatingAsset
-st-fe1c24fa6788036e-9f61cf9166833fb7 : IndividualResourceAsset ⊏ₑ IndividualOperatingAsset
+--  IndividualResourceOperatingAsset is subTypeOf IndividualResourceAsset
+st-fe1c24fa6788036e-7991e0146b236379 : IndividualResourceOperatingAsset ⊏ₑ IndividualResourceAsset
+st-fe1c24fa6788036e-7991e0146b236379 = polySubTypeOf-identity
+
+--  IndividualResourceOperatingAsset is subTypeOf IndividualOperatingAsset
+st-fe1c24fa6788036e-9f61cf9166833fb7 : IndividualResourceOperatingAsset ⊏ₑ IndividualOperatingAsset
 st-fe1c24fa6788036e-9f61cf9166833fb7 = polySubTypeOf-identity
 
+postulate -- IndividualResourceOperatingAsset is PowerInstanceOf Resource Operating Asset Type
+  pi-1144c9586b1f7788 : IndividualResourceOperatingAsset ∷ₚₑ ResourceOperatingAssetType
 
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
 {- Exhibited Resource Capability: 
-Set of Resource Capabilitys that an Individual Resource Asset exhibits.
+Set of Resource Capabilitys that an Individual Resource Operating Asset exhibits.
 -}
-exhibitedResourceCapability :  Linkage IndividualResourceAsset ResourceCapability
+exhibitedResourceCapability :  Linkage IndividualResourceOperatingAsset ResourceCapability
 exhibitedResourceCapability = make_instanceOf "Exhibited Resource Capability" "Exhibited Resource Capability"
 
 postulate -- exhibitedResourceCapability is subTypeOf exhibitedCapability

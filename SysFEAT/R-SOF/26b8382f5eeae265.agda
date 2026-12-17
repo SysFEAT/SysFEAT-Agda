@@ -21,8 +21,8 @@ open import SysFEAT.R-SOF.97f89a8865ae5279 public -- TechnologyBehavior
 open import SysFEAT.R-SOF.6a70c21067876cd8 public -- ResourceServiceInterface
 open import SysFEAT.R-SOF.f4be0a955ee1c4f5 public -- TechnologyOutcomeEvent
 
-TechnologyInterface : BoundedIndividualMetaClass
-TechnologyInterface = ClassOfBoundedIndividual
+TechnologyInterface : ResourceBehaviorMetaClass
+TechnologyInterface = ResourceBehaviorType
 
 
 --  TechnologyInterface is subTypeOf TechnologyBehavior
@@ -39,7 +39,7 @@ st-26b8382f5eeae265-6a70c21067876cd8 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Technology Flow Connection: -}
 -- Aggregate Member : Technology Flow Connection
-TechnologyFlowConnection : ClassOfClassOfIndividual
+TechnologyFlowConnection : IndividualMetaClass
 TechnologyFlowConnection = ClassOfIndividual
 
 

@@ -18,27 +18,30 @@ module SysFEAT.R-SOF.861987db6372446e where -- ========== NaturalResourceType
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.e2ef091962147ad7 public -- ResourceAgentType
-open import SysFEAT.R-SOF.340f52dc686212f5 public -- PhysicalResourceAgent
+open import SysFEAT.R-SOF.340f52dc686212f5 public -- PhysicalResourceType
+open import SysFEAT.R-SOF.1144c5236b1f6f0f public -- NatureResourceMetaClass
 
-NaturalResourceType : AgentMetaClass
-NaturalResourceType = AgentType
+NaturalResourceType : NatureResourceMetaClass
+NaturalResourceType = ResourceAgentType
 
 
 --  NaturalResourceType is subTypeOf ResourceAgentType
 st-861987db6372446e-e2ef091962147ad7 : NaturalResourceType ⊏ₑ ResourceAgentType
 st-861987db6372446e-e2ef091962147ad7 = polySubTypeOf-identity
 
---  NaturalResourceType is subTypeOf PhysicalResourceAgent
-st-861987db6372446e-340f52dc686212f5 : NaturalResourceType ⊏ₑ PhysicalResourceAgent
+--  NaturalResourceType is subTypeOf PhysicalResourceType
+st-861987db6372446e-340f52dc686212f5 : NaturalResourceType ⊏ₑ PhysicalResourceType
 st-861987db6372446e-340f52dc686212f5 = polySubTypeOf-identity
 
+postulate -- NaturalResourceType is PowerInstanceOf Nature Resource MetaClass
+  pi-1144c5676b1f6fee : NaturalResourceType ∷ₚₑ NatureResourceMetaClass
 
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
 {- Natural Resource Part: -}
 -- Aggregate Member : Natural Resource Part
-NaturalResourcePart : ClassOfClassOfIndividual
+NaturalResourcePart : IndividualMetaClass
 NaturalResourcePart = ClassOfIndividual
 
 

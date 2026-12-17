@@ -22,12 +22,12 @@ open import SysFEAT.R-SOF.62466ea661b80d09 public -- BusinessOperatingAsset
 open import SysFEAT.R-SOF.e2ef091962147ad7 public -- ResourceAgentType
 open import SysFEAT.C-SOF.7c40987055271d04 public -- ConceptualAgent
 open import SysFEAT.R-SOF.9dcea2655ec768ee public -- BusinessServiceInterface
+open import SysFEAT.R-SOF.325c32165eb02a4a public -- DataDomainClass
 open import SysFEAT.R-SOF.230b35b461d8884d public -- BusinessResourceInteractionProcess
 open import SysFEAT.R-SOF.7c40c3c85527466b public -- BusinessResourceProcess
-open import SysFEAT.S-SOF.325c32165eb02a4a public -- DataDomain
 
-BusinessAgentType : BoundedIndividualMetaClass
-BusinessAgentType = ClassOfBoundedIndividual
+BusinessAgentType : ResourceAgentMetaClass
+BusinessAgentType = ResourceAgentType
 
 
 --  BusinessAgentType is subTypeOf BusinessOperatingAsset
@@ -62,8 +62,8 @@ postulate -- specializedResourceAgent is subTypeOf specializedResourceAsset
 -- -------------------------------------------------------------------------------------------- 
 {- Business Connection: -}
 -- Aggregate Member : Business Connection
-BusinessConnection : ClassOfMixedOrderEntity
-BusinessConnection = MixedOrderEntity
+BusinessConnection : IndividualMetaClass
+BusinessConnection = ClassOfIndividual
 
 
 
@@ -90,11 +90,41 @@ businessConnection = membershipOfBusinessConnection  ∘  aggregationOfBusinessS
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Resource Agent Store: -}
+-- Aggregate Member : Resource Agent Store
+ResourceAgentStore : IndividualMetaClass
+ResourceAgentStore = ClassOfIndividual
+
+
+
+--  ResourceAgentStore is subTypeOf ResourceDataStore
+st-ca9df5bb5fcf5a75-f8e7df39621f14b6 : ResourceAgentStore ⊏ₑ ResourceDataStore
+st-ca9df5bb5fcf5a75-f8e7df39621f14b6 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfResourceAgentStore :  Linkage BusinessAgentType ResourceAgentStore
+membershipOfResourceAgentStore = make_upwardNestingRelation "resourceAgentStore membership" "nested resourceAgentStore"
+
+-- Aggregation relation
+aggregationOfDataDomainClassResourceAgentStore :  Linkage ResourceAgentStore DataDomainClass
+aggregationOfDataDomainClassResourceAgentStore = make_Relation "DataDomainClass aggregation" "aggregated DataDomainClass"
+
+{- resourceAgentStore : derived relation obtained by composing
+   membershipOfResourceAgentStore and aggregationOfDataDomainClassResourceAgentStore
+   It directly links an Business Agent Type to the final aggregated DataDomainClass
+   hiding the reifying ResourceAgentStore
+-}
+resourceAgentStore : Linkage BusinessAgentType DataDomainClass
+resourceAgentStore = membershipOfResourceAgentStore  ∘  aggregationOfDataDomainClassResourceAgentStore
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Performed Resource Scenario: 
 A Performed Resource Scenario is a Business Resource Interaction Process operated by a Business Agent Type.
 -}
 -- Aggregate Member : Performed Resource Scenario
-PerformedResourceScenario : ClassOfClassOfIndividual
+PerformedResourceScenario : IndividualMetaClass
 PerformedResourceScenario = ClassOfIndividual
 
 
@@ -122,43 +152,9 @@ performedResourceScenario = membershipOfPerformedResourceScenario  ∘  aggregat
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Resource Agent Part: -}
--- Aggregate Member : Resource Agent Part
-ResourceAgentPart : ClassOfClassOfIndividual
-ResourceAgentPart = ClassOfIndividual
-
-
-
---  ResourceAgentPart is subTypeOf ResourceAgentPart
-st-24034f6d5fc79c3f-e2ef09de62147eb7 : ResourceAgentPart ⊏ₑ ResourceAgentPart
-st-24034f6d5fc79c3f-e2ef09de62147eb7 = polySubTypeOf-identity
-
---  ResourceAgentPart is subTypeOf BusinessOperatingAssetPart
-st-24034f6d5fc79c3f-b777c10368b071b8 : ResourceAgentPart ⊏ₑ BusinessOperatingAssetPart
-st-24034f6d5fc79c3f-b777c10368b071b8 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfResourceAgentPart :  Linkage BusinessAgentType ResourceAgentPart
-membershipOfResourceAgentPart = make_upwardNestingRelation "resourceAgentPart membership" "nested resourceAgentPart"
-
--- Aggregation relation
-aggregationOfBusinessAgentTypeResourceAgentPart :  Linkage ResourceAgentPart BusinessAgentType
-aggregationOfBusinessAgentTypeResourceAgentPart = make_Relation "BusinessAgentType aggregation" "aggregated BusinessAgentType"
-
-{- resourceAgentPart : derived relation obtained by composing
-   membershipOfResourceAgentPart and aggregationOfBusinessAgentTypeResourceAgentPart
-   It directly links an Business Agent Type to the final aggregated BusinessAgentType
-   hiding the reifying ResourceAgentPart
--}
-resourceAgentPart : Linkage BusinessAgentType BusinessAgentType
-resourceAgentPart = membershipOfResourceAgentPart  ∘  aggregationOfBusinessAgentTypeResourceAgentPart
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Performed Business Resource Process: -}
 -- Aggregate Member : Performed Business Resource Process
-PerformedBusinessResourceProcess : ClassOfClassOfIndividual
+PerformedBusinessResourceProcess : IndividualMetaClass
 PerformedBusinessResourceProcess = ClassOfIndividual
 
 
@@ -186,31 +182,35 @@ performedBusinessResourceProcess = membershipOfPerformedBusinessResourceProcess 
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Resource Agent Store: -}
--- Aggregate Member : Resource Agent Store
-ResourceAgentStore : ClassOfMixedOrderEntity
-ResourceAgentStore = MixedOrderEntity
+{- Resource Agent Part: -}
+-- Aggregate Member : Resource Agent Part
+ResourceAgentPart : IndividualMetaClass
+ResourceAgentPart = ClassOfIndividual
 
 
 
---  ResourceAgentStore is subTypeOf ResourceStore
-st-ca9df5bb5fcf5a75-f8e7df39621f14b6 : ResourceAgentStore ⊏ₑ ResourceStore
-st-ca9df5bb5fcf5a75-f8e7df39621f14b6 = polySubTypeOf-identity
+--  ResourceAgentPart is subTypeOf ResourceAgentPart
+st-24034f6d5fc79c3f-e2ef09de62147eb7 : ResourceAgentPart ⊏ₑ ResourceAgentPart
+st-24034f6d5fc79c3f-e2ef09de62147eb7 = polySubTypeOf-identity
+
+--  ResourceAgentPart is subTypeOf BusinessOperatingAssetPart
+st-24034f6d5fc79c3f-b777c10368b071b8 : ResourceAgentPart ⊏ₑ BusinessOperatingAssetPart
+st-24034f6d5fc79c3f-b777c10368b071b8 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfResourceAgentStore :  Linkage BusinessAgentType ResourceAgentStore
-membershipOfResourceAgentStore = make_upwardNestingRelation "resourceAgentStore membership" "nested resourceAgentStore"
+membershipOfResourceAgentPart :  Linkage BusinessAgentType ResourceAgentPart
+membershipOfResourceAgentPart = make_upwardNestingRelation "resourceAgentPart membership" "nested resourceAgentPart"
 
 -- Aggregation relation
-aggregationOfDataDomainResourceAgentStore :  Linkage ResourceAgentStore DataDomain
-aggregationOfDataDomainResourceAgentStore = make_Relation "DataDomain aggregation" "aggregated DataDomain"
+aggregationOfBusinessAgentTypeResourceAgentPart :  Linkage ResourceAgentPart BusinessAgentType
+aggregationOfBusinessAgentTypeResourceAgentPart = make_Relation "BusinessAgentType aggregation" "aggregated BusinessAgentType"
 
-{- resourceAgentStore : derived relation obtained by composing
-   membershipOfResourceAgentStore and aggregationOfDataDomainResourceAgentStore
-   It directly links an Business Agent Type to the final aggregated DataDomain
-   hiding the reifying ResourceAgentStore
+{- resourceAgentPart : derived relation obtained by composing
+   membershipOfResourceAgentPart and aggregationOfBusinessAgentTypeResourceAgentPart
+   It directly links an Business Agent Type to the final aggregated BusinessAgentType
+   hiding the reifying ResourceAgentPart
 -}
-resourceAgentStore : Linkage BusinessAgentType DataDomain
-resourceAgentStore = membershipOfResourceAgentStore  ∘  aggregationOfDataDomainResourceAgentStore
+resourceAgentPart : Linkage BusinessAgentType BusinessAgentType
+resourceAgentPart = membershipOfResourceAgentPart  ∘  aggregationOfBusinessAgentTypeResourceAgentPart
 
 

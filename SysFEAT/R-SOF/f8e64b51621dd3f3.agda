@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Resource Operating Ecosystem: 
-An Resource Operating Ecosystem is an operating context in which a Resource Agent Type exists or lives for a specific purpose.For instance, the operating context of an enterprise includes its Suppliers (customers and suppliers).
+An Resource Operating Ecosystem is an operating context in which a Resource Agent Type exists or lives for a specific purpose.For instance, the operating context of an enterprise includes its Business Partners (customers and suppliers).
 
 Documentation : https://framework.sysfeat.com/pages/f8e64b51621dd3f3.htm
 
@@ -15,10 +15,15 @@ Documentation : https://framework.sysfeat.com/pages/f8e64b51621dd3f3.htm
 module SysFEAT.R-SOF.f8e64b51621dd3f3 where -- ========== ResourceOperatingEcosystem
 
 open import Agda.Primitive
+open import SysFEAT.SOF.1a461f766afb5920 public -- ResourceLevel
 open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnection
 open import SysFEAT.R-SOF.e2ef091962147ad7 public -- ResourceAgentType
 
 
+
+--  ResourceOperatingEcosystem withAspect ResourceLevel
+st-f8e64b51621dd3f3-1a461f766afb5920 : ResourceOperatingEcosystem ⊏ₐₑ ResourceLevel lzero
+st-f8e64b51621dd3f3-1a461f766afb5920 = polySubTypeOf-identity
 
 
 -- == Relations =======================

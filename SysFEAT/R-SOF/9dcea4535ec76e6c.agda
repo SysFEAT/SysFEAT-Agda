@@ -25,8 +25,8 @@ open import SysFEAT.EA.0185cc626221bb37 public -- BusinessEvent
 open import SysFEAT.R-SOF.6a70c0b36787698c public -- ResourceOutcomeEvent
 open import SysFEAT.R-SOF.62466ea661b80d09 public -- BusinessOperatingAsset
 
-BusinessOutcomeEvent : BoundedIndividualMetaClass
-BusinessOutcomeEvent = ClassOfBoundedIndividual
+BusinessOutcomeEvent : IndividualMetaClass
+BusinessOutcomeEvent = ClassOfIndividual
 
 
 --  BusinessOutcomeEvent is subTypeOf BusinessEvent
@@ -42,11 +42,11 @@ st-9dcea4535ec76e6c-6a70c0b36787698c = polySubTypeOf-identity
 
 -- -------------------------------------------------------------------------------------------- 
 {- Business Outcome: 
-A Business Outcome is a state of any Business Operating Asset (tangible or intanglible) that is the subject of a business transaction.As such, a Resource Functional Asset is created, enhanced or transformed through the Resource Behavior of a producer Resource Agent Type, resulting in an increase in value (Business Outcome) that benefits (value) to the Business Operating Behavior of a consumer Resource Agent Type.Examples:- A new process (Resource Behavior) that is the result of a refactoring activity done by a consulting organization (producer Agent) for the benefit of a business unit (user Agent).- A new application (Resource Agent Type) that is the result of the development and sales activitiies of a software company (producer Agent) for the benefit of an end user (user Agent).
+A Business Outcome is a state of any Business Operating Asset (tangible or intanglible) that is the subject of a business transaction.As such, a Resource Asset Type is created, enhanced or transformed through the Resource Behavior Type of a producer Resource Agent Type, resulting in an increase in value (Business Outcome) that benefits (value) to the Business Operating Behavior of a consumer Resource Agent Type.Examples:- A new process (Resource Behavior Type) that is the result of a refactoring activity done by a consulting organization (producer Agent) for the benefit of a business unit (user Agent).- A new application (Resource Agent Type) that is the result of the development and sales activitiies of a software company (producer Agent) for the benefit of an end user (user Agent).
 -}
 -- Aggregate Member : Business Outcome
-BusinessOutcome : ClassOfRelation
-BusinessOutcome = relation
+BusinessOutcome : IndividualMetaClass
+BusinessOutcome = ClassOfIndividual
 
 
 

@@ -16,12 +16,12 @@ module SysFEAT.R-SOF.6246927f61b81996 where -- ========== BusinessSystemAsset
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.62466ea661b80d09 public -- BusinessOperatingAsset
-open import SysFEAT.R-SOF.dd26aa0568a1f939 public -- Functionality
-open import SysFEAT.R-SOF.df7ce6c363682f79 public -- Requirement
 open import SysFEAT.R-SOF.23bf9a5368ad2bdd public -- SystemRule
+open import SysFEAT.R-SOF.df7ce6c363682f79 public -- Requirement
+open import SysFEAT.R-SOF.dd26aa0568a1f939 public -- Functionality
 
-BusinessSystemAsset : BoundedIndividualMetaClass
-BusinessSystemAsset = ClassOfBoundedIndividual
+BusinessSystemAsset : IndividualMetaClass
+BusinessSystemAsset = ClassOfIndividual
 
 
 --  BusinessSystemAsset is subTypeOf BusinessOperatingAsset
@@ -32,25 +32,33 @@ st-6246927f61b81996-62466ea661b80d09 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Fulfilled Functionality: -}
-fulfilledFunctionality :  Linkage BusinessSystemAsset Functionality
-fulfilledFunctionality = make_subTypeOf "Fulfilled Functionality" "Fulfilled Functionality"
+{- Business System Asset Part: -}
+-- Aggregate Member : Business System Asset Part
+BusinessSystemAssetPart : IndividualMetaClass
+BusinessSystemAssetPart = ClassOfIndividual
 
-postulate -- fulfilledFunctionality is subTypeOf fulfilledBusinessResourceCapability
-  st-dd26ab3968a1fa4a-dd2681a968a1b9d1  : fulfilledFunctionality  ⊏⋆ᵣ  fulfilledBusinessResourceCapability
 
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Business System Asset: -}
-specializedBusinessSystemAsset :  Linkage BusinessSystemAsset BusinessSystemAsset
-specializedBusinessSystemAsset = make_subTypeOf "Specialized Business System Asset" "Specialized Business System Asset"
 
-postulate -- specializedBusinessSystemAsset is subTypeOf specializedResourceAsset
-  st-325a37b966f34e1e-325a380e66f351f6  : specializedBusinessSystemAsset  ⊏⋆ᵣ  specializedResourceAsset
+--  BusinessSystemAssetPart is subTypeOf BusinessOperatingAssetPart
+st-9e0fedcf68be6cd9-b777c10368b071b8 : BusinessSystemAssetPart ⊏ₑ BusinessOperatingAssetPart
+st-9e0fedcf68be6cd9-b777c10368b071b8 = polySubTypeOf-identity
 
--- -------------------------------------------------------------------------------------------- 
-{- Fulfilled Requirement: -}
-fulfilledRequirement :  Linkage BusinessSystemAsset Requirement
-fulfilledRequirement = make_subTypeOf "Fulfilled Requirement" "Fulfilled Requirement"
+-- Membership relation
+membershipOfBusinessSystemAssetPart :  Linkage BusinessSystemAsset BusinessSystemAssetPart
+membershipOfBusinessSystemAssetPart = make_upwardNestingRelation "businessSystemAssetPart membership" "nested businessSystemAssetPart"
+
+-- Aggregation relation
+aggregationOfBusinessSystemAssetBusinessSystemAssetPart :  Linkage BusinessSystemAssetPart BusinessSystemAsset
+aggregationOfBusinessSystemAssetBusinessSystemAssetPart = make_Relation "BusinessSystemAsset aggregation" "aggregated BusinessSystemAsset"
+
+{- businessSystemAssetPart : derived relation obtained by composing
+   membershipOfBusinessSystemAssetPart and aggregationOfBusinessSystemAssetBusinessSystemAssetPart
+   It directly links an Business System Asset to the final aggregated BusinessSystemAsset
+   hiding the reifying BusinessSystemAssetPart
+-}
+businessSystemAssetPart : Linkage BusinessSystemAsset BusinessSystemAsset
+businessSystemAssetPart = membershipOfBusinessSystemAssetPart  ∘  aggregationOfBusinessSystemAssetBusinessSystemAssetPart
+
 
 
 -- -------------------------------------------------------------------------------------------- 
@@ -78,31 +86,23 @@ systemRuleEnforcement = membershipOfSystemRuleEnforcement  ∘  aggregationOfSys
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Business System Asset Part: -}
--- Aggregate Member : Business System Asset Part
-BusinessSystemAssetPart : ClassOfClassOfIndividual
-BusinessSystemAssetPart = ClassOfIndividual
+{- Fulfilled Requirement: -}
+fulfilledRequirement :  Linkage BusinessSystemAsset Requirement
+fulfilledRequirement = make_subTypeOf "Fulfilled Requirement" "Fulfilled Requirement"
 
 
+-- -------------------------------------------------------------------------------------------- 
+{- Fulfilled Functionality: -}
+fulfilledFunctionality :  Linkage BusinessSystemAsset Functionality
+fulfilledFunctionality = make_subTypeOf "Fulfilled Functionality" "Fulfilled Functionality"
 
---  BusinessSystemAssetPart is subTypeOf BusinessOperatingAssetPart
-st-9e0fedcf68be6cd9-b777c10368b071b8 : BusinessSystemAssetPart ⊏ₑ BusinessOperatingAssetPart
-st-9e0fedcf68be6cd9-b777c10368b071b8 = polySubTypeOf-identity
+postulate -- fulfilledFunctionality is subTypeOf fulfilledBusinessResourceCapability
+  st-dd26ab3968a1fa4a-dd2681a968a1b9d1  : fulfilledFunctionality  ⊏⋆ᵣ  fulfilledBusinessResourceCapability
 
--- Membership relation
-membershipOfBusinessSystemAssetPart :  Linkage BusinessSystemAsset BusinessSystemAssetPart
-membershipOfBusinessSystemAssetPart = make_upwardNestingRelation "businessSystemAssetPart membership" "nested businessSystemAssetPart"
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Business System Asset: -}
+specializedBusinessSystemAsset :  Linkage BusinessSystemAsset BusinessSystemAsset
+specializedBusinessSystemAsset = make_subTypeOf "Specialized Business System Asset" "Specialized Business System Asset"
 
--- Aggregation relation
-aggregationOfBusinessSystemAssetBusinessSystemAssetPart :  Linkage BusinessSystemAssetPart BusinessSystemAsset
-aggregationOfBusinessSystemAssetBusinessSystemAssetPart = make_Relation "BusinessSystemAsset aggregation" "aggregated BusinessSystemAsset"
-
-{- businessSystemAssetPart : derived relation obtained by composing
-   membershipOfBusinessSystemAssetPart and aggregationOfBusinessSystemAssetBusinessSystemAssetPart
-   It directly links an Business System Asset to the final aggregated BusinessSystemAsset
-   hiding the reifying BusinessSystemAssetPart
--}
-businessSystemAssetPart : Linkage BusinessSystemAsset BusinessSystemAsset
-businessSystemAssetPart = membershipOfBusinessSystemAssetPart  ∘  aggregationOfBusinessSystemAssetBusinessSystemAssetPart
-
-
+postulate -- specializedBusinessSystemAsset is subTypeOf specializedResourceAsset
+  st-325a37b966f34e1e-325a380e66f351f6  : specializedBusinessSystemAsset  ⊏⋆ᵣ  specializedResourceAsset

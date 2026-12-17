@@ -15,16 +15,16 @@ Documentation : https://framework.sysfeat.com/pages/fe1c231267880201.htm
 module SysFEAT.R-SOF.fe1c231267880201 where -- ========== IndividualResourceAgent
 
 open import Agda.Primitive
-open import SysFEAT.R-SOF.fe1c24fa6788036e public -- IndividualResourceAsset
+open import SysFEAT.R-SOF.fe1c24fa6788036e public -- IndividualResourceOperatingAsset
 open import SysFEAT.SOF.9e3837e46192fcad public -- IndividualAgent
 open import SysFEAT.R-SOF.e2ef091962147ad7 public -- ResourceAgentType
 
 IndividualResourceAgent : ResourceAgentType
-IndividualResourceAgent = IndividualResourceAsset
+IndividualResourceAgent = IndividualResourceOperatingAsset
 
 
---  IndividualResourceAgent is subTypeOf IndividualResourceAsset
-st-fe1c231267880201-fe1c24fa6788036e : IndividualResourceAgent ⊏ₑ IndividualResourceAsset
+--  IndividualResourceAgent is subTypeOf IndividualResourceOperatingAsset
+st-fe1c231267880201-fe1c24fa6788036e : IndividualResourceAgent ⊏ₑ IndividualResourceOperatingAsset
 st-fe1c231267880201-fe1c24fa6788036e = polySubTypeOf-identity
 
 --  IndividualResourceAgent is subTypeOf IndividualAgent
@@ -39,7 +39,7 @@ postulate -- IndividualResourceAgent is PowerInstanceOf Resource Agent Type
 -- -------------------------------------------------------------------------------------------- 
 {- Individual Resource Agent Part: -}
 -- Aggregate Member : Individual Resource Agent Part
-IndividualResourceAgentPart : AgentPart
+IndividualResourceAgentPart : AgentTypePart
 IndividualResourceAgentPart = AgentPart
 
 

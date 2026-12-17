@@ -16,7 +16,7 @@ module SysFEAT.R-SOF.23bf9a5368ad2bdd where -- ========== SystemRule
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.23bf9a7868ad2d94 public -- BusinessResourceRule
-open import SysFEAT.S-SOF.6d2b7c935fbb6270 public -- DataAsset
+open import SysFEAT.R-SOF.6d2b7c935fbb6270 public -- DataAssetType
 
 SystemRule : AssetPropertyType
 SystemRule = AssetProperty
@@ -40,15 +40,15 @@ membershipOfSystemRuleSubject :  Linkage SystemRule SystemRuleSubject
 membershipOfSystemRuleSubject = make_upwardNestingRelation "systemRuleSubject membership" "nested systemRuleSubject"
 
 -- Aggregation relation
-aggregationOfDataAssetSystemRuleSubject :  Linkage SystemRuleSubject DataAsset
-aggregationOfDataAssetSystemRuleSubject = make_Relation "DataAsset aggregation" "aggregated DataAsset"
+aggregationOfDataAssetTypeSystemRuleSubject :  Linkage SystemRuleSubject DataAssetType
+aggregationOfDataAssetTypeSystemRuleSubject = make_Relation "DataAssetType aggregation" "aggregated DataAssetType"
 
 {- systemRuleSubject : derived relation obtained by composing
-   membershipOfSystemRuleSubject and aggregationOfDataAssetSystemRuleSubject
-   It directly links an System Rule to the final aggregated DataAsset
+   membershipOfSystemRuleSubject and aggregationOfDataAssetTypeSystemRuleSubject
+   It directly links an System Rule to the final aggregated DataAssetType
    hiding the reifying SystemRuleSubject
 -}
-systemRuleSubject : Linkage SystemRule DataAsset
-systemRuleSubject = membershipOfSystemRuleSubject  ∘  aggregationOfDataAssetSystemRuleSubject
+systemRuleSubject : Linkage SystemRule DataAssetType
+systemRuleSubject = membershipOfSystemRuleSubject  ∘  aggregationOfDataAssetTypeSystemRuleSubject
 
 

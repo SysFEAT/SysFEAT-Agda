@@ -15,11 +15,16 @@ Documentation : https://framework.sysfeat.com/pages/dd265414689f5987.htm
 module SysFEAT.R-SOF.dd265414689f5987 where -- ========== ResourceCapability
 
 open import Agda.Primitive
+open import SysFEAT.SOF.1a461f766afb5920 public -- ResourceLevel
 open import SysFEAT.SOF.515c13db68953887 public -- Capability
 
-ResourceCapability : AssetPropertyType
-ResourceCapability = AssetProperty
+ResourceCapability : CapabilityMetaClass
+ResourceCapability = Capability
 
+
+--  ResourceCapability withAspect ResourceLevel
+st-dd265414689f5987-1a461f766afb5920 : ResourceCapability ⊏ₐₑ ResourceLevel lzero
+st-dd265414689f5987-1a461f766afb5920 = polySubTypeOf-identity
 
 --  ResourceCapability is subTypeOf Capability
 st-dd265414689f5987-515c13db68953887 : ResourceCapability ⊏ₑ Capability
@@ -47,7 +52,7 @@ ResourceCapabilityPart = ClassOfAbstractEntity
 
 
 --  ResourceCapabilityPart is subTypeOf CapabilityPart
-st-dd262bf968a05e2c-01f11c59689b68fe : ResourceCapabilityPart ⊏⋆ₑ CapabilityPart
+st-dd262bf968a05e2c-01f11c59689b68fe : ResourceCapabilityPart ⊏ₑ CapabilityPart
 st-dd262bf968a05e2c-01f11c59689b68fe = polySubTypeOf-identity
 
 -- Membership relation

@@ -23,12 +23,13 @@ module SysFEAT.R-SOF.278675d65b252f4d where -- ========== BusinessSystem
 open import Agda.Primitive
 open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
 open import SysFEAT.R-SOF.6246927f61b81996 public -- BusinessSystemAsset
+open import SysFEAT.R-SOF.ffdf5eb7686083b4 public -- ArtifactType
 open import SysFEAT.R-SOF.0cbd1fa663fe18ac public -- TechnologySystem
 open import SysFEAT.R-SOF.7a0a06c45ddf969e public -- BusinessSystemInteractionProcess
 open import SysFEAT.R-SOF.46194939560d374f public -- SystemProcess
 
-BusinessSystem : BoundedIndividualMetaClass
-BusinessSystem = ClassOfBoundedIndividual
+BusinessSystem : ArtifactMetaClass
+BusinessSystem = ArtifactType
 
 
 --  BusinessSystem is subTypeOf BusinessAgentType
@@ -39,18 +40,12 @@ st-278675d65b252f4d-bcebd31f5491302c = polySubTypeOf-identity
 st-278675d65b252f4d-6246927f61b81996 : BusinessSystem ⊏ₑ BusinessSystemAsset
 st-278675d65b252f4d-6246927f61b81996 = polySubTypeOf-identity
 
+--  BusinessSystem is subTypeOf ArtifactType
+st-278675d65b252f4d-ffdf5eb7686083b4 : BusinessSystem ⊏ₑ ArtifactType
+st-278675d65b252f4d-ffdf5eb7686083b4 = polySubTypeOf-identity
+
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Business System: -}
-specializedBusinessSystem :  Linkage BusinessSystem BusinessSystem
-specializedBusinessSystem = make_subTypeOf "Specialized Business System" "Specialized Business System"
-
-postulate -- specializedBusinessSystem is subTypeOf specializedResourceAgent
-  st-325a375d66f34096-52c3540066f226f4  : specializedBusinessSystem  ⊏⋆ᵣ  specializedResourceAgent
-postulate -- specializedBusinessSystem is subTypeOf specializedBusinessSystemAsset
-  st-325a375d66f34096-325a37b966f34e1e  : specializedBusinessSystem  ⊏⋆ᵣ  specializedBusinessSystemAsset
 
 -- -------------------------------------------------------------------------------------------- 
 {- Enabler Technology System: -}
@@ -61,7 +56,7 @@ enablerTechnologySystem = make_classOfHolonymy "Enabler Technology System" "Enab
 -- -------------------------------------------------------------------------------------------- 
 {- Performed Business System Scenario: -}
 -- Aggregate Member : Performed Business System Scenario
-PerformedBusinessSystemScenario : ClassOfClassOfIndividual
+PerformedBusinessSystemScenario : IndividualMetaClass
 PerformedBusinessSystemScenario = ClassOfIndividual
 
 
@@ -89,11 +84,21 @@ performedBusinessSystemScenario = membershipOfPerformedBusinessSystemScenario  �
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Business System: -}
+specializedBusinessSystem :  Linkage BusinessSystem BusinessSystem
+specializedBusinessSystem = make_subTypeOf "Specialized Business System" "Specialized Business System"
+
+postulate -- specializedBusinessSystem is subTypeOf specializedResourceAgent
+  st-325a375d66f34096-52c3540066f226f4  : specializedBusinessSystem  ⊏⋆ᵣ  specializedResourceAgent
+postulate -- specializedBusinessSystem is subTypeOf specializedBusinessSystemAsset
+  st-325a375d66f34096-325a37b966f34e1e  : specializedBusinessSystem  ⊏⋆ᵣ  specializedBusinessSystemAsset
+
+-- -------------------------------------------------------------------------------------------- 
 {- Performed System Process: 
 An application process performance establishes the relationship between an application and the some dynamic behaviors described as BPMN processes. 
 -}
 -- Aggregate Member : Performed System Process
-PerformedSystemProcess : ClassOfClassOfIndividual
+PerformedSystemProcess : IndividualMetaClass
 PerformedSystemProcess = ClassOfIndividual
 
 
