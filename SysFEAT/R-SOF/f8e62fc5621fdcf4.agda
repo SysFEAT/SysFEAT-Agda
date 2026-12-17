@@ -22,8 +22,8 @@ open import SysFEAT.R-SOF.f8e64b51621dd3f3 public -- ResourceOperatingEcosystem
 open import SysFEAT.R-SOF.6a70c21067876cd8 public -- ResourceServiceInterface
 open import SysFEAT.R-SOF.e2ef091962147ad7 public -- ResourceAgentType
 
-ResourceOperatingEnvironment : BoundedIndividualMetaClass
-ResourceOperatingEnvironment = ClassOfBoundedIndividual
+ResourceOperatingEnvironment : IndividualMetaClass
+ResourceOperatingEnvironment = ClassOfIndividual
 
 
 --  ResourceOperatingEnvironment is subTypeOf AgentTypeEnvironment
@@ -38,26 +38,10 @@ st-f8e62fc5621fdcf4-f8e64b51621dd3f3 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Enterprise Environment: -}
-specializedEnterpriseEnvironment :  Linkage ResourceOperatingEnvironment ResourceOperatingEnvironment
-specializedEnterpriseEnvironment = make_subTypeOf "Specialized Enterprise Environment" "Specialized Enterprise Environment"
-
-postulate -- specializedEnterpriseEnvironment is subTypeOf specializedOperatingEnvironment
-  st-325a377166f34785-325a373d66f33dca  : specializedEnterpriseEnvironment  ⊏⋆ᵣ  specializedOperatingEnvironment
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Enterprise Environment: -}
-realizedEnterpriseEnvironment :  Linkage ResourceOperatingEnvironment ResourceOperatingEnvironment
-realizedEnterpriseEnvironment = make_subTypeOf "Realized Enterprise Environment" "Realized Enterprise Environment"
-
-postulate -- realizedEnterpriseEnvironment is subTypeOf realizedOperatingEnvironment
-  st-325a3a1766f35d1f-325a3a1066f35860  : realizedEnterpriseEnvironment  ⊏⋆ᵣ  realizedOperatingEnvironment
-
--- -------------------------------------------------------------------------------------------- 
 {- Business Service Channel: -}
 -- Aggregate Member : Business Service Channel
-BusinessServiceChannel : ClassOfMixedOrderEntity
-BusinessServiceChannel = MixedOrderEntity
+BusinessServiceChannel : IndividualMetaClass
+BusinessServiceChannel = ClassOfIndividual
 
 
 
@@ -92,44 +76,10 @@ businessServiceChannel = membershipOfBusinessServiceChannel  ∘  aggregationOfR
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Subject Resource Agent: -}
--- Aggregate Member : Subject Resource Agent
-SubjectResourceAgent : ClassOfMixedOrderEntity
-SubjectResourceAgent = MixedOrderEntity
-
-
-
---  SubjectResourceAgent is subTypeOf SubjectAgent
-st-f8e6390c621fddf1-fa4ffc205ec86201 : SubjectResourceAgent ⊏ₑ SubjectAgent
-st-f8e6390c621fddf1-fa4ffc205ec86201 = polySubTypeOf-identity
-
---  SubjectResourceAgent is subTypeOf ParticipantEnterpriseAgent
-st-f8e6390c621fddf1-2b6f42fc61baf9b7 : SubjectResourceAgent ⊏ₑ ParticipantEnterpriseAgent
-st-f8e6390c621fddf1-2b6f42fc61baf9b7 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfSubjectResourceAgent :  Linkage ResourceOperatingEnvironment SubjectResourceAgent
-membershipOfSubjectResourceAgent = make_upwardNestingRelation "subjectResourceAgent membership" "nested subjectResourceAgent"
-
--- Aggregation relation
-aggregationOfResourceAgentTypeSubjectResourceAgent :  Linkage SubjectResourceAgent ResourceAgentType
-aggregationOfResourceAgentTypeSubjectResourceAgent = make_Relation "ResourceAgentType aggregation" "aggregated ResourceAgentType"
-
-{- subjectResourceAgent : derived relation obtained by composing
-   membershipOfSubjectResourceAgent and aggregationOfResourceAgentTypeSubjectResourceAgent
-   It directly links an Resource Operating Environment to the final aggregated ResourceAgentType
-   hiding the reifying SubjectResourceAgent
--}
-subjectResourceAgent : Linkage ResourceOperatingEnvironment ResourceAgentType
-subjectResourceAgent = membershipOfSubjectResourceAgent  ∘  aggregationOfResourceAgentTypeSubjectResourceAgent
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Partner Resource Agent: -}
 -- Aggregate Member : Partner Resource Agent
-PartnerResourceAgent : ClassOfMixedOrderEntity
-PartnerResourceAgent = MixedOrderEntity
+PartnerResourceAgent : IndividualMetaClass
+PartnerResourceAgent = ClassOfIndividual
 
 
 
@@ -160,10 +110,52 @@ partnerResourceAgent = membershipOfPartnerResourceAgent  ∘  aggregationOfResou
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Realized Enterprise Environment: -}
+realizedEnterpriseEnvironment :  Linkage ResourceOperatingEnvironment ResourceOperatingEnvironment
+realizedEnterpriseEnvironment = make_subTypeOf "Realized Enterprise Environment" "Realized Enterprise Environment"
+
+postulate -- realizedEnterpriseEnvironment is subTypeOf realizedOperatingEnvironment
+  st-325a3a1766f35d1f-325a3a1066f35860  : realizedEnterpriseEnvironment  ⊏⋆ᵣ  realizedOperatingEnvironment
+
+-- -------------------------------------------------------------------------------------------- 
+{- Subject Resource Agent: -}
+-- Aggregate Member : Subject Resource Agent
+SubjectResourceAgent : IndividualMetaClass
+SubjectResourceAgent = ClassOfIndividual
+
+
+
+--  SubjectResourceAgent is subTypeOf SubjectAgent
+st-f8e6390c621fddf1-fa4ffc205ec86201 : SubjectResourceAgent ⊏ₑ SubjectAgent
+st-f8e6390c621fddf1-fa4ffc205ec86201 = polySubTypeOf-identity
+
+--  SubjectResourceAgent is subTypeOf ParticipantEnterpriseAgent
+st-f8e6390c621fddf1-2b6f42fc61baf9b7 : SubjectResourceAgent ⊏ₑ ParticipantEnterpriseAgent
+st-f8e6390c621fddf1-2b6f42fc61baf9b7 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfSubjectResourceAgent :  Linkage ResourceOperatingEnvironment SubjectResourceAgent
+membershipOfSubjectResourceAgent = make_upwardNestingRelation "subjectResourceAgent membership" "nested subjectResourceAgent"
+
+-- Aggregation relation
+aggregationOfResourceAgentTypeSubjectResourceAgent :  Linkage SubjectResourceAgent ResourceAgentType
+aggregationOfResourceAgentTypeSubjectResourceAgent = make_Relation "ResourceAgentType aggregation" "aggregated ResourceAgentType"
+
+{- subjectResourceAgent : derived relation obtained by composing
+   membershipOfSubjectResourceAgent and aggregationOfResourceAgentTypeSubjectResourceAgent
+   It directly links an Resource Operating Environment to the final aggregated ResourceAgentType
+   hiding the reifying SubjectResourceAgent
+-}
+subjectResourceAgent : Linkage ResourceOperatingEnvironment ResourceAgentType
+subjectResourceAgent = membershipOfSubjectResourceAgent  ∘  aggregationOfResourceAgentTypeSubjectResourceAgent
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Participant Enterprise Agent: -}
 -- Aggregate Member : Participant Enterprise Agent
-ParticipantEnterpriseAgent : ClassOfMixedOrderEntity
-ParticipantEnterpriseAgent = MixedOrderEntity
+ParticipantEnterpriseAgent : IndividualMetaClass
+ParticipantEnterpriseAgent = ClassOfIndividual
 
 
 
@@ -196,3 +188,11 @@ participantEnterpriseAgent : Linkage ResourceOperatingEnvironment ResourceAgentT
 participantEnterpriseAgent = membershipOfParticipantEnterpriseAgent  ∘  aggregationOfResourceAgentTypeParticipantEnterpriseAgent
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Enterprise Environment: -}
+specializedEnterpriseEnvironment :  Linkage ResourceOperatingEnvironment ResourceOperatingEnvironment
+specializedEnterpriseEnvironment = make_subTypeOf "Specialized Enterprise Environment" "Specialized Enterprise Environment"
+
+postulate -- specializedEnterpriseEnvironment is subTypeOf specializedOperatingEnvironment
+  st-325a377166f34785-325a373d66f33dca  : specializedEnterpriseEnvironment  ⊏⋆ᵣ  specializedOperatingEnvironment

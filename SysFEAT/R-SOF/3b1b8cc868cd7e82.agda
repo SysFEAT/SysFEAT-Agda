@@ -16,7 +16,7 @@ module SysFEAT.R-SOF.3b1b8cc868cd7e82 where -- ========== IndividualHardwareSyst
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.3b1b91ea68cd8733 public -- IndividualArtifact
-open import SysFEAT.R-SOF.3b1bb56c68cd9bfa public -- IndividualPhysicalResourceAgent
+open import SysFEAT.R-SOF.3b1bb56c68cd9bfa public -- IndividualPhysicalResource
 open import SysFEAT.R-SOF.ffdf60af68608674 public -- HardwareSystemType
 
 IndividualHardwareSystem : HardwareSystemType
@@ -27,8 +27,8 @@ IndividualHardwareSystem = IndividualArtifact
 st-3b1b8cc868cd7e82-3b1b91ea68cd8733 : IndividualHardwareSystem ⊏ₑ IndividualArtifact
 st-3b1b8cc868cd7e82-3b1b91ea68cd8733 = polySubTypeOf-identity
 
---  IndividualHardwareSystem is subTypeOf IndividualPhysicalResourceAgent
-st-3b1b8cc868cd7e82-3b1bb56c68cd9bfa : IndividualHardwareSystem ⊏ₑ IndividualPhysicalResourceAgent
+--  IndividualHardwareSystem is subTypeOf IndividualPhysicalResource
+st-3b1b8cc868cd7e82-3b1bb56c68cd9bfa : IndividualHardwareSystem ⊏ₑ IndividualPhysicalResource
 st-3b1b8cc868cd7e82-3b1bb56c68cd9bfa = polySubTypeOf-identity
 
 postulate -- IndividualHardwareSystem is PowerInstanceOf Hardware System Type

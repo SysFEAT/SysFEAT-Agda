@@ -18,8 +18,8 @@ open import Agda.Primitive
 open import SysFEAT.R-SOF.9dcea2655ec768ee public -- BusinessServiceInterface
 open import SysFEAT.R-SOF.c334e2925ecb8db4 public -- PhysicalOutcomeEvent
 
-PhysicalServiceInterface : BehaviorMetaClass
-PhysicalServiceInterface = BehaviorType
+PhysicalServiceInterface : ResourceBehaviorMetaClass
+PhysicalServiceInterface = ResourceBehaviorType
 
 
 --  PhysicalServiceInterface is subTypeOf BusinessServiceInterface
@@ -32,7 +32,7 @@ st-a502ba136229fe24-9dcea2655ec768ee = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Choreographed Material Outcome: -}
 -- Aggregate Member : Choreographed Material Outcome
-ChoreographedMaterialOutcome : ClassOfClassOfIndividual
+ChoreographedMaterialOutcome : IndividualMetaClass
 ChoreographedMaterialOutcome = ClassOfIndividual
 
 

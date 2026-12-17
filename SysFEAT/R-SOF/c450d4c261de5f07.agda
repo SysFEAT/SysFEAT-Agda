@@ -18,8 +18,8 @@ open import Agda.Primitive
 open import SysFEAT.R-SOF.2b6f33a561bae7ab public -- BusinessAgentEnvironment
 open import SysFEAT.R-SOF.278675d65b252f4d public -- BusinessSystem
 
-BusinessSystemEnvironment : BoundedIndividualMetaClass
-BusinessSystemEnvironment = ClassOfBoundedIndividual
+BusinessSystemEnvironment : IndividualMetaClass
+BusinessSystemEnvironment = ClassOfIndividual
 
 
 --  BusinessSystemEnvironment is subTypeOf BusinessAgentEnvironment
@@ -30,48 +30,10 @@ st-c450d4c261de5f07-2b6f33a561bae7ab = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Subject System: -}
--- Aggregate Member : Subject System
-SubjectSystem : ClassOfMixedOrderEntity
-SubjectSystem = MixedOrderEntity
-
-
-
---  SubjectSystem is subTypeOf SubjectResourceAgent
-st-c450d59061de6127-2b6f350061baea62 : SubjectSystem ⊏ₑ SubjectResourceAgent
-st-c450d59061de6127-2b6f350061baea62 = polySubTypeOf-identity
-
---  SubjectSystem is subTypeOf SubjectAgent
-st-c450d59061de6127-fa4ffc205ec86201 : SubjectSystem ⊏ₑ SubjectAgent
-st-c450d59061de6127-fa4ffc205ec86201 = polySubTypeOf-identity
-
---  SubjectSystem is subTypeOf ParticipantBusinessSystem
-st-c450d59061de6127-c450d63661de652a : SubjectSystem ⊏ₑ ParticipantBusinessSystem
-st-c450d59061de6127-c450d63661de652a = polySubTypeOf-identity
-
--- Membership relation
-membershipOfSubjectSystem :  Linkage BusinessSystemEnvironment SubjectSystem
-membershipOfSubjectSystem = make_upwardNestingRelation "subjectSystem membership" "nested subjectSystem"
-
--- Aggregation relation
-aggregationOfBusinessSystemSubjectSystem :  Linkage SubjectSystem BusinessSystem
-aggregationOfBusinessSystemSubjectSystem = make_Relation "BusinessSystem aggregation" "aggregated BusinessSystem"
-
-{- subjectSystem : derived relation obtained by composing
-   membershipOfSubjectSystem and aggregationOfBusinessSystemSubjectSystem
-   It directly links an Business System Environment to the final aggregated BusinessSystem
-   hiding the reifying SubjectSystem
--}
-subjectSystem : Linkage BusinessSystemEnvironment BusinessSystem
-subjectSystem = membershipOfSubjectSystem  ∘  aggregationOfBusinessSystemSubjectSystem
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Partner System: -}
 -- Aggregate Member : Partner System
-PartnerSystem : ClassOfMixedOrderEntity
-PartnerSystem = MixedOrderEntity
+PartnerSystem : IndividualMetaClass
+PartnerSystem = ClassOfIndividual
 
 
 
@@ -108,8 +70,8 @@ partnerSystem = membershipOfPartnerSystem  ∘  aggregationOfBusinessSystemPartn
 -- -------------------------------------------------------------------------------------------- 
 {- Participant Business System: -}
 -- Aggregate Member : Participant Business System
-ParticipantBusinessSystem : ClassOfMixedOrderEntity
-ParticipantBusinessSystem = MixedOrderEntity
+ParticipantBusinessSystem : IndividualMetaClass
+ParticipantBusinessSystem = ClassOfIndividual
 
 
 
@@ -132,5 +94,43 @@ aggregationOfBusinessSystemParticipantBusinessSystem = make_Relation "BusinessSy
 -}
 participantBusinessSystem : Linkage BusinessSystemEnvironment BusinessSystem
 participantBusinessSystem = membershipOfParticipantBusinessSystem  ∘  aggregationOfBusinessSystemParticipantBusinessSystem
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Subject System: -}
+-- Aggregate Member : Subject System
+SubjectSystem : IndividualMetaClass
+SubjectSystem = ClassOfIndividual
+
+
+
+--  SubjectSystem is subTypeOf SubjectResourceAgent
+st-c450d59061de6127-2b6f350061baea62 : SubjectSystem ⊏ₑ SubjectResourceAgent
+st-c450d59061de6127-2b6f350061baea62 = polySubTypeOf-identity
+
+--  SubjectSystem is subTypeOf SubjectAgent
+st-c450d59061de6127-fa4ffc205ec86201 : SubjectSystem ⊏ₑ SubjectAgent
+st-c450d59061de6127-fa4ffc205ec86201 = polySubTypeOf-identity
+
+--  SubjectSystem is subTypeOf ParticipantBusinessSystem
+st-c450d59061de6127-c450d63661de652a : SubjectSystem ⊏ₑ ParticipantBusinessSystem
+st-c450d59061de6127-c450d63661de652a = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfSubjectSystem :  Linkage BusinessSystemEnvironment SubjectSystem
+membershipOfSubjectSystem = make_upwardNestingRelation "subjectSystem membership" "nested subjectSystem"
+
+-- Aggregation relation
+aggregationOfBusinessSystemSubjectSystem :  Linkage SubjectSystem BusinessSystem
+aggregationOfBusinessSystemSubjectSystem = make_Relation "BusinessSystem aggregation" "aggregated BusinessSystem"
+
+{- subjectSystem : derived relation obtained by composing
+   membershipOfSubjectSystem and aggregationOfBusinessSystemSubjectSystem
+   It directly links an Business System Environment to the final aggregated BusinessSystem
+   hiding the reifying SubjectSystem
+-}
+subjectSystem : Linkage BusinessSystemEnvironment BusinessSystem
+subjectSystem = membershipOfSubjectSystem  ∘  aggregationOfBusinessSystemSubjectSystem
 
 

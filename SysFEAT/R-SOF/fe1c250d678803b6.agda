@@ -15,15 +15,15 @@ Documentation : https://framework.sysfeat.com/pages/fe1c250d678803b6.htm
 module SysFEAT.R-SOF.fe1c250d678803b6 where -- ========== IndividualResourceBehavior
 
 open import Agda.Primitive
-open import SysFEAT.R-SOF.fe1c24fa6788036e public -- IndividualResourceAsset
+open import SysFEAT.R-SOF.fe1c24fa6788036e public -- IndividualResourceOperatingAsset
 open import SysFEAT.SOF.e9af119866e86785 public -- IndividualBehavior
 
-IndividualResourceBehavior : BehaviorType
-IndividualResourceBehavior = IndividualBehavior
+IndividualResourceBehavior : ResourceOperatingAssetType
+IndividualResourceBehavior = IndividualResourceOperatingAsset
 
 
---  IndividualResourceBehavior is subTypeOf IndividualResourceAsset
-st-fe1c250d678803b6-fe1c24fa6788036e : IndividualResourceBehavior ⊏ₑ IndividualResourceAsset
+--  IndividualResourceBehavior is subTypeOf IndividualResourceOperatingAsset
+st-fe1c250d678803b6-fe1c24fa6788036e : IndividualResourceBehavior ⊏ₑ IndividualResourceOperatingAsset
 st-fe1c250d678803b6-fe1c24fa6788036e = polySubTypeOf-identity
 
 --  IndividualResourceBehavior is subTypeOf IndividualBehavior

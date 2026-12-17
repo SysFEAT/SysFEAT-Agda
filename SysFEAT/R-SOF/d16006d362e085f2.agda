@@ -16,9 +16,9 @@ module SysFEAT.R-SOF.d16006d362e085f2 where -- ========== TechnologyOperatingAss
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.f8e61da0621db6fa public -- ResourceOperatingAssetType
-open import SysFEAT.R-SOF.669abc806654e803 public -- TechnologyFunctionalAsset
-open import SysFEAT.R-SOF.dd27b08d68a10b12 public -- TechnologyCapability
+open import SysFEAT.R-SOF.669abc806654e803 public -- TechnologyAssetType
 open import SysFEAT.R-SOF.d265d82a68b13af0 public -- TechnologyRule
+open import SysFEAT.R-SOF.dd27b08d68a10b12 public -- TechnologyCapability
 
 TechnologyOperatingAsset : BoundedIndividualMetaClass
 TechnologyOperatingAsset = ClassOfBoundedIndividual
@@ -28,20 +28,12 @@ TechnologyOperatingAsset = ClassOfBoundedIndividual
 st-d16006d362e085f2-f8e61da0621db6fa : TechnologyOperatingAsset ⊏ₑ ResourceOperatingAssetType
 st-d16006d362e085f2-f8e61da0621db6fa = polySubTypeOf-identity
 
---  TechnologyOperatingAsset is subTypeOf TechnologyFunctionalAsset
-st-d16006d362e085f2-669abc806654e803 : TechnologyOperatingAsset ⊏ₑ TechnologyFunctionalAsset
+--  TechnologyOperatingAsset is subTypeOf TechnologyAssetType
+st-d16006d362e085f2-669abc806654e803 : TechnologyOperatingAsset ⊏ₑ TechnologyAssetType
 st-d16006d362e085f2-669abc806654e803 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Fulfilled Technology Capability: -}
-fulfilledTechnologyCapability :  Linkage TechnologyOperatingAsset TechnologyCapability
-fulfilledTechnologyCapability = make_subTypeOf "Fulfilled Technology Capability" "Fulfilled Technology Capability"
-
-postulate -- fulfilledTechnologyCapability is subTypeOf fulfilledResourceCapability
-  st-dd27b1d668a10d0a-dd265468689f5a22  : fulfilledTechnologyCapability  ⊏⋆ᵣ  fulfilledResourceCapability
 
 -- -------------------------------------------------------------------------------------------- 
 {- Technology Rule Enforcement: -}
@@ -76,7 +68,7 @@ technologyRuleEnforcement = membershipOfTechnologyRuleEnforcement  ∘  aggregat
 -- -------------------------------------------------------------------------------------------- 
 {- Technology Operating Asset Part: -}
 -- Aggregate Member : Technology Operating Asset Part
-TechnologyOperatingAssetPart : ClassOfClassOfIndividual
+TechnologyOperatingAssetPart : IndividualMetaClass
 TechnologyOperatingAssetPart = ClassOfIndividual
 
 
@@ -102,3 +94,11 @@ technologyOperatingAssetPart : Linkage TechnologyOperatingAsset TechnologyOperat
 technologyOperatingAssetPart = membershipOfTechnologyOperatingAssetPart  ∘  aggregationOfTechnologyOperatingAssetTechnologyOperatingAssetPart
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Fulfilled Technology Capability: -}
+fulfilledTechnologyCapability :  Linkage TechnologyOperatingAsset TechnologyCapability
+fulfilledTechnologyCapability = make_subTypeOf "Fulfilled Technology Capability" "Fulfilled Technology Capability"
+
+postulate -- fulfilledTechnologyCapability is subTypeOf fulfilledResourceCapability
+  st-dd27b1d668a10d0a-dd265468689f5a22  : fulfilledTechnologyCapability  ⊏⋆ᵣ  fulfilledResourceCapability

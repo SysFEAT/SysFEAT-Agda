@@ -17,7 +17,6 @@ module SysFEAT.R-SOF.fe1c24e567880326 where -- ========== IndividualResourceProc
 open import Agda.Primitive
 open import SysFEAT.R-SOF.fe1c250d678803b6 public -- IndividualResourceBehavior
 open import SysFEAT.SOF.a273b4f465b7a81f public -- IndividualProcess
-open import SysFEAT.R-SOF.e2ef095b62147bf9 public -- ResourceActionProcess
 
 IndividualResourceProcess : ActionProcessType
 IndividualResourceProcess = IndividualProcess
@@ -33,9 +32,3 @@ st-fe1c24e567880326-a273b4f465b7a81f = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Resource Process Type: -}
-resourceProcessType :  Linkage IndividualResourceProcess ResourceActionProcess
-resourceProcessType = make_instanceOf "Resource Process Type" "Resource Process Type"
-

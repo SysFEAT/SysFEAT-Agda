@@ -16,14 +16,22 @@ module SysFEAT.R-SOF.ffdf61506860875a where -- ========== HumanAgentType
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.e2ef091962147ad7 public -- ResourceAgentType
+open import SysFEAT.R-SOF.340f52dc686212f5 public -- PhysicalResourceType
+open import SysFEAT.R-SOF.1144c3696b1f68c3 public -- HumanAgentMetaClass
 
-HumanAgentType : AgentMetaClass
-HumanAgentType = AgentType
+HumanAgentType : HumanAgentMetaClass
+HumanAgentType = ResourceAgentType
 
 
 --  HumanAgentType is subTypeOf ResourceAgentType
 st-ffdf61506860875a-e2ef091962147ad7 : HumanAgentType ⊏ₑ ResourceAgentType
 st-ffdf61506860875a-e2ef091962147ad7 = polySubTypeOf-identity
 
+--  HumanAgentType is subTypeOf PhysicalResourceType
+st-ffdf61506860875a-340f52dc686212f5 : HumanAgentType ⊏ₑ PhysicalResourceType
+st-ffdf61506860875a-340f52dc686212f5 = polySubTypeOf-identity
+
+postulate -- HumanAgentType is PowerInstanceOf Human Agent MetaClass
+  pi-1144c3896b1f6981 : HumanAgentType ∷ₚₑ HumanAgentMetaClass
 
 -- == Relations =======================

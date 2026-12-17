@@ -13,7 +13,7 @@ Documentation : https://framework.sysfeat.com/pages/c80a10c167853bca.htm
 {-# OPTIONS --cubical --guardedness #-}
 module SysFEAT.R-SOF.sysfeat-domain-c80a10c167853bca where -- ========== EA Pattern - Physical Resource Agent
 
-open import SysFEAT.R-SOF.sysfeat-domain-e2ef086d62147802 public -- SOF - Resource System Operating Pattern (R-SOF)
+open import SysFEAT.R-SOF.sysfeat-domain-7991a1776b234440 public -- Resource Categories
 open import SysFEAT.R-SOF.sysfeat-domain-d670b6155ffe8bb1 public -- SOF - Business Resource Operating Pattern (B-SOF)
 open import SysFEAT.H-SOF.sysfeat-domain-c80a74e46785ad9f public -- SOF -  Business Hardware Operating Model
 

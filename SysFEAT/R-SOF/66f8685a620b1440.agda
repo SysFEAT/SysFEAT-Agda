@@ -39,7 +39,7 @@ postulate -- IndividualBusinessAgent is PowerInstanceOf Business Agent Type
 -- -------------------------------------------------------------------------------------------- 
 {- Individual Business Agent Part: -}
 -- Aggregate Member : Individual Business Agent Part
-IndividualBusinessAgentPart : AgentPart
+IndividualBusinessAgentPart : AgentTypePart
 IndividualBusinessAgentPart = AgentPart
 
 

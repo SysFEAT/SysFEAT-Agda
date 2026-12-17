@@ -16,11 +16,11 @@ module SysFEAT.R-SOF.4edf5eab5fc58ef3 where -- ========== BusinessSystemEnvironm
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.2b6f337e61bae6d6 public -- BusinessEnvironmentScenario
-open import SysFEAT.R-SOF.c450d4c261de5f07 public -- BusinessSystemEnvironment
 open import SysFEAT.R-SOF.278675d65b252f4d public -- BusinessSystem
+open import SysFEAT.R-SOF.c450d4c261de5f07 public -- BusinessSystemEnvironment
 
-BusinessSystemEnvironmentSxcenario : BoundedIndividualMetaClass
-BusinessSystemEnvironmentSxcenario = ClassOfBoundedIndividual
+BusinessSystemEnvironmentSxcenario : IndividualMetaClass
+BusinessSystemEnvironmentSxcenario = ClassOfIndividual
 
 
 --  BusinessSystemEnvironmentSxcenario is subTypeOf BusinessEnvironmentScenario
@@ -31,16 +31,10 @@ st-4edf5eab5fc58ef3-2b6f337e61bae6d6 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Scenarized System Environment: -}
-scenarizedSystemEnvironment :  Linkage BusinessSystemEnvironmentSxcenario BusinessSystemEnvironment
-scenarizedSystemEnvironment = make_classOfHolonymy "Scenarized System Environment" "Scenarized System Environment"
-
-postulate -- scenarizedSystemEnvironment is subTypeOf scenarizedBusinessEnvironment
-  st-25c1a95361e21158-2b6f37c161baeeed  : scenarizedSystemEnvironment  ⊏⋆ᵣ  scenarizedBusinessEnvironment
-
--- -------------------------------------------------------------------------------------------- 
 {- Subject System: -}
 -- Aggregate Member : Subject System
+SubjectSystem : IndividualMetaClass
+SubjectSystem = ClassOfIndividual
 
 
 
@@ -67,8 +61,18 @@ subjectSystem = membershipOfSubjectSystem  ∘  aggregationOfBusinessSystemSubje
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Scenarized System Environment: -}
+scenarizedSystemEnvironment :  Linkage BusinessSystemEnvironmentSxcenario BusinessSystemEnvironment
+scenarizedSystemEnvironment = make_classOfHolonymy "Scenarized System Environment" "Scenarized System Environment"
+
+postulate -- scenarizedSystemEnvironment is subTypeOf scenarizedBusinessEnvironment
+  st-25c1a95361e21158-2b6f37c161baeeed  : scenarizedSystemEnvironment  ⊏⋆ᵣ  scenarizedBusinessEnvironment
+
+-- -------------------------------------------------------------------------------------------- 
 {- Partner System: -}
 -- Aggregate Member : Partner System
+PartnerSystem : IndividualMetaClass
+PartnerSystem = ClassOfIndividual
 
 
 
@@ -101,6 +105,8 @@ partnerSystem = membershipOfPartnerSystem  ∘  aggregationOfBusinessSystemPartn
 -- -------------------------------------------------------------------------------------------- 
 {- Participant System: -}
 -- Aggregate Member : Participant System
+ParticipantSystem : IndividualMetaClass
+ParticipantSystem = ClassOfIndividual
 
 
 

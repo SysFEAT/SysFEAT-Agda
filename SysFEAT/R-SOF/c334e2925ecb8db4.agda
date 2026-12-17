@@ -18,8 +18,8 @@ open import Agda.Primitive
 open import SysFEAT.R-SOF.9dcea4535ec76e6c public -- BusinessOutcomeEvent
 open import SysFEAT.R-SOF.be94e82f655c90e7 public -- PhysicalBusinessAgent
 
-PhysicalOutcomeEvent : BoundedIndividualMetaClass
-PhysicalOutcomeEvent = ClassOfBoundedIndividual
+PhysicalOutcomeEvent : IndividualMetaClass
+PhysicalOutcomeEvent = ClassOfIndividual
 
 
 --  PhysicalOutcomeEvent is subTypeOf BusinessOutcomeEvent
@@ -34,8 +34,8 @@ st-c334e2925ecb8db4-9dcea4535ec76e6c = polySubTypeOf-identity
 A Physical Outcome is a state of any Physical Business Agent that is the subject of a business transaction.As such, a Physical Business Agent is created, enhanced or transformed through the Behavior of a producer Hardware System, resulting in an increase in value (Physical Outcome Event) that benefits (value) to the Business Behavior of a consumer Hardware System.Examples:- A produced manufactured product (car, appliance, furniture, etc.) that is the result of development, production and sales activities of a manufacturing company (producer Agent) for the benefit of an end user (Retail customers, wholesale customers, ...).
 -}
 -- Aggregate Member : Physical Outcome
-PhysicalOutcome : ClassOfMixedOrderEntity
-PhysicalOutcome = MixedOrderEntity
+PhysicalOutcome : IndividualMetaClass
+PhysicalOutcome = ClassOfIndividual
 
 
 

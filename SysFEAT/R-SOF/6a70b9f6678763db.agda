@@ -3,8 +3,8 @@
    This work is released under the MIT License.
    framework.sysfeat.com
 
-Business Functional Asset: 
-Business Functional Assets are Resource Functional Assets that define how Business Outcome Events are specified, produced and consumed.
+Business Asset Type: 
+Business Asset Types are Resource Asset Types that define how Business Outcome Events are specified, produced and consumed.
 
 Documentation : https://framework.sysfeat.com/pages/6a70b9f6678763db.htm
 
@@ -12,18 +12,18 @@ Documentation : https://framework.sysfeat.com/pages/6a70b9f6678763db.htm
 
 {-# OPTIONS --cubical --guardedness #-}
 
-module SysFEAT.R-SOF.6a70b9f6678763db where -- ========== BusinessFunctionalAsset
+module SysFEAT.R-SOF.6a70b9f6678763db where -- ========== BusinessAssetType
 
 open import Agda.Primitive
-open import SysFEAT.R-SOF.9bec9fbf66fb0d6f public -- ResourceFunctionalAsset
+open import SysFEAT.R-SOF.9bec9fbf66fb0d6f public -- ResourceAssetType
 open import SysFEAT.EA.0e55230266f12252 public -- OperationalRiskType
 
-BusinessFunctionalAsset : BoundedIndividualMetaClass
-BusinessFunctionalAsset = ClassOfBoundedIndividual
+BusinessAssetType : IndividualMetaClass
+BusinessAssetType = ClassOfIndividual
 
 
---  BusinessFunctionalAsset is subTypeOf ResourceFunctionalAsset
-st-6a70b9f6678763db-9bec9fbf66fb0d6f : BusinessFunctionalAsset ⊏ₑ ResourceFunctionalAsset
+--  BusinessAssetType is subTypeOf ResourceAssetType
+st-6a70b9f6678763db-9bec9fbf66fb0d6f : BusinessAssetType ⊏ₑ ResourceAssetType
 st-6a70b9f6678763db-9bec9fbf66fb0d6f = polySubTypeOf-identity
 
 
@@ -44,7 +44,7 @@ st-332c41e366f16621-0e55219466f11fd7 : OperationalRisk ⊏⋆ₑ Risk
 st-332c41e366f16621-0e55219466f11fd7 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfOperationalRisk :  Linkage BusinessFunctionalAsset OperationalRisk
+membershipOfOperationalRisk :  Linkage BusinessAssetType OperationalRisk
 membershipOfOperationalRisk = make_upwardNestingRelation "operationalRisk membership" "nested operationalRisk"
 
 -- Aggregation relation
@@ -53,10 +53,10 @@ aggregationOfOperationalRiskTypeOperationalRisk = make_Relation "OperationalRisk
 
 {- operationalRisk : derived relation obtained by composing
    membershipOfOperationalRisk and aggregationOfOperationalRiskTypeOperationalRisk
-   It directly links an Business Functional Asset to the final aggregated OperationalRiskType
+   It directly links an Business Asset Type to the final aggregated OperationalRiskType
    hiding the reifying OperationalRisk
 -}
-operationalRisk : Linkage BusinessFunctionalAsset OperationalRiskType
+operationalRisk : Linkage BusinessAssetType OperationalRiskType
 operationalRisk = membershipOfOperationalRisk  ∘  aggregationOfOperationalRiskTypeOperationalRisk
 
 

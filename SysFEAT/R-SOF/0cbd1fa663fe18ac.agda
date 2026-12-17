@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Technology System: 
-A Technology System is a Resource Agent Type which produces and reacts to Technology Outcome Events through Technology Interfaces. Technology Systems are enablers of Business Systems. They do not directly deliver Business Outcome Events to internal or external customers. They deliver Technology Outcome Events required by Business Systems to operate.
+A Technology System is a kind Resource Agent Type which acts as an enabler for It produces and reacts to Technology Outcome Events through Technology Interfaces. Technology Systems are enablers of Business Systems. They do not directly deliver Business Outcome Events to internal or external customers. They deliver Technology Outcome Events required by Business Systems to operate.
 
 Documentation : https://framework.sysfeat.com/pages/0cbd1fa663fe18ac.htm
 
@@ -23,8 +23,8 @@ open import SysFEAT.R-SOF.d16006d362e085f2 public -- TechnologyOperatingAsset
 open import SysFEAT.R-SOF.e2ef091962147ad7 public -- ResourceAgentType
 open import SysFEAT.R-SOF.26b8382f5eeae265 public -- TechnologyInterface
 
-TechnologySystem : BoundedIndividualMetaClass
-TechnologySystem = ClassOfBoundedIndividual
+TechnologySystem : ResourceAgentMetaClass
+TechnologySystem = ResourceAgentType
 
 
 --  TechnologySystem is subTypeOf TechnologyOperatingAsset
@@ -41,8 +41,14 @@ st-0cbd1fa663fe18ac-e2ef091962147ad7 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Technology Connection: -}
 -- Aggregate Member : Technology Connection
+TechnologyConnection : IndividualMetaClass
+TechnologyConnection = ClassOfIndividual
 
 
+
+--  TechnologyConnection is subTypeOf OperatingAssetConnector
+st-d1600add62e090a8-11441a416b1f40cc : TechnologyConnection ⊏ₑ OperatingAssetConnector
+st-d1600add62e090a8-11441a416b1f40cc = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfTechnologyConnection :  Linkage TechnologySystem TechnologyConnection
@@ -65,7 +71,7 @@ technologyConnection = membershipOfTechnologyConnection  ∘  aggregationOfTechn
 -- -------------------------------------------------------------------------------------------- 
 {- Technology System Member: -}
 -- Aggregate Member : Technology System Member
-TechnologySystemMember : ClassOfClassOfIndividual
+TechnologySystemMember : IndividualMetaClass
 TechnologySystemMember = ClassOfIndividual
 
 

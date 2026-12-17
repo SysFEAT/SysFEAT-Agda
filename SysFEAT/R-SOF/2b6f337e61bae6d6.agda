@@ -19,8 +19,8 @@ open import SysFEAT.R-SOF.2b6f332061bae622 public -- BusinessResourceEcosystem
 open import SysFEAT.R-SOF.f8e68967621ff519 public -- ResourceOperatingEnvironmentScenario
 open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
 
-BusinessEnvironmentScenario : BoundedIndividualMetaClass
-BusinessEnvironmentScenario = ClassOfBoundedIndividual
+BusinessEnvironmentScenario : IndividualMetaClass
+BusinessEnvironmentScenario = ClassOfIndividual
 
 
 --  BusinessEnvironmentScenario is subTypeOf BusinessResourceEcosystem
@@ -37,8 +37,8 @@ st-2b6f337e61bae6d6-f8e68967621ff519 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Partner Resource Agent: -}
 -- Aggregate Member : Partner Resource Agent
-PartnerResourceAgent : ClassOfMixedOrderEntity
-PartnerResourceAgent = MixedOrderEntity
+PartnerResourceAgent : IndividualMetaClass
+PartnerResourceAgent = ClassOfIndividual
 
 
 
@@ -71,8 +71,8 @@ partnerResourceAgent = membershipOfPartnerResourceAgent  ∘  aggregationOfBusin
 -- -------------------------------------------------------------------------------------------- 
 {- Subject Resource Agent: -}
 -- Aggregate Member : Subject Resource Agent
-SubjectResourceAgent : ClassOfMixedOrderEntity
-SubjectResourceAgent = MixedOrderEntity
+SubjectResourceAgent : IndividualMetaClass
+SubjectResourceAgent = ClassOfIndividual
 
 
 

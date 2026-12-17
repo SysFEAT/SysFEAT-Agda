@@ -18,8 +18,8 @@ open import Agda.Primitive
 open import SysFEAT.R-SOF.6246927f61b81996 public -- BusinessSystemAsset
 open import SysFEAT.R-SOF.230b35b461d8884d public -- BusinessResourceInteractionProcess
 
-BusinessSystemInteractionProcess : BoundedIndividualMetaClass
-BusinessSystemInteractionProcess = ClassOfBoundedIndividual
+BusinessSystemInteractionProcess : IndividualMetaClass
+BusinessSystemInteractionProcess = ClassOfIndividual
 
 
 --  BusinessSystemInteractionProcess is subTypeOf BusinessSystemAsset

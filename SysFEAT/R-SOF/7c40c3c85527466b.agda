@@ -19,113 +19,33 @@ module SysFEAT.R-SOF.7c40c3c85527466b where -- ========== BusinessResourceProces
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.b4ebbf3e5ffdccdf public -- BusinessBehavior
-open import SysFEAT.R-SOF.e2ef095b62147bf9 public -- ResourceActionProcess
-open import SysFEAT.C-SOF.57dfc5f555093444 public -- ValueStream
-open import SysFEAT.R-SOF.9dcea4535ec76e6c public -- BusinessOutcomeEvent
-open import SysFEAT.SOF.24ae31d75ed1c747 public -- BehavioralEvent
+open import SysFEAT.R-SOF.e2ef095b62147bf9 public -- ResourceActionProcessType
 open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
+open import SysFEAT.C-SOF.57dfc5f555093444 public -- ValueStream
+open import SysFEAT.SOF.24ae31d75ed1c747 public -- BehavioralEvent
+open import SysFEAT.R-SOF.9dcea4535ec76e6c public -- BusinessOutcomeEvent
 
-BusinessResourceProcess : BoundedIndividualMetaClass
-BusinessResourceProcess = ClassOfBoundedIndividual
+BusinessResourceProcess : ResourceBehaviorMetaClass
+BusinessResourceProcess = ResourceBehaviorType
 
 
 --  BusinessResourceProcess is subTypeOf BusinessBehavior
 st-7c40c3c85527466b-b4ebbf3e5ffdccdf : BusinessResourceProcess ⊏ₑ BusinessBehavior
 st-7c40c3c85527466b-b4ebbf3e5ffdccdf = polySubTypeOf-identity
 
---  BusinessResourceProcess is subTypeOf ResourceActionProcess
-st-7c40c3c85527466b-e2ef095b62147bf9 : BusinessResourceProcess ⊏ₑ ResourceActionProcess
+--  BusinessResourceProcess is subTypeOf ResourceActionProcessType
+st-7c40c3c85527466b-e2ef095b62147bf9 : BusinessResourceProcess ⊏ₑ ResourceActionProcessType
 st-7c40c3c85527466b-e2ef095b62147bf9 = polySubTypeOf-identity
 
 
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Resource Process: -}
-specializedResourceProcess :  Linkage BusinessResourceProcess BusinessResourceProcess
-specializedResourceProcess = make_subTypeOf "Specialized Resource Process" "Specialized Resource Process"
-
-postulate -- specializedResourceProcess is subTypeOf specializedBusinessResourceBehavior
-  st-325a376666f34350-325a37b666f34b83  : specializedResourceProcess  ⊏⋆ᵣ  specializedBusinessResourceBehavior
-postulate -- specializedResourceProcess is subTypeOf specializedResourceProcess
-  st-325a376666f34350-325a39d966f353be  : specializedResourceProcess  ⊏⋆ᵣ  specializedResourceProcess
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Value Stream: -}
-realizedValueStream :  Linkage BusinessResourceProcess ValueStream
-realizedValueStream = make_subTypeOf "Realized Value Stream" "Realized Value Stream"
-
-postulate -- realizedValueStream is subTypeOf realizedLogicalOperatingAsset
-  st-332c473666f17994-332c47ab66f17a2e  : realizedValueStream  ⊏⋆ᵣ  realizedLogicalOperatingAsset
-postulate -- realizedValueStream is subTypeOf realizedOperatingProcess
-  st-332c473666f17994-325a3a1666f35c35  : realizedValueStream  ⊏⋆ᵣ  realizedOperatingProcess
-
--- -------------------------------------------------------------------------------------------- 
-{- Resource Flow: -}
--- Aggregate Member : Resource Flow
-ResourceFlow : TemporalOrderingType
-ResourceFlow = TemporalOrdering
-
-
-
---  ResourceFlow is subTypeOf ResourceObjectFlow
-st-4d120c1861b28997-0185194e6222d13a : ResourceFlow ⊏ₑ ResourceObjectFlow
-st-4d120c1861b28997-0185194e6222d13a = polySubTypeOf-identity
-
--- Membership relation
-membershipOfResourceFlow :  Linkage BusinessResourceProcess ResourceFlow
-membershipOfResourceFlow = make_upwardNestingRelation "resourceFlow membership" "nested resourceFlow"
-
--- Aggregation relation
-aggregationOfBusinessOutcomeEventResourceFlow :  Linkage ResourceFlow BusinessOutcomeEvent
-aggregationOfBusinessOutcomeEventResourceFlow = make_Relation "BusinessOutcomeEvent aggregation" "aggregated BusinessOutcomeEvent"
-
-{- resourceFlow : derived relation obtained by composing
-   membershipOfResourceFlow and aggregationOfBusinessOutcomeEventResourceFlow
-   It directly links an Business Resource Process to the final aggregated BusinessOutcomeEvent
-   hiding the reifying ResourceFlow
--}
-resourceFlow : Linkage BusinessResourceProcess BusinessOutcomeEvent
-resourceFlow = membershipOfResourceFlow  ∘  aggregationOfBusinessOutcomeEventResourceFlow
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Resource Activity Sequence: -}
--- Aggregate Member : Resource Activity Sequence
-ResourceActivitySequence : TemporalOrderingType
-ResourceActivitySequence = TemporalOrdering
-
-
-
---  ResourceActivitySequence is subTypeOf SequenceFlow
-st-9d38a85a61c4245a-018518ea6222cfa8 : ResourceActivitySequence ⊏ₑ SequenceFlow
-st-9d38a85a61c4245a-018518ea6222cfa8 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfResourceActivitySequence :  Linkage BusinessResourceProcess ResourceActivitySequence
-membershipOfResourceActivitySequence = make_upwardNestingRelation "resourceActivitySequence membership" "nested resourceActivitySequence"
-
--- Aggregation relation
-aggregationOfBehavioralEventResourceActivitySequence :  Linkage ResourceActivitySequence BehavioralEvent
-aggregationOfBehavioralEventResourceActivitySequence = make_Relation "BehavioralEvent aggregation" "aggregated BehavioralEvent"
-
-{- resourceActivitySequence : derived relation obtained by composing
-   membershipOfResourceActivitySequence and aggregationOfBehavioralEventResourceActivitySequence
-   It directly links an Business Resource Process to the final aggregated BehavioralEvent
-   hiding the reifying ResourceActivitySequence
--}
-resourceActivitySequence : Linkage BusinessResourceProcess BehavioralEvent
-resourceActivitySequence = membershipOfResourceActivitySequence  ∘  aggregationOfBehavioralEventResourceActivitySequence
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Participant Business Agent: 
 A Participant Business Agent is a Resource Behavior Participant indicating the role of an Agent actively engaged as a Business Agent Type within a Business Resource Process!
 -}
 -- Aggregate Member : Participant Business Agent
-ParticipantBusinessAgent : ClassOfClassOfIndividual
+ParticipantBusinessAgent : IndividualMetaClass
 ParticipantBusinessAgent = ClassOfIndividual
 
 
@@ -157,9 +77,29 @@ participantBusinessAgent = membershipOfParticipantBusinessAgent  ∘  aggregatio
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Realized Value Stream: -}
+realizedValueStream :  Linkage BusinessResourceProcess ValueStream
+realizedValueStream = make_subTypeOf "Realized Value Stream" "Realized Value Stream"
+
+postulate -- realizedValueStream is subTypeOf realizedLogicalOperatingAsset
+  st-332c473666f17994-332c47ab66f17a2e  : realizedValueStream  ⊏⋆ᵣ  realizedLogicalOperatingAsset
+postulate -- realizedValueStream is subTypeOf realizedOperatingProcess
+  st-332c473666f17994-325a3a1666f35c35  : realizedValueStream  ⊏⋆ᵣ  realizedOperatingProcess
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Resource Process: -}
+specializedResourceProcess :  Linkage BusinessResourceProcess BusinessResourceProcess
+specializedResourceProcess = make_subTypeOf "Specialized Resource Process" "Specialized Resource Process"
+
+postulate -- specializedResourceProcess is subTypeOf specializedBusinessResourceBehavior
+  st-325a376666f34350-325a37b666f34b83  : specializedResourceProcess  ⊏⋆ᵣ  specializedBusinessResourceBehavior
+postulate -- specializedResourceProcess is subTypeOf specializedResourceProcess
+  st-325a376666f34350-325a39d966f353be  : specializedResourceProcess  ⊏⋆ᵣ  specializedResourceProcess
+
+-- -------------------------------------------------------------------------------------------- 
 {- Business Resource Process Step: -}
 -- Aggregate Member : Business Resource Process Step
-BusinessResourceProcessStep : ClassOfClassOfIndividual
+BusinessResourceProcessStep : IndividualMetaClass
 BusinessResourceProcessStep = ClassOfIndividual
 
 
@@ -187,5 +127,65 @@ aggregationOfBusinessResourceProcessBusinessResourceProcessStep = make_Relation 
 -}
 businessResourceProcessStep : Linkage BusinessResourceProcess BusinessResourceProcess
 businessResourceProcessStep = membershipOfBusinessResourceProcessStep  ∘  aggregationOfBusinessResourceProcessBusinessResourceProcessStep
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Resource Activity Sequence: -}
+-- Aggregate Member : Resource Activity Sequence
+ResourceActivitySequence : IndividualMetaClass
+ResourceActivitySequence = ClassOfIndividual
+
+
+
+--  ResourceActivitySequence is subTypeOf SequenceFlow
+st-9d38a85a61c4245a-018518ea6222cfa8 : ResourceActivitySequence ⊏ₑ SequenceFlow
+st-9d38a85a61c4245a-018518ea6222cfa8 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfResourceActivitySequence :  Linkage BusinessResourceProcess ResourceActivitySequence
+membershipOfResourceActivitySequence = make_upwardNestingRelation "resourceActivitySequence membership" "nested resourceActivitySequence"
+
+-- Aggregation relation
+aggregationOfBehavioralEventResourceActivitySequence :  Linkage ResourceActivitySequence BehavioralEvent
+aggregationOfBehavioralEventResourceActivitySequence = make_Relation "BehavioralEvent aggregation" "aggregated BehavioralEvent"
+
+{- resourceActivitySequence : derived relation obtained by composing
+   membershipOfResourceActivitySequence and aggregationOfBehavioralEventResourceActivitySequence
+   It directly links an Business Resource Process to the final aggregated BehavioralEvent
+   hiding the reifying ResourceActivitySequence
+-}
+resourceActivitySequence : Linkage BusinessResourceProcess BehavioralEvent
+resourceActivitySequence = membershipOfResourceActivitySequence  ∘  aggregationOfBehavioralEventResourceActivitySequence
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Resource Flow: -}
+-- Aggregate Member : Resource Flow
+ResourceFlow : IndividualMetaClass
+ResourceFlow = ClassOfIndividual
+
+
+
+--  ResourceFlow is subTypeOf ResourceObjectFlow
+st-4d120c1861b28997-0185194e6222d13a : ResourceFlow ⊏ₑ ResourceObjectFlow
+st-4d120c1861b28997-0185194e6222d13a = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfResourceFlow :  Linkage BusinessResourceProcess ResourceFlow
+membershipOfResourceFlow = make_upwardNestingRelation "resourceFlow membership" "nested resourceFlow"
+
+-- Aggregation relation
+aggregationOfBusinessOutcomeEventResourceFlow :  Linkage ResourceFlow BusinessOutcomeEvent
+aggregationOfBusinessOutcomeEventResourceFlow = make_Relation "BusinessOutcomeEvent aggregation" "aggregated BusinessOutcomeEvent"
+
+{- resourceFlow : derived relation obtained by composing
+   membershipOfResourceFlow and aggregationOfBusinessOutcomeEventResourceFlow
+   It directly links an Business Resource Process to the final aggregated BusinessOutcomeEvent
+   hiding the reifying ResourceFlow
+-}
+resourceFlow : Linkage BusinessResourceProcess BusinessOutcomeEvent
+resourceFlow = membershipOfResourceFlow  ∘  aggregationOfBusinessOutcomeEventResourceFlow
 
 

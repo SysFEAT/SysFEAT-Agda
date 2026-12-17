@@ -17,8 +17,8 @@ module SysFEAT.R-SOF.dd27b08d68a10b12 where -- ========== TechnologyCapability
 open import Agda.Primitive
 open import SysFEAT.R-SOF.dd265414689f5987 public -- ResourceCapability
 
-TechnologyCapability : AssetPropertyType
-TechnologyCapability = AssetProperty
+TechnologyCapability : CapabilityMetaClass
+TechnologyCapability = Capability
 
 
 --  TechnologyCapability is subTypeOf ResourceCapability
@@ -37,7 +37,7 @@ TechnologyCapabilityPart = ClassOfAbstractEntity
 
 
 --  TechnologyCapabilityPart is subTypeOf ResourceCapabilityPart
-st-dd27b26868a10dbe-dd262bf968a05e2c : TechnologyCapabilityPart ⊏⋆ₑ ResourceCapabilityPart
+st-dd27b26868a10dbe-dd262bf968a05e2c : TechnologyCapabilityPart ⊏ₑ ResourceCapabilityPart
 st-dd27b26868a10dbe-dd262bf968a05e2c = polySubTypeOf-identity
 
 -- Membership relation

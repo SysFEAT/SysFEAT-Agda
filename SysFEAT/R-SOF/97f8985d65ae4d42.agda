@@ -19,44 +19,19 @@ module SysFEAT.R-SOF.97f8985d65ae4d42 where -- ========== TechnologyProcess
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.97f89a8865ae5279 public -- TechnologyBehavior
-open import SysFEAT.R-SOF.e2ef095b62147bf9 public -- ResourceActionProcess
-open import SysFEAT.R-SOF.0cbd1fa663fe18ac public -- TechnologySystem
+open import SysFEAT.R-SOF.e2ef095b62147bf9 public -- ResourceActionProcessType
 
-TechnologyProcess : BoundedIndividualMetaClass
-TechnologyProcess = ClassOfBoundedIndividual
+TechnologyProcess : ResourceBehaviorMetaClass
+TechnologyProcess = ResourceBehaviorType
 
 
 --  TechnologyProcess is subTypeOf TechnologyBehavior
 st-97f8985d65ae4d42-97f89a8865ae5279 : TechnologyProcess ⊏ₑ TechnologyBehavior
 st-97f8985d65ae4d42-97f89a8865ae5279 = polySubTypeOf-identity
 
---  TechnologyProcess is subTypeOf ResourceActionProcess
-st-97f8985d65ae4d42-e2ef095b62147bf9 : TechnologyProcess ⊏ₑ ResourceActionProcess
+--  TechnologyProcess is subTypeOf ResourceActionProcessType
+st-97f8985d65ae4d42-e2ef095b62147bf9 : TechnologyProcess ⊏ₑ ResourceActionProcessType
 st-97f8985d65ae4d42-e2ef095b62147bf9 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- System Participant: -}
--- Aggregate Member : System Participant
-
-
-
--- Membership relation
-membershipOfSystemParticipant :  Linkage TechnologyProcess SystemParticipant
-membershipOfSystemParticipant = make_upwardNestingRelation "systemParticipant membership" "nested systemParticipant"
-
--- Aggregation relation
-aggregationOfTechnologySystemSystemParticipant :  Linkage SystemParticipant TechnologySystem
-aggregationOfTechnologySystemSystemParticipant = make_Relation "TechnologySystem aggregation" "aggregated TechnologySystem"
-
-{- systemParticipant : derived relation obtained by composing
-   membershipOfSystemParticipant and aggregationOfTechnologySystemSystemParticipant
-   It directly links an Technology Process to the final aggregated TechnologySystem
-   hiding the reifying SystemParticipant
--}
-systemParticipant : Linkage TechnologyProcess TechnologySystem
-systemParticipant = membershipOfSystemParticipant  ∘  aggregationOfTechnologySystemSystemParticipant
-
-

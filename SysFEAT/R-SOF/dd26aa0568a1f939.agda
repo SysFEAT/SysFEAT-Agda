@@ -21,10 +21,10 @@ module SysFEAT.R-SOF.dd26aa0568a1f939 where -- ========== Functionality
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.dd26288968a05d00 public -- BusinessResourceCapability
-open import SysFEAT.S-SOF.6d2b7c935fbb6270 public -- DataAsset
+open import SysFEAT.R-SOF.6d2b7c935fbb6270 public -- DataAssetType
 
-Functionality : AssetPropertyType
-Functionality = AssetProperty
+Functionality : CapabilityMetaClass
+Functionality = Capability
 
 
 --  Functionality is subTypeOf BusinessResourceCapability
@@ -33,44 +33,6 @@ st-dd26aa0568a1f939-dd26288968a05d00 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Functionality: -}
-specializedFunctionality :  Linkage Functionality Functionality
-specializedFunctionality = make_subTypeOf "Specialized Functionality" "Specialized Functionality"
-
-postulate -- specializedFunctionality is subTypeOf specializedBusinessResourceCapability
-  st-dd26aafe68a1f9da-dd2683b668a1bbb3  : specializedFunctionality  ⊏⋆ᵣ  specializedBusinessResourceCapability
-
--- -------------------------------------------------------------------------------------------- 
-{- Involved Data Element: -}
--- Aggregate Member : Involved Data Element
-InvolvedDataElement : SecondOrderClass
-InvolvedDataElement = FirstOrderClass
-
-
-
---  InvolvedDataElement is subTypeOf OutcomeProduction
-st-dd27dcd268a1297a-01f11a37689b6677 : InvolvedDataElement ⊏ₑ OutcomeProduction
-st-dd27dcd268a1297a-01f11a37689b6677 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfInvolvedDataElement :  Linkage Functionality InvolvedDataElement
-membershipOfInvolvedDataElement = make_upwardNestingRelation "involvedDataElement membership" "nested involvedDataElement"
-
--- Aggregation relation
-aggregationOfDataAssetInvolvedDataElement :  Linkage InvolvedDataElement DataAsset
-aggregationOfDataAssetInvolvedDataElement = make_Relation "DataAsset aggregation" "aggregated DataAsset"
-
-{- involvedDataElement : derived relation obtained by composing
-   membershipOfInvolvedDataElement and aggregationOfDataAssetInvolvedDataElement
-   It directly links an Functionality to the final aggregated DataAsset
-   hiding the reifying InvolvedDataElement
--}
-involvedDataElement : Linkage Functionality DataAsset
-involvedDataElement = membershipOfInvolvedDataElement  ∘  aggregationOfDataAssetInvolvedDataElement
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Functionality Part: -}
@@ -99,5 +61,43 @@ aggregationOfFunctionalityFunctionalityPart = make_Relation "Functionality aggre
 -}
 functionalityPart : Linkage Functionality Functionality
 functionalityPart = membershipOfFunctionalityPart  ∘  aggregationOfFunctionalityFunctionalityPart
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Functionality: -}
+specializedFunctionality :  Linkage Functionality Functionality
+specializedFunctionality = make_subTypeOf "Specialized Functionality" "Specialized Functionality"
+
+postulate -- specializedFunctionality is subTypeOf specializedBusinessResourceCapability
+  st-dd26aafe68a1f9da-dd2683b668a1bbb3  : specializedFunctionality  ⊏⋆ᵣ  specializedBusinessResourceCapability
+
+-- -------------------------------------------------------------------------------------------- 
+{- Involved Data Element: -}
+-- Aggregate Member : Involved Data Element
+InvolvedDataElement : SecondOrderClass
+InvolvedDataElement = FirstOrderClass
+
+
+
+--  InvolvedDataElement is subTypeOf OutcomeProduction
+st-dd27dcd268a1297a-01f11a37689b6677 : InvolvedDataElement ⊏ₑ OutcomeProduction
+st-dd27dcd268a1297a-01f11a37689b6677 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfInvolvedDataElement :  Linkage Functionality InvolvedDataElement
+membershipOfInvolvedDataElement = make_upwardNestingRelation "involvedDataElement membership" "nested involvedDataElement"
+
+-- Aggregation relation
+aggregationOfDataAssetTypeInvolvedDataElement :  Linkage InvolvedDataElement DataAssetType
+aggregationOfDataAssetTypeInvolvedDataElement = make_Relation "DataAssetType aggregation" "aggregated DataAssetType"
+
+{- involvedDataElement : derived relation obtained by composing
+   membershipOfInvolvedDataElement and aggregationOfDataAssetTypeInvolvedDataElement
+   It directly links an Functionality to the final aggregated DataAssetType
+   hiding the reifying InvolvedDataElement
+-}
+involvedDataElement : Linkage Functionality DataAssetType
+involvedDataElement = membershipOfInvolvedDataElement  ∘  aggregationOfDataAssetTypeInvolvedDataElement
 
 

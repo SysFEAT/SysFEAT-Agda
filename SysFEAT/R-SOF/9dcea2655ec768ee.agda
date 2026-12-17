@@ -22,8 +22,8 @@ open import Agda.Primitive
 open import SysFEAT.R-SOF.6a70c21067876cd8 public -- ResourceServiceInterface
 open import SysFEAT.R-SOF.9dcea4535ec76e6c public -- BusinessOutcomeEvent
 
-BusinessServiceInterface : BehaviorMetaClass
-BusinessServiceInterface = BehaviorType
+BusinessServiceInterface : ResourceBehaviorMetaClass
+BusinessServiceInterface = ResourceBehaviorType
 
 
 --  BusinessServiceInterface is subTypeOf ResourceServiceInterface
@@ -38,7 +38,7 @@ st-9dcea2655ec768ee-6a70c21067876cd8 = polySubTypeOf-identity
 A Business Flow Connection is a Business Outcome Event that occurs between the participants of a Business Service Interface.
 -}
 -- Aggregate Member : Business Flow Connection
-BusinessFlowConnection : ClassOfClassOfIndividual
+BusinessFlowConnection : IndividualMetaClass
 BusinessFlowConnection = ClassOfIndividual
 
 

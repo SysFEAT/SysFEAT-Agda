@@ -18,36 +18,30 @@ module SysFEAT.R-SOF.be94e82f655c90e7 where -- ========== PhysicalBusinessAgent
 
 open import Agda.Primitive
 open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
-open import SysFEAT.R-SOF.340f52dc686212f5 public -- PhysicalResourceAgent
+open import SysFEAT.R-SOF.340f52dc686212f5 public -- PhysicalResourceType
 open import SysFEAT.R-SOF.9b089d1868a45ed3 public -- PhysicalCapability
 
-PhysicalBusinessAgent : BoundedIndividualMetaClass
-PhysicalBusinessAgent = ClassOfBoundedIndividual
+PhysicalBusinessAgent : ResourceAgentMetaClass
+PhysicalBusinessAgent = ResourceAgentType
 
 
 --  PhysicalBusinessAgent is subTypeOf BusinessAgentType
 st-be94e82f655c90e7-bcebd31f5491302c : PhysicalBusinessAgent ⊏ₑ BusinessAgentType
 st-be94e82f655c90e7-bcebd31f5491302c = polySubTypeOf-identity
 
---  PhysicalBusinessAgent is subTypeOf PhysicalResourceAgent
-st-be94e82f655c90e7-340f52dc686212f5 : PhysicalBusinessAgent ⊏ₑ PhysicalResourceAgent
+--  PhysicalBusinessAgent is subTypeOf PhysicalResourceType
+st-be94e82f655c90e7-340f52dc686212f5 : PhysicalBusinessAgent ⊏ₑ PhysicalResourceType
 st-be94e82f655c90e7-340f52dc686212f5 = polySubTypeOf-identity
 
 
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Fulfilled Physical Capability: -}
-fulfilledPhysicalCapability :  Linkage PhysicalBusinessAgent PhysicalCapability
-fulfilledPhysicalCapability = make_subTypeOf "Fulfilled Physical Capability" "Fulfilled Physical Capability"
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Physical Resource Agent Part: 
 Structural composition of a Physical Business Agent.
 -}
 -- Aggregate Member : Physical Resource Agent Part
-PhysicalResourceAgentPart : ClassOfClassOfIndividual
+PhysicalResourceAgentPart : IndividualMetaClass
 PhysicalResourceAgentPart = ClassOfIndividual
 
 
@@ -72,4 +66,10 @@ aggregationOfPhysicalBusinessAgentPhysicalResourceAgentPart = make_Relation "Phy
 physicalResourceAgentPart : Linkage PhysicalBusinessAgent PhysicalBusinessAgent
 physicalResourceAgentPart = membershipOfPhysicalResourceAgentPart  ∘  aggregationOfPhysicalBusinessAgentPhysicalResourceAgentPart
 
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Fulfilled Physical Capability: -}
+fulfilledPhysicalCapability :  Linkage PhysicalBusinessAgent PhysicalCapability
+fulfilledPhysicalCapability = make_subTypeOf "Fulfilled Physical Capability" "Fulfilled Physical Capability"
 

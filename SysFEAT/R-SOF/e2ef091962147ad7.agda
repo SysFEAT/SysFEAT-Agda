@@ -17,13 +17,14 @@ module SysFEAT.R-SOF.e2ef091962147ad7 where -- ========== ResourceAgentType
 open import Agda.Primitive
 open import SysFEAT.R-SOF.f8e61da0621db6fa public -- ResourceOperatingAssetType
 open import SysFEAT.SOF.79368381561716a6 public -- AgentType
+open import SysFEAT.R-SOF.e2ef095b62147bf9 public -- ResourceActionProcessType
+open import SysFEAT.R-SOF.325c32165eb02a4a public -- DataDomainClass
 open import SysFEAT.R-SOF.6a70c21067876cd8 public -- ResourceServiceInterface
+open import SysFEAT.R-SOF.1144c2cf6b1f66db public -- ResourceAgentMetaClass
 open import SysFEAT.R-SOF.7d337d67628134c5 public -- ResourceInteractionProcess
-open import SysFEAT.R-SOF.e2ef095b62147bf9 public -- ResourceActionProcess
-open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomain
 
-ResourceAgentType : AgentMetaClass
-ResourceAgentType = AgentType
+ResourceAgentType : ResourceAgentMetaClass
+ResourceAgentType = ResourceOperatingAssetType
 
 
 --  ResourceAgentType is subTypeOf ResourceOperatingAssetType
@@ -34,24 +35,80 @@ st-e2ef091962147ad7-f8e61da0621db6fa = polySubTypeOf-identity
 st-e2ef091962147ad7-79368381561716a6 : ResourceAgentType ⊏ₑ AgentType
 st-e2ef091962147ad7-79368381561716a6 = polySubTypeOf-identity
 
+postulate -- ResourceAgentType is PowerInstanceOf Resource Agent MetaClass
+  pi-7991a26a6b234b99 : ResourceAgentType ∷ₚₑ ResourceAgentMetaClass
 
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Business Operating Agent: -}
-specializedBusinessOperatingAgent :  Linkage ResourceAgentType ResourceAgentType
-specializedBusinessOperatingAgent = make_subTypeOf "Specialized Business Operating Agent" "Specialized Business Operating Agent"
+{- Performed Resource Process: 
+A Performed Resource Process is a Resource Action Process Type operated by a Resource Agent Type.
+-}
+-- Aggregate Member : Performed Resource Process
+PerformedResourceProcess : IndividualMetaClass
+PerformedResourceProcess = ClassOfIndividual
 
-postulate -- specializedBusinessOperatingAgent is subTypeOf specializedAgent
-  st-325a377166f3470f-2b5b440b66ed56d4  : specializedBusinessOperatingAgent  ⊏⋆ᵣ  specializedAgent
-postulate -- specializedBusinessOperatingAgent is subTypeOf specializedResourceOperatingAsset
-  st-325a377166f3470f-82a9879766ec3a29  : specializedBusinessOperatingAgent  ⊏⋆ᵣ  specializedResourceOperatingAsset
+
+
+--  PerformedResourceProcess is subTypeOf PerformedProcess
+st-f8e61c7f621db43d-004b03b15ebd0fdb : PerformedResourceProcess ⊏ₑ PerformedProcess
+st-f8e61c7f621db43d-004b03b15ebd0fdb = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfPerformedResourceProcess :  Linkage ResourceAgentType PerformedResourceProcess
+membershipOfPerformedResourceProcess = make_upwardNestingRelation "performedResourceProcess membership" "nested performedResourceProcess"
+
+-- Aggregation relation
+aggregationOfResourceActionProcessTypePerformedResourceProcess :  Linkage PerformedResourceProcess ResourceActionProcessType
+aggregationOfResourceActionProcessTypePerformedResourceProcess = make_Relation "ResourceActionProcessType aggregation" "aggregated ResourceActionProcessType"
+
+{- performedResourceProcess : derived relation obtained by composing
+   membershipOfPerformedResourceProcess and aggregationOfResourceActionProcessTypePerformedResourceProcess
+   It directly links an Resource Agent Type to the final aggregated ResourceActionProcessType
+   hiding the reifying PerformedResourceProcess
+-}
+performedResourceProcess : Linkage ResourceAgentType ResourceActionProcessType
+performedResourceProcess = membershipOfPerformedResourceProcess  ∘  aggregationOfResourceActionProcessTypePerformedResourceProcess
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Resource Data Store: 
+The information store of a Resource Agent Type.
+-}
+-- Aggregate Member : Resource Data Store
+ResourceDataStore : IndividualMetaClass
+ResourceDataStore = ClassOfIndividual
+
+
+
+--  ResourceDataStore is subTypeOf InformationStore
+st-f8e7df39621f14b6-f4bee5925ee1be5b : ResourceDataStore ⊏ₑ InformationStore
+st-f8e7df39621f14b6-f4bee5925ee1be5b = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfResourceDataStore :  Linkage ResourceAgentType ResourceDataStore
+membershipOfResourceDataStore = make_upwardNestingRelation "resourceDataStore membership" "nested resourceDataStore"
+
+-- Aggregation relation
+f8E7DF3A621F14D1 :  Linkage ResourceDataStore DataDomainClass
+f8E7DF3A621F14D1 = make_Relation "DataDomainClass aggregation" "aggregated DataDomainClass"
+
+{- resourceDataStore : derived relation obtained by composing
+   membershipOfResourceDataStore and f8E7DF3A621F14D1
+   It directly links an Resource Agent Type to the final aggregated DataDomainClass
+   hiding the reifying ResourceDataStore
+-}
+resourceDataStore : Linkage ResourceAgentType DataDomainClass
+resourceDataStore = membershipOfResourceDataStore  ∘  f8E7DF3A621F14D1
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Resource Connection: -}
 -- Aggregate Member : Resource Connection
-ResourceConnection : ClassOfMixedOrderEntity
-ResourceConnection = MixedOrderEntity
+ResourceConnection : IndividualMetaClass
+ResourceConnection = ClassOfIndividual
 
 
 
@@ -78,15 +135,25 @@ resourceConnection = membershipOfResourceConnection  ∘  aggregationOfResourceS
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Business Operating Agent: -}
+specializedBusinessOperatingAgent :  Linkage ResourceAgentType ResourceAgentType
+specializedBusinessOperatingAgent = make_subTypeOf "Specialized Business Operating Agent" "Specialized Business Operating Agent"
+
+postulate -- specializedBusinessOperatingAgent is subTypeOf specializedAgent
+  st-325a377166f3470f-2b5b440b66ed56d4  : specializedBusinessOperatingAgent  ⊏⋆ᵣ  specializedAgent
+postulate -- specializedBusinessOperatingAgent is subTypeOf specializedResourceOperatingAsset
+  st-325a377166f3470f-82a9879766ec3a29  : specializedBusinessOperatingAgent  ⊏⋆ᵣ  specializedResourceOperatingAsset
+
+-- -------------------------------------------------------------------------------------------- 
 {- Resource Agent Part: -}
 -- Aggregate Member : Resource Agent Part
-ResourceAgentPart : ClassOfClassOfIndividual
+ResourceAgentPart : IndividualMetaClass
 ResourceAgentPart = ClassOfIndividual
 
 
 
---  ResourceAgentPart is subTypeOf AgentPart
-st-e2ef09de62147eb7-1da6216a5ebc65f7 : ResourceAgentPart ⊏ₑ AgentPart
+--  ResourceAgentPart is subTypeOf AgentTypePart
+st-e2ef09de62147eb7-1da6216a5ebc65f7 : ResourceAgentPart ⊏ₑ AgentTypePart
 st-e2ef09de62147eb7-1da6216a5ebc65f7 = polySubTypeOf-identity
 
 --  ResourceAgentPart is subTypeOf ResourceOperatingAssetPart
@@ -116,7 +183,7 @@ resourceAgentPart = membershipOfResourceAgentPart  ∘  aggregationOfResourceAge
 A Performed Resource Scenario is a Resource Interaction Process operated by a Resource Agent Type.
 -}
 -- Aggregate Member : Performed Resource Scenario
-PerformedResourceScenario : ClassOfClassOfIndividual
+PerformedResourceScenario : IndividualMetaClass
 PerformedResourceScenario = ClassOfIndividual
 
 
@@ -140,67 +207,5 @@ aggregationOfResourceInteractionProcessPerformedResourceScenario = make_Relation
 -}
 performedResourceScenario : Linkage ResourceAgentType ResourceInteractionProcess
 performedResourceScenario = membershipOfPerformedResourceScenario  ∘  aggregationOfResourceInteractionProcessPerformedResourceScenario
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Performed Resource Process: 
-A Performed Resource Process is a Resource Action Process operated by a Resource Agent Type.
--}
--- Aggregate Member : Performed Resource Process
-PerformedResourceProcess : ClassOfClassOfIndividual
-PerformedResourceProcess = ClassOfIndividual
-
-
-
---  PerformedResourceProcess is subTypeOf PerformedProcess
-st-f8e61c7f621db43d-004b03b15ebd0fdb : PerformedResourceProcess ⊏ₑ PerformedProcess
-st-f8e61c7f621db43d-004b03b15ebd0fdb = polySubTypeOf-identity
-
--- Membership relation
-membershipOfPerformedResourceProcess :  Linkage ResourceAgentType PerformedResourceProcess
-membershipOfPerformedResourceProcess = make_upwardNestingRelation "performedResourceProcess membership" "nested performedResourceProcess"
-
--- Aggregation relation
-aggregationOfResourceActionProcessPerformedResourceProcess :  Linkage PerformedResourceProcess ResourceActionProcess
-aggregationOfResourceActionProcessPerformedResourceProcess = make_Relation "ResourceActionProcess aggregation" "aggregated ResourceActionProcess"
-
-{- performedResourceProcess : derived relation obtained by composing
-   membershipOfPerformedResourceProcess and aggregationOfResourceActionProcessPerformedResourceProcess
-   It directly links an Resource Agent Type to the final aggregated ResourceActionProcess
-   hiding the reifying PerformedResourceProcess
--}
-performedResourceProcess : Linkage ResourceAgentType ResourceActionProcess
-performedResourceProcess = membershipOfPerformedResourceProcess  ∘  aggregationOfResourceActionProcessPerformedResourceProcess
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Resource Store: -}
--- Aggregate Member : Resource Store
-ResourceStore : ClassOfMixedOrderEntity
-ResourceStore = MixedOrderEntity
-
-
-
---  ResourceStore is subTypeOf InformationStore
-st-f8e7df39621f14b6-f4bee5925ee1be5b : ResourceStore ⊏ₑ InformationStore
-st-f8e7df39621f14b6-f4bee5925ee1be5b = polySubTypeOf-identity
-
--- Membership relation
-membershipOfResourceStore :  Linkage ResourceAgentType ResourceStore
-membershipOfResourceStore = make_upwardNestingRelation "resourceStore membership" "nested resourceStore"
-
--- Aggregation relation
-aggregationOfInformationDomainResourceStore :  Linkage ResourceStore InformationDomain
-aggregationOfInformationDomainResourceStore = make_Relation "InformationDomain aggregation" "aggregated InformationDomain"
-
-{- resourceStore : derived relation obtained by composing
-   membershipOfResourceStore and aggregationOfInformationDomainResourceStore
-   It directly links an Resource Agent Type to the final aggregated InformationDomain
-   hiding the reifying ResourceStore
--}
-resourceStore : Linkage ResourceAgentType InformationDomain
-resourceStore = membershipOfResourceStore  ∘  aggregationOfInformationDomainResourceStore
 
 
