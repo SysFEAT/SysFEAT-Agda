@@ -26,15 +26,8 @@ BusinessPartner = AgentType
 st-08d17cde678a2b47-a04ea65b6ae745ef : BusinessPartner ⊏ₐₑ ConceptualLevel lzero
 st-08d17cde678a2b47-a04ea65b6ae745ef = polySubTypeOf-identity
 
---  BusinessPartner is subTypeOf ConceptualAgent
+--  BusinessPartner is stateOf ConceptualAgent
 st-08d17cde678a2b47-7c40987055271d04 : BusinessPartner ⊏ₑ ConceptualAgent
 st-08d17cde678a2b47-7c40987055271d04 = polySubTypeOf-identity
 
-
--- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- State of Conceptual Agent: -}
-stateOfConceptualAgent :  Linkage BusinessPartner ConceptualAgent
-stateOfConceptualAgent = make_classOfMeronymy "State of Conceptual Agent" "State of Conceptual Agent"
 

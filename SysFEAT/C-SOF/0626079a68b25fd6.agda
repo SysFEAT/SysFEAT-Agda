@@ -16,13 +16,18 @@ module SysFEAT.C-SOF.0626079a68b25fd6 where -- ========== IndividualStateConcept
 
 open import Agda.Primitive
 open import SysFEAT.C-SOF.346a3677655b5325 public -- ConceptualIndividual
+open import SysFEAT.C-SOF.346a3677655b5325 public -- ConceptualIndividual
 open import SysFEAT.C-SOF.0626070868b25f1d public -- StateConcept
 
 IndividualStateConcept : StateConcept
 IndividualStateConcept = ConceptualIndividual
 
 
---  IndividualStateConcept is subTypeOf ConceptualIndividual
+--  IndividualStateConcept is stateOf ConceptualIndividual
+st-0626079a68b25fd6-346a3677655b5325 : IndividualStateConcept ⊏ₑ ConceptualIndividual
+st-0626079a68b25fd6-346a3677655b5325 = polySubTypeOf-identity
+
+--  IndividualStateConcept is stateOf ConceptualIndividual
 st-0626079a68b25fd6-346a3677655b5325 : IndividualStateConcept ⊏ₑ ConceptualIndividual
 st-0626079a68b25fd6-346a3677655b5325 = polySubTypeOf-identity
 
@@ -30,9 +35,3 @@ postulate -- IndividualStateConcept is PowerInstanceOf State Concept
   pi-062607d368b2606e : IndividualStateConcept ∷ₚₑ StateConcept
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- State of Conceptual Individual: -}
-stateOfConceptualIndividual :  Linkage IndividualStateConcept ConceptualIndividual
-stateOfConceptualIndividual = make_meronymyRelation "State of Conceptual Individual" "State of Conceptual Individual"
-

@@ -18,17 +18,16 @@ External references:
 module SysFEAT.C-SOF.08d181af678a2d51 where -- ========== Customer
 
 open import Agda.Primitive
-open import SysFEAT.C-SOF.08d17cde678a2b47 public -- BusinessPartner
-open import SysFEAT.C-SOF.4efc703b6ae4991a public -- CustomerSegment
 open import SysFEAT.C-SOF.7c40987055271d04 public -- ConceptualAgent
+open import SysFEAT.C-SOF.4efc703b6ae4991a public -- CustomerSegment
 
 Customer : AgentMetaClass
 Customer = AgentType
 
 
---  Customer is subTypeOf BusinessPartner
-st-08d181af678a2d51-08d17cde678a2b47 : Customer ⊏ₑ BusinessPartner
-st-08d181af678a2d51-08d17cde678a2b47 = polySubTypeOf-identity
+--  Customer is stateOf ConceptualAgent
+st-08d181af678a2d51-7c40987055271d04 : Customer ⊏ₑ ConceptualAgent
+st-08d181af678a2d51-7c40987055271d04 = polySubTypeOf-identity
 
 
 -- == Relations =======================
@@ -40,9 +39,3 @@ customerSegment = make_subTypeOf "Customer Segment" "Customer Segment"
 
 postulate -- customerSegment is subTypeOf applicableAssetScheme
   st-4efc70776ae499ad-f69620606a0f9c94  : ∀ {u} → customerSegment {u}  ⊏⋆ᵣ  applicableAssetScheme {u}
-
--- -------------------------------------------------------------------------------------------- 
-{- State of Conceptual Agent: -}
-stateOfConceptualAgent :  Linkage Customer ConceptualAgent
-stateOfConceptualAgent = make_classOfMeronymy "State of Conceptual Agent" "State of Conceptual Agent"
-

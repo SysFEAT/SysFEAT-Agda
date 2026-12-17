@@ -15,15 +15,14 @@ Documentation : https://framework.sysfeat.com/pages/08d180d4678a2c8f.htm
 module SysFEAT.C-SOF.08d180d4678a2c8f where -- ========== Supplier
 
 open import Agda.Primitive
-open import SysFEAT.C-SOF.08d17cde678a2b47 public -- BusinessPartner
+open import SysFEAT.C-SOF.7c40987055271d04 public -- ConceptualAgent
 
 Supplier : AgentMetaClass
 Supplier = AgentType
 
 
---  Supplier is subTypeOf BusinessPartner
-st-08d180d4678a2c8f-08d17cde678a2b47 : Supplier ⊏ₑ BusinessPartner
-st-08d180d4678a2c8f-08d17cde678a2b47 = polySubTypeOf-identity
+--  Supplier is stateOf ConceptualAgent
+st-08d180d4678a2c8f-7c40987055271d04 : Supplier ⊏ₑ ConceptualAgent
+st-08d180d4678a2c8f-7c40987055271d04 = polySubTypeOf-identity
 
 
--- == Relations =======================

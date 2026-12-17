@@ -23,9 +23,9 @@ open import Agda.Primitive
 open import SysFEAT.C-SOF.c8b2238961e5385a public -- ConceptualOperatingAsset
 open import SysFEAT.SOF.79368381561716a6 public -- AgentType
 open import SysFEAT.C-SOF.219162176786411d public -- ConceptualServiceInterface
-open import SysFEAT.C-SOF.f97e3146632b266e public -- ConceptualInteractionScenario
 open import SysFEAT.C-SOF.57dfc5f555093444 public -- ValueStream
 open import SysFEAT.C-SOF.203b8ff05a5f43fe public -- ConceptDomainClass
+open import SysFEAT.C-SOF.f97e3146632b266e public -- ConceptualInteractionScenario
 
 ConceptualAgent : AgentMetaClass
 ConceptualAgent = AgentType
@@ -43,14 +43,34 @@ st-7c40987055271d04-79368381561716a6 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Conceptual Agent: -}
-specializedConceptualAgent :  Linkage ConceptualAgent ConceptualAgent
-specializedConceptualAgent = make_subTypeOf "Specialized Conceptual Agent" "Specialized Conceptual Agent"
+{- Conceptual Agent Part: -}
+-- Aggregate Member : Conceptual Agent Part
+ConceptualAgentPart : IndividualMetaClass
+ConceptualAgentPart = ClassOfIndividual
 
-postulate -- specializedConceptualAgent is subTypeOf specializedConceptualAsset
-  st-325a37b466f34a9d-325a376066f34181  : specializedConceptualAgent  ⊏⋆ᵣ  specializedConceptualAsset
-postulate -- specializedConceptualAgent is subTypeOf specializedAgent
-  st-325a37b466f34a9d-2b5b440b66ed56d4  : specializedConceptualAgent  ⊏⋆ᵣ  specializedAgent
+
+
+--  ConceptualAgentPart is subTypeOf AgentTypePart
+st-258c36965fd28288-1da6216a5ebc65f7 : ConceptualAgentPart ⊏ₑ AgentTypePart
+st-258c36965fd28288-1da6216a5ebc65f7 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfConceptualAgentPart :  Linkage ConceptualAgent ConceptualAgentPart
+membershipOfConceptualAgentPart = make_upwardNestingRelation "conceptualAgentPart membership" "nested conceptualAgentPart"
+
+-- Aggregation relation
+aggregationOfConceptualAgentConceptualAgentPart :  Linkage ConceptualAgentPart ConceptualAgent
+aggregationOfConceptualAgentConceptualAgentPart = make_Relation "ConceptualAgent aggregation" "aggregated ConceptualAgent"
+
+{- conceptualAgentPart : derived relation obtained by composing
+   membershipOfConceptualAgentPart and aggregationOfConceptualAgentConceptualAgentPart
+   It directly links an Conceptual Agent to the final aggregated ConceptualAgent
+   hiding the reifying ConceptualAgentPart
+-}
+conceptualAgentPart : Linkage ConceptualAgent ConceptualAgent
+conceptualAgentPart = membershipOfConceptualAgentPart  ∘  aggregationOfConceptualAgentConceptualAgentPart
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Conceptual Interaction Channel: 
@@ -85,66 +105,14 @@ conceptualInteractionChannel = membershipOfConceptualInteractionChannel  ∘  ag
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Conceptual Agent Part: -}
--- Aggregate Member : Conceptual Agent Part
-ConceptualAgentPart : IndividualMetaClass
-ConceptualAgentPart = ClassOfIndividual
+{- Specialized Conceptual Agent: -}
+specializedConceptualAgent :  Linkage ConceptualAgent ConceptualAgent
+specializedConceptualAgent = make_subTypeOf "Specialized Conceptual Agent" "Specialized Conceptual Agent"
 
-
-
---  ConceptualAgentPart is subTypeOf AgentTypePart
-st-258c36965fd28288-1da6216a5ebc65f7 : ConceptualAgentPart ⊏ₑ AgentTypePart
-st-258c36965fd28288-1da6216a5ebc65f7 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfConceptualAgentPart :  Linkage ConceptualAgent ConceptualAgentPart
-membershipOfConceptualAgentPart = make_upwardNestingRelation "conceptualAgentPart membership" "nested conceptualAgentPart"
-
--- Aggregation relation
-aggregationOfConceptualAgentConceptualAgentPart :  Linkage ConceptualAgentPart ConceptualAgent
-aggregationOfConceptualAgentConceptualAgentPart = make_Relation "ConceptualAgent aggregation" "aggregated ConceptualAgent"
-
-{- conceptualAgentPart : derived relation obtained by composing
-   membershipOfConceptualAgentPart and aggregationOfConceptualAgentConceptualAgentPart
-   It directly links an Conceptual Agent to the final aggregated ConceptualAgent
-   hiding the reifying ConceptualAgentPart
--}
-conceptualAgentPart : Linkage ConceptualAgent ConceptualAgent
-conceptualAgentPart = membershipOfConceptualAgentPart  ∘  aggregationOfConceptualAgentConceptualAgentPart
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Performed Conceptual Scenario: 
-Relationship between a Conceptual Agent and Conceptual Interaction Scenarios that it performs.
--}
--- Aggregate Member : Performed Conceptual Scenario
-PerformedConceptualScenario : IndividualMetaClass
-PerformedConceptualScenario = ClassOfIndividual
-
-
-
---  PerformedConceptualScenario is subTypeOf PerformedInteraction
-st-f97e40e1632b3628-07e737925eccd8f1 : PerformedConceptualScenario ⊏ₑ PerformedInteraction
-st-f97e40e1632b3628-07e737925eccd8f1 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfPerformedConceptualScenario :  Linkage ConceptualAgent PerformedConceptualScenario
-membershipOfPerformedConceptualScenario = make_upwardNestingRelation "performedConceptualScenario membership" "nested performedConceptualScenario"
-
--- Aggregation relation
-aggregationOfConceptualInteractionScenarioPerformedConceptualScenario :  Linkage PerformedConceptualScenario ConceptualInteractionScenario
-aggregationOfConceptualInteractionScenarioPerformedConceptualScenario = make_Relation "ConceptualInteractionScenario aggregation" "aggregated ConceptualInteractionScenario"
-
-{- performedConceptualScenario : derived relation obtained by composing
-   membershipOfPerformedConceptualScenario and aggregationOfConceptualInteractionScenarioPerformedConceptualScenario
-   It directly links an Conceptual Agent to the final aggregated ConceptualInteractionScenario
-   hiding the reifying PerformedConceptualScenario
--}
-performedConceptualScenario : Linkage ConceptualAgent ConceptualInteractionScenario
-performedConceptualScenario = membershipOfPerformedConceptualScenario  ∘  aggregationOfConceptualInteractionScenarioPerformedConceptualScenario
-
-
+postulate -- specializedConceptualAgent is subTypeOf specializedConceptualAsset
+  st-325a37b466f34a9d-325a376066f34181  : specializedConceptualAgent  ⊏⋆ᵣ  specializedConceptualAsset
+postulate -- specializedConceptualAgent is subTypeOf specializedAgent
+  st-325a37b466f34a9d-2b5b440b66ed56d4  : specializedConceptualAgent  ⊏⋆ᵣ  specializedAgent
 
 -- -------------------------------------------------------------------------------------------- 
 {- Performed Value Stream: 
@@ -205,5 +173,37 @@ aggregationOfConceptDomainClassConceptualStore = make_Relation "ConceptDomainCla
 -}
 conceptualStore : Linkage ConceptualAgent ConceptDomainClass
 conceptualStore = membershipOfConceptualStore  ∘  aggregationOfConceptDomainClassConceptualStore
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Performed Conceptual Scenario: 
+Relationship between a Conceptual Agent and Conceptual Interaction Scenarios that it performs.
+-}
+-- Aggregate Member : Performed Conceptual Scenario
+PerformedConceptualScenario : IndividualMetaClass
+PerformedConceptualScenario = ClassOfIndividual
+
+
+
+--  PerformedConceptualScenario is subTypeOf PerformedInteraction
+st-f97e40e1632b3628-07e737925eccd8f1 : PerformedConceptualScenario ⊏ₑ PerformedInteraction
+st-f97e40e1632b3628-07e737925eccd8f1 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfPerformedConceptualScenario :  Linkage ConceptualAgent PerformedConceptualScenario
+membershipOfPerformedConceptualScenario = make_upwardNestingRelation "performedConceptualScenario membership" "nested performedConceptualScenario"
+
+-- Aggregation relation
+aggregationOfConceptualInteractionScenarioPerformedConceptualScenario :  Linkage PerformedConceptualScenario ConceptualInteractionScenario
+aggregationOfConceptualInteractionScenarioPerformedConceptualScenario = make_Relation "ConceptualInteractionScenario aggregation" "aggregated ConceptualInteractionScenario"
+
+{- performedConceptualScenario : derived relation obtained by composing
+   membershipOfPerformedConceptualScenario and aggregationOfConceptualInteractionScenarioPerformedConceptualScenario
+   It directly links an Conceptual Agent to the final aggregated ConceptualInteractionScenario
+   hiding the reifying PerformedConceptualScenario
+-}
+performedConceptualScenario : Linkage ConceptualAgent ConceptualInteractionScenario
+performedConceptualScenario = membershipOfPerformedConceptualScenario  ∘  aggregationOfConceptualInteractionScenarioPerformedConceptualScenario
 
 
