@@ -116,48 +116,6 @@ valueStageFlow = membershipOfValueStageFlow  ∘  aggregationOfConceptualOutcome
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Value Stream: -}
-specializedValueStream :  Linkage ValueStream ValueStream
-specializedValueStream = make_subTypeOf "Specialized Value Stream" "Specialized Value Stream"
-
-postulate -- specializedValueStream is subTypeOf specializedConceptualAsset
-  st-325a376d66f34577-325a376066f34181  : specializedValueStream  ⊏⋆ᵣ  specializedConceptualAsset
-postulate -- specializedValueStream is subTypeOf specializedProcess
-  st-325a376d66f34577-325a376e66f345e2  : specializedValueStream  ⊏⋆ᵣ  specializedProcess
-
--- -------------------------------------------------------------------------------------------- 
-{- Value Stream Store: 
-Store of Business Objects that the Value Stream requires for the executing of its activities.
--}
--- Aggregate Member : Value Stream Store
-ValueStreamStore : IndividualMetaClass
-ValueStreamStore = ClassOfIndividual
-
-
-
---  ValueStreamStore is subTypeOf ProcessStore
-st-48d14ae75ebc11bc-e4c003255ed1f037 : ValueStreamStore ⊏ₑ ProcessStore
-st-48d14ae75ebc11bc-e4c003255ed1f037 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfValueStreamStore :  Linkage ValueStream ValueStreamStore
-membershipOfValueStreamStore = make_upwardNestingRelation "valueStreamStore membership" "nested valueStreamStore"
-
--- Aggregation relation
-aggregationOfConceptDomainClassValueStreamStore :  Linkage ValueStreamStore ConceptDomainClass
-aggregationOfConceptDomainClassValueStreamStore = make_Relation "ConceptDomainClass aggregation" "aggregated ConceptDomainClass"
-
-{- valueStreamStore : derived relation obtained by composing
-   membershipOfValueStreamStore and aggregationOfConceptDomainClassValueStreamStore
-   It directly links an Value Stream to the final aggregated ConceptDomainClass
-   hiding the reifying ValueStreamStore
--}
-valueStreamStore : Linkage ValueStream ConceptDomainClass
-valueStreamStore = membershipOfValueStreamStore  ∘  aggregationOfConceptDomainClassValueStreamStore
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Value Stream Stage: 
 Involvment of a Value Stream as a step of a parent Value Stream.
 -}
@@ -194,6 +152,38 @@ valueStreamStage = membershipOfValueStreamStage  ∘  aggregationOfValueStreamVa
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Value Stream Store: 
+Store of Business Objects that the Value Stream requires for the executing of its activities.
+-}
+-- Aggregate Member : Value Stream Store
+ValueStreamStore : IndividualMetaClass
+ValueStreamStore = ClassOfIndividual
+
+
+
+--  ValueStreamStore is subTypeOf ProcessStore
+st-48d14ae75ebc11bc-e4c003255ed1f037 : ValueStreamStore ⊏ₑ ProcessStore
+st-48d14ae75ebc11bc-e4c003255ed1f037 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfValueStreamStore :  Linkage ValueStream ValueStreamStore
+membershipOfValueStreamStore = make_upwardNestingRelation "valueStreamStore membership" "nested valueStreamStore"
+
+-- Aggregation relation
+aggregationOfConceptDomainClassValueStreamStore :  Linkage ValueStreamStore ConceptDomainClass
+aggregationOfConceptDomainClassValueStreamStore = make_Relation "ConceptDomainClass aggregation" "aggregated ConceptDomainClass"
+
+{- valueStreamStore : derived relation obtained by composing
+   membershipOfValueStreamStore and aggregationOfConceptDomainClassValueStreamStore
+   It directly links an Value Stream to the final aggregated ConceptDomainClass
+   hiding the reifying ValueStreamStore
+-}
+valueStreamStore : Linkage ValueStream ConceptDomainClass
+valueStreamStore = membershipOfValueStreamStore  ∘  aggregationOfConceptDomainClassValueStreamStore
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Required Capability: -}
 -- Aggregate Member : Required Capability
 RequiredCapability : PropertyType
@@ -222,3 +212,13 @@ requiredCapability : Linkage ValueStream BusinessCapability
 requiredCapability = membershipOfRequiredCapability  ∘  aggregationOfBusinessCapabilityRequiredCapability
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Value Stream: -}
+specializedValueStream :  Linkage ValueStream ValueStream
+specializedValueStream = make_subTypeOf "Specialized Value Stream" "Specialized Value Stream"
+
+postulate -- specializedValueStream is subTypeOf specializedConceptualAsset
+  st-325a376d66f34577-325a376066f34181  : specializedValueStream  ⊏⋆ᵣ  specializedConceptualAsset
+postulate -- specializedValueStream is subTypeOf specializedProcess
+  st-325a376d66f34577-325a376e66f345e2  : specializedValueStream  ⊏⋆ᵣ  specializedProcess

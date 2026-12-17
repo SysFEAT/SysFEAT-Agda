@@ -36,16 +36,6 @@ st-67d3688d6aa43c12-d745ed256aa38edc = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Imported Business Dictionary: 
-The Imported Business Dictionary relationship extends the Dictionary Lexical Scope of a Business Dictionary to Business Dictionary Blocks of the imported Business Dictionary.
--}
-importedBusinessDictionary :  Linkage BusinessDictionary BusinessDictionary
-importedBusinessDictionary = make_Relation "Imported Business Dictionary" "Imported Business Dictionary"
-
-postulate -- importedBusinessDictionary is subTypeOf importedInformationDictionary
-  st-6bf19cf86859bd39-0f64145168598226  : importedBusinessDictionary  ⊏⋆ᵣ  importedInformationDictionary
-
--- -------------------------------------------------------------------------------------------- 
 {- Sub Vocabulary: -}
 subVocabulary :  Linkage BusinessDictionary CommunityVocabulary
 subVocabulary = make_holonymyRelation "Sub Vocabulary" "Sub Vocabulary"
@@ -64,3 +54,13 @@ packagedDictionaryAsset = make_nestingRelation "Packaged Dictionary Asset" "Pack
 
 postulate -- packagedDictionaryAsset is subTypeOf approvedEpic
   st-9397da2b6877c770-9674a5826036a844  : packagedDictionaryAsset {lsuc(lzero)}  ⊏⋆ᵣ  approvedEpic
+
+-- -------------------------------------------------------------------------------------------- 
+{- Imported Business Dictionary: 
+The Imported Business Dictionary relationship extends the Dictionary Lexical Scope of a Business Dictionary to Business Dictionary Blocks of the imported Business Dictionary.
+-}
+importedBusinessDictionary :  Linkage BusinessDictionary BusinessDictionary
+importedBusinessDictionary = make_Relation "Imported Business Dictionary" "Imported Business Dictionary"
+
+postulate -- importedBusinessDictionary is subTypeOf importedInformationDictionary
+  st-6bf19cf86859bd39-0f64145168598226  : importedBusinessDictionary  ⊏⋆ᵣ  importedInformationDictionary

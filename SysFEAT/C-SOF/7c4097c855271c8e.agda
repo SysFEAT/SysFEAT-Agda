@@ -19,10 +19,10 @@ module SysFEAT.C-SOF.7c4097c855271c8e where -- ========== ConceptualEnvironment
 open import Agda.Primitive
 open import SysFEAT.C-SOF.f97e3e30632b31c1 public -- ConceptualEcosystem
 open import SysFEAT.SOF.d6cd0fd95ab9744b public -- AgentTypeEnvironment
-open import SysFEAT.C-SOF.9810b060551137d0 public -- OperatingDomain
-open import SysFEAT.C-SOF.08d181af678a2d51 public -- Customer
 open import SysFEAT.R-SOF.9dcea2655ec768ee public -- BusinessServiceInterface
 open import SysFEAT.C-SOF.08d180d4678a2c8f public -- Supplier
+open import SysFEAT.C-SOF.9810b060551137d0 public -- OperatingDomain
+open import SysFEAT.C-SOF.08d181af678a2d51 public -- Customer
 
 ConceptualEnvironment : IndividualMetaClass
 ConceptualEnvironment = ClassOfIndividual
@@ -40,12 +40,64 @@ st-7c4097c855271c8e-d6cd0fd95ab9744b = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Operating Model Environment: -}
-specializedOperatingModelEnvironment :  Linkage ConceptualEnvironment ConceptualEnvironment
-specializedOperatingModelEnvironment = make_subTypeOf "Specialized Operating Model Environment" "Specialized Operating Model Environment"
+{- Business Interaction: -}
+-- Aggregate Member : Business Interaction
+BusinessInteraction : IndividualMetaClass
+BusinessInteraction = ClassOfIndividual
 
-postulate -- specializedOperatingModelEnvironment is subTypeOf specializedOperatingEnvironment
-  st-325a375266f33e40-325a373d66f33dca  : specializedOperatingModelEnvironment  ⊏⋆ᵣ  specializedOperatingEnvironment
+
+
+--  BusinessInteraction is subTypeOf ServiceChannel
+st-1c3bfa59601c6817-80be29065fc2a83d : BusinessInteraction ⊏ₑ ServiceChannel
+st-1c3bfa59601c6817-80be29065fc2a83d = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfBusinessInteraction :  Linkage ConceptualEnvironment BusinessInteraction
+membershipOfBusinessInteraction = make_upwardNestingRelation "businessInteraction membership" "nested businessInteraction"
+
+-- Aggregation relation
+aggregationOfBusinessServiceInterfaceBusinessInteraction :  Linkage BusinessInteraction BusinessServiceInterface
+aggregationOfBusinessServiceInterfaceBusinessInteraction = make_Relation "BusinessServiceInterface aggregation" "aggregated BusinessServiceInterface"
+
+{- businessInteraction : derived relation obtained by composing
+   membershipOfBusinessInteraction and aggregationOfBusinessServiceInterfaceBusinessInteraction
+   It directly links an Conceptual Environment to the final aggregated BusinessServiceInterface
+   hiding the reifying BusinessInteraction
+-}
+businessInteraction : Linkage ConceptualEnvironment BusinessServiceInterface
+businessInteraction = membershipOfBusinessInteraction  ∘  aggregationOfBusinessServiceInterfaceBusinessInteraction
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Partner Supplier: -}
+-- Aggregate Member : Partner Supplier
+PartnerSupplier : IndividualMetaClass
+PartnerSupplier = ClassOfIndividual
+
+
+
+--  PartnerSupplier is subTypeOf ConceptualEcosystemMember
+st-46664f3464087702-f97e3fde632b3462 : PartnerSupplier ⊏ₑ ConceptualEcosystemMember
+st-46664f3464087702-f97e3fde632b3462 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfPartnerSupplier :  Linkage ConceptualEnvironment PartnerSupplier
+membershipOfPartnerSupplier = make_upwardNestingRelation "partnerSupplier membership" "nested partnerSupplier"
+
+-- Aggregation relation
+aggregationOfSupplierPartnerSupplier :  Linkage PartnerSupplier Supplier
+aggregationOfSupplierPartnerSupplier = make_Relation "Supplier aggregation" "aggregated Supplier"
+
+{- partnerSupplier : derived relation obtained by composing
+   membershipOfPartnerSupplier and aggregationOfSupplierPartnerSupplier
+   It directly links an Conceptual Environment to the final aggregated Supplier
+   hiding the reifying PartnerSupplier
+-}
+partnerSupplier : Linkage ConceptualEnvironment Supplier
+partnerSupplier = membershipOfPartnerSupplier  ∘  aggregationOfSupplierPartnerSupplier
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Subject Activity Domain: -}
@@ -108,61 +160,9 @@ customer = membershipOfCustomer  ∘  aggregationOfCustomerCustomer
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Business Interaction: -}
--- Aggregate Member : Business Interaction
-BusinessInteraction : IndividualMetaClass
-BusinessInteraction = ClassOfIndividual
+{- Specialized Operating Model Environment: -}
+specializedOperatingModelEnvironment :  Linkage ConceptualEnvironment ConceptualEnvironment
+specializedOperatingModelEnvironment = make_subTypeOf "Specialized Operating Model Environment" "Specialized Operating Model Environment"
 
-
-
---  BusinessInteraction is subTypeOf ServiceChannel
-st-1c3bfa59601c6817-80be29065fc2a83d : BusinessInteraction ⊏ₑ ServiceChannel
-st-1c3bfa59601c6817-80be29065fc2a83d = polySubTypeOf-identity
-
--- Membership relation
-membershipOfBusinessInteraction :  Linkage ConceptualEnvironment BusinessInteraction
-membershipOfBusinessInteraction = make_upwardNestingRelation "businessInteraction membership" "nested businessInteraction"
-
--- Aggregation relation
-aggregationOfBusinessServiceInterfaceBusinessInteraction :  Linkage BusinessInteraction BusinessServiceInterface
-aggregationOfBusinessServiceInterfaceBusinessInteraction = make_Relation "BusinessServiceInterface aggregation" "aggregated BusinessServiceInterface"
-
-{- businessInteraction : derived relation obtained by composing
-   membershipOfBusinessInteraction and aggregationOfBusinessServiceInterfaceBusinessInteraction
-   It directly links an Conceptual Environment to the final aggregated BusinessServiceInterface
-   hiding the reifying BusinessInteraction
--}
-businessInteraction : Linkage ConceptualEnvironment BusinessServiceInterface
-businessInteraction = membershipOfBusinessInteraction  ∘  aggregationOfBusinessServiceInterfaceBusinessInteraction
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Partner Supplier: -}
--- Aggregate Member : Partner Supplier
-PartnerSupplier : IndividualMetaClass
-PartnerSupplier = ClassOfIndividual
-
-
-
---  PartnerSupplier is subTypeOf ConceptualEcosystemMember
-st-46664f3464087702-f97e3fde632b3462 : PartnerSupplier ⊏ₑ ConceptualEcosystemMember
-st-46664f3464087702-f97e3fde632b3462 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfPartnerSupplier :  Linkage ConceptualEnvironment PartnerSupplier
-membershipOfPartnerSupplier = make_upwardNestingRelation "partnerSupplier membership" "nested partnerSupplier"
-
--- Aggregation relation
-aggregationOfSupplierPartnerSupplier :  Linkage PartnerSupplier Supplier
-aggregationOfSupplierPartnerSupplier = make_Relation "Supplier aggregation" "aggregated Supplier"
-
-{- partnerSupplier : derived relation obtained by composing
-   membershipOfPartnerSupplier and aggregationOfSupplierPartnerSupplier
-   It directly links an Conceptual Environment to the final aggregated Supplier
-   hiding the reifying PartnerSupplier
--}
-partnerSupplier : Linkage ConceptualEnvironment Supplier
-partnerSupplier = membershipOfPartnerSupplier  ∘  aggregationOfSupplierPartnerSupplier
-
-
+postulate -- specializedOperatingModelEnvironment is subTypeOf specializedOperatingEnvironment
+  st-325a375266f33e40-325a373d66f33dca  : specializedOperatingModelEnvironment  ⊏⋆ᵣ  specializedOperatingEnvironment
