@@ -76,22 +76,6 @@ behaviorOrdering = membershipOfBehaviorOrdering  ∘  aggregationOfBehavioralEve
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Behavior: -}
-specializedBehavior :  Linkage BehaviorType BehaviorType
-specializedBehavior = make_subTypeOf "Specialized Behavior" "Specialized Behavior"
-
-postulate -- specializedBehavior is subTypeOf specializedOperatingAsset
-  st-2b5b452d66ed5855-6a70772167873276  : specializedBehavior  ⊏⋆ᵣ  specializedOperatingAsset
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Behavior: -}
-realizedBehavior :  Linkage BehaviorType BehaviorType
-realizedBehavior = make_subTypeOf "Realized Behavior" "Realized Behavior"
-
-postulate -- realizedBehavior is subTypeOf realizedOperatingAsset
-  st-2b5b45a466ed5920-7dc193da6849536c  : realizedBehavior  ⊏⋆ᵣ  realizedOperatingAsset
-
--- -------------------------------------------------------------------------------------------- 
 {- Behavior Participant: 
 A Behavior Participant is the participation of an Agent Type in a Behavior Type.
 -}
@@ -101,8 +85,8 @@ BehaviorParticipant = ClassOfIndividual
 
 
 
---  BehaviorParticipant is subTypeOf OperatingAssetPart
-st-e0e86fad65789c43-b776b8c668b04b35 : BehaviorParticipant ⊏ₑ OperatingAssetPart
+--  BehaviorParticipant is subTypeOf OperatingAssetPartType
+st-e0e86fad65789c43-b776b8c668b04b35 : BehaviorParticipant ⊏ₑ OperatingAssetPartType
 st-e0e86fad65789c43-b776b8c668b04b35 = polySubTypeOf-identity
 
 -- Membership relation
@@ -133,8 +117,8 @@ BehaviorPartType = ClassOfIndividual
 
 
 
---  BehaviorPartType is subTypeOf OperatingAssetPart
-st-b776b92668b04c85-b776b8c668b04b35 : BehaviorPartType ⊏ₑ OperatingAssetPart
+--  BehaviorPartType is subTypeOf OperatingAssetPartType
+st-b776b92668b04c85-b776b8c668b04b35 : BehaviorPartType ⊏ₑ OperatingAssetPartType
 st-b776b92668b04c85-b776b8c668b04b35 = polySubTypeOf-identity
 
 -- Membership relation
@@ -154,3 +138,19 @@ behaviorPartType : Linkage BehaviorType BehaviorType
 behaviorPartType = membershipOfBehaviorPartType  ∘  aggregationOfBehaviorTypeBehaviorPartType
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Behavior: -}
+realizedBehavior :  Linkage BehaviorType BehaviorType
+realizedBehavior = make_subTypeOf "Realized Behavior" "Realized Behavior"
+
+postulate -- realizedBehavior is subTypeOf realizedOperatingAsset
+  st-2b5b45a466ed5920-7dc193da6849536c  : realizedBehavior  ⊏⋆ᵣ  realizedOperatingAsset
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Behavior: -}
+specializedBehavior :  Linkage BehaviorType BehaviorType
+specializedBehavior = make_subTypeOf "Specialized Behavior" "Specialized Behavior"
+
+postulate -- specializedBehavior is subTypeOf specializedOperatingAsset
+  st-2b5b452d66ed5855-6a70772167873276  : specializedBehavior  ⊏⋆ᵣ  specializedOperatingAsset

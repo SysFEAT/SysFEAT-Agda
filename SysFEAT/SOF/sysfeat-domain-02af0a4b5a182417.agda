@@ -3,8 +3,8 @@
    This work is released under the MIT License.
    framework.sysfeat.com
 
-System Operating Framework - SOF: 
-The System Operating Framework - SOF models how an active system (Agent Type) operates/functions (Behavior Type) in its Operating Eco-System to produce Outcome Events that benefit (value) to other Agent Types or affect (have an effect upon) these Agent Types.The SOF includes Agent Types, Action Process Types, Interaction Process Types, Policy(ies), Capability(ies), Outcome Events.Functional Assets include:1. Blocks defining results of Behavior Types of the enterprise or its sub-systems, that benefit to it internal or external customers : Outcome Event,2. Blocks used to describe information: Information Asset.3. Blocks used to describe how the enterprise operates: Operating Asset Types (Agent Type, Behavior Type, Service Interface).All Functional Assets are constrained by Policys and are exposed to Risk Types.
+SOF - System Operating Framework: 
+The SOF - System Operating Framework models how an active system (Agent Type) operates/functions (Behavior Type) in its Operating Eco-System to produce Outcome Events that benefit (value) to other Agent Types or affect (have an effect upon) these Agent Types.The SOF includes Agent Types, Action Process Types, Interaction Process Types, Policy(ies), Capability(ies), Outcome Events.Functional Assets include:1. Blocks defining results of Behavior Types of the enterprise or its sub-systems, that benefit to it internal or external customers : Outcome Event,2. Blocks used to describe information: Information Asset.3. Blocks used to describe how the enterprise operates: Operating Asset Types (Agent Type, Behavior Type, Service Interface).All Functional Assets are constrained by Policys and are exposed to Risk Types.
 
 Documentation : https://framework.sysfeat.com/pages/02af0a4b5a182417.htm
 
@@ -15,14 +15,14 @@ External references:
  - ============================== -}
 
 {-# OPTIONS --cubical --guardedness #-}
-module SysFEAT.SOF.sysfeat-domain-02af0a4b5a182417 where -- ========== System Operating Framework - SOF
+module SysFEAT.SOF.sysfeat-domain-02af0a4b5a182417 where -- ========== SOF - System Operating Framework
 
 open import SysFEAT.SOF.sysfeat-domain-d6cd2c8b5ab98da5 public -- Information Assets
 open import SysFEAT.SOF.sysfeat-domain-ab6f7f85681a69f1 public -- Architecture Packages
 open import SysFEAT.SOF.sysfeat-domain-0c450d696a031e95 public -- Systemic and Conceptualization Levels
 open import SysFEAT.UpperOntology.sysfeat-domain-fb342c5665561f29 public -- 4D Composite Knowledge Graph
 open import SysFEAT.UpperOntology.sysfeat-domain-36166b8c6157b6b4 public -- Compositionality
-open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets
+open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets and Properties
 
 open import SysFEAT.SOF.e9af119866e86785 public -- Individual Behavior
 open import SysFEAT.SOF.e9af133166e86be3 public -- Individual Event
@@ -30,7 +30,7 @@ open import SysFEAT.SOF.114418a56b1f3b6c public -- Capability MetaClass
 open import SysFEAT.SOF.a881197c6ad97047 public -- Behavior MetaClass
 open import SysFEAT.SOF.a88110996ad95aaf public -- Agent MetaClass
 open import SysFEAT.SOF.0ce825456b186602 public -- Service Interchange
-open import SysFEAT.SOF.21c5276e655759fb public -- Operating Connection
+open import SysFEAT.SOF.21c5276e655759fb public -- Operating Connection Type
 open import SysFEAT.SOF.9e3837e46192fcad public -- Individual Agent
 open import SysFEAT.SOF.333f35ee5dde0c8c public -- Interaction Process Type
 open import SysFEAT.SOF.79368381561716a6 public -- Agent Type

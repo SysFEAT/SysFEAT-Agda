@@ -15,21 +15,21 @@ Documentation : https://framework.sysfeat.com/pages/8c56963a6b227296.htm
 module SysFEAT.SOF.8c56963a6b227296 where -- ========== TransformationStage
 
 open import Agda.Primitive
-open import SysFEAT.SOF.e78c5eb0661989f9 public -- InitiativeStage
 open import SysFEAT.SOF.299e882b68488d2c public -- OperationalTransformation
+open import SysFEAT.SOF.e78c5eb0661989f9 public -- InitiativeStage
 open import SysFEAT.SOF.515c13db68953887 public -- Capability
 
-TransformationStage : StateClass
-TransformationStage = IndividualState
+TransformationStage : ClassOfInitiativeStage
+TransformationStage = InitiativeStage
 
-
---  TransformationStage is subTypeOf InitiativeStage
-st-8c56963a6b227296-e78c5eb0661989f9 : TransformationStage ⊏ₑ InitiativeStage
-st-8c56963a6b227296-e78c5eb0661989f9 = polySubTypeOf-identity
 
 --  TransformationStage is stateOf OperationalTransformation
 st-8c56963a6b227296-299e882b68488d2c : TransformationStage ⊏ₑ OperationalTransformation
 st-8c56963a6b227296-299e882b68488d2c = polySubTypeOf-identity
+
+--  TransformationStage is subTypeOf InitiativeStage
+st-8c56963a6b227296-e78c5eb0661989f9 : TransformationStage ⊏ₑ InitiativeStage
+st-8c56963a6b227296-e78c5eb0661989f9 = polySubTypeOf-identity
 
 
 -- == Relations =======================
@@ -42,13 +42,13 @@ TargetCapability = Property
 
 
 
---  TargetCapability is subTypeOf StageObjective
-st-d94f25806b1cac15-a56ba723689c4c95 : TargetCapability ⊏⋆ₑ StageObjective
-st-d94f25806b1cac15-a56ba723689c4c95 = polySubTypeOf-identity
-
 --  TargetCapability is subTypeOf AggregateQualification
 st-d94f25806b1cac15-b83e30bc696f51e5 : TargetCapability ⊏ₑ AggregateQualification
 st-d94f25806b1cac15-b83e30bc696f51e5 = polySubTypeOf-identity
+
+--  TargetCapability is subTypeOf StageObjective
+st-d94f25806b1cac15-a56ba723689c4c95 : TargetCapability ⊏⋆ₑ StageObjective
+st-d94f25806b1cac15-a56ba723689c4c95 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfTargetCapability :  Linkage TransformationStage TargetCapability

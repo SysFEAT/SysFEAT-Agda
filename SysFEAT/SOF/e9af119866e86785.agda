@@ -20,7 +20,6 @@ module SysFEAT.SOF.e9af119866e86785 where -- ========== IndividualBehavior
 open import Agda.Primitive
 open import SysFEAT.SOF.9f61cf9166833fb7 public -- IndividualOperatingAsset
 open import SysFEAT.SOF.986cd4ec5ffca3ac public -- BehaviorType
-open import SysFEAT.SOF.9e3837e46192fcad public -- IndividualAgent
 
 IndividualBehavior : BehaviorType
 IndividualBehavior = IndividualOperatingAsset
@@ -34,38 +33,6 @@ postulate -- IndividualBehavior is PowerInstanceOf Behavior Type
   pi-64ad804568ce5bef : IndividualBehavior ∷ₚₑ BehaviorType
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Individual Participant: 
-An  Individual Participant is
--}
--- Aggregate Member : Individual Participant
-IndividualParticipant : AggregateHolonymyType
-IndividualParticipant = AggregateHolonymy
-
-
-
---  IndividualParticipant is subTypeOf IndividualOperatingPart
-st-ffb9014568d36d76-d8ee780d68d224c2 : IndividualParticipant ⊏ₑ IndividualOperatingPart
-st-ffb9014568d36d76-d8ee780d68d224c2 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfIndividualParticipant :  Linkage IndividualBehavior IndividualParticipant
-membershipOfIndividualParticipant = make_upwardNestingRelation "individualParticipant membership" "nested individualParticipant"
-
--- Aggregation relation
-aggregationOfIndividualAgentIndividualParticipant :  Linkage IndividualParticipant IndividualAgent
-aggregationOfIndividualAgentIndividualParticipant = make_Relation "IndividualAgent aggregation" "aggregated IndividualAgent"
-
-{- individualParticipant : derived relation obtained by composing
-   membershipOfIndividualParticipant and aggregationOfIndividualAgentIndividualParticipant
-   It directly links an Individual Behavior to the final aggregated IndividualAgent
-   hiding the reifying IndividualParticipant
--}
-individualParticipant : Linkage IndividualBehavior IndividualAgent
-individualParticipant = membershipOfIndividualParticipant  ∘  aggregationOfIndividualAgentIndividualParticipant
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Individual Behavior Part: 
@@ -96,5 +63,37 @@ aggregationOfIndividualBehaviorIndividualBehaviorPart = make_Relation "Individua
 -}
 individualBehaviorPart : Linkage IndividualBehavior IndividualBehavior
 individualBehaviorPart = membershipOfIndividualBehaviorPart  ∘  aggregationOfIndividualBehaviorIndividualBehaviorPart
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Individual Participant: 
+An  Individual Participant is
+-}
+-- Aggregate Member : Individual Participant
+IndividualParticipant : AggregateHolonymyType
+IndividualParticipant = AggregateHolonymy
+
+
+
+--  IndividualParticipant is subTypeOf IndividualOperatingPart
+st-ffb9014568d36d76-d8ee780d68d224c2 : IndividualParticipant ⊏ₑ IndividualOperatingPart
+st-ffb9014568d36d76-d8ee780d68d224c2 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfIndividualParticipant :  Linkage IndividualBehavior IndividualParticipant
+membershipOfIndividualParticipant = make_upwardNestingRelation "individualParticipant membership" "nested individualParticipant"
+
+-- Aggregation relation
+aggregationOfIndividualOperatingAssetIndividualParticipant :  Linkage IndividualParticipant IndividualOperatingAsset
+aggregationOfIndividualOperatingAssetIndividualParticipant = make_Relation "IndividualOperatingAsset aggregation" "aggregated IndividualOperatingAsset"
+
+{- individualParticipant : derived relation obtained by composing
+   membershipOfIndividualParticipant and aggregationOfIndividualOperatingAssetIndividualParticipant
+   It directly links an Individual Behavior to the final aggregated IndividualOperatingAsset
+   hiding the reifying IndividualParticipant
+-}
+individualParticipant : Linkage IndividualBehavior IndividualOperatingAsset
+individualParticipant = membershipOfIndividualParticipant  ∘  aggregationOfIndividualOperatingAssetIndividualParticipant
 
 

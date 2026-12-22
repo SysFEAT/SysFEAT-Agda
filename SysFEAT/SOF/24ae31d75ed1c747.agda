@@ -21,7 +21,7 @@ External references:
 module SysFEAT.SOF.24ae31d75ed1c747 where -- ========== BehavioralEvent
 
 open import Agda.Primitive
-open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnection
+open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnectionType
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.UpperOntology.9429979a66823f90 public -- TemporalBoundingType
 open import SysFEAT.UpperOntology.608767a668de7fb6 public -- IndividualMetaClass
@@ -30,8 +30,8 @@ BehavioralEvent : IndividualMetaClass
 BehavioralEvent = ClassOfIndividual
 
 
---  BehavioralEvent is subTypeOf OperatingConnection
-st-24ae31d75ed1c747-21c5276e655759fb : BehavioralEvent ⊏ₑ OperatingConnection
+--  BehavioralEvent is subTypeOf OperatingConnectionType
+st-24ae31d75ed1c747-21c5276e655759fb : BehavioralEvent ⊏ₑ OperatingConnectionType
 st-24ae31d75ed1c747-21c5276e655759fb = polySubTypeOf-identity
 
 --  BehavioralEvent is subTypeOf AssetType

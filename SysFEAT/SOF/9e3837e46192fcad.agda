@@ -20,6 +20,7 @@ module SysFEAT.SOF.9e3837e46192fcad where -- ========== IndividualAgent
 open import Agda.Primitive
 open import SysFEAT.SOF.9f61cf9166833fb7 public -- IndividualOperatingAsset
 open import SysFEAT.SOF.79368381561716a6 public -- AgentType
+open import SysFEAT.SOF.a273b4f465b7a81f public -- IndividualProcess
 
 IndividualAgent : AgentType
 IndividualAgent = IndividualOperatingAsset
@@ -63,5 +64,35 @@ aggregationOfIndividualAgentAgentPart = make_Relation "IndividualAgent aggregati
 -}
 agentPart : Linkage IndividualAgent IndividualAgent
 agentPart = membershipOfAgentPart  ∘  aggregationOfIndividualAgentAgentPart
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Performed Process: -}
+-- Aggregate Member : Performed Process
+PerformedProcess : AggregateHolonymyType
+PerformedProcess = AggregateHolonymy
+
+
+
+--  PerformedProcess is subTypeOf IndividualOperatingPart
+st-f6e6bc086b273166-d8ee780d68d224c2 : PerformedProcess ⊏ₑ IndividualOperatingPart
+st-f6e6bc086b273166-d8ee780d68d224c2 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfPerformedProcess :  Linkage IndividualAgent PerformedProcess
+membershipOfPerformedProcess = make_upwardNestingRelation "performedProcess membership" "nested performedProcess"
+
+-- Aggregation relation
+aggregationOfIndividualProcessPerformedProcess :  Linkage PerformedProcess IndividualProcess
+aggregationOfIndividualProcessPerformedProcess = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
+
+{- performedProcess : derived relation obtained by composing
+   membershipOfPerformedProcess and aggregationOfIndividualProcessPerformedProcess
+   It directly links an Individual Agent to the final aggregated IndividualProcess
+   hiding the reifying PerformedProcess
+-}
+performedProcess : Linkage IndividualAgent IndividualProcess
+performedProcess = membershipOfPerformedProcess  ∘  aggregationOfIndividualProcessPerformedProcess
 
 

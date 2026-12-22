@@ -18,7 +18,7 @@ open import Agda.Primitive
 open import SysFEAT.UpperOntology.746ac18368905aa2 public -- Property
 open import SysFEAT.SOF.83f88fd567406e53 public -- AssetPropertyType
 
-AssetProperty : AssetPropertyType
+AssetProperty : PropertyType
 AssetProperty = Property
 
 
@@ -26,8 +26,6 @@ AssetProperty = Property
 st-515c6a856893324e-746ac18368905aa2 : AssetProperty ⊏ₑ Property
 st-515c6a856893324e-746ac18368905aa2 = polySubTypeOf-identity
 
-postulate -- AssetProperty is PowerInstanceOf Asset Property Type
-  pi-f38232926aac8ad5 : AssetProperty ∷ₚₑ AssetPropertyType
 
 -- == Relations =======================
 

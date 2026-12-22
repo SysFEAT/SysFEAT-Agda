@@ -19,16 +19,24 @@ module SysFEAT.SOF.190c74f868966584 where -- ========== BehavioralRule
 
 open import Agda.Primitive
 open import SysFEAT.SOF.515c6b23689335c3 public -- Directive
+open import SysFEAT.UpperOntology.3e525e406ab05b0d public -- CompositeProperty
 open import SysFEAT.SOF.190c7429689664b5 public -- Policy
+open import SysFEAT.SOF.e52cf4fe6b24b9f9 public -- BehaviorRuleMetaClass
 
-BehavioralRule : AssetPropertyType
-BehavioralRule = AssetProperty
+BehavioralRule : BehaviorRuleMetaClass
+BehavioralRule = Directive
 
 
 --  BehavioralRule is subTypeOf Directive
 st-190c74f868966584-515c6b23689335c3 : BehavioralRule ⊏ₑ Directive
 st-190c74f868966584-515c6b23689335c3 = polySubTypeOf-identity
 
+--  BehavioralRule is subTypeOf CompositeProperty
+st-190c74f868966584-3e525e406ab05b0d : BehavioralRule ⊏ₑ CompositeProperty
+st-190c74f868966584-3e525e406ab05b0d = polySubTypeOf-identity
+
+postulate -- BehavioralRule is PowerInstanceOf Behavior Rule MetaClass
+  pi-e52cf5176b24baaf : BehavioralRule ∷ₚₑ BehaviorRuleMetaClass
 
 -- == Relations =======================
 

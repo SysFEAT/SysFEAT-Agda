@@ -18,23 +18,53 @@ module SysFEAT.SOF.d6cd2cea5ab98e5f where -- ========== InformationEntity
 
 open import Agda.Primitive
 open import SysFEAT.SOF.e6f250185f772ee1 public -- InformationAsset
-open import SysFEAT.UpperOntology.3492c53e619642ed public -- ClassOfBoundedIndividual
+open import SysFEAT.UpperOntology.155152656b1d49d2 public -- ClassOfAggregateIndividual
 open import SysFEAT.SOF.c189d5f068ae4d75 public -- InformationProperty
 
-InformationEntity : BoundedIndividualMetaClass
-InformationEntity = ClassOfBoundedIndividual
+InformationEntity : IndividualMetaClass
+InformationEntity = ClassOfIndividual
 
 
 --  InformationEntity is subTypeOf InformationAsset
 st-d6cd2cea5ab98e5f-e6f250185f772ee1 : InformationEntity ⊏ₑ InformationAsset
 st-d6cd2cea5ab98e5f-e6f250185f772ee1 = polySubTypeOf-identity
 
---  InformationEntity is subTypeOf ClassOfBoundedIndividual
-st-d6cd2cea5ab98e5f-3492c53e619642ed : InformationEntity ⊏ₑ ClassOfBoundedIndividual
-st-d6cd2cea5ab98e5f-3492c53e619642ed = polySubTypeOf-identity
+--  InformationEntity is subTypeOf ClassOfAggregateIndividual
+st-d6cd2cea5ab98e5f-155152656b1d49d2 : InformationEntity ⊏ₑ ClassOfAggregateIndividual
+st-d6cd2cea5ab98e5f-155152656b1d49d2 = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Qualifying Information Property: -}
+-- Aggregate Member : Qualifying Information Property
+QualifyingInformationProperty : PropertyType
+QualifyingInformationProperty = Property
+
+
+
+--  QualifyingInformationProperty is subTypeOf AggregateQualification
+st-c189d89268ae51cd-b83e30bc696f51e5 : QualifyingInformationProperty ⊏ₑ AggregateQualification
+st-c189d89268ae51cd-b83e30bc696f51e5 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfQualifyingInformationProperty :  Linkage InformationEntity QualifyingInformationProperty
+membershipOfQualifyingInformationProperty = make_upwardNestingRelation "qualifyingInformationProperty membership" "nested qualifyingInformationProperty"
+
+-- Aggregation relation
+aggregationOfInformationPropertyQualifyingInformationProperty :  Linkage QualifyingInformationProperty InformationProperty
+aggregationOfInformationPropertyQualifyingInformationProperty = make_Relation "InformationProperty aggregation" "aggregated InformationProperty"
+
+{- qualifyingInformationProperty : derived relation obtained by composing
+   membershipOfQualifyingInformationProperty and aggregationOfInformationPropertyQualifyingInformationProperty
+   It directly links an Information Entity to the final aggregated InformationProperty
+   hiding the reifying QualifyingInformationProperty
+-}
+qualifyingInformationProperty : Linkage InformationEntity InformationProperty
+qualifyingInformationProperty = membershipOfQualifyingInformationProperty  ∘  aggregationOfInformationPropertyQualifyingInformationProperty
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Information Relation: 
@@ -77,33 +107,3 @@ specializedInformationEntity = make_subTypeOf "Specialized Information Entity" "
 
 postulate -- specializedInformationEntity is subTypeOf specializedInformationAsset
   st-325a37b966f34da2-325a372e66f33bca  : specializedInformationEntity  ⊏⋆ᵣ  specializedInformationAsset
-
--- -------------------------------------------------------------------------------------------- 
-{- Qualifying Information Property: -}
--- Aggregate Member : Qualifying Information Property
-QualifyingInformationProperty : PropertyType
-QualifyingInformationProperty = Property
-
-
-
---  QualifyingInformationProperty is subTypeOf AggregateQualification
-st-c189d89268ae51cd-b83e30bc696f51e5 : QualifyingInformationProperty ⊏ₑ AggregateQualification
-st-c189d89268ae51cd-b83e30bc696f51e5 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfQualifyingInformationProperty :  Linkage InformationEntity QualifyingInformationProperty
-membershipOfQualifyingInformationProperty = make_upwardNestingRelation "qualifyingInformationProperty membership" "nested qualifyingInformationProperty"
-
--- Aggregation relation
-aggregationOfInformationPropertyQualifyingInformationProperty :  Linkage QualifyingInformationProperty InformationProperty
-aggregationOfInformationPropertyQualifyingInformationProperty = make_Relation "InformationProperty aggregation" "aggregated InformationProperty"
-
-{- qualifyingInformationProperty : derived relation obtained by composing
-   membershipOfQualifyingInformationProperty and aggregationOfInformationPropertyQualifyingInformationProperty
-   It directly links an Information Entity to the final aggregated InformationProperty
-   hiding the reifying QualifyingInformationProperty
--}
-qualifyingInformationProperty : Linkage InformationEntity InformationProperty
-qualifyingInformationProperty = membershipOfQualifyingInformationProperty  ∘  aggregationOfInformationPropertyQualifyingInformationProperty
-
-

@@ -33,6 +33,22 @@ st-333f35ee5dde0c8c-986cd4ec5ffca3ac = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Realized Scenario: -}
+realizedScenario :  Linkage InteractionProcessType InteractionProcessType
+realizedScenario = make_subTypeOf "Realized Scenario" "Realized Scenario"
+
+postulate -- realizedScenario is subTypeOf realizedBehavior
+  st-325a3a0e66f356d7-2b5b45a466ed5920  : realizedScenario  ⊏⋆ᵣ  realizedBehavior
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Scenario: -}
+specializedScenario :  Linkage InteractionProcessType InteractionProcessType
+specializedScenario = make_subTypeOf "Specialized Scenario" "Specialized Scenario"
+
+postulate -- specializedScenario is subTypeOf specializedBehavior
+  st-325a373a66f33d61-2b5b452d66ed5855  : specializedScenario  ⊏⋆ᵣ  specializedBehavior
+
+-- -------------------------------------------------------------------------------------------- 
 {- Interaction Flow: -}
 -- Aggregate Member : Interaction Flow
 InteractionFlow : IndividualMetaClass
@@ -63,14 +79,6 @@ interactionFlow = membershipOfInteractionFlow  ∘  aggregationOfOutcomeEventInt
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Scenario: -}
-specializedScenario :  Linkage InteractionProcessType InteractionProcessType
-specializedScenario = make_subTypeOf "Specialized Scenario" "Specialized Scenario"
-
-postulate -- specializedScenario is subTypeOf specializedBehavior
-  st-325a373a66f33d61-2b5b452d66ed5855  : specializedScenario  ⊏⋆ᵣ  specializedBehavior
-
--- -------------------------------------------------------------------------------------------- 
 {- Scenario Participant: 
 A Scenario Participant is a Behavior Participant engaged in Interaction Flow the context of an Interaction Process Type.
 -}
@@ -89,23 +97,15 @@ membershipOfScenarioParticipant :  Linkage InteractionProcessType ScenarioPartic
 membershipOfScenarioParticipant = make_upwardNestingRelation "scenarioParticipant membership" "nested scenarioParticipant"
 
 -- Aggregation relation
-07E737495ECCD836 :  Linkage ScenarioParticipant OperatingAssetType
-07E737495ECCD836 = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
+aggregationOfOperatingAssetTypeScenarioParticipant :  Linkage ScenarioParticipant OperatingAssetType
+aggregationOfOperatingAssetTypeScenarioParticipant = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
 
 {- scenarioParticipant : derived relation obtained by composing
-   membershipOfScenarioParticipant and 07E737495ECCD836
+   membershipOfScenarioParticipant and aggregationOfOperatingAssetTypeScenarioParticipant
    It directly links an Interaction Process Type to the final aggregated OperatingAssetType
    hiding the reifying ScenarioParticipant
 -}
 scenarioParticipant : Linkage InteractionProcessType OperatingAssetType
-scenarioParticipant = membershipOfScenarioParticipant  ∘  07E737495ECCD836
+scenarioParticipant = membershipOfScenarioParticipant  ∘  aggregationOfOperatingAssetTypeScenarioParticipant
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Scenario: -}
-realizedScenario :  Linkage InteractionProcessType InteractionProcessType
-realizedScenario = make_subTypeOf "Realized Scenario" "Realized Scenario"
-
-postulate -- realizedScenario is subTypeOf realizedBehavior
-  st-325a3a0e66f356d7-2b5b45a466ed5920  : realizedScenario  ⊏⋆ᵣ  realizedBehavior
