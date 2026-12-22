@@ -46,6 +46,40 @@ postulate -- BoundedIndividual is PowerInstanceOf Class of Bounded Individual
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Temporal Ordering: -}
+-- Aggregate Member : Temporal Ordering
+TemporalOrdering : TemporalOrderingType
+TemporalOrdering = Individual
+
+
+
+--  TemporalOrdering is subTypeOf Individual
+st-255744cb6758a69e-4df9512266826e23 : TemporalOrdering ⊏ₑ Individual
+st-255744cb6758a69e-4df9512266826e23 = polySubTypeOf-identity
+
+--  TemporalOrdering withAspect OrderingConnector
+st-255744cb6758a69e-478a4a4468565425 : TemporalOrdering ⊏ₐₑ OrderingConnector lzero
+st-255744cb6758a69e-478a4a4468565425 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfTemporalOrdering :  Linkage BoundedIndividual TemporalOrdering
+membershipOfTemporalOrdering = make_upwardNestingRelation "temporalOrdering membership" "nested temporalOrdering"
+
+-- Aggregation relation
+aggregationOfTemporalBoundingTemporalOrdering :  Linkage TemporalOrdering TemporalBounding
+aggregationOfTemporalBoundingTemporalOrdering = make_Relation "TemporalBounding aggregation" "aggregated TemporalBounding"
+
+{- temporalOrdering : derived relation obtained by composing
+   membershipOfTemporalOrdering and aggregationOfTemporalBoundingTemporalOrdering
+   It directly links an Bounded Individual to the final aggregated TemporalBounding
+   hiding the reifying TemporalOrdering
+-}
+temporalOrdering : Linkage BoundedIndividual TemporalBounding
+temporalOrdering = membershipOfTemporalOrdering  ∘  aggregationOfTemporalBoundingTemporalOrdering
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Aggregate Holonymy: 
 Aggregate Holonymy is a reified Holonymy Relation where the composed Bounded Individual becomes a Bounded Member of the whole Bounded Individual.
 -}
@@ -55,13 +89,13 @@ AggregateHolonymy = Individual
 
 
 
---  AggregateHolonymy withAspect BoundedMember
-st-c2f2c9a166ea50e2-0eb999956855e070 : AggregateHolonymy ⊏ₐₑ BoundedMember lzero
-st-c2f2c9a166ea50e2-0eb999956855e070 = polySubTypeOf-identity
-
 --  AggregateHolonymy is subTypeOf Individual
 st-c2f2c9a166ea50e2-4df9512266826e23 : AggregateHolonymy ⊏ₑ Individual
 st-c2f2c9a166ea50e2-4df9512266826e23 = polySubTypeOf-identity
+
+--  AggregateHolonymy withAspect BoundedMember
+st-c2f2c9a166ea50e2-0eb999956855e070 : AggregateHolonymy ⊏ₐₑ BoundedMember lzero
+st-c2f2c9a166ea50e2-0eb999956855e070 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfAggregateHolonymy :  Linkage BoundedIndividual AggregateHolonymy
@@ -81,38 +115,4 @@ aggregateHolonymy = membershipOfAggregateHolonymy  ∘  aggregationOfBoundedIndi
 
 postulate -- aggregateHolonymy is subTypeOf holonymyRelation
   st-c2f2c9a166ea50e2-f626f77b6ad475d4  : aggregateHolonymy  ⊏⋆ᵣ  holonymyRelation
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Temporal Ordering: -}
--- Aggregate Member : Temporal Ordering
-TemporalOrdering : TemporalOrderingType
-TemporalOrdering = Individual
-
-
-
---  TemporalOrdering withAspect OrderingConnector
-st-255744cb6758a69e-478a4a4468565425 : TemporalOrdering ⊏ₐₑ OrderingConnector lzero
-st-255744cb6758a69e-478a4a4468565425 = polySubTypeOf-identity
-
---  TemporalOrdering is subTypeOf Individual
-st-255744cb6758a69e-4df9512266826e23 : TemporalOrdering ⊏ₑ Individual
-st-255744cb6758a69e-4df9512266826e23 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfTemporalOrdering :  Linkage BoundedIndividual TemporalOrdering
-membershipOfTemporalOrdering = make_upwardNestingRelation "temporalOrdering membership" "nested temporalOrdering"
-
--- Aggregation relation
-aggregationOfTemporalBoundingTemporalOrdering :  Linkage TemporalOrdering TemporalBounding
-aggregationOfTemporalBoundingTemporalOrdering = make_Relation "TemporalBounding aggregation" "aggregated TemporalBounding"
-
-{- temporalOrdering : derived relation obtained by composing
-   membershipOfTemporalOrdering and aggregationOfTemporalBoundingTemporalOrdering
-   It directly links an Bounded Individual to the final aggregated TemporalBounding
-   hiding the reifying TemporalOrdering
--}
-temporalOrdering : Linkage BoundedIndividual TemporalBounding
-temporalOrdering = membershipOfTemporalOrdering  ∘  aggregationOfTemporalBoundingTemporalOrdering
-
 

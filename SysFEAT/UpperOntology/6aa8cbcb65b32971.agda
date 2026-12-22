@@ -41,16 +41,6 @@ postulate -- ClassOfIndividual is PowerInstanceOf Individual MetaClass
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Qualifying Property: 
-A SubTypeOfEntity from a Class of Bounded Individual to a Property that asserts all members of the Class of Bounded Individual  have  the Property.
--}
-qualifyingProperty :  Linkage ClassOfIndividual Property
-qualifyingProperty = make_subTypeOf "Qualification" "Qualifying Property"
-
-postulate -- qualifyingProperty is subTypeOf subTypeOfEntity
-  st-16621f9a689131e0-8336837268e9448b  : qualifyingProperty  ⊏⋆ᵣ  subTypeOfEntity {lzero}
-
--- -------------------------------------------------------------------------------------------- 
 {- Specialized Class of Individual: 
 Specialization relationship between Class of Individual.
 -}
@@ -59,3 +49,13 @@ specializedClassOfIndividual = make_subTypeOf "Specialized Class of Individual" 
 
 postulate -- specializedClassOfIndividual is subTypeOf subTypeOfEntity
   st-e429632e66ec72ab-8336837268e9448b  : specializedClassOfIndividual  ⊏⋆ᵣ  subTypeOfEntity {lzero}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Qualifying Property: 
+A SubTypeOfEntity from a Class of Bounded Individual to a Property that asserts all members of the Class of Bounded Individual  have  the Property.
+-}
+qualifyingProperty :  Linkage ClassOfIndividual Property
+qualifyingProperty = make_subTypeOf "Qualification" "Qualifying Property"
+
+postulate -- qualifyingProperty is subTypeOf subTypeOfEntity
+  st-16621f9a689131e0-8336837268e9448b  : qualifyingProperty  ⊏⋆ᵣ  subTypeOfEntity {lzero}

@@ -71,3 +71,11 @@ aggregateQualification = membershipOfAggregateQualification  ∘  aggregationOfP
 postulate -- aggregateQualification is subTypeOf subTypeOfEntity
   st-b83e30bc696f51e5-8336837268e9448b  : aggregateQualification  ⊏⋆ᵣ  subTypeOfEntity {lzero}
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Class of Aggregate Individual: -}
+specializedClassOfAggregateIndividual :  Linkage ClassOfAggregateIndividual ClassOfAggregateIndividual
+specializedClassOfAggregateIndividual = make_subTypeOf "Specialized Class of Aggregate Individual" "Specialized Class of Aggregate Individual"
+
+postulate -- specializedClassOfAggregateIndividual is subTypeOf specializedClassOfIndividual
+  st-f6e61d086b295c4f-e429632e66ec72ab  : specializedClassOfAggregateIndividual  ⊏⋆ᵣ  specializedClassOfIndividual
