@@ -14,6 +14,7 @@ Documentation : https://framework.sysfeat.com/pages/ab6f7f85681a69f1.htm
 module SysFEAT.SOF.sysfeat-domain-ab6f7f85681a69f1 where -- ========== Architecture Packages
 
 open import SysFEAT.UpperOntology.sysfeat-domain-3aca56b16aa64950 public -- Abstract Knowledge Graph
+open import SysFEAT.SOPAS.sysfeat-domain-fe663dd261817752 public -- Operational Assurance
 open import SysFEAT.SOF.sysfeat-domain-af4db12d62993434 public -- Model Block Packaging
 
 open import SysFEAT.SOF.3aca3fad6aa639da public -- Library

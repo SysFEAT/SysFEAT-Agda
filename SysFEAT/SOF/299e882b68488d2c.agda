@@ -16,11 +16,11 @@ module SysFEAT.SOF.299e882b68488d2c where -- ========== OperationalTransformatio
 
 open import Agda.Primitive
 open import SysFEAT.SOF.d321c226601262ae public -- EnduringInitiative
-open import SysFEAT.SOF.c721cde56afd55b8 public -- CapabilityMap
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
+open import SysFEAT.SOF.c721cde56afd55b8 public -- CapabilityMap
 
-OperationalTransformation : ClassOfInitiative
-OperationalTransformation = Initiative
+OperationalTransformation : ClassOfEnduringInitiative
+OperationalTransformation = EnduringInitiative
 
 
 --  OperationalTransformation is subTypeOf EnduringInitiative
@@ -29,12 +29,6 @@ st-299e882b68488d2c-d321c226601262ae = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Functional Scope: -}
-functionalScope : ∀ {u} →  Linkage OperationalTransformation (CapabilityMap u)
-functionalScope = make_Relation "Functional Scope" "Functional Scope"
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Subject Operating Asset: -}
@@ -64,4 +58,10 @@ aggregationOfAssetBlockSubjectOperatingAsset = make_Relation "AssetBlock aggrega
 subjectOperatingAsset : ∀ {w} → Linkage OperationalTransformation (AssetBlock w)
 subjectOperatingAsset {w}  = membershipOfSubjectOperatingAsset  ∘  aggregationOfAssetBlockSubjectOperatingAsset {w} 
 
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Functional Scope: -}
+functionalScope : ∀ {u} →  Linkage OperationalTransformation (CapabilityMap u)
+functionalScope = make_Relation "Functional Scope" "Functional Scope"
 

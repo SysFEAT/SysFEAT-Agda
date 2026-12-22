@@ -18,8 +18,8 @@ open import Agda.Primitive
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.SOF.e53af71366e37de2 public -- ConditionPropertyType
 
-ConditionProperty : AssetPropertyType
-ConditionProperty = AssetProperty
+ConditionProperty : PropertyType
+ConditionProperty = Property
 
 
 --  ConditionProperty is subTypeOf AssetProperty

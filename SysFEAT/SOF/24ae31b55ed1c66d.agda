@@ -19,7 +19,7 @@ module SysFEAT.SOF.24ae31b55ed1c66d where -- ========== ServiceInterface
 
 open import Agda.Primitive
 open import SysFEAT.SOF.986cd4ec5ffca3ac public -- BehaviorType
-open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnection
+open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnectionType
 open import SysFEAT.SOF.30223b5c5ec90c01 public -- OutcomeEvent
 
 ServiceInterface : BehaviorMetaClass
@@ -30,8 +30,8 @@ ServiceInterface = BehaviorType
 st-24ae31b55ed1c66d-986cd4ec5ffca3ac : ServiceInterface ⊏ₑ BehaviorType
 st-24ae31b55ed1c66d-986cd4ec5ffca3ac = polySubTypeOf-identity
 
---  ServiceInterface is subTypeOf OperatingConnection
-st-24ae31b55ed1c66d-21c5276e655759fb : ServiceInterface ⊏ₑ OperatingConnection
+--  ServiceInterface is subTypeOf OperatingConnectionType
+st-24ae31b55ed1c66d-21c5276e655759fb : ServiceInterface ⊏ₑ OperatingConnectionType
 st-24ae31b55ed1c66d-21c5276e655759fb = polySubTypeOf-identity
 
 

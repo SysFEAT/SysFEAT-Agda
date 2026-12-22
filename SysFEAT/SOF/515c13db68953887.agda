@@ -27,8 +27,8 @@ open import Agda.Primitive
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.UpperOntology.3e525e406ab05b0d public -- CompositeProperty
-open import SysFEAT.SOF.114418a56b1f3b6c public -- CapabilityMetaClass
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
+open import SysFEAT.SOF.114418a56b1f3b6c public -- CapabilityMetaClass
 
 Capability : CapabilityMetaClass
 Capability = AssetProperty
@@ -50,14 +50,6 @@ postulate -- Capability is PowerInstanceOf Capability MetaClass
   pi-114418b16b1f3c22 : Capability ∷ₚₑ CapabilityMetaClass
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Capability: -}
-specializedCapability :  Linkage Capability Capability
-specializedCapability = make_subTypeOf "Specialized Capability" "Specialized Capability"
-
-postulate -- specializedCapability is subTypeOf specializedProperty
-  st-01f11e77689b6b10-1662112a68925f90  : specializedCapability  ⊏⋆ᵣ  specializedProperty
 
 -- -------------------------------------------------------------------------------------------- 
 {- Capability Part: 
@@ -105,13 +97,13 @@ OutcomeProduction = FirstOrderClass
 
 
 
---  OutcomeProduction withAspect UnboundedMember
-st-01f11a37689b6677-8cfaf71a6852b042 : OutcomeProduction ⊏ₐₑ UnboundedMember (lsuc( lzero))
-st-01f11a37689b6677-8cfaf71a6852b042 = polySubTypeOf-identity
-
 --  OutcomeProduction is subTypeOf FirstOrderClass
 st-01f11a37689b6677-c463c6106aa23c35 : OutcomeProduction ⊏ₑ FirstOrderClass
 st-01f11a37689b6677-c463c6106aa23c35 = polySubTypeOf-identity
+
+--  OutcomeProduction withAspect UnboundedMember
+st-01f11a37689b6677-8cfaf71a6852b042 : OutcomeProduction ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-01f11a37689b6677-8cfaf71a6852b042 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfOutcomeProduction :  Linkage Capability OutcomeProduction
@@ -130,3 +122,11 @@ outcomeProduction : Linkage Capability AssetType
 outcomeProduction = membershipOfOutcomeProduction  ∘  aggregationOfAssetTypeOutcomeProduction
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Capability: -}
+specializedCapability :  Linkage Capability Capability
+specializedCapability = make_subTypeOf "Specialized Capability" "Specialized Capability"
+
+postulate -- specializedCapability is subTypeOf specializedProperty
+  st-01f11e77689b6b10-1662112a68925f90  : specializedCapability  ⊏⋆ᵣ  specializedProperty

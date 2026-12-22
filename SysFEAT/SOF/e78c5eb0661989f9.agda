@@ -15,22 +15,25 @@ Documentation : https://framework.sysfeat.com/pages/e78c5eb0661989f9.htm
 module SysFEAT.SOF.e78c5eb0661989f9 where -- ========== InitiativeStage
 
 open import Agda.Primitive
-open import SysFEAT.UpperOntology.29cd2db0661546c4 public -- IndividualState
 open import SysFEAT.SOF.0ffeec41600be08a public -- Initiative
+open import SysFEAT.UpperOntology.29cd2db0661546c4 public -- IndividualState
+open import SysFEAT.SOF.e52ce92c6b24852c public -- ClassOfInitiativeStage
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 
-InitiativeStage : StateClass
-InitiativeStage = IndividualState
+InitiativeStage : ClassOfInitiativeStage
+InitiativeStage = Initiative
 
-
---  InitiativeStage is subTypeOf IndividualState
-st-e78c5eb0661989f9-29cd2db0661546c4 : InitiativeStage ⊏ₑ IndividualState
-st-e78c5eb0661989f9-29cd2db0661546c4 = polySubTypeOf-identity
 
 --  InitiativeStage is stateOf Initiative
 st-e78c5eb0661989f9-0ffeec41600be08a : InitiativeStage ⊏ₑ Initiative
 st-e78c5eb0661989f9-0ffeec41600be08a = polySubTypeOf-identity
 
+--  InitiativeStage is subTypeOf IndividualState
+st-e78c5eb0661989f9-29cd2db0661546c4 : InitiativeStage ⊏ₑ IndividualState
+st-e78c5eb0661989f9-29cd2db0661546c4 = polySubTypeOf-identity
+
+postulate -- InitiativeStage is PowerInstanceOf Class of Initiative Stage
+  pi-e52ce9456b2485e2 : InitiativeStage ∷ₚₑ ClassOfInitiativeStage
 
 -- == Relations =======================
 

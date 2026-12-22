@@ -18,8 +18,8 @@ module SysFEAT.SOF.a273b4f465b7a81f where -- ========== IndividualProcess
 
 open import Agda.Primitive
 open import SysFEAT.SOF.e9af119866e86785 public -- IndividualBehavior
+open import SysFEAT.SOF.9f61cf9166833fb7 public -- IndividualOperatingAsset
 open import SysFEAT.SOF.d682ef5e56144e77 public -- ActionProcessType
-open import SysFEAT.SOF.9e3837e46192fcad public -- IndividualAgent
 
 IndividualProcess : ActionProcessType
 IndividualProcess = IndividualBehavior
@@ -35,32 +35,32 @@ postulate -- IndividualProcess is PowerInstanceOf Action Process Type
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Individual Process Part: -}
--- Aggregate Member : Individual Process Part
-IndividualProcessPart : BehaviorPartType
-IndividualProcessPart = IndividualBehaviorPart
+{- Individual Process Step: -}
+-- Aggregate Member : Individual Process Step
+IndividualProcessStep : ProcessStepType
+IndividualProcessStep = IndividualBehaviorPart
 
 
 
---  IndividualProcessPart is subTypeOf IndividualBehaviorPart
-st-ffb903ac68d37181-ffb9011b68d36c96 : IndividualProcessPart ⊏ₑ IndividualBehaviorPart
+--  IndividualProcessStep is subTypeOf IndividualBehaviorPart
+st-ffb903ac68d37181-ffb9011b68d36c96 : IndividualProcessStep ⊏ₑ IndividualBehaviorPart
 st-ffb903ac68d37181-ffb9011b68d36c96 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfIndividualProcessPart :  Linkage IndividualProcess IndividualProcessPart
-membershipOfIndividualProcessPart = make_upwardNestingRelation "individualProcessPart membership" "nested individualProcessPart"
+membershipOfIndividualProcessStep :  Linkage IndividualProcess IndividualProcessStep
+membershipOfIndividualProcessStep = make_upwardNestingRelation "individualProcessStep membership" "nested individualProcessStep"
 
 -- Aggregation relation
-aggregationOfIndividualProcessIndividualProcessPart :  Linkage IndividualProcessPart IndividualProcess
-aggregationOfIndividualProcessIndividualProcessPart = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
+aggregationOfIndividualProcessIndividualProcessStep :  Linkage IndividualProcessStep IndividualProcess
+aggregationOfIndividualProcessIndividualProcessStep = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
 
-{- individualProcessPart : derived relation obtained by composing
-   membershipOfIndividualProcessPart and aggregationOfIndividualProcessIndividualProcessPart
+{- individualProcessStep : derived relation obtained by composing
+   membershipOfIndividualProcessStep and aggregationOfIndividualProcessIndividualProcessStep
    It directly links an Individual Process to the final aggregated IndividualProcess
-   hiding the reifying IndividualProcessPart
+   hiding the reifying IndividualProcessStep
 -}
-individualProcessPart : Linkage IndividualProcess IndividualProcess
-individualProcessPart = membershipOfIndividualProcessPart  ∘  aggregationOfIndividualProcessIndividualProcessPart
+individualProcessStep : Linkage IndividualProcess IndividualProcess
+individualProcessStep = membershipOfIndividualProcessStep  ∘  aggregationOfIndividualProcessIndividualProcessStep
 
 
 
@@ -69,7 +69,7 @@ individualProcessPart = membershipOfIndividualProcessPart  ∘  aggregationOfInd
 An Active Participant is the Aggregate Holonymy of an Individual Agent that indicates that the aggregated Individual Agent is an active participant of the Individual Process.
 -}
 -- Aggregate Member : Active Participant
-ActiveParticipant : ActiveParticipant
+ActiveParticipant : ActiveParticipantType
 ActiveParticipant = IndividualParticipant
 
 
@@ -83,15 +83,15 @@ membershipOfActiveParticipant :  Linkage IndividualProcess ActiveParticipant
 membershipOfActiveParticipant = make_upwardNestingRelation "activeParticipant membership" "nested activeParticipant"
 
 -- Aggregation relation
-aggregationOfIndividualAgentActiveParticipant :  Linkage ActiveParticipant IndividualAgent
-aggregationOfIndividualAgentActiveParticipant = make_Relation "IndividualAgent aggregation" "aggregated IndividualAgent"
+aggregationOfIndividualOperatingAssetActiveParticipant :  Linkage ActiveParticipant IndividualOperatingAsset
+aggregationOfIndividualOperatingAssetActiveParticipant = make_Relation "IndividualOperatingAsset aggregation" "aggregated IndividualOperatingAsset"
 
 {- activeParticipant : derived relation obtained by composing
-   membershipOfActiveParticipant and aggregationOfIndividualAgentActiveParticipant
-   It directly links an Individual Process to the final aggregated IndividualAgent
+   membershipOfActiveParticipant and aggregationOfIndividualOperatingAssetActiveParticipant
+   It directly links an Individual Process to the final aggregated IndividualOperatingAsset
    hiding the reifying ActiveParticipant
 -}
-activeParticipant : Linkage IndividualProcess IndividualAgent
-activeParticipant = membershipOfActiveParticipant  ∘  aggregationOfIndividualAgentActiveParticipant
+activeParticipant : Linkage IndividualProcess IndividualOperatingAsset
+activeParticipant = membershipOfActiveParticipant  ∘  aggregationOfIndividualOperatingAssetActiveParticipant
 
 

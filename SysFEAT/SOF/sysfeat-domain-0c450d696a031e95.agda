@@ -16,7 +16,7 @@ External references:
 module SysFEAT.SOF.sysfeat-domain-0c450d696a031e95 where -- ========== Systemic and Conceptualization Levels
 
 open import SysFEAT.SOF.sysfeat-domain-ab6f7f85681a69f1 public -- Architecture Packages
-open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets
+open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets and Properties
 
 open import SysFEAT.SOF.a04ea6866ae7465e public -- Conceptualization Level
 open import SysFEAT.SOF.a04ea65b6ae745ef public -- Conceptual Level

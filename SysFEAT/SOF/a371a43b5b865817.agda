@@ -20,7 +20,7 @@ open import Agda.Primitive
 open import SysFEAT.SOF.0c4559c86a033792 public -- OperatingAsset
 open import SysFEAT.UpperOntology.3492c53e619642ed public -- ClassOfBoundedIndividual
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
-open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnection
+open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnectionType
 open import SysFEAT.SOF.515c13db68953887 public -- Capability
 open import SysFEAT.SOF.190c74f868966584 public -- BehavioralRule
 
@@ -60,18 +60,26 @@ membershipOfOperatingAssetConnector :  Linkage OperatingAssetType OperatingAsset
 membershipOfOperatingAssetConnector = make_upwardNestingRelation "operatingAssetConnector membership" "nested operatingAssetConnector"
 
 -- Aggregation relation
-11441A416B1F40E3 :  Linkage OperatingAssetConnector OperatingConnection
-11441A416B1F40E3 = make_Relation "OperatingConnection aggregation" "aggregated OperatingConnection"
+aggregationOfOperatingConnectionTypeOperatingAssetConnector :  Linkage OperatingAssetConnector OperatingConnectionType
+aggregationOfOperatingConnectionTypeOperatingAssetConnector = make_Relation "OperatingConnectionType aggregation" "aggregated OperatingConnectionType"
 
 {- operatingAssetConnector : derived relation obtained by composing
-   membershipOfOperatingAssetConnector and 11441A416B1F40E3
-   It directly links an Operating Asset Type to the final aggregated OperatingConnection
+   membershipOfOperatingAssetConnector and aggregationOfOperatingConnectionTypeOperatingAssetConnector
+   It directly links an Operating Asset Type to the final aggregated OperatingConnectionType
    hiding the reifying OperatingAssetConnector
 -}
-operatingAssetConnector : Linkage OperatingAssetType OperatingConnection
-operatingAssetConnector = membershipOfOperatingAssetConnector  ∘  11441A416B1F40E3
+operatingAssetConnector : Linkage OperatingAssetType OperatingConnectionType
+operatingAssetConnector = membershipOfOperatingAssetConnector  ∘  aggregationOfOperatingConnectionTypeOperatingAssetConnector
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Operating Asset: -}
+realizedOperatingAsset :  Linkage OperatingAssetType OperatingAssetType
+realizedOperatingAsset = make_subTypeOf "Realized Operating Asset" "Realized Operating Asset"
+
+postulate -- realizedOperatingAsset is subTypeOf realizedAsset
+  st-7dc193da6849536c-7dc1907b684951ae  : realizedOperatingAsset  ⊏⋆ᵣ  realizedAsset
 
 -- -------------------------------------------------------------------------------------------- 
 {- Specialized Operating Asset: -}
@@ -94,46 +102,38 @@ postulate -- fulfilledCapability is subTypeOf assetTypeQualification
   st-190c72c368966198-a04ea2346ae7302f  : fulfilledCapability  ⊏⋆ᵣ  assetTypeQualification
 
 -- -------------------------------------------------------------------------------------------- 
-{- Realized Operating Asset: -}
-realizedOperatingAsset :  Linkage OperatingAssetType OperatingAssetType
-realizedOperatingAsset = make_subTypeOf "Realized Operating Asset" "Realized Operating Asset"
-
-postulate -- realizedOperatingAsset is subTypeOf realizedAsset
-  st-7dc193da6849536c-7dc1907b684951ae  : realizedOperatingAsset  ⊏⋆ᵣ  realizedAsset
-
--- -------------------------------------------------------------------------------------------- 
-{- Operating Asset Part: -}
--- Aggregate Member : Operating Asset Part
-OperatingAssetPart : IndividualMetaClass
-OperatingAssetPart = ClassOfIndividual
+{- Operating Asset Part Type: -}
+-- Aggregate Member : Operating Asset Part Type
+OperatingAssetPartType : IndividualMetaClass
+OperatingAssetPartType = ClassOfIndividual
 
 
 
---  OperatingAssetPart is subTypeOf AggregateHolonymyType
-st-b776b8c668b04b35-c2f2c83b66ea4d78 : OperatingAssetPart ⊏ₑ AggregateHolonymyType
+--  OperatingAssetPartType is subTypeOf AggregateHolonymyType
+st-b776b8c668b04b35-c2f2c83b66ea4d78 : OperatingAssetPartType ⊏ₑ AggregateHolonymyType
 st-b776b8c668b04b35-c2f2c83b66ea4d78 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfOperatingAssetPart :  Linkage OperatingAssetType OperatingAssetPart
-membershipOfOperatingAssetPart = make_upwardNestingRelation "operatingAssetPart membership" "nested operatingAssetPart"
+membershipOfOperatingAssetPartType :  Linkage OperatingAssetType OperatingAssetPartType
+membershipOfOperatingAssetPartType = make_upwardNestingRelation "operatingAssetPartType membership" "nested operatingAssetPartType"
 
 -- Aggregation relation
-aggregationOfOperatingAssetTypeOperatingAssetPart :  Linkage OperatingAssetPart OperatingAssetType
-aggregationOfOperatingAssetTypeOperatingAssetPart = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
+aggregationOfOperatingAssetTypeOperatingAssetPartType :  Linkage OperatingAssetPartType OperatingAssetType
+aggregationOfOperatingAssetTypeOperatingAssetPartType = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
 
-{- operatingAssetPart : derived relation obtained by composing
-   membershipOfOperatingAssetPart and aggregationOfOperatingAssetTypeOperatingAssetPart
+{- operatingAssetPartType : derived relation obtained by composing
+   membershipOfOperatingAssetPartType and aggregationOfOperatingAssetTypeOperatingAssetPartType
    It directly links an Operating Asset Type to the final aggregated OperatingAssetType
-   hiding the reifying OperatingAssetPart
+   hiding the reifying OperatingAssetPartType
 -}
-operatingAssetPart : Linkage OperatingAssetType OperatingAssetType
-operatingAssetPart = membershipOfOperatingAssetPart  ∘  aggregationOfOperatingAssetTypeOperatingAssetPart
+operatingAssetPartType : Linkage OperatingAssetType OperatingAssetType
+operatingAssetPartType = membershipOfOperatingAssetPartType  ∘  aggregationOfOperatingAssetTypeOperatingAssetPartType
 
 
 
 -- -------------------------------------------------------------------------------------------- 
 {- Rule Enforcement: 
-A Rule Enforcementt is the application of a Behavioral Rule in an Operating Asset Type.In an Action Process Type, a Rule Enforcement is a guide to Process Steps.In an Agent Type, a Rule Enforcement is a guide to its structure: Agent Type Parts, Information Stores, Performed Processes.
+A Rule Enforcementt is the application of a Behavioral Rule in an Operating Asset Type.In an Action Process Type, a Rule Enforcement is a guide to Process Step Types.In an Agent Type, a Rule Enforcement is a guide to its structure: Agent Type Parts, Information Stores, Performed Processes.
 -}
 -- Aggregate Member : Rule Enforcement
 RuleEnforcement : PropertyType

@@ -37,4 +37,4 @@ memberCapability : ∀ {u} →  Linkage (CapabilityMap u) Capability
 memberCapability = make_classOfRelation "Member Capability" "Member Capability"
 
 postulate -- memberCapability is subTypeOf memberClass
-  st-c721ce0c6afd566b-c40ecc196ae113ff  : ∀ {u} → memberCapability {u}  ⊏⋆ᵣ  memberClass {u} {lzero}
+  st-c721ce0c6afd566b-c40ecc196ae113ff  : ∀ {u} → memberCapability {u}  ⊏⋆ᵣ  memberClass {u} {u}

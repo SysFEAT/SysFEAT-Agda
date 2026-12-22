@@ -3,8 +3,8 @@
    This work is released under the MIT License.
    framework.sysfeat.com
 
-Operating Connection: 
-An Operating Connection is an Aggregate Connection that defines a behavioral connection between Operating Asset Types.
+Operating Connection Type: 
+An Operating Connection Type is an Aggregate Connection that defines a behavioral connection between Operating Asset Types.
 
 Documentation : https://framework.sysfeat.com/pages/21c5276e655759fb.htm
 
@@ -12,22 +12,22 @@ Documentation : https://framework.sysfeat.com/pages/21c5276e655759fb.htm
 
 {-# OPTIONS --cubical --guardedness #-}
 
-module SysFEAT.SOF.21c5276e655759fb where -- ========== OperatingConnection
+module SysFEAT.SOF.21c5276e655759fb where -- ========== OperatingConnectionType
 
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.23d5eaba68515533 public -- OrderingConnection
 open import SysFEAT.UpperOntology.6aa8cbcb65b32971 public -- ClassOfIndividual
 
-OperatingConnection : IndividualMetaClass
-OperatingConnection = ClassOfIndividual
+OperatingConnectionType : IndividualMetaClass
+OperatingConnectionType = ClassOfIndividual
 
 
---  OperatingConnection withAspect OrderingConnection
-st-21c5276e655759fb-23d5eaba68515533 : OperatingConnection ⊏ₐₑ OrderingConnection (lsuc( lzero))
+--  OperatingConnectionType withAspect OrderingConnection
+st-21c5276e655759fb-23d5eaba68515533 : OperatingConnectionType ⊏ₐₑ OrderingConnection (lsuc( lzero))
 st-21c5276e655759fb-23d5eaba68515533 = polySubTypeOf-identity
 
---  OperatingConnection is subTypeOf ClassOfIndividual
-st-21c5276e655759fb-6aa8cbcb65b32971 : OperatingConnection ⊏ₑ ClassOfIndividual
+--  OperatingConnectionType is subTypeOf ClassOfIndividual
+st-21c5276e655759fb-6aa8cbcb65b32971 : OperatingConnectionType ⊏ₑ ClassOfIndividual
 st-21c5276e655759fb-6aa8cbcb65b32971 = polySubTypeOf-identity
 
 

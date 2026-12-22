@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Action Process Type: 
-An Action Process Type is a Behavior Type that describes a typical course of action intended to produce Outcomes, through the involvement of Agent Types as Active Participants.During its course of action, a process consumes or produces Functional Assets, including Information Assets.1) It may memorize or access Information Assets from and to its Process Stores.2) It may receive Functional Assets at its boundary: Outcome Consumptions.3) It may signal the production of Functional Assets at its boundary: Outcome Productions.The course of actions of a Action Process Type is constrained (Rule Enforcement) by the application of Behavioral Rules that define what is allowed and not allowed to do.Within SysFEAT, we can examine Action Process Typees from two distinct perspectives:a) A conceptual standpoint is provided by Value Streams.b) A concrete implementation standpoint is provided by Resource Action Processes.
+An Action Process Type is a Behavior Type that describes a typical course of action intended to produce Outcomes, through the involvement of Agent Types as Active Participant Types.During its course of action, a process consumes or produces Functional Assets, including Information Assets.1) It may memorize or access Information Assets from and to its Process Stores.2) It may receive Functional Assets at its boundary: Outcome Consumptions.3) It may signal the production of Functional Assets at its boundary: Outcome Productions.The course of actions of a Action Process Type is constrained (Rule Enforcement) by the application of Behavioral Rules that define what is allowed and not allowed to do.Within SysFEAT, we can examine Action Process Typees from two distinct perspectives:a) A conceptual standpoint is provided by Value Streams.b) A concrete implementation standpoint is provided by Resource Action Process Typees.
 
 Documentation : https://framework.sysfeat.com/pages/d682ef5e56144e77.htm
 
@@ -28,9 +28,9 @@ open import Agda.Primitive
 open import SysFEAT.SOF.986cd4ec5ffca3ac public -- BehaviorType
 open import SysFEAT.SOF.24ae31d75ed1c747 public -- BehavioralEvent
 open import SysFEAT.SOF.30223b5c5ec90c01 public -- OutcomeEvent
-open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
-open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
 open import SysFEAT.UpperOntology.60876d5c68de82f2 public -- BoundedIndividualMetaClass
+open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
+open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
 
 ActionProcessType : BehaviorMetaClass
 ActionProcessType = BehaviorType
@@ -108,68 +108,20 @@ objectFlow = membershipOfObjectFlow  ∘  aggregationOfOutcomeEventObjectFlow
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Active Participant: 
-An Active Participant is a Behavior Participant indicating the role of an Agent Type actively engaged as an actor within a Action Process Type.
--}
--- Aggregate Member : Active Participant
-ActiveParticipant : IndividualMetaClass
-ActiveParticipant = ClassOfIndividual
+{- Specialized Process: -}
+specializedProcess :  Linkage ActionProcessType ActionProcessType
+specializedProcess = make_subTypeOf "Specialized Process" "Specialized Process"
 
-
-
---  ActiveParticipant is subTypeOf BehaviorParticipant
-st-004b041f5ebd1119-e0e86fad65789c43 : ActiveParticipant ⊏ₑ BehaviorParticipant
-st-004b041f5ebd1119-e0e86fad65789c43 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfActiveParticipant :  Linkage ActionProcessType ActiveParticipant
-membershipOfActiveParticipant = make_upwardNestingRelation "activeParticipant membership" "nested activeParticipant"
-
--- Aggregation relation
-004B041F5EBD111D :  Linkage ActiveParticipant OperatingAssetType
-004B041F5EBD111D = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
-
-{- activeParticipant : derived relation obtained by composing
-   membershipOfActiveParticipant and 004B041F5EBD111D
-   It directly links an Action Process Type to the final aggregated OperatingAssetType
-   hiding the reifying ActiveParticipant
--}
-activeParticipant : Linkage ActionProcessType OperatingAssetType
-activeParticipant = membershipOfActiveParticipant  ∘  004B041F5EBD111D
-
-
+postulate -- specializedProcess is subTypeOf specializedBehavior
+  st-325a376e66f345e2-2b5b452d66ed5855  : specializedProcess  ⊏⋆ᵣ  specializedBehavior
 
 -- -------------------------------------------------------------------------------------------- 
-{- Process Step: 
-A Process Step is a Process Activity  invoking another Action Process Type
--}
--- Aggregate Member : Process Step
-ProcessStep : IndividualMetaClass
-ProcessStep = ClassOfIndividual
+{- Realized Proces: -}
+realizedProces :  Linkage ActionProcessType ActionProcessType
+realizedProces = make_subTypeOf "Realized Proces" "Realized Proces"
 
-
-
---  ProcessStep is subTypeOf BehaviorPartType
-st-8e1390925ebe3db7-b776b92668b04c85 : ProcessStep ⊏ₑ BehaviorPartType
-st-8e1390925ebe3db7-b776b92668b04c85 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfProcessStep :  Linkage ActionProcessType ProcessStep
-membershipOfProcessStep = make_upwardNestingRelation "processStep membership" "nested processStep"
-
--- Aggregation relation
-aggregationOfActionProcessTypeProcessStep :  Linkage ProcessStep ActionProcessType
-aggregationOfActionProcessTypeProcessStep = make_Relation "ActionProcessType aggregation" "aggregated ActionProcessType"
-
-{- processStep : derived relation obtained by composing
-   membershipOfProcessStep and aggregationOfActionProcessTypeProcessStep
-   It directly links an Action Process Type to the final aggregated ActionProcessType
-   hiding the reifying ProcessStep
--}
-processStep : Linkage ActionProcessType ActionProcessType
-processStep = membershipOfProcessStep  ∘  aggregationOfActionProcessTypeProcessStep
-
-
+postulate -- realizedProces is subTypeOf realizedBehavior
+  st-325a3a1466f35b22-2b5b45a466ed5920  : realizedProces  ⊏⋆ᵣ  realizedBehavior
 
 -- -------------------------------------------------------------------------------------------- 
 {- Process Store: 
@@ -181,13 +133,13 @@ ProcessStore = ClassOfIndividual
 
 
 
---  ProcessStore withAspect UnboundedMember
-st-e4c003255ed1f037-8cfaf71a6852b042 : ProcessStore ⊏ₐₑ UnboundedMember (lsuc( lzero))
-st-e4c003255ed1f037-8cfaf71a6852b042 = polySubTypeOf-identity
-
 --  ProcessStore is subTypeOf ClassOfIndividual
 st-e4c003255ed1f037-6aa8cbcb65b32971 : ProcessStore ⊏ₑ ClassOfIndividual
 st-e4c003255ed1f037-6aa8cbcb65b32971 = polySubTypeOf-identity
+
+--  ProcessStore withAspect UnboundedMember
+st-e4c003255ed1f037-8cfaf71a6852b042 : ProcessStore ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-e4c003255ed1f037-8cfaf71a6852b042 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfProcessStore :  Linkage ActionProcessType ProcessStore
@@ -208,17 +160,65 @@ processStore = membershipOfProcessStore  ∘  aggregationOfInformationDomainClas
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Process: -}
-specializedProcess :  Linkage ActionProcessType ActionProcessType
-specializedProcess = make_subTypeOf "Specialized Process" "Specialized Process"
+{- Process Step Type: 
+A Process Step Type is a Process Activity  invoking another Action Process Type
+-}
+-- Aggregate Member : Process Step Type
+ProcessStepType : IndividualMetaClass
+ProcessStepType = ClassOfIndividual
 
-postulate -- specializedProcess is subTypeOf specializedBehavior
-  st-325a376e66f345e2-2b5b452d66ed5855  : specializedProcess  ⊏⋆ᵣ  specializedBehavior
+
+
+--  ProcessStepType is subTypeOf BehaviorPartType
+st-8e1390925ebe3db7-b776b92668b04c85 : ProcessStepType ⊏ₑ BehaviorPartType
+st-8e1390925ebe3db7-b776b92668b04c85 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfProcessStepType :  Linkage ActionProcessType ProcessStepType
+membershipOfProcessStepType = make_upwardNestingRelation "processStepType membership" "nested processStepType"
+
+-- Aggregation relation
+aggregationOfActionProcessTypeProcessStepType :  Linkage ProcessStepType ActionProcessType
+aggregationOfActionProcessTypeProcessStepType = make_Relation "ActionProcessType aggregation" "aggregated ActionProcessType"
+
+{- processStepType : derived relation obtained by composing
+   membershipOfProcessStepType and aggregationOfActionProcessTypeProcessStepType
+   It directly links an Action Process Type to the final aggregated ActionProcessType
+   hiding the reifying ProcessStepType
+-}
+processStepType : Linkage ActionProcessType ActionProcessType
+processStepType = membershipOfProcessStepType  ∘  aggregationOfActionProcessTypeProcessStepType
+
+
 
 -- -------------------------------------------------------------------------------------------- 
-{- Realized Proces: -}
-realizedProces :  Linkage ActionProcessType ActionProcessType
-realizedProces = make_subTypeOf "Realized Proces" "Realized Proces"
+{- Active Participant Type: 
+An Active Participant Type is a Behavior Participant indicating the role of an Agent Type actively engaged as an actor within a Action Process Type.
+-}
+-- Aggregate Member : Active Participant Type
+ActiveParticipantType : IndividualMetaClass
+ActiveParticipantType = ClassOfIndividual
 
-postulate -- realizedProces is subTypeOf realizedBehavior
-  st-325a3a1466f35b22-2b5b45a466ed5920  : realizedProces  ⊏⋆ᵣ  realizedBehavior
+
+
+--  ActiveParticipantType is subTypeOf BehaviorParticipant
+st-004b041f5ebd1119-e0e86fad65789c43 : ActiveParticipantType ⊏ₑ BehaviorParticipant
+st-004b041f5ebd1119-e0e86fad65789c43 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfActiveParticipantType :  Linkage ActionProcessType ActiveParticipantType
+membershipOfActiveParticipantType = make_upwardNestingRelation "activeParticipantType membership" "nested activeParticipantType"
+
+-- Aggregation relation
+aggregationOfOperatingAssetTypeActiveParticipantType :  Linkage ActiveParticipantType OperatingAssetType
+aggregationOfOperatingAssetTypeActiveParticipantType = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
+
+{- activeParticipantType : derived relation obtained by composing
+   membershipOfActiveParticipantType and aggregationOfOperatingAssetTypeActiveParticipantType
+   It directly links an Action Process Type to the final aggregated OperatingAssetType
+   hiding the reifying ActiveParticipantType
+-}
+activeParticipantType : Linkage ActionProcessType OperatingAssetType
+activeParticipantType = membershipOfActiveParticipantType  ∘  aggregationOfOperatingAssetTypeActiveParticipantType
+
+

@@ -21,8 +21,8 @@ module SysFEAT.SOF.ca35f48a5fc48686 where -- ========== OperatingEcoSystem
 open import Agda.Primitive
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
-open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnection
 open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
+open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnectionType
 
 OperatingEcoSystem : IndividualMetaClass
 OperatingEcoSystem = ClassOfIndividual
@@ -38,40 +38,6 @@ st-ca35f48a5fc48686-0eb95f356855bf94 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Operating Connector: -}
--- Aggregate Member : Operating Connector
-OperatingConnector : IndividualMetaClass
-OperatingConnector = ClassOfIndividual
-
-
-
---  OperatingConnector withAspect OrderingConnector
-st-3d3f4b4062013550-478a4a4468565425 : OperatingConnector ⊏ₐₑ OrderingConnector (lsuc( lzero))
-st-3d3f4b4062013550-478a4a4468565425 = polySubTypeOf-identity
-
---  OperatingConnector is subTypeOf ClassOfIndividual
-st-3d3f4b4062013550-6aa8cbcb65b32971 : OperatingConnector ⊏ₑ ClassOfIndividual
-st-3d3f4b4062013550-6aa8cbcb65b32971 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfOperatingConnector :  Linkage OperatingEcoSystem OperatingConnector
-membershipOfOperatingConnector = make_upwardNestingRelation "operatingConnector membership" "nested operatingConnector"
-
--- Aggregation relation
-aggregationOfOperatingConnectionOperatingConnector :  Linkage OperatingConnector OperatingConnection
-aggregationOfOperatingConnectionOperatingConnector = make_Relation "OperatingConnection aggregation" "aggregated OperatingConnection"
-
-{- operatingConnector : derived relation obtained by composing
-   membershipOfOperatingConnector and aggregationOfOperatingConnectionOperatingConnector
-   It directly links an Operating Eco-System to the final aggregated OperatingConnection
-   hiding the reifying OperatingConnector
--}
-operatingConnector : Linkage OperatingEcoSystem OperatingConnection
-operatingConnector = membershipOfOperatingConnector  ∘  aggregationOfOperatingConnectionOperatingConnector
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Ecosystem Member: -}
@@ -90,15 +56,49 @@ membershipOfEcosystemMember :  Linkage OperatingEcoSystem EcosystemMember
 membershipOfEcosystemMember = make_upwardNestingRelation "ecosystemMember membership" "nested ecosystemMember"
 
 -- Aggregation relation
-3D3F4AEE62013479 :  Linkage EcosystemMember OperatingAssetType
-3D3F4AEE62013479 = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
+aggregationOfOperatingAssetTypeEcosystemMember :  Linkage EcosystemMember OperatingAssetType
+aggregationOfOperatingAssetTypeEcosystemMember = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
 
 {- ecosystemMember : derived relation obtained by composing
-   membershipOfEcosystemMember and 3D3F4AEE62013479
+   membershipOfEcosystemMember and aggregationOfOperatingAssetTypeEcosystemMember
    It directly links an Operating Eco-System to the final aggregated OperatingAssetType
    hiding the reifying EcosystemMember
 -}
 ecosystemMember : Linkage OperatingEcoSystem OperatingAssetType
-ecosystemMember = membershipOfEcosystemMember  ∘  3D3F4AEE62013479
+ecosystemMember = membershipOfEcosystemMember  ∘  aggregationOfOperatingAssetTypeEcosystemMember
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Operating Connector: -}
+-- Aggregate Member : Operating Connector
+OperatingConnector : IndividualMetaClass
+OperatingConnector = ClassOfIndividual
+
+
+
+--  OperatingConnector is subTypeOf ClassOfIndividual
+st-3d3f4b4062013550-6aa8cbcb65b32971 : OperatingConnector ⊏ₑ ClassOfIndividual
+st-3d3f4b4062013550-6aa8cbcb65b32971 = polySubTypeOf-identity
+
+--  OperatingConnector withAspect OrderingConnector
+st-3d3f4b4062013550-478a4a4468565425 : OperatingConnector ⊏ₐₑ OrderingConnector (lsuc( lzero))
+st-3d3f4b4062013550-478a4a4468565425 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfOperatingConnector :  Linkage OperatingEcoSystem OperatingConnector
+membershipOfOperatingConnector = make_upwardNestingRelation "operatingConnector membership" "nested operatingConnector"
+
+-- Aggregation relation
+aggregationOfOperatingConnectionTypeOperatingConnector :  Linkage OperatingConnector OperatingConnectionType
+aggregationOfOperatingConnectionTypeOperatingConnector = make_Relation "OperatingConnectionType aggregation" "aggregated OperatingConnectionType"
+
+{- operatingConnector : derived relation obtained by composing
+   membershipOfOperatingConnector and aggregationOfOperatingConnectionTypeOperatingConnector
+   It directly links an Operating Eco-System to the final aggregated OperatingConnectionType
+   hiding the reifying OperatingConnector
+-}
+operatingConnector : Linkage OperatingEcoSystem OperatingConnectionType
+operatingConnector = membershipOfOperatingConnector  ∘  aggregationOfOperatingConnectionTypeOperatingConnector
 
 

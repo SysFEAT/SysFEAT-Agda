@@ -19,15 +19,18 @@ module SysFEAT.SOF.190c7429689664b5 where -- ========== Policy
 
 open import Agda.Primitive
 open import SysFEAT.SOF.515c6b23689335c3 public -- Directive
+open import SysFEAT.SOF.f6e6f86d6b240fdb public -- PolicyMetaClass
 
-Policy : AssetPropertyType
-Policy = AssetProperty
+Policy : PolicyMetaClass
+Policy = Directive
 
 
 --  Policy is subTypeOf Directive
 st-190c7429689664b5-515c6b23689335c3 : Policy ⊏ₑ Directive
 st-190c7429689664b5-515c6b23689335c3 = polySubTypeOf-identity
 
+postulate -- Policy is PowerInstanceOf Policy MetaClass
+  pi-f6e6f8786b241090 : Policy ∷ₚₑ PolicyMetaClass
 
 -- == Relations =======================
 

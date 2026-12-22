@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Abstraction Category Type: 
-Abstraction Category Type is a class of Asset Category Type that defines categories for abstraction layering of the System Operating Framework - SOF.Examples:. Systemic Level. Conceptualization Level
+Abstraction Category Type is a class of Asset Category Type that defines categories for abstraction layering of the SOF - System Operating Framework.Examples:. Systemic Level. Conceptualization Level
 
 Documentation : https://framework.sysfeat.com/pages/1a4643fa6afb786e.htm
 

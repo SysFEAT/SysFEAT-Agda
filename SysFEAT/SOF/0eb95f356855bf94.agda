@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Asset Block: 
-An Asset Block is an Architecture Block used to describe the System Operating Framework - SOF of the enterprise and its systems.
+An Asset Block is an Architecture Block used to describe the SOF - System Operating Framework of the enterprise and its systems.
 
 Documentation : https://framework.sysfeat.com/pages/0eb95f356855bf94.htm
 

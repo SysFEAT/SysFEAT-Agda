@@ -3,8 +3,8 @@
    This work is released under the MIT License.
    framework.sysfeat.com
 
-Architecture Assets: 
-The Architecture Assets domain defines top level constructs used in enterprise architecting: Asset Types, Asset Categorization Schema(ies), Asset Property(ies).
+Architecture Assets and Properties: 
+The Architecture Assets and Properties domain defines top level constructs used in enterprise architecting: Asset Types, Asset Categorization Schema(ies), Asset Property(ies).
 
 Documentation : https://framework.sysfeat.com/pages/c30bd1505a5d97f9.htm
 
@@ -13,11 +13,11 @@ External references:
  - ============================== -}
 
 {-# OPTIONS --cubical --guardedness #-}
-module SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 where -- ========== Architecture Assets
+module SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 where -- ========== Architecture Assets and Properties
 
 open import SysFEAT.SOF.sysfeat-domain-d6cd2c8b5ab98da5 public -- Information Assets
 open import SysFEAT.UpperOntology.sysfeat-domain-3aca56b16aa64950 public -- Abstract Knowledge Graph
-open import SysFEAT.SOF.sysfeat-domain-02af0a4b5a182417 public -- System Operating Framework - SOF
+open import SysFEAT.SOF.sysfeat-domain-02af0a4b5a182417 public -- SOF - System Operating Framework
 open import SysFEAT.UpperOntology.sysfeat-domain-e278fa2568f06541 public -- Reflexive Knowledge Graph
 open import SysFEAT.SOF.sysfeat-domain-ab6f7f85681a69f1 public -- Architecture Packages
 open import SysFEAT.SOF.sysfeat-domain-af4db12d62993434 public -- Model Block Packaging
@@ -53,3 +53,5 @@ open import SysFEAT.SOF.e53af71366e37de2 public -- Condition Property Type
 open import SysFEAT.SOF.e53af74b66e37e5d public -- Measure Property Type
 open import SysFEAT.SOF.e53af85b66e37f78 public -- Environmental Property Type
 open import SysFEAT.SOF.e53af87666e37fcd public -- Set of Environmental Condition Type
+open import SysFEAT.SOF.e52cf4fe6b24b9f9 public -- Behavior Rule MetaClass
+open import SysFEAT.SOF.f6e6f86d6b240fdb public -- Policy MetaClass
