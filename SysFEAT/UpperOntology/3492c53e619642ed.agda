@@ -52,13 +52,13 @@ TemporalOrderingType = ClassOfIndividual
 
 
 
---  TemporalOrderingType withAspect OrderingConnector
-st-2557481f6758a91a-478a4a4468565425 : TemporalOrderingType ⊏ₐₑ OrderingConnector (lsuc( lzero))
-st-2557481f6758a91a-478a4a4468565425 = polySubTypeOf-identity
-
 --  TemporalOrderingType is subTypeOf ClassOfIndividual
 st-2557481f6758a91a-6aa8cbcb65b32971 : TemporalOrderingType ⊏ₑ ClassOfIndividual
 st-2557481f6758a91a-6aa8cbcb65b32971 = polySubTypeOf-identity
+
+--  TemporalOrderingType withAspect OrderingConnector
+st-2557481f6758a91a-478a4a4468565425 : TemporalOrderingType ⊏ₐₑ OrderingConnector (lsuc( lzero))
+st-2557481f6758a91a-478a4a4468565425 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfTemporalOrderingType :  Linkage ClassOfBoundedIndividual TemporalOrderingType
@@ -79,6 +79,14 @@ temporalOrderingType = membershipOfTemporalOrderingType  ∘  aggregationOfTempo
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Class of Bounded Individual: -}
+specializedClassOfBoundedIndividual :  Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
+specializedClassOfBoundedIndividual = make_subTypeOf "Specialized Class of Bounded Individual" "Specialized Class of Bounded Individual"
+
+postulate -- specializedClassOfBoundedIndividual is subTypeOf specializedClassOfAggregateIndividual
+  st-e53a627766e4b4cd-f6e61d086b295c4f  : specializedClassOfBoundedIndividual  ⊏⋆ᵣ  specializedClassOfAggregateIndividual
+
+-- -------------------------------------------------------------------------------------------- 
 {- Aggregate Holonymy Type: 
 An Aggregate Holonymy Type is a reified flavor of Composition Type whereby the referenced Class of Individual is aggregated in its parent (whole) Class of Bounded Individual.Example:1) A Process Step is the reification of the composition of a child process in a parent process.2) 
 -}
@@ -88,13 +96,13 @@ AggregateHolonymyType = ClassOfIndividual
 
 
 
---  AggregateHolonymyType withAspect BoundedMember
-st-c2f2c83b66ea4d78-0eb999956855e070 : AggregateHolonymyType ⊏ₐₑ BoundedMember (lsuc( lzero))
-st-c2f2c83b66ea4d78-0eb999956855e070 = polySubTypeOf-identity
-
 --  AggregateHolonymyType is subTypeOf ClassOfIndividual
 st-c2f2c83b66ea4d78-6aa8cbcb65b32971 : AggregateHolonymyType ⊏ₑ ClassOfIndividual
 st-c2f2c83b66ea4d78-6aa8cbcb65b32971 = polySubTypeOf-identity
+
+--  AggregateHolonymyType withAspect BoundedMember
+st-c2f2c83b66ea4d78-0eb999956855e070 : AggregateHolonymyType ⊏ₐₑ BoundedMember (lsuc( lzero))
+st-c2f2c83b66ea4d78-0eb999956855e070 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfAggregateHolonymyType :  Linkage ClassOfBoundedIndividual AggregateHolonymyType
@@ -115,11 +123,3 @@ aggregateHolonymyType = membershipOfAggregateHolonymyType  ∘  aggregationOfCla
 postulate -- aggregateHolonymyType is subTypeOf classOfHolonymy
   st-c2f2c83b66ea4d78-f62600496ad57ec3  : aggregateHolonymyType  ⊏⋆ᵣ  classOfHolonymy
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Class of Bounded Individual: -}
-specializedClassOfBoundedIndividual :  Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
-specializedClassOfBoundedIndividual = make_subTypeOf "Specialized Class of Bounded Individual" "Specialized Class of Bounded Individual"
-
-postulate -- specializedClassOfBoundedIndividual is subTypeOf specializedClassOfIndividual
-  st-e53a627766e4b4cd-e429632e66ec72ab  : specializedClassOfBoundedIndividual  ⊏⋆ᵣ  specializedClassOfIndividual

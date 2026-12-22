@@ -57,13 +57,13 @@ AggregatedPropertyOfIndividual = Property
 
 
 
---  AggregatedPropertyOfIndividual withAspect UnboundedMember
-st-8c569b806b227b25-8cfaf71a6852b042 : AggregatedPropertyOfIndividual ⊏ₐₑ UnboundedMember (lsuc( lzero))
-st-8c569b806b227b25-8cfaf71a6852b042 = polySubTypeOf-identity
-
 --  AggregatedPropertyOfIndividual is subTypeOf Property
 st-8c569b806b227b25-746ac18368905aa2 : AggregatedPropertyOfIndividual ⊏ₑ Property
 st-8c569b806b227b25-746ac18368905aa2 = polySubTypeOf-identity
+
+--  AggregatedPropertyOfIndividual withAspect UnboundedMember
+st-8c569b806b227b25-8cfaf71a6852b042 : AggregatedPropertyOfIndividual ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-8c569b806b227b25-8cfaf71a6852b042 = polySubTypeOf-identity
 
 -- Membership relation
 membership :  Linkage AggregateIndividual AggregatedPropertyOfIndividual
