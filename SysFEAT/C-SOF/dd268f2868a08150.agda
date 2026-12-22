@@ -59,15 +59,15 @@ membershipOfInvolvedConceptualObject :  Linkage BusinessCapability InvolvedConce
 membershipOfInvolvedConceptualObject = make_upwardNestingRelation "involvedConceptualObject membership" "nested involvedConceptualObject"
 
 -- Aggregation relation
-dD2690DF68A08318 :  Linkage InvolvedConceptualObject ConceptualAsset
-dD2690DF68A08318 = make_Relation "ConceptualAsset aggregation" "aggregated ConceptualAsset"
+aggregationOfConceptualAssetInvolvedConceptualObject :  Linkage InvolvedConceptualObject ConceptualAsset
+aggregationOfConceptualAssetInvolvedConceptualObject = make_Relation "ConceptualAsset aggregation" "aggregated ConceptualAsset"
 
 {- involvedConceptualObject : derived relation obtained by composing
-   membershipOfInvolvedConceptualObject and dD2690DF68A08318
+   membershipOfInvolvedConceptualObject and aggregationOfConceptualAssetInvolvedConceptualObject
    It directly links an Business Capability to the final aggregated ConceptualAsset
    hiding the reifying InvolvedConceptualObject
 -}
 involvedConceptualObject : Linkage BusinessCapability ConceptualAsset
-involvedConceptualObject = membershipOfInvolvedConceptualObject  ∘  dD2690DF68A08318
+involvedConceptualObject = membershipOfInvolvedConceptualObject  ∘  aggregationOfConceptualAssetInvolvedConceptualObject
 
 

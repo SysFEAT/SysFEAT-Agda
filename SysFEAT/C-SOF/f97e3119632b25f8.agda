@@ -45,8 +45,8 @@ ConceptualParticipant = ClassOfIndividual
 st-6a7098be67875823-e0e86fad65789c43 : ConceptualParticipant ⊏ₑ BehaviorParticipant
 st-6a7098be67875823-e0e86fad65789c43 = polySubTypeOf-identity
 
---  ConceptualParticipant is subTypeOf OperatingAssetPart
-st-6a7098be67875823-b776b8c668b04b35 : ConceptualParticipant ⊏ₑ OperatingAssetPart
+--  ConceptualParticipant is subTypeOf OperatingAssetPartType
+st-6a7098be67875823-b776b8c668b04b35 : ConceptualParticipant ⊏ₑ OperatingAssetPartType
 st-6a7098be67875823-b776b8c668b04b35 = polySubTypeOf-identity
 
 -- Membership relation
@@ -54,15 +54,15 @@ membershipOfConceptualParticipant :  Linkage ConceptualBehavior ConceptualPartic
 membershipOfConceptualParticipant = make_upwardNestingRelation "conceptualParticipant membership" "nested conceptualParticipant"
 
 -- Aggregation relation
-6A7098BE67875833 :  Linkage ConceptualParticipant ConceptualOperatingAsset
-6A7098BE67875833 = make_Relation "ConceptualOperatingAsset aggregation" "aggregated ConceptualOperatingAsset"
+aggregationOfConceptualOperatingAssetConceptualParticipant :  Linkage ConceptualParticipant ConceptualOperatingAsset
+aggregationOfConceptualOperatingAssetConceptualParticipant = make_Relation "ConceptualOperatingAsset aggregation" "aggregated ConceptualOperatingAsset"
 
 {- conceptualParticipant : derived relation obtained by composing
-   membershipOfConceptualParticipant and 6A7098BE67875833
+   membershipOfConceptualParticipant and aggregationOfConceptualOperatingAssetConceptualParticipant
    It directly links an Conceptual Behavior to the final aggregated ConceptualOperatingAsset
    hiding the reifying ConceptualParticipant
 -}
 conceptualParticipant : Linkage ConceptualBehavior ConceptualOperatingAsset
-conceptualParticipant = membershipOfConceptualParticipant  ∘  6A7098BE67875833
+conceptualParticipant = membershipOfConceptualParticipant  ∘  aggregationOfConceptualOperatingAssetConceptualParticipant
 
 
