@@ -71,6 +71,16 @@ subBusinessFunction = membershipOfSubBusinessFunction  ∘  aggregationOfBusines
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Business Domain: 
+Composition of a sub Business Function Architecture in a parent Business Function Architecture .
+-}
+specializedBusinessDomain :  Linkage OperatingDomain OperatingDomain
+specializedBusinessDomain = make_subTypeOf "Specialized Business Domain" "Specialized Business Domain"
+
+postulate -- specializedBusinessDomain is subTypeOf specializedAgent
+  st-325a37b366f349dd-2b5b440b66ed56d4  : specializedBusinessDomain  ⊏⋆ᵣ  specializedAgent
+
+-- -------------------------------------------------------------------------------------------- 
 {- Sub Activity Domain: 
 Usage of a Business Functional Area which is internal to the considered environment.
 -}
@@ -101,13 +111,3 @@ subActivityDomain : Linkage OperatingDomain OperatingDomain
 subActivityDomain = membershipOfSubActivityDomain  ∘  aggregationOfOperatingDomainSubActivityDomain
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Business Domain: 
-Composition of a sub Business Function Architecture in a parent Business Function Architecture .
--}
-specializedBusinessDomain :  Linkage OperatingDomain OperatingDomain
-specializedBusinessDomain = make_subTypeOf "Specialized Business Domain" "Specialized Business Domain"
-
-postulate -- specializedBusinessDomain is subTypeOf specializedAgent
-  st-325a37b366f349dd-2b5b440b66ed56d4  : specializedBusinessDomain  ⊏⋆ᵣ  specializedAgent

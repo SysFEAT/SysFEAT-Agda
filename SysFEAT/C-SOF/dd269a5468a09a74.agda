@@ -20,8 +20,8 @@ module SysFEAT.C-SOF.dd269a5468a09a74 where -- ========== ConceptualBusinessRule
 open import Agda.Primitive
 open import SysFEAT.SOF.190c74f868966584 public -- BehavioralRule
 
-ConceptualBusinessRule : AssetPropertyType
-ConceptualBusinessRule = AssetProperty
+ConceptualBusinessRule : BehaviorRuleMetaClass
+ConceptualBusinessRule = BehavioralRule
 
 
 --  ConceptualBusinessRule is subTypeOf BehavioralRule

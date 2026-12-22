@@ -19,10 +19,10 @@ module SysFEAT.C-SOF.7c4097c855271c8e where -- ========== ConceptualEnvironment
 open import Agda.Primitive
 open import SysFEAT.C-SOF.f97e3e30632b31c1 public -- ConceptualEcosystem
 open import SysFEAT.SOF.d6cd0fd95ab9744b public -- AgentTypeEnvironment
-open import SysFEAT.R-SOF.9dcea2655ec768ee public -- BusinessServiceInterface
 open import SysFEAT.C-SOF.08d180d4678a2c8f public -- Supplier
 open import SysFEAT.C-SOF.9810b060551137d0 public -- OperatingDomain
 open import SysFEAT.C-SOF.08d181af678a2d51 public -- Customer
+open import SysFEAT.R-SOF.9dcea2655ec768ee public -- BusinessServiceInterface
 
 ConceptualEnvironment : IndividualMetaClass
 ConceptualEnvironment = ClassOfIndividual
@@ -38,36 +38,6 @@ st-7c4097c855271c8e-d6cd0fd95ab9744b = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Business Interaction: -}
--- Aggregate Member : Business Interaction
-BusinessInteraction : IndividualMetaClass
-BusinessInteraction = ClassOfIndividual
-
-
-
---  BusinessInteraction is subTypeOf ServiceChannel
-st-1c3bfa59601c6817-80be29065fc2a83d : BusinessInteraction ⊏ₑ ServiceChannel
-st-1c3bfa59601c6817-80be29065fc2a83d = polySubTypeOf-identity
-
--- Membership relation
-membershipOfBusinessInteraction :  Linkage ConceptualEnvironment BusinessInteraction
-membershipOfBusinessInteraction = make_upwardNestingRelation "businessInteraction membership" "nested businessInteraction"
-
--- Aggregation relation
-aggregationOfBusinessServiceInterfaceBusinessInteraction :  Linkage BusinessInteraction BusinessServiceInterface
-aggregationOfBusinessServiceInterfaceBusinessInteraction = make_Relation "BusinessServiceInterface aggregation" "aggregated BusinessServiceInterface"
-
-{- businessInteraction : derived relation obtained by composing
-   membershipOfBusinessInteraction and aggregationOfBusinessServiceInterfaceBusinessInteraction
-   It directly links an Conceptual Environment to the final aggregated BusinessServiceInterface
-   hiding the reifying BusinessInteraction
--}
-businessInteraction : Linkage ConceptualEnvironment BusinessServiceInterface
-businessInteraction = membershipOfBusinessInteraction  ∘  aggregationOfBusinessServiceInterfaceBusinessInteraction
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Partner Supplier: -}
@@ -156,6 +126,36 @@ aggregationOfCustomerCustomer = make_Relation "Customer aggregation" "aggregated
 -}
 customer : Linkage ConceptualEnvironment Customer
 customer = membershipOfCustomer  ∘  aggregationOfCustomerCustomer
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Business Interaction: -}
+-- Aggregate Member : Business Interaction
+BusinessInteraction : IndividualMetaClass
+BusinessInteraction = ClassOfIndividual
+
+
+
+--  BusinessInteraction is subTypeOf ServiceChannel
+st-1c3bfa59601c6817-80be29065fc2a83d : BusinessInteraction ⊏ₑ ServiceChannel
+st-1c3bfa59601c6817-80be29065fc2a83d = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfBusinessInteraction :  Linkage ConceptualEnvironment BusinessInteraction
+membershipOfBusinessInteraction = make_upwardNestingRelation "businessInteraction membership" "nested businessInteraction"
+
+-- Aggregation relation
+aggregationOfBusinessServiceInterfaceBusinessInteraction :  Linkage BusinessInteraction BusinessServiceInterface
+aggregationOfBusinessServiceInterfaceBusinessInteraction = make_Relation "BusinessServiceInterface aggregation" "aggregated BusinessServiceInterface"
+
+{- businessInteraction : derived relation obtained by composing
+   membershipOfBusinessInteraction and aggregationOfBusinessServiceInterfaceBusinessInteraction
+   It directly links an Conceptual Environment to the final aggregated BusinessServiceInterface
+   hiding the reifying BusinessInteraction
+-}
+businessInteraction : Linkage ConceptualEnvironment BusinessServiceInterface
+businessInteraction = membershipOfBusinessInteraction  ∘  aggregationOfBusinessServiceInterfaceBusinessInteraction
 
 
 
