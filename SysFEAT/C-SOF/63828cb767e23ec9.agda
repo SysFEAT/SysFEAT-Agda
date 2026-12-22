@@ -15,14 +15,14 @@ Documentation : https://framework.sysfeat.com/pages/63828cb767e23ec9.htm
 module SysFEAT.C-SOF.63828cb767e23ec9 where -- ========== ConceptualOperatingConnection
 
 open import Agda.Primitive
-open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnection
+open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnectionType
 
 ConceptualOperatingConnection : IndividualMetaClass
 ConceptualOperatingConnection = ClassOfIndividual
 
 
---  ConceptualOperatingConnection is subTypeOf OperatingConnection
-st-63828cb767e23ec9-21c5276e655759fb : ConceptualOperatingConnection ⊏ₑ OperatingConnection
+--  ConceptualOperatingConnection is subTypeOf OperatingConnectionType
+st-63828cb767e23ec9-21c5276e655759fb : ConceptualOperatingConnection ⊏ₑ OperatingConnectionType
 st-63828cb767e23ec9-21c5276e655759fb = polySubTypeOf-identity
 
 

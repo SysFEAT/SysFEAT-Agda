@@ -19,10 +19,10 @@ External references:
 module SysFEAT.C-SOF.sysfeat-domain-19dc1a30555649d9 where -- ========== Conceptual Operating Model
 
 open import SysFEAT.C-SOF.sysfeat-domain-07e72dd55ecc888a public -- Enterprise Glossary
-open import SysFEAT.SOF.sysfeat-domain-02af0a4b5a182417 public -- System Operating Framework - SOF
-open import SysFEAT.R-SOF.sysfeat-domain-d670b6155ffe8bb1 public -- SOF - Business Resource Operating Pattern (B-SOF)
+open import SysFEAT.SOF.sysfeat-domain-02af0a4b5a182417 public -- SOF - System Operating Framework
+open import SysFEAT.R-SOF.sysfeat-domain-d670b6155ffe8bb1 public -- B-SOF - Business Resource Operating Pattern
 open import SysFEAT.SOF.sysfeat-domain-0c450d696a031e95 public -- Systemic and Conceptualization Levels
-open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets
+open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets and Properties
 
 open import SysFEAT.C-SOF.c8b2238961e5385a public -- Conceptual Operating Asset
 open import SysFEAT.C-SOF.57dfc5f555093444 public -- Value Stream

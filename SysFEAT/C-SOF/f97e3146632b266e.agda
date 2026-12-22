@@ -51,15 +51,15 @@ membershipOfBusinessFunctionParticipant :  Linkage ConceptualInteractionScenario
 membershipOfBusinessFunctionParticipant = make_upwardNestingRelation "businessFunctionParticipant membership" "nested businessFunctionParticipant"
 
 -- Aggregation relation
-f97E4064632B3561 :  Linkage BusinessFunctionParticipant ConceptualOperatingAsset
-f97E4064632B3561 = make_Relation "ConceptualOperatingAsset aggregation" "aggregated ConceptualOperatingAsset"
+aggregationOfConceptualOperatingAssetBusinessFunctionParticipant :  Linkage BusinessFunctionParticipant ConceptualOperatingAsset
+aggregationOfConceptualOperatingAssetBusinessFunctionParticipant = make_Relation "ConceptualOperatingAsset aggregation" "aggregated ConceptualOperatingAsset"
 
 {- businessFunctionParticipant : derived relation obtained by composing
-   membershipOfBusinessFunctionParticipant and f97E4064632B3561
+   membershipOfBusinessFunctionParticipant and aggregationOfConceptualOperatingAssetBusinessFunctionParticipant
    It directly links an Conceptual Interaction Scenario to the final aggregated ConceptualOperatingAsset
    hiding the reifying BusinessFunctionParticipant
 -}
 businessFunctionParticipant : Linkage ConceptualInteractionScenario ConceptualOperatingAsset
-businessFunctionParticipant = membershipOfBusinessFunctionParticipant  ∘  f97E4064632B3561
+businessFunctionParticipant = membershipOfBusinessFunctionParticipant  ∘  aggregationOfConceptualOperatingAssetBusinessFunctionParticipant
 
 

@@ -116,42 +116,6 @@ valueStageFlow = membershipOfValueStageFlow  ∘  aggregationOfConceptualOutcome
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Value Stream Stage: 
-Involvment of a Value Stream as a step of a parent Value Stream.
--}
--- Aggregate Member : Value Stream Stage
-ValueStreamStage : IndividualMetaClass
-ValueStreamStage = ClassOfIndividual
-
-
-
---  ValueStreamStage is subTypeOf OperatingAssetPart
-st-3b4b43635ebc30a5-b776b8c668b04b35 : ValueStreamStage ⊏ₑ OperatingAssetPart
-st-3b4b43635ebc30a5-b776b8c668b04b35 = polySubTypeOf-identity
-
---  ValueStreamStage is subTypeOf ProcessStep
-st-3b4b43635ebc30a5-8e1390925ebe3db7 : ValueStreamStage ⊏ₑ ProcessStep
-st-3b4b43635ebc30a5-8e1390925ebe3db7 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfValueStreamStage :  Linkage ValueStream ValueStreamStage
-membershipOfValueStreamStage = make_upwardNestingRelation "valueStreamStage membership" "nested valueStreamStage"
-
--- Aggregation relation
-aggregationOfValueStreamValueStreamStage :  Linkage ValueStreamStage ValueStream
-aggregationOfValueStreamValueStreamStage = make_Relation "ValueStream aggregation" "aggregated ValueStream"
-
-{- valueStreamStage : derived relation obtained by composing
-   membershipOfValueStreamStage and aggregationOfValueStreamValueStreamStage
-   It directly links an Value Stream to the final aggregated ValueStream
-   hiding the reifying ValueStreamStage
--}
-valueStreamStage : Linkage ValueStream ValueStream
-valueStreamStage = membershipOfValueStreamStage  ∘  aggregationOfValueStreamValueStreamStage
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Value Stream Store: 
 Store of Business Objects that the Value Stream requires for the executing of its activities.
 -}
@@ -210,6 +174,42 @@ aggregationOfBusinessCapabilityRequiredCapability = make_Relation "BusinessCapab
 -}
 requiredCapability : Linkage ValueStream BusinessCapability
 requiredCapability = membershipOfRequiredCapability  ∘  aggregationOfBusinessCapabilityRequiredCapability
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Value Stream Stage: 
+Involvment of a Value Stream as a step of a parent Value Stream.
+-}
+-- Aggregate Member : Value Stream Stage
+ValueStreamStage : IndividualMetaClass
+ValueStreamStage = ClassOfIndividual
+
+
+
+--  ValueStreamStage is subTypeOf OperatingAssetPartType
+st-3b4b43635ebc30a5-b776b8c668b04b35 : ValueStreamStage ⊏ₑ OperatingAssetPartType
+st-3b4b43635ebc30a5-b776b8c668b04b35 = polySubTypeOf-identity
+
+--  ValueStreamStage is subTypeOf ProcessStepType
+st-3b4b43635ebc30a5-8e1390925ebe3db7 : ValueStreamStage ⊏ₑ ProcessStepType
+st-3b4b43635ebc30a5-8e1390925ebe3db7 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfValueStreamStage :  Linkage ValueStream ValueStreamStage
+membershipOfValueStreamStage = make_upwardNestingRelation "valueStreamStage membership" "nested valueStreamStage"
+
+-- Aggregation relation
+aggregationOfValueStreamValueStreamStage :  Linkage ValueStreamStage ValueStream
+aggregationOfValueStreamValueStreamStage = make_Relation "ValueStream aggregation" "aggregated ValueStream"
+
+{- valueStreamStage : derived relation obtained by composing
+   membershipOfValueStreamStage and aggregationOfValueStreamValueStreamStage
+   It directly links an Value Stream to the final aggregated ValueStream
+   hiding the reifying ValueStreamStage
+-}
+valueStreamStage : Linkage ValueStream ValueStream
+valueStreamStage = membershipOfValueStreamStage  ∘  aggregationOfValueStreamValueStreamStage
 
 
 

@@ -18,8 +18,8 @@ open import Agda.Primitive
 open import SysFEAT.C-SOF.6bf190796859b4ff public -- BusinessDictionaryBlock
 open import SysFEAT.C-SOF.229b34eb5b3f79d2 public -- ConceptualEntity
 
-ConceptView : BoundedIndividualMetaClass
-ConceptView = ClassOfBoundedIndividual
+ConceptView : IndividualMetaClass
+ConceptView = ClassOfIndividual
 
 
 --  ConceptView withAspect BusinessDictionaryBlock
@@ -32,6 +32,14 @@ st-229b33d95b3f7993-229b34eb5b3f79d2 = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Base Type: -}
+baseType :  Linkage ConceptView ConceptualEntity
+baseType = make_subTypeOf "Base Type" "Base Type"
+
+postulate -- baseType is subTypeOf specializedClassOfIndividual
+  st-40cd57cc6ade30eb-e429632e66ec72ab  : baseType  ⊏⋆ᵣ  specializedClassOfIndividual
 
 -- -------------------------------------------------------------------------------------------- 
 {- Referencing Member: -}
@@ -50,16 +58,16 @@ membershipOfReferencingMember :  Linkage ConceptView ReferencingMember
 membershipOfReferencingMember = make_upwardNestingRelation "referencingMember membership" "nested referencingMember"
 
 -- Aggregation relation
-dFA4E1325EBB492A :  Linkage ReferencingMember ConceptualEntity
-dFA4E1325EBB492A = make_Relation "ConceptualEntity aggregation" "aggregated ConceptualEntity"
+aggregationOfConceptualEntityReferencingMember :  Linkage ReferencingMember ConceptualEntity
+aggregationOfConceptualEntityReferencingMember = make_Relation "ConceptualEntity aggregation" "aggregated ConceptualEntity"
 
 {- referencingMember : derived relation obtained by composing
-   membershipOfReferencingMember and dFA4E1325EBB492A
+   membershipOfReferencingMember and aggregationOfConceptualEntityReferencingMember
    It directly links an Concept View to the final aggregated ConceptualEntity
    hiding the reifying ReferencingMember
 -}
 referencingMember : Linkage ConceptView ConceptualEntity
-referencingMember = membershipOfReferencingMember  ∘  dFA4E1325EBB492A
+referencingMember = membershipOfReferencingMember  ∘  aggregationOfConceptualEntityReferencingMember
 
 
 
@@ -80,23 +88,15 @@ membershipOfEmbeddingMember :  Linkage ConceptView EmbeddingMember
 membershipOfEmbeddingMember = make_upwardNestingRelation "embeddingMember membership" "nested embeddingMember"
 
 -- Aggregation relation
-dFA4E11C5EBB489E :  Linkage EmbeddingMember ConceptualEntity
-dFA4E11C5EBB489E = make_Relation "ConceptualEntity aggregation" "aggregated ConceptualEntity"
+aggregationOfConceptualEntityEmbeddingMember :  Linkage EmbeddingMember ConceptualEntity
+aggregationOfConceptualEntityEmbeddingMember = make_Relation "ConceptualEntity aggregation" "aggregated ConceptualEntity"
 
 {- embeddingMember : derived relation obtained by composing
-   membershipOfEmbeddingMember and dFA4E11C5EBB489E
+   membershipOfEmbeddingMember and aggregationOfConceptualEntityEmbeddingMember
    It directly links an Concept View to the final aggregated ConceptualEntity
    hiding the reifying EmbeddingMember
 -}
 embeddingMember : Linkage ConceptView ConceptualEntity
-embeddingMember = membershipOfEmbeddingMember  ∘  dFA4E11C5EBB489E
+embeddingMember = membershipOfEmbeddingMember  ∘  aggregationOfConceptualEntityEmbeddingMember
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Base Type: -}
-baseType :  Linkage ConceptView ConceptualEntity
-baseType = make_subTypeOf "Base Type" "Base Type"
-
-postulate -- baseType is subTypeOf specializedClassOfIndividual
-  st-40cd57cc6ade30eb-e429632e66ec72ab  : baseType  ⊏⋆ᵣ  specializedClassOfIndividual

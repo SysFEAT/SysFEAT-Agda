@@ -53,15 +53,15 @@ membershipOfConceptualOutcome :  Linkage ConceptualOutcomeEvent ConceptualOutcom
 membershipOfConceptualOutcome = make_upwardNestingRelation "conceptualOutcome membership" "nested conceptualOutcome"
 
 -- Aggregation relation
-a135A5E46786358C :  Linkage ConceptualOutcome ConceptualAsset
-a135A5E46786358C = make_Relation "ConceptualAsset aggregation" "aggregated ConceptualAsset"
+aggregationOfConceptualAssetConceptualOutcome :  Linkage ConceptualOutcome ConceptualAsset
+aggregationOfConceptualAssetConceptualOutcome = make_Relation "ConceptualAsset aggregation" "aggregated ConceptualAsset"
 
 {- conceptualOutcome : derived relation obtained by composing
-   membershipOfConceptualOutcome and a135A5E46786358C
+   membershipOfConceptualOutcome and aggregationOfConceptualAssetConceptualOutcome
    It directly links an Conceptual Outcome Event to the final aggregated ConceptualAsset
    hiding the reifying ConceptualOutcome
 -}
 conceptualOutcome : Linkage ConceptualOutcomeEvent ConceptualAsset
-conceptualOutcome = membershipOfConceptualOutcome  ∘  a135A5E46786358C
+conceptualOutcome = membershipOfConceptualOutcome  ∘  aggregationOfConceptualAssetConceptualOutcome
 
 

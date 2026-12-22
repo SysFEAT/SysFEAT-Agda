@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Enterprise Glossary: 
-The Enterprise Glossary domain comprises the Concepts, relationships and Terms used to build the glossary of an enterprise.Business Dictionary Blocks aim at providing semantic context to Dictionary Assets.
+The Enterprise Glossary domain comprises the Concepts, relationships and Terms used to build the dictionary and glossary of an enterprise.Business Dictionary Blocks aim at providing semantic context to Dictionary Assets.
 
 Documentation : https://framework.sysfeat.com/pages/07e72dd55ecc888a.htm
 
@@ -19,7 +19,7 @@ open import SysFEAT.UpperOntology.sysfeat-domain-c0ada1f76b16a875 public -- Term
 open import SysFEAT.SOF.sysfeat-domain-8d6d915c685f8689 public -- Information Packaging
 open import SysFEAT.SOF.sysfeat-domain-0c450d696a031e95 public -- Systemic and Conceptualization Levels
 open import SysFEAT.UpperOntology.sysfeat-domain-fb342c5665561f29 public -- 4D Composite Knowledge Graph
-open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets
+open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets and Properties
 
 open import SysFEAT.C-SOF.0626070868b25f1d public -- State Concept
 open import SysFEAT.C-SOF.362fc4365b3c39b8 public -- Concept

@@ -25,8 +25,8 @@ open import SysFEAT.SOF.a04ea65b6ae745ef public -- ConceptualLevel
 open import SysFEAT.SOF.d6cd2cea5ab98e5f public -- InformationEntity
 open import SysFEAT.C-SOF.190c2cd368965534 public -- ConceptProperty
 
-ConceptualEntity : BoundedIndividualMetaClass
-ConceptualEntity = ClassOfBoundedIndividual
+ConceptualEntity : IndividualMetaClass
+ConceptualEntity = ClassOfIndividual
 
 
 --  ConceptualEntity withAspect ConceptualLevel
@@ -41,36 +41,12 @@ st-229b34eb5b3f79d2-d6cd2cea5ab98e5f = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Concept Attribute: 
-Immutable characteristics of a Conceptual Entity.The default cardinality is [0..1] which means that Concept Property optional.
--}
--- Aggregate Member : Concept Attribute
-ConceptAttribute : PropertyType
-ConceptAttribute = Property
+{- Specialized Conceptual Entity: -}
+specializedConceptualEntity :  Linkage ConceptualEntity ConceptualEntity
+specializedConceptualEntity = make_subTypeOf "Specialized Conceptual Entity" "Specialized Conceptual Entity"
 
-
-
---  ConceptAttribute is subTypeOf QualifyingInformationProperty
-st-d266e1f268b15d34-c189d89268ae51cd : ConceptAttribute ⊏ₑ QualifyingInformationProperty
-st-d266e1f268b15d34-c189d89268ae51cd = polySubTypeOf-identity
-
--- Membership relation
-membershipOfConceptAttribute :  Linkage ConceptualEntity ConceptAttribute
-membershipOfConceptAttribute = make_upwardNestingRelation "conceptAttribute membership" "nested conceptAttribute"
-
--- Aggregation relation
-aggregationOfConceptPropertyConceptAttribute :  Linkage ConceptAttribute ConceptProperty
-aggregationOfConceptPropertyConceptAttribute = make_Relation "ConceptProperty aggregation" "aggregated ConceptProperty"
-
-{- conceptAttribute : derived relation obtained by composing
-   membershipOfConceptAttribute and aggregationOfConceptPropertyConceptAttribute
-   It directly links an Conceptual Entity to the final aggregated ConceptProperty
-   hiding the reifying ConceptAttribute
--}
-conceptAttribute : Linkage ConceptualEntity ConceptProperty
-conceptAttribute = membershipOfConceptAttribute  ∘  aggregationOfConceptPropertyConceptAttribute
-
-
+postulate -- specializedConceptualEntity is subTypeOf specializedInformationEntity
+  st-325a344766f33adf-325a37b966f34da2  : specializedConceptualEntity  ⊏⋆ᵣ  specializedInformationEntity
 
 -- -------------------------------------------------------------------------------------------- 
 {- Concept Relation: 
@@ -105,9 +81,33 @@ conceptRelation = membershipOfConceptRelation  ∘  aggregationOfConceptualEntit
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Conceptual Entity: -}
-specializedConceptualEntity :  Linkage ConceptualEntity ConceptualEntity
-specializedConceptualEntity = make_subTypeOf "Specialized Conceptual Entity" "Specialized Conceptual Entity"
+{- Concept Attribute: 
+Immutable characteristics of a Conceptual Entity.The default cardinality is [0..1] which means that Concept Property optional.
+-}
+-- Aggregate Member : Concept Attribute
+ConceptAttribute : PropertyType
+ConceptAttribute = Property
 
-postulate -- specializedConceptualEntity is subTypeOf specializedInformationEntity
-  st-325a344766f33adf-325a37b966f34da2  : specializedConceptualEntity  ⊏⋆ᵣ  specializedInformationEntity
+
+
+--  ConceptAttribute is subTypeOf QualifyingInformationProperty
+st-d266e1f268b15d34-c189d89268ae51cd : ConceptAttribute ⊏ₑ QualifyingInformationProperty
+st-d266e1f268b15d34-c189d89268ae51cd = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfConceptAttribute :  Linkage ConceptualEntity ConceptAttribute
+membershipOfConceptAttribute = make_upwardNestingRelation "conceptAttribute membership" "nested conceptAttribute"
+
+-- Aggregation relation
+aggregationOfConceptPropertyConceptAttribute :  Linkage ConceptAttribute ConceptProperty
+aggregationOfConceptPropertyConceptAttribute = make_Relation "ConceptProperty aggregation" "aggregated ConceptProperty"
+
+{- conceptAttribute : derived relation obtained by composing
+   membershipOfConceptAttribute and aggregationOfConceptPropertyConceptAttribute
+   It directly links an Conceptual Entity to the final aggregated ConceptProperty
+   hiding the reifying ConceptAttribute
+-}
+conceptAttribute : Linkage ConceptualEntity ConceptProperty
+conceptAttribute = membershipOfConceptAttribute  ∘  aggregationOfConceptPropertyConceptAttribute
+
+
