@@ -32,7 +32,7 @@ st-2cc9717155263b89-bcebd0175491272a = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Sub-Committee: -}
 -- Aggregate Member : Sub-Committee
-SubCommittee : AggregateHolonymyType
+SubCommittee : BoundedHolonymyType
 SubCommittee = AggregateHolonymy
 
 
@@ -64,7 +64,7 @@ subCommittee = membershipOfSubCommittee  ∘  aggregationOfGovernanceCommitteeSu
 Role of a person in a Governance Committee.
 -}
 -- Aggregate Member : Committee member
-Committeemember : AggregateHolonymyType
+Committeemember : BoundedHolonymyType
 Committeemember = AggregateHolonymy
 
 

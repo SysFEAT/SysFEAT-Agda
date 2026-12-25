@@ -35,36 +35,6 @@ postulate -- IndividualProcess is PowerInstanceOf Action Process Type
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Individual Process Step: -}
--- Aggregate Member : Individual Process Step
-IndividualProcessStep : ProcessStepType
-IndividualProcessStep = IndividualBehaviorPart
-
-
-
---  IndividualProcessStep is subTypeOf IndividualBehaviorPart
-st-ffb903ac68d37181-ffb9011b68d36c96 : IndividualProcessStep ⊏ₑ IndividualBehaviorPart
-st-ffb903ac68d37181-ffb9011b68d36c96 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfIndividualProcessStep :  Linkage IndividualProcess IndividualProcessStep
-membershipOfIndividualProcessStep = make_upwardNestingRelation "individualProcessStep membership" "nested individualProcessStep"
-
--- Aggregation relation
-aggregationOfIndividualProcessIndividualProcessStep :  Linkage IndividualProcessStep IndividualProcess
-aggregationOfIndividualProcessIndividualProcessStep = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
-
-{- individualProcessStep : derived relation obtained by composing
-   membershipOfIndividualProcessStep and aggregationOfIndividualProcessIndividualProcessStep
-   It directly links an Individual Process to the final aggregated IndividualProcess
-   hiding the reifying IndividualProcessStep
--}
-individualProcessStep : Linkage IndividualProcess IndividualProcess
-individualProcessStep = membershipOfIndividualProcessStep  ∘  aggregationOfIndividualProcessIndividualProcessStep
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Active Participant: 
 An Active Participant is the Aggregate Holonymy of an Individual Agent that indicates that the aggregated Individual Agent is an active participant of the Individual Process.
 -}
@@ -93,5 +63,35 @@ aggregationOfIndividualOperatingAssetActiveParticipant = make_Relation "Individu
 -}
 activeParticipant : Linkage IndividualProcess IndividualOperatingAsset
 activeParticipant = membershipOfActiveParticipant  ∘  aggregationOfIndividualOperatingAssetActiveParticipant
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Individual Process Step: -}
+-- Aggregate Member : Individual Process Step
+IndividualProcessStep : ProcessStepType
+IndividualProcessStep = IndividualBehaviorPart
+
+
+
+--  IndividualProcessStep is subTypeOf IndividualBehaviorPart
+st-ffb903ac68d37181-ffb9011b68d36c96 : IndividualProcessStep ⊏ₑ IndividualBehaviorPart
+st-ffb903ac68d37181-ffb9011b68d36c96 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfIndividualProcessStep :  Linkage IndividualProcess IndividualProcessStep
+membershipOfIndividualProcessStep = make_upwardNestingRelation "individualProcessStep membership" "nested individualProcessStep"
+
+-- Aggregation relation
+aggregationOfIndividualProcessIndividualProcessStep :  Linkage IndividualProcessStep IndividualProcess
+aggregationOfIndividualProcessIndividualProcessStep = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
+
+{- individualProcessStep : derived relation obtained by composing
+   membershipOfIndividualProcessStep and aggregationOfIndividualProcessIndividualProcessStep
+   It directly links an Individual Process to the final aggregated IndividualProcess
+   hiding the reifying IndividualProcessStep
+-}
+individualProcessStep : Linkage IndividualProcess IndividualProcess
+individualProcessStep = membershipOfIndividualProcessStep  ∘  aggregationOfIndividualProcessIndividualProcessStep
 
 

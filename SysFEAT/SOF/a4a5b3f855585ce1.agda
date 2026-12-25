@@ -29,9 +29,9 @@ open import SysFEAT.UpperOntology.155152656b1d49d2 public -- ClassOfAggregateInd
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.SOF.e53af71366e37de2 public -- ConditionPropertyType
 open import SysFEAT.SOF.4efc6b346ae48db7 public -- AssetCategoryType
-open import SysFEAT.SOF.f69620466a0f9c2f public -- AssetCategorizationSchema
 open import SysFEAT.SOF.0e55206a66f11ec5 public -- RiskType
 open import SysFEAT.SOF.190c7429689664b5 public -- Policy
+open import SysFEAT.SOF.f69620466a0f9c2f public -- AssetCategorizationSchema
 
 AssetType : IndividualMetaClass
 AssetType = ClassOfIndividual
@@ -47,6 +47,16 @@ st-a4a5b3f855585ce1-155152656b1d49d2 = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Asset: 
+A specialization of Asset Types.
+-}
+specializedAsset :  Linkage AssetType AssetType
+specializedAsset = make_subTypeOf "Specialized Asset" "Specialized Asset"
+
+postulate -- specializedAsset is subTypeOf specializedClassOfAggregateIndividual
+  st-12b0287266e936d5-f6e61d086b295c4f  : specializedAsset  ⊏⋆ᵣ  specializedClassOfAggregateIndividual
 
 -- -------------------------------------------------------------------------------------------- 
 {- Realized Asset: 
@@ -69,16 +79,6 @@ postulate -- assetTypeQualification is subTypeOf qualifyingProperty
   st-a04ea2346ae7302f-16621f9a689131e0  : assetTypeQualification  ⊏⋆ᵣ  qualifyingProperty
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Asset: 
-A specialization of Asset Types.
--}
-specializedAsset :  Linkage AssetType AssetType
-specializedAsset = make_subTypeOf "Specialized Asset" "Specialized Asset"
-
-postulate -- specializedAsset is subTypeOf specializedClassOfAggregateIndividual
-  st-12b0287266e936d5-f6e61d086b295c4f  : specializedAsset  ⊏⋆ᵣ  specializedClassOfAggregateIndividual
-
--- -------------------------------------------------------------------------------------------- 
 {- Applicable Condition Type: 
 Set of Condition Property Types that can be applied to an Asset Type.
 -}
@@ -93,14 +93,6 @@ assetCategorization = make_subTypeOf "Asset Categorization" "Asset Categorizatio
 
 postulate -- assetCategorization is subTypeOf conceptCategorization
   st-4efc6b426ae48e32-8d1fcd3c6ae82f99  : ∀ {u} → assetCategorization {u}  ⊏⋆ᵣ  conceptCategorization {lzero} {u}
-
--- -------------------------------------------------------------------------------------------- 
-{- Applicable Asset Scheme: -}
-applicableAssetScheme : ∀ {u} →  Linkage AssetType (AssetCategorizationSchema u)
-applicableAssetScheme = make_classOfRelation "Applicable Asset Scheme" "Applicable Asset Scheme"
-
-postulate -- applicableAssetScheme is subTypeOf applicableScheme
-  st-f69620606a0f9c94-d85ffebc6afa62f1  : ∀ {u} → applicableAssetScheme {u}  ⊏⋆ᵣ  applicableScheme {lzero} {u}
 
 -- -------------------------------------------------------------------------------------------- 
 {- Risk: 
@@ -169,3 +161,11 @@ policyConformance : Linkage AssetType Policy
 policyConformance = membershipOfPolicyConformance  ∘  aggregationOfPolicyPolicyConformance
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Applicable Asset Scheme: -}
+applicableAssetScheme : ∀ {u} →  Linkage AssetType (AssetCategorizationSchema u)
+applicableAssetScheme = make_classOfRelation "Applicable Asset Scheme" "Applicable Asset Scheme"
+
+postulate -- applicableAssetScheme is subTypeOf applicableScheme
+  st-f69620606a0f9c94-d85ffebc6afa62f1  : ∀ {u} → applicableAssetScheme {u}  ⊏⋆ᵣ  applicableScheme {lzero} {u}

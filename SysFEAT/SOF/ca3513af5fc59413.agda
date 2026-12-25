@@ -31,6 +31,66 @@ st-ca3513af5fc59413-ca35f48a5fc48686 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Scenario Participant: -}
+-- Aggregate Member : Scenario Participant
+ScenarioParticipant : IndividualMetaClass
+ScenarioParticipant = ClassOfIndividual
+
+
+
+--  ScenarioParticipant is subTypeOf EcosystemMember
+st-ca3518a45fc59e76-3d3f4aed6201346c : ScenarioParticipant ⊏ₑ EcosystemMember
+st-ca3518a45fc59e76-3d3f4aed6201346c = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfScenarioParticipant :  Linkage InteractionProcessTypeEnvironment ScenarioParticipant
+membershipOfScenarioParticipant = make_upwardNestingRelation "scenarioParticipant membership" "nested scenarioParticipant"
+
+-- Aggregation relation
+aggregationOfAgentTypeScenarioParticipant :  Linkage ScenarioParticipant AgentType
+aggregationOfAgentTypeScenarioParticipant = make_Relation "AgentType aggregation" "aggregated AgentType"
+
+{- scenarioParticipant : derived relation obtained by composing
+   membershipOfScenarioParticipant and aggregationOfAgentTypeScenarioParticipant
+   It directly links an Interaction Process Type Environment to the final aggregated AgentType
+   hiding the reifying ScenarioParticipant
+-}
+scenarioParticipant : Linkage InteractionProcessTypeEnvironment AgentType
+scenarioParticipant = membershipOfScenarioParticipant  ∘  aggregationOfAgentTypeScenarioParticipant
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Object Flow: -}
+-- Aggregate Member : Object Flow
+ObjectFlow : IndividualMetaClass
+ObjectFlow = ClassOfIndividual
+
+
+
+--  ObjectFlow is subTypeOf OperatingConnector
+st-ca3519b05fc5a0b2-3d3f4b4062013550 : ObjectFlow ⊏ₑ OperatingConnector
+st-ca3519b05fc5a0b2-3d3f4b4062013550 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfObjectFlow :  Linkage InteractionProcessTypeEnvironment ObjectFlow
+membershipOfObjectFlow = make_upwardNestingRelation "objectFlow membership" "nested objectFlow"
+
+-- Aggregation relation
+aggregationOfOutcomeEventObjectFlow :  Linkage ObjectFlow OutcomeEvent
+aggregationOfOutcomeEventObjectFlow = make_Relation "OutcomeEvent aggregation" "aggregated OutcomeEvent"
+
+{- objectFlow : derived relation obtained by composing
+   membershipOfObjectFlow and aggregationOfOutcomeEventObjectFlow
+   It directly links an Interaction Process Type Environment to the final aggregated OutcomeEvent
+   hiding the reifying ObjectFlow
+-}
+objectFlow : Linkage InteractionProcessTypeEnvironment OutcomeEvent
+objectFlow = membershipOfObjectFlow  ∘  aggregationOfOutcomeEventObjectFlow
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Subject Agent: 
 Agent Type that is the subject of the Interaction Process Type Environment.
 -}
@@ -63,36 +123,6 @@ subjectAgent = membershipOfSubjectAgent  ∘  aggregationOfAgentTypeSubjectAgent
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Scenario Participant: -}
--- Aggregate Member : Scenario Participant
-ScenarioParticipant : IndividualMetaClass
-ScenarioParticipant = ClassOfIndividual
-
-
-
---  ScenarioParticipant is subTypeOf EcosystemMember
-st-ca3518a45fc59e76-3d3f4aed6201346c : ScenarioParticipant ⊏ₑ EcosystemMember
-st-ca3518a45fc59e76-3d3f4aed6201346c = polySubTypeOf-identity
-
--- Membership relation
-membershipOfScenarioParticipant :  Linkage InteractionProcessTypeEnvironment ScenarioParticipant
-membershipOfScenarioParticipant = make_upwardNestingRelation "scenarioParticipant membership" "nested scenarioParticipant"
-
--- Aggregation relation
-aggregationOfAgentTypeScenarioParticipant :  Linkage ScenarioParticipant AgentType
-aggregationOfAgentTypeScenarioParticipant = make_Relation "AgentType aggregation" "aggregated AgentType"
-
-{- scenarioParticipant : derived relation obtained by composing
-   membershipOfScenarioParticipant and aggregationOfAgentTypeScenarioParticipant
-   It directly links an Interaction Process Type Environment to the final aggregated AgentType
-   hiding the reifying ScenarioParticipant
--}
-scenarioParticipant : Linkage InteractionProcessTypeEnvironment AgentType
-scenarioParticipant = membershipOfScenarioParticipant  ∘  aggregationOfAgentTypeScenarioParticipant
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Partner Agent: 
 Agent Types which are partners of the Subject Agent of an Interaction Process Type Environment.
 -}
@@ -121,35 +151,5 @@ aggregationOfAgentTypePartnerAgent = make_Relation "AgentType aggregation" "aggr
 -}
 partnerAgent : Linkage InteractionProcessTypeEnvironment AgentType
 partnerAgent = membershipOfPartnerAgent  ∘  aggregationOfAgentTypePartnerAgent
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Object Flow: -}
--- Aggregate Member : Object Flow
-ObjectFlow : IndividualMetaClass
-ObjectFlow = ClassOfIndividual
-
-
-
---  ObjectFlow is subTypeOf OperatingConnector
-st-ca3519b05fc5a0b2-3d3f4b4062013550 : ObjectFlow ⊏ₑ OperatingConnector
-st-ca3519b05fc5a0b2-3d3f4b4062013550 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfObjectFlow :  Linkage InteractionProcessTypeEnvironment ObjectFlow
-membershipOfObjectFlow = make_upwardNestingRelation "objectFlow membership" "nested objectFlow"
-
--- Aggregation relation
-aggregationOfOutcomeEventObjectFlow :  Linkage ObjectFlow OutcomeEvent
-aggregationOfOutcomeEventObjectFlow = make_Relation "OutcomeEvent aggregation" "aggregated OutcomeEvent"
-
-{- objectFlow : derived relation obtained by composing
-   membershipOfObjectFlow and aggregationOfOutcomeEventObjectFlow
-   It directly links an Interaction Process Type Environment to the final aggregated OutcomeEvent
-   hiding the reifying ObjectFlow
--}
-objectFlow : Linkage InteractionProcessTypeEnvironment OutcomeEvent
-objectFlow = membershipOfObjectFlow  ∘  aggregationOfOutcomeEventObjectFlow
 
 
