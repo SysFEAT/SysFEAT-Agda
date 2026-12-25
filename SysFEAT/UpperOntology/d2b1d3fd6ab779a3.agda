@@ -17,8 +17,8 @@ module SysFEAT.UpperOntology.d2b1d3fd6ab779a3 where -- ========== Designation
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.3f066af36858706e public -- VocabularyBlock
 open import SysFEAT.UpperOntology.3aca55ee6aa645c2 public -- ClassOfAbstractEntity
-open import SysFEAT.UpperOntology.d2b1d72f6ab77a41 public -- Language
 open import SysFEAT.UpperOntology.23d5249e68510ff9 public -- Element
+open import SysFEAT.UpperOntology.d2b1d72f6ab77a41 public -- Language
 open import SysFEAT.UpperOntology.67d36e746aa44590 public -- Term
 
 Designation : AbstractEntityMetaClass
@@ -37,6 +37,14 @@ st-d2b1d3fd6ab779a3-3aca55ee6aa645c2 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Designation: -}
+designation : ∀ {u} →  Linkage Designation (Element u)
+designation = make_classOfRelation "Designation" "Designation"
+
+postulate -- designation is subTypeOf existentialDependency
+  st-4aebdcf669642033-cbfce7da685358e9  : ∀ {u} → designation {u}  ⊏⋆ᵣ  existentialDependency {lsuc(lzero)} {u}
+
+-- -------------------------------------------------------------------------------------------- 
 {- Designation Language: 
 The Language is which the designation is expressed.
 -}
@@ -47,14 +55,6 @@ postulate -- designationLanguage is subTypeOf existentialDependency
   st-3d83bf246ad52159-cbfce7da685358e9  : designationLanguage  ⊏⋆ᵣ  existentialDependency {lsuc(lzero)} {lsuc(lzero)}
 postulate -- designationLanguage is subTypeOf classOfMeronymy
   st-3d83bf246ad52159-031e09dc6ad586c4  : designationLanguage  ⊏⋆ᵣ  classOfMeronymy
-
--- -------------------------------------------------------------------------------------------- 
-{- Designation: -}
-designation : ∀ {u} →  Linkage Designation (Element u)
-designation = make_classOfRelation "Designation" "Designation"
-
-postulate -- designation is subTypeOf existentialDependency
-  st-4aebdcf669642033-cbfce7da685358e9  : ∀ {u} → designation {u}  ⊏⋆ᵣ  existentialDependency {lsuc(lzero)} {u}
 
 -- -------------------------------------------------------------------------------------------- 
 {- Designating Term: -}
