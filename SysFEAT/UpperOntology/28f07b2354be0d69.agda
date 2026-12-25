@@ -25,8 +25,8 @@ module SysFEAT.UpperOntology.28f07b2354be0d69 where -- ========== BoundedIndivid
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.8cfa941b6852781f public -- BoundedAggregate
 open import SysFEAT.UpperOntology.155154906b1d4c2c public -- AggregateIndividual
-open import SysFEAT.UpperOntology.3492c53e619642ed public -- ClassOfBoundedIndividual
 open import SysFEAT.UpperOntology.267b6a126675a0b9 public -- TemporalBounding
+open import SysFEAT.UpperOntology.3492c53e619642ed public -- ClassOfBoundedIndividual
 
 BoundedIndividual : ClassOfBoundedIndividual
 BoundedIndividual = AggregateIndividual
@@ -44,6 +44,44 @@ postulate -- BoundedIndividual is PowerInstanceOf Class of Bounded Individual
   pi-96a19b6566e85713 : BoundedIndividual ∷ₚₑ ClassOfBoundedIndividual
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Aggregate Holonymy: 
+Aggregate Holonymy is a reified Holonymy Relation where the composed Bounded Individual becomes a Bounded Member of the whole Bounded Individual.
+-}
+-- Aggregate Member : Aggregate Holonymy
+AggregateHolonymy : BoundedHolonymyType
+AggregateHolonymy = Individual
+
+
+
+--  AggregateHolonymy is subTypeOf Individual
+st-c2f2c9a166ea50e2-4df9512266826e23 : AggregateHolonymy ⊏ₑ Individual
+st-c2f2c9a166ea50e2-4df9512266826e23 = polySubTypeOf-identity
+
+--  AggregateHolonymy withAspect BoundedMember
+st-c2f2c9a166ea50e2-0eb999956855e070 : AggregateHolonymy ⊏ₐₑ BoundedMember lzero
+st-c2f2c9a166ea50e2-0eb999956855e070 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfAggregateHolonymy :  Linkage BoundedIndividual AggregateHolonymy
+membershipOfAggregateHolonymy = make_upwardNestingRelation "aggregateHolonymy membership" "nested aggregateHolonymy"
+
+-- Aggregation relation
+aggregationOfBoundedIndividualAggregateHolonymy :  Linkage AggregateHolonymy BoundedIndividual
+aggregationOfBoundedIndividualAggregateHolonymy = make_Relation "BoundedIndividual aggregation" "aggregated BoundedIndividual"
+
+{- aggregateHolonymy : derived relation obtained by composing
+   membershipOfAggregateHolonymy and aggregationOfBoundedIndividualAggregateHolonymy
+   It directly links an Bounded Individual to the final aggregated BoundedIndividual
+   hiding the reifying AggregateHolonymy
+-}
+aggregateHolonymy : Linkage BoundedIndividual BoundedIndividual
+aggregateHolonymy = membershipOfAggregateHolonymy  ∘  aggregationOfBoundedIndividualAggregateHolonymy
+
+postulate -- aggregateHolonymy is subTypeOf holonymyRelation
+  st-c2f2c9a166ea50e2-f626f77b6ad475d4  : aggregateHolonymy  ⊏⋆ᵣ  holonymyRelation
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Temporal Ordering: -}
@@ -77,42 +115,4 @@ aggregationOfTemporalBoundingTemporalOrdering = make_Relation "TemporalBounding 
 temporalOrdering : Linkage BoundedIndividual TemporalBounding
 temporalOrdering = membershipOfTemporalOrdering  ∘  aggregationOfTemporalBoundingTemporalOrdering
 
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Aggregate Holonymy: 
-Aggregate Holonymy is a reified Holonymy Relation where the composed Bounded Individual becomes a Bounded Member of the whole Bounded Individual.
--}
--- Aggregate Member : Aggregate Holonymy
-AggregateHolonymy : AggregateHolonymyType
-AggregateHolonymy = Individual
-
-
-
---  AggregateHolonymy is subTypeOf Individual
-st-c2f2c9a166ea50e2-4df9512266826e23 : AggregateHolonymy ⊏ₑ Individual
-st-c2f2c9a166ea50e2-4df9512266826e23 = polySubTypeOf-identity
-
---  AggregateHolonymy withAspect BoundedMember
-st-c2f2c9a166ea50e2-0eb999956855e070 : AggregateHolonymy ⊏ₐₑ BoundedMember lzero
-st-c2f2c9a166ea50e2-0eb999956855e070 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfAggregateHolonymy :  Linkage BoundedIndividual AggregateHolonymy
-membershipOfAggregateHolonymy = make_upwardNestingRelation "aggregateHolonymy membership" "nested aggregateHolonymy"
-
--- Aggregation relation
-aggregationOfBoundedIndividualAggregateHolonymy :  Linkage AggregateHolonymy BoundedIndividual
-aggregationOfBoundedIndividualAggregateHolonymy = make_Relation "BoundedIndividual aggregation" "aggregated BoundedIndividual"
-
-{- aggregateHolonymy : derived relation obtained by composing
-   membershipOfAggregateHolonymy and aggregationOfBoundedIndividualAggregateHolonymy
-   It directly links an Bounded Individual to the final aggregated BoundedIndividual
-   hiding the reifying AggregateHolonymy
--}
-aggregateHolonymy : Linkage BoundedIndividual BoundedIndividual
-aggregateHolonymy = membershipOfAggregateHolonymy  ∘  aggregationOfBoundedIndividualAggregateHolonymy
-
-postulate -- aggregateHolonymy is subTypeOf holonymyRelation
-  st-c2f2c9a166ea50e2-f626f77b6ad475d4  : aggregateHolonymy  ⊏⋆ᵣ  holonymyRelation
 

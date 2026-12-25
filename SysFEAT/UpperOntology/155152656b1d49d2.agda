@@ -73,6 +73,44 @@ postulate -- aggregateQualification is subTypeOf subTypeOfEntity
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Aggregate Holonymy Type: 
+An Aggregate Holonymy Type is a reified flavor of Class of Holonymy whereby the referenced Class of Aggregate Individual is aggregated in its parent (whole) Class of Aggregate Individual.Example:1) A Process Step Type is the reification of the composition of a child process in a parent process.
+-}
+-- Aggregate Member : Aggregate Holonymy Type
+AggregateHolonymyType : IndividualMetaClass
+AggregateHolonymyType = ClassOfIndividual
+
+
+
+--  AggregateHolonymyType is subTypeOf ClassOfIndividual
+st-f6e6dfef6b2e77c7-6aa8cbcb65b32971 : AggregateHolonymyType ⊏ₑ ClassOfIndividual
+st-f6e6dfef6b2e77c7-6aa8cbcb65b32971 = polySubTypeOf-identity
+
+--  AggregateHolonymyType withAspect UnboundedMember
+st-f6e6dfef6b2e77c7-8cfaf71a6852b042 : AggregateHolonymyType ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-f6e6dfef6b2e77c7-8cfaf71a6852b042 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfAggregateHolonymyType :  Linkage ClassOfAggregateIndividual AggregateHolonymyType
+membershipOfAggregateHolonymyType = make_upwardNestingRelation "aggregateHolonymyType membership" "nested aggregateHolonymyType"
+
+-- Aggregation relation
+aggregationOfClassOfAggregateIndividualAggregateHolonymyType :  Linkage AggregateHolonymyType ClassOfAggregateIndividual
+aggregationOfClassOfAggregateIndividualAggregateHolonymyType = make_Relation "ClassOfAggregateIndividual aggregation" "aggregated ClassOfAggregateIndividual"
+
+{- aggregateHolonymyType : derived relation obtained by composing
+   membershipOfAggregateHolonymyType and aggregationOfClassOfAggregateIndividualAggregateHolonymyType
+   It directly links an Class of Aggregate Individual to the final aggregated ClassOfAggregateIndividual
+   hiding the reifying AggregateHolonymyType
+-}
+aggregateHolonymyType : Linkage ClassOfAggregateIndividual ClassOfAggregateIndividual
+aggregateHolonymyType = membershipOfAggregateHolonymyType  ∘  aggregationOfClassOfAggregateIndividualAggregateHolonymyType
+
+postulate -- aggregateHolonymyType is subTypeOf classOfHolonymy
+  st-f6e6dfef6b2e77c7-f62600496ad57ec3  : aggregateHolonymyType  ⊏⋆ᵣ  classOfHolonymy
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Specialized Class of Aggregate Individual: -}
 specializedClassOfAggregateIndividual :  Linkage ClassOfAggregateIndividual ClassOfAggregateIndividual
 specializedClassOfAggregateIndividual = make_subTypeOf "Specialized Class of Aggregate Individual" "Specialized Class of Aggregate Individual"

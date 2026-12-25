@@ -79,47 +79,47 @@ temporalOrderingType = membershipOfTemporalOrderingType  ∘  aggregationOfTempo
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Bounded Holonymy Type: 
+A Bounded Holonymy Type is a reified flavor of Class of Holonymy whereby the referenced Class of Bounded Individual is aggregated in its parent (whole) Class of Bounded Individual.Example:1) A Process Step Type is the reification of the composition of a child process in a parent process.2) An Agent Type Part  is the reification of the composition of a child Agent Type in a parent Agent Type.
+-}
+-- Aggregate Member : Bounded Holonymy Type
+BoundedHolonymyType : IndividualMetaClass
+BoundedHolonymyType = ClassOfIndividual
+
+
+
+--  BoundedHolonymyType is subTypeOf ClassOfIndividual
+st-c2f2c83b66ea4d78-6aa8cbcb65b32971 : BoundedHolonymyType ⊏ₑ ClassOfIndividual
+st-c2f2c83b66ea4d78-6aa8cbcb65b32971 = polySubTypeOf-identity
+
+--  BoundedHolonymyType withAspect BoundedMember
+st-c2f2c83b66ea4d78-0eb999956855e070 : BoundedHolonymyType ⊏ₐₑ BoundedMember (lsuc( lzero))
+st-c2f2c83b66ea4d78-0eb999956855e070 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfBoundedHolonymyType :  Linkage ClassOfBoundedIndividual BoundedHolonymyType
+membershipOfBoundedHolonymyType = make_upwardNestingRelation "boundedHolonymyType membership" "nested boundedHolonymyType"
+
+-- Aggregation relation
+aggregationOfClassOfBoundedIndividualBoundedHolonymyType :  Linkage BoundedHolonymyType ClassOfBoundedIndividual
+aggregationOfClassOfBoundedIndividualBoundedHolonymyType = make_Relation "ClassOfBoundedIndividual aggregation" "aggregated ClassOfBoundedIndividual"
+
+{- boundedHolonymyType : derived relation obtained by composing
+   membershipOfBoundedHolonymyType and aggregationOfClassOfBoundedIndividualBoundedHolonymyType
+   It directly links an Class of Bounded Individual to the final aggregated ClassOfBoundedIndividual
+   hiding the reifying BoundedHolonymyType
+-}
+boundedHolonymyType : Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
+boundedHolonymyType = membershipOfBoundedHolonymyType  ∘  aggregationOfClassOfBoundedIndividualBoundedHolonymyType
+
+postulate -- boundedHolonymyType is subTypeOf classOfHolonymy
+  st-c2f2c83b66ea4d78-f62600496ad57ec3  : boundedHolonymyType  ⊏⋆ᵣ  classOfHolonymy
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Specialized Class of Bounded Individual: -}
 specializedClassOfBoundedIndividual :  Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
 specializedClassOfBoundedIndividual = make_subTypeOf "Specialized Class of Bounded Individual" "Specialized Class of Bounded Individual"
 
 postulate -- specializedClassOfBoundedIndividual is subTypeOf specializedClassOfAggregateIndividual
   st-e53a627766e4b4cd-f6e61d086b295c4f  : specializedClassOfBoundedIndividual  ⊏⋆ᵣ  specializedClassOfAggregateIndividual
-
--- -------------------------------------------------------------------------------------------- 
-{- Aggregate Holonymy Type: 
-An Aggregate Holonymy Type is a reified flavor of Composition Type whereby the referenced Class of Individual is aggregated in its parent (whole) Class of Bounded Individual.Example:1) A Process Step is the reification of the composition of a child process in a parent process.2) 
--}
--- Aggregate Member : Aggregate Holonymy Type
-AggregateHolonymyType : IndividualMetaClass
-AggregateHolonymyType = ClassOfIndividual
-
-
-
---  AggregateHolonymyType is subTypeOf ClassOfIndividual
-st-c2f2c83b66ea4d78-6aa8cbcb65b32971 : AggregateHolonymyType ⊏ₑ ClassOfIndividual
-st-c2f2c83b66ea4d78-6aa8cbcb65b32971 = polySubTypeOf-identity
-
---  AggregateHolonymyType withAspect BoundedMember
-st-c2f2c83b66ea4d78-0eb999956855e070 : AggregateHolonymyType ⊏ₐₑ BoundedMember (lsuc( lzero))
-st-c2f2c83b66ea4d78-0eb999956855e070 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfAggregateHolonymyType :  Linkage ClassOfBoundedIndividual AggregateHolonymyType
-membershipOfAggregateHolonymyType = make_upwardNestingRelation "aggregateHolonymyType membership" "nested aggregateHolonymyType"
-
--- Aggregation relation
-aggregationOfClassOfBoundedIndividualAggregateHolonymyType :  Linkage AggregateHolonymyType ClassOfBoundedIndividual
-aggregationOfClassOfBoundedIndividualAggregateHolonymyType = make_Relation "ClassOfBoundedIndividual aggregation" "aggregated ClassOfBoundedIndividual"
-
-{- aggregateHolonymyType : derived relation obtained by composing
-   membershipOfAggregateHolonymyType and aggregationOfClassOfBoundedIndividualAggregateHolonymyType
-   It directly links an Class of Bounded Individual to the final aggregated ClassOfBoundedIndividual
-   hiding the reifying AggregateHolonymyType
--}
-aggregateHolonymyType : Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
-aggregateHolonymyType = membershipOfAggregateHolonymyType  ∘  aggregationOfClassOfBoundedIndividualAggregateHolonymyType
-
-postulate -- aggregateHolonymyType is subTypeOf classOfHolonymy
-  st-c2f2c83b66ea4d78-f62600496ad57ec3  : aggregateHolonymyType  ⊏⋆ᵣ  classOfHolonymy
-

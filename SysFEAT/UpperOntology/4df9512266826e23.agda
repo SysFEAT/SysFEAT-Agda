@@ -19,8 +19,8 @@ module SysFEAT.UpperOntology.4df9512266826e23 where -- ========== Individual
 
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.5425a2df6aa225cf public -- FirstOrderEntity
-open import SysFEAT.UpperOntology.6aa8cbcb65b32971 public -- ClassOfIndividual
 open import SysFEAT.UpperOntology.746ac18368905aa2 public -- Property
+open import SysFEAT.UpperOntology.6aa8cbcb65b32971 public -- ClassOfIndividual
 
 Individual : ClassOfIndividual
 Individual = FirstOrderEntity
