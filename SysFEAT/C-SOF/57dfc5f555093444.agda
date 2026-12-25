@@ -148,34 +148,14 @@ valueStreamStore = membershipOfValueStreamStore  ∘  aggregationOfConceptDomain
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Required Capability: -}
--- Aggregate Member : Required Capability
-RequiredCapability : PropertyType
-RequiredCapability = Property
+{- Specialized Value Stream: -}
+specializedValueStream :  Linkage ValueStream ValueStream
+specializedValueStream = make_subTypeOf "Specialized Value Stream" "Specialized Value Stream"
 
-
-
---  RequiredCapability is subTypeOf AggregateQualification
-st-dd2698e068a092ff-b83e30bc696f51e5 : RequiredCapability ⊏ₑ AggregateQualification
-st-dd2698e068a092ff-b83e30bc696f51e5 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfRequiredCapability :  Linkage ValueStream RequiredCapability
-membershipOfRequiredCapability = make_upwardNestingRelation "requiredCapability membership" "nested requiredCapability"
-
--- Aggregation relation
-aggregationOfBusinessCapabilityRequiredCapability :  Linkage RequiredCapability BusinessCapability
-aggregationOfBusinessCapabilityRequiredCapability = make_Relation "BusinessCapability aggregation" "aggregated BusinessCapability"
-
-{- requiredCapability : derived relation obtained by composing
-   membershipOfRequiredCapability and aggregationOfBusinessCapabilityRequiredCapability
-   It directly links an Value Stream to the final aggregated BusinessCapability
-   hiding the reifying RequiredCapability
--}
-requiredCapability : Linkage ValueStream BusinessCapability
-requiredCapability = membershipOfRequiredCapability  ∘  aggregationOfBusinessCapabilityRequiredCapability
-
-
+postulate -- specializedValueStream is subTypeOf specializedConceptualAsset
+  st-325a376d66f34577-325a376066f34181  : specializedValueStream  ⊏⋆ᵣ  specializedConceptualAsset
+postulate -- specializedValueStream is subTypeOf specializedProcess
+  st-325a376d66f34577-325a376e66f345e2  : specializedValueStream  ⊏⋆ᵣ  specializedProcess
 
 -- -------------------------------------------------------------------------------------------- 
 {- Value Stream Stage: 
@@ -214,11 +194,31 @@ valueStreamStage = membershipOfValueStreamStage  ∘  aggregationOfValueStreamVa
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Value Stream: -}
-specializedValueStream :  Linkage ValueStream ValueStream
-specializedValueStream = make_subTypeOf "Specialized Value Stream" "Specialized Value Stream"
+{- Required Capability: -}
+-- Aggregate Member : Required Capability
+RequiredCapability : PropertyType
+RequiredCapability = Property
 
-postulate -- specializedValueStream is subTypeOf specializedConceptualAsset
-  st-325a376d66f34577-325a376066f34181  : specializedValueStream  ⊏⋆ᵣ  specializedConceptualAsset
-postulate -- specializedValueStream is subTypeOf specializedProcess
-  st-325a376d66f34577-325a376e66f345e2  : specializedValueStream  ⊏⋆ᵣ  specializedProcess
+
+
+--  RequiredCapability is subTypeOf AggregateQualification
+st-dd2698e068a092ff-b83e30bc696f51e5 : RequiredCapability ⊏ₑ AggregateQualification
+st-dd2698e068a092ff-b83e30bc696f51e5 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfRequiredCapability :  Linkage ValueStream RequiredCapability
+membershipOfRequiredCapability = make_upwardNestingRelation "requiredCapability membership" "nested requiredCapability"
+
+-- Aggregation relation
+aggregationOfBusinessCapabilityRequiredCapability :  Linkage RequiredCapability BusinessCapability
+aggregationOfBusinessCapabilityRequiredCapability = make_Relation "BusinessCapability aggregation" "aggregated BusinessCapability"
+
+{- requiredCapability : derived relation obtained by composing
+   membershipOfRequiredCapability and aggregationOfBusinessCapabilityRequiredCapability
+   It directly links an Value Stream to the final aggregated BusinessCapability
+   hiding the reifying RequiredCapability
+-}
+requiredCapability : Linkage ValueStream BusinessCapability
+requiredCapability = membershipOfRequiredCapability  ∘  aggregationOfBusinessCapabilityRequiredCapability
+
+
