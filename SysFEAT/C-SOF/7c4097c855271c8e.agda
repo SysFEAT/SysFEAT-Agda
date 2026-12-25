@@ -100,6 +100,14 @@ subjectActivityDomain = membershipOfSubjectActivityDomain  ∘  aggregationOfOpe
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Operating Model Environment: -}
+specializedOperatingModelEnvironment :  Linkage ConceptualEnvironment ConceptualEnvironment
+specializedOperatingModelEnvironment = make_subTypeOf "Specialized Operating Model Environment" "Specialized Operating Model Environment"
+
+postulate -- specializedOperatingModelEnvironment is subTypeOf specializedOperatingEnvironment
+  st-325a375266f33e40-325a373d66f33dca  : specializedOperatingModelEnvironment  ⊏⋆ᵣ  specializedOperatingEnvironment
+
+-- -------------------------------------------------------------------------------------------- 
 {- Customer: -}
 -- Aggregate Member : Customer
 Customer : IndividualMetaClass
@@ -158,11 +166,3 @@ businessInteraction : Linkage ConceptualEnvironment BusinessServiceInterface
 businessInteraction = membershipOfBusinessInteraction  ∘  aggregationOfBusinessServiceInterfaceBusinessInteraction
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Operating Model Environment: -}
-specializedOperatingModelEnvironment :  Linkage ConceptualEnvironment ConceptualEnvironment
-specializedOperatingModelEnvironment = make_subTypeOf "Specialized Operating Model Environment" "Specialized Operating Model Environment"
-
-postulate -- specializedOperatingModelEnvironment is subTypeOf specializedOperatingEnvironment
-  st-325a375266f33e40-325a373d66f33dca  : specializedOperatingModelEnvironment  ⊏⋆ᵣ  specializedOperatingEnvironment
