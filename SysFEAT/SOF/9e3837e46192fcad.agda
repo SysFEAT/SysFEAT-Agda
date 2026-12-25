@@ -36,6 +36,36 @@ postulate -- IndividualAgent is PowerInstanceOf Agent Type
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Performed Process: -}
+-- Aggregate Member : Performed Process
+PerformedProcess : BoundedHolonymyType
+PerformedProcess = AggregateHolonymy
+
+
+
+--  PerformedProcess is subTypeOf IndividualOperatingPart
+st-f6e6bc086b273166-d8ee780d68d224c2 : PerformedProcess ⊏ₑ IndividualOperatingPart
+st-f6e6bc086b273166-d8ee780d68d224c2 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfPerformedProcess :  Linkage IndividualAgent PerformedProcess
+membershipOfPerformedProcess = make_upwardNestingRelation "performedProcess membership" "nested performedProcess"
+
+-- Aggregation relation
+aggregationOfIndividualProcessPerformedProcess :  Linkage PerformedProcess IndividualProcess
+aggregationOfIndividualProcessPerformedProcess = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
+
+{- performedProcess : derived relation obtained by composing
+   membershipOfPerformedProcess and aggregationOfIndividualProcessPerformedProcess
+   It directly links an Individual Agent to the final aggregated IndividualProcess
+   hiding the reifying PerformedProcess
+-}
+performedProcess : Linkage IndividualAgent IndividualProcess
+performedProcess = membershipOfPerformedProcess  ∘  aggregationOfIndividualProcessPerformedProcess
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Agent Part: 
 An Agent Part is the Aggregate Holonymy of an Individual Agent in a parent Individual Agent.
 -}
@@ -64,35 +94,5 @@ aggregationOfIndividualAgentAgentPart = make_Relation "IndividualAgent aggregati
 -}
 agentPart : Linkage IndividualAgent IndividualAgent
 agentPart = membershipOfAgentPart  ∘  aggregationOfIndividualAgentAgentPart
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Performed Process: -}
--- Aggregate Member : Performed Process
-PerformedProcess : AggregateHolonymyType
-PerformedProcess = AggregateHolonymy
-
-
-
---  PerformedProcess is subTypeOf IndividualOperatingPart
-st-f6e6bc086b273166-d8ee780d68d224c2 : PerformedProcess ⊏ₑ IndividualOperatingPart
-st-f6e6bc086b273166-d8ee780d68d224c2 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfPerformedProcess :  Linkage IndividualAgent PerformedProcess
-membershipOfPerformedProcess = make_upwardNestingRelation "performedProcess membership" "nested performedProcess"
-
--- Aggregation relation
-aggregationOfIndividualProcessPerformedProcess :  Linkage PerformedProcess IndividualProcess
-aggregationOfIndividualProcessPerformedProcess = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
-
-{- performedProcess : derived relation obtained by composing
-   membershipOfPerformedProcess and aggregationOfIndividualProcessPerformedProcess
-   It directly links an Individual Agent to the final aggregated IndividualProcess
-   hiding the reifying PerformedProcess
--}
-performedProcess : Linkage IndividualAgent IndividualProcess
-performedProcess = membershipOfPerformedProcess  ∘  aggregationOfIndividualProcessPerformedProcess
 
 

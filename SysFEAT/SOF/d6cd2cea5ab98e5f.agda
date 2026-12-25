@@ -67,6 +67,16 @@ qualifyingInformationProperty = membershipOfQualifyingInformationProperty  ∘  
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Information Entity: 
+Generalization relationship between a sub-Information Entity and its super-Information Entity.
+-}
+specializedInformationEntity :  Linkage InformationEntity InformationEntity
+specializedInformationEntity = make_subTypeOf "Specialized Information Entity" "Specialized Information Entity"
+
+postulate -- specializedInformationEntity is subTypeOf specializedInformationAsset
+  st-325a37b966f34da2-325a372e66f33bca  : specializedInformationEntity  ⊏⋆ᵣ  specializedInformationAsset
+
+-- -------------------------------------------------------------------------------------------- 
 {- Information Relation: 
 An Information Relation is a characteristic of an Information Entity that represents a relationships to other Information Entity(ies).
 -}
@@ -77,8 +87,8 @@ InformationRelation = ClassOfIndividual
 
 
 --  InformationRelation is subTypeOf AggregateHolonymyType
-st-dfa4e2305ebb4d2b-c2f2c83b66ea4d78 : InformationRelation ⊏ₑ AggregateHolonymyType
-st-dfa4e2305ebb4d2b-c2f2c83b66ea4d78 = polySubTypeOf-identity
+st-dfa4e2305ebb4d2b-f6e6dfef6b2e77c7 : InformationRelation ⊏ₑ AggregateHolonymyType
+st-dfa4e2305ebb4d2b-f6e6dfef6b2e77c7 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfInformationRelation :  Linkage InformationEntity InformationRelation
@@ -97,13 +107,3 @@ informationRelation : Linkage InformationEntity InformationEntity
 informationRelation = membershipOfInformationRelation  ∘  aggregationOfInformationEntityInformationRelation
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Information Entity: 
-Generalization relationship between a sub-Information Entity and its super-Information Entity.
--}
-specializedInformationEntity :  Linkage InformationEntity InformationEntity
-specializedInformationEntity = make_subTypeOf "Specialized Information Entity" "Specialized Information Entity"
-
-postulate -- specializedInformationEntity is subTypeOf specializedInformationAsset
-  st-325a37b966f34da2-325a372e66f33bca  : specializedInformationEntity  ⊏⋆ᵣ  specializedInformationAsset

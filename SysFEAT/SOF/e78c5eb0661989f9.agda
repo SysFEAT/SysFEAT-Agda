@@ -17,8 +17,8 @@ module SysFEAT.SOF.e78c5eb0661989f9 where -- ========== InitiativeStage
 open import Agda.Primitive
 open import SysFEAT.SOF.0ffeec41600be08a public -- Initiative
 open import SysFEAT.UpperOntology.29cd2db0661546c4 public -- IndividualState
-open import SysFEAT.SOF.e52ce92c6b24852c public -- ClassOfInitiativeStage
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
+open import SysFEAT.SOF.e52ce92c6b24852c public -- ClassOfInitiativeStage
 
 InitiativeStage : ClassOfInitiativeStage
 InitiativeStage = Initiative

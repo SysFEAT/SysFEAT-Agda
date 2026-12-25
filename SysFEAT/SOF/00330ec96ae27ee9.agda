@@ -30,17 +30,17 @@ st-00330ec96ae27ee9-003315fd6ae286f1 = trivialPolySubTypeOfEntity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Sub Domain Group: -}
-subDomainGroup : ∀ {u v} →  Linkage (InformationDomainGroup u) (InformationDomainGroup v)
-subDomainGroup = make_classOfRelation "Sub Domain Group" "Sub Domain Group"
-
-postulate -- subDomainGroup is subTypeOf informationFamilyPart
-  st-d94fd5686b1b76b2-0033168b6ae287f9  : ∀ {u v} → subDomainGroup {u} {v}  ⊏⋆ᵣ  informationFamilyPart {u} {v}
-
--- -------------------------------------------------------------------------------------------- 
 {- Information Domain Member: -}
 informationDomainMember : ∀ {u v} →  Linkage (InformationDomainGroup u) (InformationDomain v)
 informationDomainMember = make_classOfRelation "Information Domain Member" "Information Domain Member"
 
 postulate -- informationDomainMember is subTypeOf memberClass
   st-003300fa6ae27701-c40ecc196ae113ff  : ∀ {u v} → informationDomainMember {u} {v}  ⊏⋆ᵣ  memberClass {u ⊔ v} {v}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Sub Domain Group: -}
+subDomainGroup : ∀ {u v} →  Linkage (InformationDomainGroup u) (InformationDomainGroup v)
+subDomainGroup = make_classOfRelation "Sub Domain Group" "Sub Domain Group"
+
+postulate -- subDomainGroup is subTypeOf informationFamilyPart
+  st-d94fd5686b1b76b2-0033168b6ae287f9  : ∀ {u v} → subDomainGroup {u} {v}  ⊏⋆ᵣ  informationFamilyPart {u} {v}
