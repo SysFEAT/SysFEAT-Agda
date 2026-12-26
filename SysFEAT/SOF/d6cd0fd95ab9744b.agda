@@ -18,12 +18,12 @@ module SysFEAT.SOF.d6cd0fd95ab9744b where -- ========== AgentTypeEnvironment
 
 open import Agda.Primitive
 open import SysFEAT.SOF.ca35f48a5fc48686 public -- OperatingEcoSystem
-open import SysFEAT.SOF.79368381561716a6 public -- AgentType
 open import SysFEAT.SOF.ca3513af5fc59413 public -- InteractionProcessTypeEnvironment
+open import SysFEAT.SOF.79368381561716a6 public -- AgentType
 open import SysFEAT.SOF.24ae31b55ed1c66d public -- ServiceInterface
 
-AgentTypeEnvironment : IndividualMetaClass
-AgentTypeEnvironment = ClassOfIndividual
+AgentTypeEnvironment : OperatingEcoSystemMetaClass
+AgentTypeEnvironment = OperatingEcoSystem
 
 
 --  AgentTypeEnvironment is subTypeOf OperatingEcoSystem
@@ -32,36 +32,6 @@ st-d6cd0fd95ab9744b-ca35f48a5fc48686 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Partner Agent: -}
--- Aggregate Member : Partner Agent
-PartnerAgent : IndividualMetaClass
-PartnerAgent = ClassOfIndividual
-
-
-
---  PartnerAgent is subTypeOf ParticipantAgent
-st-fa4ffc235ec86276-80be28965fc2a6b8 : PartnerAgent ⊏ₑ ParticipantAgent
-st-fa4ffc235ec86276-80be28965fc2a6b8 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfPartnerAgent :  Linkage AgentTypeEnvironment PartnerAgent
-membershipOfPartnerAgent = make_upwardNestingRelation "partnerAgent membership" "nested partnerAgent"
-
--- Aggregation relation
-aggregationOfAgentTypePartnerAgent :  Linkage PartnerAgent AgentType
-aggregationOfAgentTypePartnerAgent = make_Relation "AgentType aggregation" "aggregated AgentType"
-
-{- partnerAgent : derived relation obtained by composing
-   membershipOfPartnerAgent and aggregationOfAgentTypePartnerAgent
-   It directly links an Agent Type Environment to the final aggregated AgentType
-   hiding the reifying PartnerAgent
--}
-partnerAgent : Linkage AgentTypeEnvironment AgentType
-partnerAgent = membershipOfPartnerAgent  ∘  aggregationOfAgentTypePartnerAgent
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Performed Interaction: 
@@ -96,22 +66,6 @@ performedInteraction = membershipOfPerformedInteraction  ∘  aggregationOfInter
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Operating Environment: -}
-specializedOperatingEnvironment :  Linkage AgentTypeEnvironment AgentTypeEnvironment
-specializedOperatingEnvironment = make_subTypeOf "Specialized Operating Environment" "Specialized Operating Environment"
-
-postulate -- specializedOperatingEnvironment is subTypeOf specializedAsset
-  st-325a373d66f33dca-12b0287266e936d5  : specializedOperatingEnvironment  ⊏⋆ᵣ  specializedAsset
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Operating Environment: -}
-realizedOperatingEnvironment :  Linkage AgentTypeEnvironment AgentTypeEnvironment
-realizedOperatingEnvironment = make_subTypeOf "Realized Operating Environment" "Realized Operating Environment"
-
-postulate -- realizedOperatingEnvironment is subTypeOf realizedAsset
-  st-325a3a1066f35860-7dc1907b684951ae  : realizedOperatingEnvironment  ⊏⋆ᵣ  realizedAsset
-
--- -------------------------------------------------------------------------------------------- 
 {- Subject Agent: -}
 -- Aggregate Member : Subject Agent
 SubjectAgent : IndividualMetaClass
@@ -140,6 +94,52 @@ subjectAgent : Linkage AgentTypeEnvironment AgentType
 subjectAgent = membershipOfSubjectAgent  ∘  aggregationOfAgentTypeSubjectAgent
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Participant Agent: -}
+-- Aggregate Member : Participant Agent
+ParticipantAgent : IndividualMetaClass
+ParticipantAgent = ClassOfIndividual
+
+
+
+--  ParticipantAgent is subTypeOf EcosystemMember
+st-80be28965fc2a6b8-3d3f4aed6201346c : ParticipantAgent ⊏ₑ EcosystemMember
+st-80be28965fc2a6b8-3d3f4aed6201346c = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfParticipantAgent :  Linkage AgentTypeEnvironment ParticipantAgent
+membershipOfParticipantAgent = make_upwardNestingRelation "participantAgent membership" "nested participantAgent"
+
+-- Aggregation relation
+aggregationOfAgentTypeParticipantAgent :  Linkage ParticipantAgent AgentType
+aggregationOfAgentTypeParticipantAgent = make_Relation "AgentType aggregation" "aggregated AgentType"
+
+{- participantAgent : derived relation obtained by composing
+   membershipOfParticipantAgent and aggregationOfAgentTypeParticipantAgent
+   It directly links an Agent Type Environment to the final aggregated AgentType
+   hiding the reifying ParticipantAgent
+-}
+participantAgent : Linkage AgentTypeEnvironment AgentType
+participantAgent = membershipOfParticipantAgent  ∘  aggregationOfAgentTypeParticipantAgent
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Operating Environment: -}
+realizedOperatingEnvironment :  Linkage AgentTypeEnvironment AgentTypeEnvironment
+realizedOperatingEnvironment = make_subTypeOf "Realized Operating Environment" "Realized Operating Environment"
+
+postulate -- realizedOperatingEnvironment is subTypeOf realizedAsset
+  st-325a3a1066f35860-7dc1907b684951ae  : realizedOperatingEnvironment  ⊏⋆ᵣ  realizedAsset
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Operating Environment: -}
+specializedOperatingEnvironment :  Linkage AgentTypeEnvironment AgentTypeEnvironment
+specializedOperatingEnvironment = make_subTypeOf "Specialized Operating Environment" "Specialized Operating Environment"
+
+postulate -- specializedOperatingEnvironment is subTypeOf specializedAsset
+  st-325a373d66f33dca-12b0287266e936d5  : specializedOperatingEnvironment  ⊏⋆ᵣ  specializedAsset
 
 -- -------------------------------------------------------------------------------------------- 
 {- Service Channel: -}
@@ -172,31 +172,31 @@ serviceChannel = membershipOfServiceChannel  ∘  aggregationOfServiceInterfaceS
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Participant Agent: -}
--- Aggregate Member : Participant Agent
-ParticipantAgent : IndividualMetaClass
-ParticipantAgent = ClassOfIndividual
+{- Partner Agent: -}
+-- Aggregate Member : Partner Agent
+PartnerAgent : IndividualMetaClass
+PartnerAgent = ClassOfIndividual
 
 
 
---  ParticipantAgent is subTypeOf EcosystemMember
-st-80be28965fc2a6b8-3d3f4aed6201346c : ParticipantAgent ⊏ₑ EcosystemMember
-st-80be28965fc2a6b8-3d3f4aed6201346c = polySubTypeOf-identity
+--  PartnerAgent is subTypeOf ParticipantAgent
+st-fa4ffc235ec86276-80be28965fc2a6b8 : PartnerAgent ⊏ₑ ParticipantAgent
+st-fa4ffc235ec86276-80be28965fc2a6b8 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfParticipantAgent :  Linkage AgentTypeEnvironment ParticipantAgent
-membershipOfParticipantAgent = make_upwardNestingRelation "participantAgent membership" "nested participantAgent"
+membershipOfPartnerAgent :  Linkage AgentTypeEnvironment PartnerAgent
+membershipOfPartnerAgent = make_upwardNestingRelation "partnerAgent membership" "nested partnerAgent"
 
 -- Aggregation relation
-aggregationOfAgentTypeParticipantAgent :  Linkage ParticipantAgent AgentType
-aggregationOfAgentTypeParticipantAgent = make_Relation "AgentType aggregation" "aggregated AgentType"
+aggregationOfAgentTypePartnerAgent :  Linkage PartnerAgent AgentType
+aggregationOfAgentTypePartnerAgent = make_Relation "AgentType aggregation" "aggregated AgentType"
 
-{- participantAgent : derived relation obtained by composing
-   membershipOfParticipantAgent and aggregationOfAgentTypeParticipantAgent
+{- partnerAgent : derived relation obtained by composing
+   membershipOfPartnerAgent and aggregationOfAgentTypePartnerAgent
    It directly links an Agent Type Environment to the final aggregated AgentType
-   hiding the reifying ParticipantAgent
+   hiding the reifying PartnerAgent
 -}
-participantAgent : Linkage AgentTypeEnvironment AgentType
-participantAgent = membershipOfParticipantAgent  ∘  aggregationOfAgentTypeParticipantAgent
+partnerAgent : Linkage AgentTypeEnvironment AgentType
+partnerAgent = membershipOfPartnerAgent  ∘  aggregationOfAgentTypePartnerAgent
 
 

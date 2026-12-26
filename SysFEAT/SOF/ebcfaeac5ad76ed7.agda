@@ -22,8 +22,8 @@ open import SysFEAT.UpperOntology.155154906b1d4c2c public -- AggregateIndividual
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.SOF.21ed231d689c0679 public -- ConditionProperty
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
-open import SysFEAT.SOF.31cf36be6ad16caa public -- Period
 open import SysFEAT.SOF.8d5e986f552e28d5 public -- Location
+open import SysFEAT.SOF.31cf36be6ad16caa public -- Period
 
 IndividualAsset : AssetType
 IndividualAsset = AggregateIndividual
@@ -61,17 +61,17 @@ postulate -- qualifyingConditionProperty is subTypeOf qualifyingAssetProperty
   st-21ed5601689c1844-190c414968965640  : qualifyingConditionProperty  ⊏⋆ᵣ  qualifyingAssetProperty
 
 -- -------------------------------------------------------------------------------------------- 
-{- happens during: -}
-happensduring :  Linkage IndividualAsset Period
-happensduring = make_meronymyRelation "happens during" "happens during"
-
-postulate -- happensduring is subTypeOf meronymyRelation
-  st-391539766ad51c09-e818e86d6ad45d7a  : happensduring  ⊏⋆ᵣ  meronymyRelation
-
--- -------------------------------------------------------------------------------------------- 
 {- Located at: -}
 locatedat :  Linkage IndividualAsset Location
 locatedat = make_meronymyRelation "Located at" "Located at"
 
 postulate -- locatedat is subTypeOf meronymyRelation
   st-b3c3c99d6ad02557-e818e86d6ad45d7a  : locatedat  ⊏⋆ᵣ  meronymyRelation
+
+-- -------------------------------------------------------------------------------------------- 
+{- happens during: -}
+happensduring :  Linkage IndividualAsset Period
+happensduring = make_meronymyRelation "happens during" "happens during"
+
+postulate -- happensduring is subTypeOf meronymyRelation
+  st-391539766ad51c09-e818e86d6ad45d7a  : happensduring  ⊏⋆ᵣ  meronymyRelation

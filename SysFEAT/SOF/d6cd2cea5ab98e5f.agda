@@ -37,6 +37,38 @@ st-d6cd2cea5ab98e5f-155152656b1d49d2 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Information Relation: 
+An Information Relation is a characteristic of an Information Entity that represents a relationships to other Information Entity(ies).
+-}
+-- Aggregate Member : Information Relation
+InformationRelation : IndividualMetaClass
+InformationRelation = ClassOfIndividual
+
+
+
+--  InformationRelation is subTypeOf AggregateHolonymyType
+st-dfa4e2305ebb4d2b-e3d08b486b2f343d : InformationRelation ⊏ₑ AggregateHolonymyType
+st-dfa4e2305ebb4d2b-e3d08b486b2f343d = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfInformationRelation :  Linkage InformationEntity InformationRelation
+membershipOfInformationRelation = make_upwardNestingRelation "informationRelation membership" "nested informationRelation"
+
+-- Aggregation relation
+aggregationOfInformationEntityInformationRelation :  Linkage InformationRelation InformationEntity
+aggregationOfInformationEntityInformationRelation = make_Relation "InformationEntity aggregation" "aggregated InformationEntity"
+
+{- informationRelation : derived relation obtained by composing
+   membershipOfInformationRelation and aggregationOfInformationEntityInformationRelation
+   It directly links an Information Entity to the final aggregated InformationEntity
+   hiding the reifying InformationRelation
+-}
+informationRelation : Linkage InformationEntity InformationEntity
+informationRelation = membershipOfInformationRelation  ∘  aggregationOfInformationEntityInformationRelation
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Qualifying Information Property: -}
 -- Aggregate Member : Qualifying Information Property
 QualifyingInformationProperty : PropertyType
@@ -75,35 +107,3 @@ specializedInformationEntity = make_subTypeOf "Specialized Information Entity" "
 
 postulate -- specializedInformationEntity is subTypeOf specializedInformationAsset
   st-325a37b966f34da2-325a372e66f33bca  : specializedInformationEntity  ⊏⋆ᵣ  specializedInformationAsset
-
--- -------------------------------------------------------------------------------------------- 
-{- Information Relation: 
-An Information Relation is a characteristic of an Information Entity that represents a relationships to other Information Entity(ies).
--}
--- Aggregate Member : Information Relation
-InformationRelation : IndividualMetaClass
-InformationRelation = ClassOfIndividual
-
-
-
---  InformationRelation is subTypeOf AggregateHolonymyType
-st-dfa4e2305ebb4d2b-f6e6dfef6b2e77c7 : InformationRelation ⊏ₑ AggregateHolonymyType
-st-dfa4e2305ebb4d2b-f6e6dfef6b2e77c7 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfInformationRelation :  Linkage InformationEntity InformationRelation
-membershipOfInformationRelation = make_upwardNestingRelation "informationRelation membership" "nested informationRelation"
-
--- Aggregation relation
-aggregationOfInformationEntityInformationRelation :  Linkage InformationRelation InformationEntity
-aggregationOfInformationEntityInformationRelation = make_Relation "InformationEntity aggregation" "aggregated InformationEntity"
-
-{- informationRelation : derived relation obtained by composing
-   membershipOfInformationRelation and aggregationOfInformationEntityInformationRelation
-   It directly links an Information Entity to the final aggregated InformationEntity
-   hiding the reifying InformationRelation
--}
-informationRelation : Linkage InformationEntity InformationEntity
-informationRelation = membershipOfInformationRelation  ∘  aggregationOfInformationEntityInformationRelation
-
-
