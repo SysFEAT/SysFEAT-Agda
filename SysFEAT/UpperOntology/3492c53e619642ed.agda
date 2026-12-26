@@ -88,9 +88,9 @@ BoundedHolonymyType = ClassOfIndividual
 
 
 
---  BoundedHolonymyType is subTypeOf ClassOfIndividual
-st-c2f2c83b66ea4d78-6aa8cbcb65b32971 : BoundedHolonymyType ⊏ₑ ClassOfIndividual
-st-c2f2c83b66ea4d78-6aa8cbcb65b32971 = polySubTypeOf-identity
+--  BoundedHolonymyType is subTypeOf AggregateHolonymyType
+st-c2f2c83b66ea4d78-e3d08b486b2f343d : BoundedHolonymyType ⊏ₑ AggregateHolonymyType
+st-c2f2c83b66ea4d78-e3d08b486b2f343d = polySubTypeOf-identity
 
 --  BoundedHolonymyType withAspect BoundedMember
 st-c2f2c83b66ea4d78-0eb999956855e070 : BoundedHolonymyType ⊏ₐₑ BoundedMember (lsuc( lzero))
@@ -112,8 +112,6 @@ aggregationOfClassOfBoundedIndividualBoundedHolonymyType = make_Relation "ClassO
 boundedHolonymyType : Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
 boundedHolonymyType = membershipOfBoundedHolonymyType  ∘  aggregationOfClassOfBoundedIndividualBoundedHolonymyType
 
-postulate -- boundedHolonymyType is subTypeOf classOfHolonymy
-  st-c2f2c83b66ea4d78-f62600496ad57ec3  : boundedHolonymyType  ⊏⋆ᵣ  classOfHolonymy
 
 
 -- -------------------------------------------------------------------------------------------- 

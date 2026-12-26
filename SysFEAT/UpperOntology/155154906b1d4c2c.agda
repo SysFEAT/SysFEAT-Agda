@@ -17,8 +17,8 @@ module SysFEAT.UpperOntology.155154906b1d4c2c where -- ========== AggregateIndiv
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.23d56d9868525869 public -- AggregateEntityBlock
 open import SysFEAT.UpperOntology.4df9512266826e23 public -- Individual
-open import SysFEAT.UpperOntology.746ac18368905aa2 public -- Property
 open import SysFEAT.UpperOntology.155152656b1d49d2 public -- ClassOfAggregateIndividual
+open import SysFEAT.UpperOntology.746ac18368905aa2 public -- Property
 
 AggregateIndividual : ClassOfAggregateIndividual
 AggregateIndividual = Individual

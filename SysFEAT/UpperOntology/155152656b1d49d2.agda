@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Class of Aggregate Individual: 
-
+A Class of Aggregate Individual is a Class of Individual which as an internal structure.
 
 Documentation : https://framework.sysfeat.com/pages/155152656b1d49d2.htm
 
@@ -33,6 +33,44 @@ st-155152656b1d49d2-6aa8cbcb65b32971 = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Aggregate Holonymy Type: 
+An Aggregate Holonymy Type is a reified flavor of Class of Holonymy whereby the referenced Class of Individual is aggregated in its parent (whole) Class of Aggregate Individual.Example:1) An  Information Relation is the reification of the composition of a child Information Entity in a parent Information Entity.
+-}
+-- Aggregate Member : Aggregate Holonymy Type
+AggregateHolonymyType : IndividualMetaClass
+AggregateHolonymyType = ClassOfIndividual
+
+
+
+--  AggregateHolonymyType is subTypeOf ClassOfIndividual
+st-e3d08b486b2f343d-6aa8cbcb65b32971 : AggregateHolonymyType ⊏ₑ ClassOfIndividual
+st-e3d08b486b2f343d-6aa8cbcb65b32971 = polySubTypeOf-identity
+
+--  AggregateHolonymyType withAspect BlockMember
+st-e3d08b486b2f343d-fb660d4b68699ec2 : AggregateHolonymyType ⊏ₐₑ BlockMember (lsuc( lzero))
+st-e3d08b486b2f343d-fb660d4b68699ec2 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfAggregateHolonymyType :  Linkage ClassOfAggregateIndividual AggregateHolonymyType
+membershipOfAggregateHolonymyType = make_upwardNestingRelation "aggregateHolonymyType membership" "nested aggregateHolonymyType"
+
+-- Aggregation relation
+aggregationOfClassOfIndividualAggregateHolonymyType :  Linkage AggregateHolonymyType ClassOfIndividual
+aggregationOfClassOfIndividualAggregateHolonymyType = make_Relation "ClassOfIndividual aggregation" "aggregated ClassOfIndividual"
+
+{- aggregateHolonymyType : derived relation obtained by composing
+   membershipOfAggregateHolonymyType and aggregationOfClassOfIndividualAggregateHolonymyType
+   It directly links an Class of Aggregate Individual to the final aggregated ClassOfIndividual
+   hiding the reifying AggregateHolonymyType
+-}
+aggregateHolonymyType : Linkage ClassOfAggregateIndividual ClassOfIndividual
+aggregateHolonymyType = membershipOfAggregateHolonymyType  ∘  aggregationOfClassOfIndividualAggregateHolonymyType
+
+postulate -- aggregateHolonymyType is subTypeOf classOfHolonymy
+  st-e3d08b486b2f343d-f62600496ad57ec3  : aggregateHolonymyType  ⊏⋆ᵣ  classOfHolonymy
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Aggregate Qualification: 
@@ -73,47 +111,47 @@ postulate -- aggregateQualification is subTypeOf subTypeOfEntity
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Aggregate Holonymy Type: 
-An Aggregate Holonymy Type is a reified flavor of Class of Holonymy whereby the referenced Class of Aggregate Individual is aggregated in its parent (whole) Class of Aggregate Individual.Example:1) A Process Step Type is the reification of the composition of a child process in a parent process.
--}
--- Aggregate Member : Aggregate Holonymy Type
-AggregateHolonymyType : IndividualMetaClass
-AggregateHolonymyType = ClassOfIndividual
-
-
-
---  AggregateHolonymyType is subTypeOf ClassOfIndividual
-st-f6e6dfef6b2e77c7-6aa8cbcb65b32971 : AggregateHolonymyType ⊏ₑ ClassOfIndividual
-st-f6e6dfef6b2e77c7-6aa8cbcb65b32971 = polySubTypeOf-identity
-
---  AggregateHolonymyType withAspect UnboundedMember
-st-f6e6dfef6b2e77c7-8cfaf71a6852b042 : AggregateHolonymyType ⊏ₐₑ UnboundedMember (lsuc( lzero))
-st-f6e6dfef6b2e77c7-8cfaf71a6852b042 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfAggregateHolonymyType :  Linkage ClassOfAggregateIndividual AggregateHolonymyType
-membershipOfAggregateHolonymyType = make_upwardNestingRelation "aggregateHolonymyType membership" "nested aggregateHolonymyType"
-
--- Aggregation relation
-aggregationOfClassOfAggregateIndividualAggregateHolonymyType :  Linkage AggregateHolonymyType ClassOfAggregateIndividual
-aggregationOfClassOfAggregateIndividualAggregateHolonymyType = make_Relation "ClassOfAggregateIndividual aggregation" "aggregated ClassOfAggregateIndividual"
-
-{- aggregateHolonymyType : derived relation obtained by composing
-   membershipOfAggregateHolonymyType and aggregationOfClassOfAggregateIndividualAggregateHolonymyType
-   It directly links an Class of Aggregate Individual to the final aggregated ClassOfAggregateIndividual
-   hiding the reifying AggregateHolonymyType
--}
-aggregateHolonymyType : Linkage ClassOfAggregateIndividual ClassOfAggregateIndividual
-aggregateHolonymyType = membershipOfAggregateHolonymyType  ∘  aggregationOfClassOfAggregateIndividualAggregateHolonymyType
-
-postulate -- aggregateHolonymyType is subTypeOf classOfHolonymy
-  st-f6e6dfef6b2e77c7-f62600496ad57ec3  : aggregateHolonymyType  ⊏⋆ᵣ  classOfHolonymy
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Specialized Class of Aggregate Individual: -}
 specializedClassOfAggregateIndividual :  Linkage ClassOfAggregateIndividual ClassOfAggregateIndividual
 specializedClassOfAggregateIndividual = make_subTypeOf "Specialized Class of Aggregate Individual" "Specialized Class of Aggregate Individual"
 
 postulate -- specializedClassOfAggregateIndividual is subTypeOf specializedClassOfIndividual
   st-f6e61d086b295c4f-e429632e66ec72ab  : specializedClassOfAggregateIndividual  ⊏⋆ᵣ  specializedClassOfIndividual
+
+-- -------------------------------------------------------------------------------------------- 
+{- Unbounded Holonymy Type: 
+An Unbounded Holonymy Type is a reified flavor of Class of Holonymy whereby the referenced Class of Aggregate Individual is aggregated in its parent (whole) Class of Aggregate Individual.Example:1) An  Information Relation is the reification of the composition of a child Information Entity in a parent Information Entity.
+-}
+-- Aggregate Member : Unbounded Holonymy Type
+UnboundedHolonymyType : IndividualMetaClass
+UnboundedHolonymyType = ClassOfIndividual
+
+
+
+--  UnboundedHolonymyType is subTypeOf AggregateHolonymyType
+st-f6e6dfef6b2e77c7-e3d08b486b2f343d : UnboundedHolonymyType ⊏ₑ AggregateHolonymyType
+st-f6e6dfef6b2e77c7-e3d08b486b2f343d = polySubTypeOf-identity
+
+--  UnboundedHolonymyType withAspect UnboundedMember
+st-f6e6dfef6b2e77c7-8cfaf71a6852b042 : UnboundedHolonymyType ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-f6e6dfef6b2e77c7-8cfaf71a6852b042 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfUnboundedHolonymyType :  Linkage ClassOfAggregateIndividual UnboundedHolonymyType
+membershipOfUnboundedHolonymyType = make_upwardNestingRelation "unboundedHolonymyType membership" "nested unboundedHolonymyType"
+
+-- Aggregation relation
+aggregationOfClassOfAggregateIndividualUnboundedHolonymyType :  Linkage UnboundedHolonymyType ClassOfAggregateIndividual
+aggregationOfClassOfAggregateIndividualUnboundedHolonymyType = make_Relation "ClassOfAggregateIndividual aggregation" "aggregated ClassOfAggregateIndividual"
+
+{- unboundedHolonymyType : derived relation obtained by composing
+   membershipOfUnboundedHolonymyType and aggregationOfClassOfAggregateIndividualUnboundedHolonymyType
+   It directly links an Class of Aggregate Individual to the final aggregated ClassOfAggregateIndividual
+   hiding the reifying UnboundedHolonymyType
+-}
+unboundedHolonymyType : Linkage ClassOfAggregateIndividual ClassOfAggregateIndividual
+unboundedHolonymyType = membershipOfUnboundedHolonymyType  ∘  aggregationOfClassOfAggregateIndividualUnboundedHolonymyType
+
+postulate -- unboundedHolonymyType is subTypeOf classOfHolonymy
+  st-f6e6dfef6b2e77c7-f62600496ad57ec3  : unboundedHolonymyType  ⊏⋆ᵣ  classOfHolonymy
+

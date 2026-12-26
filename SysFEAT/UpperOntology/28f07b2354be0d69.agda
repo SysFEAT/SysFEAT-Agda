@@ -25,8 +25,8 @@ module SysFEAT.UpperOntology.28f07b2354be0d69 where -- ========== BoundedIndivid
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.8cfa941b6852781f public -- BoundedAggregate
 open import SysFEAT.UpperOntology.155154906b1d4c2c public -- AggregateIndividual
-open import SysFEAT.UpperOntology.267b6a126675a0b9 public -- TemporalBounding
 open import SysFEAT.UpperOntology.3492c53e619642ed public -- ClassOfBoundedIndividual
+open import SysFEAT.UpperOntology.267b6a126675a0b9 public -- TemporalBounding
 
 BoundedIndividual : ClassOfBoundedIndividual
 BoundedIndividual = AggregateIndividual
