@@ -43,18 +43,18 @@ postulate -- CompositeProperty is PowerInstanceOf Composite Property Type
 A Property Part is an aggregate holonymy (Class of Holonymy) of  a Property within a whole Composite Property.
 -}
 -- Aggregate Member : Property Part
-PropertyPart : AbstractEntityMetaClass
-PropertyPart = ClassOfAbstractEntity
+PropertyPart : PropertyType
+PropertyPart = Property
 
 
+
+--  PropertyPart is subTypeOf Property
+st-3e5261066ab05e0f-746ac18368905aa2 : PropertyPart ⊏ₑ Property
+st-3e5261066ab05e0f-746ac18368905aa2 = polySubTypeOf-identity
 
 --  PropertyPart withAspect UnboundedMember
 st-3e5261066ab05e0f-8cfaf71a6852b042 : PropertyPart ⊏ₐₑ UnboundedMember (lsuc( lzero))
 st-3e5261066ab05e0f-8cfaf71a6852b042 = polySubTypeOf-identity
-
---  PropertyPart is subTypeOf ClassOfAbstractEntity
-st-3e5261066ab05e0f-3aca55ee6aa645c2 : PropertyPart ⊏ₑ ClassOfAbstractEntity
-st-3e5261066ab05e0f-3aca55ee6aa645c2 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfPropertyPart :  Linkage CompositeProperty PropertyPart
