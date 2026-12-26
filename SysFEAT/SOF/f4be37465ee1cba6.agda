@@ -30,36 +30,6 @@ st-f4be37465ee1cba6-1737b76a5fe28204 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Audit Activity: -}
--- Aggregate Member : Audit Activity
-AuditActivity : AggregateHolonymyType
-AuditActivity = AggregateHolonymy
-
-
-
---  AuditActivity is subTypeOf GovernanceActivityPart
-st-833987cd68e33de9-fee30a85695d0bb0 : AuditActivity ⊏ₑ GovernanceActivityPart
-st-833987cd68e33de9-fee30a85695d0bb0 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfAuditActivity :  Linkage Audit AuditActivity
-membershipOfAuditActivity = make_upwardNestingRelation "auditActivity membership" "nested auditActivity"
-
--- Aggregation relation
-aggregationOfAuditAuditActivity :  Linkage AuditActivity Audit
-aggregationOfAuditAuditActivity = make_Relation "Audit aggregation" "aggregated Audit"
-
-{- auditActivity : derived relation obtained by composing
-   membershipOfAuditActivity and aggregationOfAuditAuditActivity
-   It directly links an Audit to the final aggregated Audit
-   hiding the reifying AuditActivity
--}
-auditActivity : Linkage Audit Audit
-auditActivity = membershipOfAuditActivity  ∘  aggregationOfAuditAuditActivity
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Finding: -}
 -- Aggregate Member : Finding
 Finding : ClassOfMixedOrderEntity
@@ -86,5 +56,35 @@ aggregationOfIndividualAssetFinding = make_Relation "IndividualAsset aggregation
 -}
 finding : Linkage Audit IndividualAsset
 finding = membershipOfFinding  ∘  aggregationOfIndividualAssetFinding
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Audit Activity: -}
+-- Aggregate Member : Audit Activity
+AuditActivity : BoundedHolonymyType
+AuditActivity = AggregateHolonymy
+
+
+
+--  AuditActivity is subTypeOf GovernanceActivityPart
+st-833987cd68e33de9-fee30a85695d0bb0 : AuditActivity ⊏ₑ GovernanceActivityPart
+st-833987cd68e33de9-fee30a85695d0bb0 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfAuditActivity :  Linkage Audit AuditActivity
+membershipOfAuditActivity = make_upwardNestingRelation "auditActivity membership" "nested auditActivity"
+
+-- Aggregation relation
+aggregationOfAuditAuditActivity :  Linkage AuditActivity Audit
+aggregationOfAuditAuditActivity = make_Relation "Audit aggregation" "aggregated Audit"
+
+{- auditActivity : derived relation obtained by composing
+   membershipOfAuditActivity and aggregationOfAuditAuditActivity
+   It directly links an Audit to the final aggregated Audit
+   hiding the reifying AuditActivity
+-}
+auditActivity : Linkage Audit Audit
+auditActivity = membershipOfAuditActivity  ∘  aggregationOfAuditAuditActivity
 
 

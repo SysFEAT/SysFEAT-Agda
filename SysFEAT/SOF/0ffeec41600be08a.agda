@@ -21,9 +21,9 @@ open import Agda.Primitive
 open import SysFEAT.UpperOntology.23d5aa4868513f43 public -- BlockCollection
 open import SysFEAT.SOF.01ce05f9685979d8 public -- InitiativeBlock
 open import SysFEAT.UpperOntology.28f07b2354be0d69 public -- BoundedIndividual
+open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.SOF.a273b4f465b7a81f public -- IndividualProcess
-open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.c7dad03f5ae92ae9 public -- PurposefulAgent
 
 Initiative : ClassOfBoundedIndividual
@@ -44,6 +44,42 @@ st-0ffeec41600be08a-28f07b2354be0d69 = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Initiative Subject: 
+Set of Asset Blocks that are the subject of changes undertaken by an Initiative.
+-}
+-- Aggregate Member : Initiative Subject
+InitiativeSubject : ∀ (u : Level) → ClassOfMixedOrderEntity u
+InitiativeSubject u = MixedOrderEntity u
+
+
+
+--  InitiativeSubject is subTypeOf UnboundedMember
+st-0f642fd06859b0d5-8cfaf71a6852b042 : ∀ {u v} → InitiativeSubject u ⊏⋆ₑ UnboundedMember v
+st-0f642fd06859b0d5-8cfaf71a6852b042 = trivialPolySubTypeOfEntity
+
+--  InitiativeSubject is subTypeOf MixedOrderEntity
+st-0f642fd06859b0d5-6ef572f868f1366f : ∀ {u v} → InitiativeSubject u ⊏⋆ₑ MixedOrderEntity v
+st-0f642fd06859b0d5-6ef572f868f1366f = trivialPolySubTypeOfEntity
+
+-- Membership relation
+membershipOfInitiativeSubject : ∀ {u} →  Linkage Initiative (InitiativeSubject u)
+membershipOfInitiativeSubject = make_upwardNestingRelation "initiativeSubject membership" "nested initiativeSubject"
+
+-- Aggregation relation
+aggregationOfAssetBlockInitiativeSubject : ∀ {u v} →  Linkage (InitiativeSubject u) (AssetBlock v)
+aggregationOfAssetBlockInitiativeSubject = make_Relation "AssetBlock aggregation" "aggregated AssetBlock"
+
+{- initiativeSubject : derived relation obtained by composing
+   membershipOfInitiativeSubject and aggregationOfAssetBlockInitiativeSubject
+   It directly links an Initiative to the final aggregated AssetBlock
+   hiding the reifying InitiativeSubject
+-}
+initiativeSubject : ∀ {w} → Linkage Initiative (AssetBlock w)
+initiativeSubject {w}  = membershipOfInitiativeSubject  ∘  aggregationOfAssetBlockInitiativeSubject {w} 
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Desired Result: -}
@@ -80,7 +116,7 @@ desiredResult = membershipOfDesiredResult  ∘  aggregationOfAssetPropertyDesire
 A plan recognized by an enterprise as being essential to achieving its goals - i.e. a strategic specification of what the enterprise does. In other words, a Course of Action channels efforts towards Desired Results.Business Capabilities might be required by an Enterprise to conduct its Courses of Action.
 -}
 -- Aggregate Member : Course of Action
-CourseOfAction : AggregateHolonymyType
+CourseOfAction : BoundedHolonymyType
 CourseOfAction = AggregateHolonymy
 
 
@@ -104,42 +140,6 @@ a56BAA0C689C4E83 = make_Relation "IndividualProcess aggregation" "aggregated Ind
 -}
 courseOfAction : Linkage Initiative IndividualProcess
 courseOfAction = membershipOfCourseOfAction  ∘  a56BAA0C689C4E83
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Initiative Subject: 
-Set of Asset Blocks that are the subject of changes undertaken by an Initiative.
--}
--- Aggregate Member : Initiative Subject
-InitiativeSubject : ∀ (u : Level) → ClassOfMixedOrderEntity u
-InitiativeSubject u = MixedOrderEntity u
-
-
-
---  InitiativeSubject is subTypeOf UnboundedMember
-st-0f642fd06859b0d5-8cfaf71a6852b042 : ∀ {u v} → InitiativeSubject u ⊏⋆ₑ UnboundedMember v
-st-0f642fd06859b0d5-8cfaf71a6852b042 = trivialPolySubTypeOfEntity
-
---  InitiativeSubject is subTypeOf MixedOrderEntity
-st-0f642fd06859b0d5-6ef572f868f1366f : ∀ {u v} → InitiativeSubject u ⊏⋆ₑ MixedOrderEntity v
-st-0f642fd06859b0d5-6ef572f868f1366f = trivialPolySubTypeOfEntity
-
--- Membership relation
-membershipOfInitiativeSubject : ∀ {u} →  Linkage Initiative (InitiativeSubject u)
-membershipOfInitiativeSubject = make_upwardNestingRelation "initiativeSubject membership" "nested initiativeSubject"
-
--- Aggregation relation
-aggregationOfAssetBlockInitiativeSubject : ∀ {u v} →  Linkage (InitiativeSubject u) (AssetBlock v)
-aggregationOfAssetBlockInitiativeSubject = make_Relation "AssetBlock aggregation" "aggregated AssetBlock"
-
-{- initiativeSubject : derived relation obtained by composing
-   membershipOfInitiativeSubject and aggregationOfAssetBlockInitiativeSubject
-   It directly links an Initiative to the final aggregated AssetBlock
-   hiding the reifying InitiativeSubject
--}
-initiativeSubject : ∀ {w} → Linkage Initiative (AssetBlock w)
-initiativeSubject {w}  = membershipOfInitiativeSubject ∘ aggregationOfAssetBlockInitiativeSubject {w} 
 
 
 

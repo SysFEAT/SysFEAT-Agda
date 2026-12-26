@@ -22,10 +22,10 @@ open import Agda.Primitive
 open import SysFEAT.SOF.0f64116a68597a27 public -- GovernanceContainer
 open import SysFEAT.SOF.0f641043685975c9 public -- GovernanceBuildingBlock
 open import SysFEAT.UpperOntology.342f74b166156e02 public -- WholeLifeIndividual
-open import SysFEAT.SOF.1737b50b5fe27cba public -- GovernanceEvent
 open import SysFEAT.SOF.f4be37465ee1cba6 public -- Audit
-open import SysFEAT.SOF.2cc9717155263b89 public -- GovernanceCommittee
 open import SysFEAT.SOF.0ffeec41600be08a public -- Initiative
+open import SysFEAT.SOF.2cc9717155263b89 public -- GovernanceCommittee
+open import SysFEAT.SOF.1737b50b5fe27cba public -- GovernanceEvent
 open import SysFEAT.SOF.173706265fe3f332 public -- MeasurementInstrument
 
 GoverningTeam : WholeLifeClass
@@ -48,18 +48,28 @@ st-ff0501b65b253fdd-342f74b166156e02 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Packaged Team Event: -}
-packagedTeamEvent :  Linkage GoverningTeam GovernanceEvent
-packagedTeamEvent = make_nestingRelation "Packaged Team Event" "Packaged Team Event"
-
-postulate -- packagedTeamEvent is subTypeOf packagedGovernanceBlock
-  st-9c94c1ad695f3777-0f6410c668597695  : packagedTeamEvent  ⊏⋆ᵣ  packagedGovernanceBlock {lzero} {lzero}
-
--- -------------------------------------------------------------------------------------------- 
 {- Packaged Team Activity: -}
 packagedTeamActivity :  Linkage GoverningTeam Audit
 packagedTeamActivity = make_nestingRelation "Packaged Team Activity" "Packaged Team Activity"
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Governed Initiative: -}
+governedInitiative :  Linkage GoverningTeam Initiative
+governedInitiative = make_holonymyRelation "Governed Initiative" "Governed Initiative"
+
+postulate -- governedInitiative is subTypeOf referenceHolonymy
+  st-18a81ed15eeb5d60-9653a95669701e02  : governedInitiative  ⊏⋆ᵣ  referenceHolonymy
+postulate -- governedInitiative is subTypeOf existentialDependency
+  st-18a81ed15eeb5d60-cbfce7da685358e9  : governedInitiative  ⊏⋆ᵣ  existentialDependency {lzero} {lzero}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Team Committee: -}
+teamCommittee :  Linkage GoverningTeam GovernanceCommittee
+teamCommittee = make_holonymyRelation "Team Committee" "Team Committee"
+
+postulate -- teamCommittee is subTypeOf referenceHolonymy
+  st-b0d7b34f5ea02f2c-9653a95669701e02  : teamCommittee  ⊏⋆ᵣ  referenceHolonymy
 
 -- -------------------------------------------------------------------------------------------- 
 {- Sub-Team: -}
@@ -72,22 +82,12 @@ postulate -- subTeam is subTypeOf holonymyRelation
   st-ac98b16e60a38cbc-f626f77b6ad475d4  : subTeam  ⊏⋆ᵣ  holonymyRelation
 
 -- -------------------------------------------------------------------------------------------- 
-{- Team Committee: -}
-teamCommittee :  Linkage GoverningTeam GovernanceCommittee
-teamCommittee = make_holonymyRelation "Team Committee" "Team Committee"
+{- Packaged Team Event: -}
+packagedTeamEvent :  Linkage GoverningTeam GovernanceEvent
+packagedTeamEvent = make_nestingRelation "Packaged Team Event" "Packaged Team Event"
 
-postulate -- teamCommittee is subTypeOf referenceHolonymy
-  st-b0d7b34f5ea02f2c-9653a95669701e02  : teamCommittee  ⊏⋆ᵣ  referenceHolonymy
-
--- -------------------------------------------------------------------------------------------- 
-{- Governed Initiative: -}
-governedInitiative :  Linkage GoverningTeam Initiative
-governedInitiative = make_holonymyRelation "Governed Initiative" "Governed Initiative"
-
-postulate -- governedInitiative is subTypeOf referenceHolonymy
-  st-18a81ed15eeb5d60-9653a95669701e02  : governedInitiative  ⊏⋆ᵣ  referenceHolonymy
-postulate -- governedInitiative is subTypeOf existentialDependency
-  st-18a81ed15eeb5d60-cbfce7da685358e9  : governedInitiative  ⊏⋆ᵣ  existentialDependency {lzero} {lzero}
+postulate -- packagedTeamEvent is subTypeOf packagedGovernanceBlock
+  st-9c94c1ad695f3777-0f6410c668597695  : packagedTeamEvent  ⊏⋆ᵣ  packagedGovernanceBlock {lzero} {lzero}
 
 -- -------------------------------------------------------------------------------------------- 
 {- Recorded Measure: -}

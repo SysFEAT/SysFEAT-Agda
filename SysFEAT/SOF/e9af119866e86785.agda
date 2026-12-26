@@ -71,7 +71,7 @@ individualBehaviorPart = membershipOfIndividualBehaviorPart  ∘  aggregationOfI
 An  Individual Participant is
 -}
 -- Aggregate Member : Individual Participant
-IndividualParticipant : AggregateHolonymyType
+IndividualParticipant : BoundedHolonymyType
 IndividualParticipant = AggregateHolonymy
 
 

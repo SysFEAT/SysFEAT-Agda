@@ -19,9 +19,9 @@ module SysFEAT.SOF.e6f250185f772ee1 where -- ========== InformationAsset
 open import Agda.Primitive
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.SOF.6c5f80e468587f06 public -- InformationBlock
-open import SysFEAT.SOF.582e785466f6b36f public -- DataRiskType
 open import SysFEAT.SOF.4356520b6a110f68 public -- DataCategoryFamily
 open import SysFEAT.SOF.ded830e46ae385d9 public -- DataCatagory
+open import SysFEAT.SOF.582e785466f6b36f public -- DataRiskType
 
 InformationAsset : IndividualMetaClass
 InformationAsset = ClassOfIndividual
@@ -37,38 +37,6 @@ st-e6f250185f772ee1-6c5f80e468587f06 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Data Risk: 
-A Data Risk is Risk that refers to the potential for loss resulting from inadequate structure and usage of an Information Asset.
--}
--- Aggregate Member : Data Risk
-DataRisk : ThirdOrderClass
-DataRisk = SecondOrderClass
-
-
-
---  DataRisk is subTypeOf Risk
-st-582e78cd66f6b425-0e55219466f11fd7 : DataRisk ⊏⋆ₑ Risk
-st-582e78cd66f6b425-0e55219466f11fd7 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfDataRisk :  Linkage InformationAsset DataRisk
-membershipOfDataRisk = make_upwardNestingRelation "dataRisk membership" "nested dataRisk"
-
--- Aggregation relation
-aggregationOfDataRiskTypeDataRisk :  Linkage DataRisk DataRiskType
-aggregationOfDataRiskTypeDataRisk = make_Relation "DataRiskType aggregation" "aggregated DataRiskType"
-
-{- dataRisk : derived relation obtained by composing
-   membershipOfDataRisk and aggregationOfDataRiskTypeDataRisk
-   It directly links an Information Asset to the final aggregated DataRiskType
-   hiding the reifying DataRisk
--}
-dataRisk : Linkage InformationAsset DataRiskType
-dataRisk = membershipOfDataRisk  ∘  aggregationOfDataRiskTypeDataRisk
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Specialized Information Asset: -}
@@ -105,3 +73,35 @@ dataCategorization = make_subTypeOf "Data Categorization" "Data Categorization"
 
 postulate -- dataCategorization is subTypeOf assetCategorization
   st-ded838016ae3883c-4efc6b426ae48e32  : ∀ {u} → dataCategorization {u}  ⊏⋆ᵣ  assetCategorization {u}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Data Risk: 
+A Data Risk is Risk that refers to the potential for loss resulting from inadequate structure and usage of an Information Asset.
+-}
+-- Aggregate Member : Data Risk
+DataRisk : ThirdOrderClass
+DataRisk = SecondOrderClass
+
+
+
+--  DataRisk is subTypeOf Risk
+st-582e78cd66f6b425-0e55219466f11fd7 : DataRisk ⊏⋆ₑ Risk
+st-582e78cd66f6b425-0e55219466f11fd7 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfDataRisk :  Linkage InformationAsset DataRisk
+membershipOfDataRisk = make_upwardNestingRelation "dataRisk membership" "nested dataRisk"
+
+-- Aggregation relation
+aggregationOfDataRiskTypeDataRisk :  Linkage DataRisk DataRiskType
+aggregationOfDataRiskTypeDataRisk = make_Relation "DataRiskType aggregation" "aggregated DataRiskType"
+
+{- dataRisk : derived relation obtained by composing
+   membershipOfDataRisk and aggregationOfDataRiskTypeDataRisk
+   It directly links an Information Asset to the final aggregated DataRiskType
+   hiding the reifying DataRisk
+-}
+dataRisk : Linkage InformationAsset DataRiskType
+dataRisk = membershipOfDataRisk  ∘  aggregationOfDataRiskTypeDataRisk
+
+

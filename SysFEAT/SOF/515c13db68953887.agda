@@ -27,8 +27,8 @@ open import Agda.Primitive
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.UpperOntology.3e525e406ab05b0d public -- CompositeProperty
-open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.SOF.114418a56b1f3b6c public -- CapabilityMetaClass
+open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 
 Capability : CapabilityMetaClass
 Capability = AssetProperty
@@ -50,42 +50,6 @@ postulate -- Capability is PowerInstanceOf Capability MetaClass
   pi-114418b16b1f3c22 : Capability ∷ₚₑ CapabilityMetaClass
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Capability Part: 
-Sub-Capability with a capability.Sub-Capabilities can have dependencies whereby a dependent capability needs the outcome of a required capability for one of its outcome to be delivered. 
--}
--- Aggregate Member : Capability Part
-CapabilityPart : AbstractEntityMetaClass
-CapabilityPart = ClassOfAbstractEntity
-
-
-
---  CapabilityPart is subTypeOf PropertyPart
-st-01f11c59689b68fe-3e5261066ab05e0f : CapabilityPart ⊏ₑ PropertyPart
-st-01f11c59689b68fe-3e5261066ab05e0f = polySubTypeOf-identity
-
---  CapabilityPart withAspect UnboundedMember
-st-01f11c59689b68fe-8cfaf71a6852b042 : CapabilityPart ⊏ₐₑ UnboundedMember (lsuc( lzero))
-st-01f11c59689b68fe-8cfaf71a6852b042 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfCapabilityPart :  Linkage Capability CapabilityPart
-membershipOfCapabilityPart = make_upwardNestingRelation "capabilityPart membership" "nested capabilityPart"
-
--- Aggregation relation
-aggregationOfCapabilityCapabilityPart :  Linkage CapabilityPart Capability
-aggregationOfCapabilityCapabilityPart = make_Relation "Capability aggregation" "aggregated Capability"
-
-{- capabilityPart : derived relation obtained by composing
-   membershipOfCapabilityPart and aggregationOfCapabilityCapabilityPart
-   It directly links an Capability to the final aggregated Capability
-   hiding the reifying CapabilityPart
--}
-capabilityPart : Linkage Capability Capability
-capabilityPart = membershipOfCapabilityPart  ∘  aggregationOfCapabilityCapabilityPart
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Outcome Production: 
@@ -130,3 +94,39 @@ specializedCapability = make_subTypeOf "Specialized Capability" "Specialized Cap
 
 postulate -- specializedCapability is subTypeOf specializedProperty
   st-01f11e77689b6b10-1662112a68925f90  : specializedCapability  ⊏⋆ᵣ  specializedProperty
+
+-- -------------------------------------------------------------------------------------------- 
+{- Capability Part: 
+Sub-Capability with a capability.Sub-Capabilities can have dependencies whereby a dependent capability needs the outcome of a required capability for one of its outcome to be delivered. 
+-}
+-- Aggregate Member : Capability Part
+CapabilityPart : AbstractEntityMetaClass
+CapabilityPart = ClassOfAbstractEntity
+
+
+
+--  CapabilityPart is subTypeOf PropertyPart
+st-01f11c59689b68fe-3e5261066ab05e0f : CapabilityPart ⊏ₑ PropertyPart
+st-01f11c59689b68fe-3e5261066ab05e0f = polySubTypeOf-identity
+
+--  CapabilityPart withAspect UnboundedMember
+st-01f11c59689b68fe-8cfaf71a6852b042 : CapabilityPart ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-01f11c59689b68fe-8cfaf71a6852b042 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfCapabilityPart :  Linkage Capability CapabilityPart
+membershipOfCapabilityPart = make_upwardNestingRelation "capabilityPart membership" "nested capabilityPart"
+
+-- Aggregation relation
+aggregationOfCapabilityCapabilityPart :  Linkage CapabilityPart Capability
+aggregationOfCapabilityCapabilityPart = make_Relation "Capability aggregation" "aggregated Capability"
+
+{- capabilityPart : derived relation obtained by composing
+   membershipOfCapabilityPart and aggregationOfCapabilityCapabilityPart
+   It directly links an Capability to the final aggregated Capability
+   hiding the reifying CapabilityPart
+-}
+capabilityPart : Linkage Capability Capability
+capabilityPart = membershipOfCapabilityPart  ∘  aggregationOfCapabilityCapabilityPart
+
+

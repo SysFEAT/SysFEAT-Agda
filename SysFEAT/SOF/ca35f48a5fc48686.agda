@@ -21,8 +21,8 @@ module SysFEAT.SOF.ca35f48a5fc48686 where -- ========== OperatingEcoSystem
 open import Agda.Primitive
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
-open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
 open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnectionType
+open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
 
 OperatingEcoSystem : IndividualMetaClass
 OperatingEcoSystem = ClassOfIndividual
@@ -38,36 +38,6 @@ st-ca35f48a5fc48686-0eb95f356855bf94 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Ecosystem Member: -}
--- Aggregate Member : Ecosystem Member
-EcosystemMember : IndividualMetaClass
-EcosystemMember = ClassOfIndividual
-
-
-
---  EcosystemMember is subTypeOf AggregateHolonymyType
-st-3d3f4aed6201346c-c2f2c83b66ea4d78 : EcosystemMember ⊏ₑ AggregateHolonymyType
-st-3d3f4aed6201346c-c2f2c83b66ea4d78 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfEcosystemMember :  Linkage OperatingEcoSystem EcosystemMember
-membershipOfEcosystemMember = make_upwardNestingRelation "ecosystemMember membership" "nested ecosystemMember"
-
--- Aggregation relation
-aggregationOfOperatingAssetTypeEcosystemMember :  Linkage EcosystemMember OperatingAssetType
-aggregationOfOperatingAssetTypeEcosystemMember = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
-
-{- ecosystemMember : derived relation obtained by composing
-   membershipOfEcosystemMember and aggregationOfOperatingAssetTypeEcosystemMember
-   It directly links an Operating Eco-System to the final aggregated OperatingAssetType
-   hiding the reifying EcosystemMember
--}
-ecosystemMember : Linkage OperatingEcoSystem OperatingAssetType
-ecosystemMember = membershipOfEcosystemMember  ∘  aggregationOfOperatingAssetTypeEcosystemMember
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Operating Connector: -}
@@ -100,5 +70,35 @@ aggregationOfOperatingConnectionTypeOperatingConnector = make_Relation "Operatin
 -}
 operatingConnector : Linkage OperatingEcoSystem OperatingConnectionType
 operatingConnector = membershipOfOperatingConnector  ∘  aggregationOfOperatingConnectionTypeOperatingConnector
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Ecosystem Member: -}
+-- Aggregate Member : Ecosystem Member
+EcosystemMember : IndividualMetaClass
+EcosystemMember = ClassOfIndividual
+
+
+
+--  EcosystemMember is subTypeOf BoundedHolonymyType
+st-3d3f4aed6201346c-c2f2c83b66ea4d78 : EcosystemMember ⊏ₑ BoundedHolonymyType
+st-3d3f4aed6201346c-c2f2c83b66ea4d78 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfEcosystemMember :  Linkage OperatingEcoSystem EcosystemMember
+membershipOfEcosystemMember = make_upwardNestingRelation "ecosystemMember membership" "nested ecosystemMember"
+
+-- Aggregation relation
+aggregationOfOperatingAssetTypeEcosystemMember :  Linkage EcosystemMember OperatingAssetType
+aggregationOfOperatingAssetTypeEcosystemMember = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
+
+{- ecosystemMember : derived relation obtained by composing
+   membershipOfEcosystemMember and aggregationOfOperatingAssetTypeEcosystemMember
+   It directly links an Operating Eco-System to the final aggregated OperatingAssetType
+   hiding the reifying EcosystemMember
+-}
+ecosystemMember : Linkage OperatingEcoSystem OperatingAssetType
+ecosystemMember = membershipOfEcosystemMember  ∘  aggregationOfOperatingAssetTypeEcosystemMember
 
 

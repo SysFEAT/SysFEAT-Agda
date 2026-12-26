@@ -36,7 +36,7 @@ st-1737b76a5fe28204-342f74b166156e02 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Governance Activity Part: -}
 -- Aggregate Member : Governance Activity Part
-GovernanceActivityPart : AggregateHolonymyType
+GovernanceActivityPart : BoundedHolonymyType
 GovernanceActivityPart = AggregateHolonymy
 
 
