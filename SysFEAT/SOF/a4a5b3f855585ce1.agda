@@ -26,11 +26,11 @@ module SysFEAT.SOF.a4a5b3f855585ce1 where -- ========== AssetType
 open import Agda.Primitive
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.UpperOntology.155152656b1d49d2 public -- ClassOfAggregateIndividual
+open import SysFEAT.SOF.4efc6b346ae48db7 public -- AssetCategoryType
+open import SysFEAT.SOF.190c7429689664b5 public -- Policy
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.SOF.e53af71366e37de2 public -- ConditionPropertyType
-open import SysFEAT.SOF.4efc6b346ae48db7 public -- AssetCategoryType
 open import SysFEAT.SOF.0e55206a66f11ec5 public -- RiskType
-open import SysFEAT.SOF.190c7429689664b5 public -- Policy
 open import SysFEAT.SOF.f69620466a0f9c2f public -- AssetCategorizationSchema
 
 AssetType : IndividualMetaClass
@@ -49,24 +49,76 @@ st-a4a5b3f855585ce1-155152656b1d49d2 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Asset: 
-A specialization of Asset Types.
--}
-specializedAsset :  Linkage AssetType AssetType
-specializedAsset = make_subTypeOf "Specialized Asset" "Specialized Asset"
+{- Asset Categorization: -}
+assetCategorization : ∀ {u} →  Linkage AssetType (AssetCategoryType u)
+assetCategorization = make_subTypeOf "Asset Categorization" "Asset Categorization"
 
-postulate -- specializedAsset is subTypeOf specializedClassOfAggregateIndividual
-  st-12b0287266e936d5-f6e61d086b295c4f  : specializedAsset  ⊏⋆ᵣ  specializedClassOfAggregateIndividual
+postulate -- assetCategorization is subTypeOf conceptCategorization
+  st-4efc6b426ae48e32-8d1fcd3c6ae82f99  : ∀ {u} → assetCategorization {u}  ⊏⋆ᵣ  conceptCategorization {lzero} {u}
 
 -- -------------------------------------------------------------------------------------------- 
-{- Realized Asset: 
-A kind of specialization between an implementing Functional Asset and its abstract Realized Asset.Realization relationships are the foundation to establish the mapping between Functional Assets that belong to different Conceptualization Levels.
+{- Asset Holonymy Type: 
+An Asset Holonymy Type is an Aggregate Holonymy Type whereby the referenced Asset Type is aggregated in its parent (whole) Asset Type.Example:1) An  Information Relation is the reification of the composition of a child Information Entity in a parent Information Entity.
 -}
-realizedAsset :  Linkage AssetType AssetType
-realizedAsset = make_subTypeOf "Realized Asset" "Realized Asset"
+-- Aggregate Member : Asset Holonymy Type
+AssetHolonymyType : IndividualMetaClass
+AssetHolonymyType = ClassOfIndividual
 
-postulate -- realizedAsset is subTypeOf specializedClassOfIndividual
-  st-7dc1907b684951ae-e429632e66ec72ab  : realizedAsset  ⊏⋆ᵣ  specializedClassOfIndividual
+
+
+--  AssetHolonymyType is subTypeOf AggregateHolonymyType
+st-e3d093256b2f45d6-e3d08b486b2f343d : AssetHolonymyType ⊏ₑ AggregateHolonymyType
+st-e3d093256b2f45d6-e3d08b486b2f343d = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfAssetHolonymyType :  Linkage AssetType AssetHolonymyType
+membershipOfAssetHolonymyType = make_upwardNestingRelation "assetHolonymyType membership" "nested assetHolonymyType"
+
+-- Aggregation relation
+e3D093256B2F45DF :  Linkage AssetHolonymyType AssetType
+e3D093256B2F45DF = make_Relation "AssetType aggregation" "aggregated AssetType"
+
+{- assetHolonymyType : derived relation obtained by composing
+   membershipOfAssetHolonymyType and e3D093256B2F45DF
+   It directly links an Asset Type to the final aggregated AssetType
+   hiding the reifying AssetHolonymyType
+-}
+assetHolonymyType : Linkage AssetType AssetType
+assetHolonymyType = membershipOfAssetHolonymyType  ∘  e3D093256B2F45DF
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Policy Conformance: 
+A Policy Conformance is the conformity requirement that applies to an Asset Type.Within the internal structure of an Asset Type, a Policy Conformance can be assigned to an Asset Holonymy Type.
+-}
+-- Aggregate Member : Policy Conformance
+PolicyConformance : PropertyType
+PolicyConformance = Property
+
+
+
+--  PolicyConformance is subTypeOf AggregateQualification
+st-01f1189f689b641d-b83e30bc696f51e5 : PolicyConformance ⊏ₑ AggregateQualification
+st-01f1189f689b641d-b83e30bc696f51e5 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfPolicyConformance :  Linkage AssetType PolicyConformance
+membershipOfPolicyConformance = make_upwardNestingRelation "policyConformance membership" "nested policyConformance"
+
+-- Aggregation relation
+aggregationOfPolicyPolicyConformance :  Linkage PolicyConformance Policy
+aggregationOfPolicyPolicyConformance = make_Relation "Policy aggregation" "aggregated Policy"
+
+{- policyConformance : derived relation obtained by composing
+   membershipOfPolicyConformance and aggregationOfPolicyPolicyConformance
+   It directly links an Asset Type to the final aggregated Policy
+   hiding the reifying PolicyConformance
+-}
+policyConformance : Linkage AssetType Policy
+policyConformance = membershipOfPolicyConformance  ∘  aggregationOfPolicyPolicyConformance
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Asset Type Qualification: 
@@ -79,6 +131,16 @@ postulate -- assetTypeQualification is subTypeOf qualifyingProperty
   st-a04ea2346ae7302f-16621f9a689131e0  : assetTypeQualification  ⊏⋆ᵣ  qualifyingProperty
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Asset: 
+A specialization of Asset Types.
+-}
+specializedAsset :  Linkage AssetType AssetType
+specializedAsset = make_subTypeOf "Specialized Asset" "Specialized Asset"
+
+postulate -- specializedAsset is subTypeOf specializedClassOfAggregateIndividual
+  st-12b0287266e936d5-f6e61d086b295c4f  : specializedAsset  ⊏⋆ᵣ  specializedClassOfAggregateIndividual
+
+-- -------------------------------------------------------------------------------------------- 
 {- Applicable Condition Type: 
 Set of Condition Property Types that can be applied to an Asset Type.
 -}
@@ -87,16 +149,18 @@ applicableConditionType = make_instanceOf "Applicable Condition Type" "Applicabl
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Asset Categorization: -}
-assetCategorization : ∀ {u} →  Linkage AssetType (AssetCategoryType u)
-assetCategorization = make_subTypeOf "Asset Categorization" "Asset Categorization"
+{- Realized Asset: 
+A kind of specialization between an implementing Functional Asset and its abstract Realized Asset.Realization relationships are the foundation to establish the mapping between Functional Assets that belong to different Conceptualization Levels.
+-}
+realizedAsset :  Linkage AssetType AssetType
+realizedAsset = make_subTypeOf "Realized Asset" "Realized Asset"
 
-postulate -- assetCategorization is subTypeOf conceptCategorization
-  st-4efc6b426ae48e32-8d1fcd3c6ae82f99  : ∀ {u} → assetCategorization {u}  ⊏⋆ᵣ  conceptCategorization {lzero} {u}
+postulate -- realizedAsset is subTypeOf specializedClassOfIndividual
+  st-7dc1907b684951ae-e429632e66ec72ab  : realizedAsset  ⊏⋆ᵣ  specializedClassOfIndividual
 
 -- -------------------------------------------------------------------------------------------- 
 {- Risk: 
-A  Risk refers to the potential for loss resulting from inadequate structure or behavior of a Functional Asset.
+A  Risk refers to the potential for loss resulting from inadequate structure or behavior of an Asset Type.
 -}
 -- Aggregate Member : Risk
 Risk : ThirdOrderClass
@@ -127,38 +191,6 @@ aggregationOfRiskTypeRisk = make_Relation "RiskType aggregation" "aggregated Ris
 -}
 risk : Linkage AssetType RiskType
 risk = membershipOfRisk  ∘  aggregationOfRiskTypeRisk
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Policy Conformance: 
-A Policy Conformance is the conformity requirement that applies a Functional Asset.
--}
--- Aggregate Member : Policy Conformance
-PolicyConformance : PropertyType
-PolicyConformance = Property
-
-
-
---  PolicyConformance is subTypeOf AggregateQualification
-st-01f1189f689b641d-b83e30bc696f51e5 : PolicyConformance ⊏ₑ AggregateQualification
-st-01f1189f689b641d-b83e30bc696f51e5 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfPolicyConformance :  Linkage AssetType PolicyConformance
-membershipOfPolicyConformance = make_upwardNestingRelation "policyConformance membership" "nested policyConformance"
-
--- Aggregation relation
-aggregationOfPolicyPolicyConformance :  Linkage PolicyConformance Policy
-aggregationOfPolicyPolicyConformance = make_Relation "Policy aggregation" "aggregated Policy"
-
-{- policyConformance : derived relation obtained by composing
-   membershipOfPolicyConformance and aggregationOfPolicyPolicyConformance
-   It directly links an Asset Type to the final aggregated Policy
-   hiding the reifying PolicyConformance
--}
-policyConformance : Linkage AssetType Policy
-policyConformance = membershipOfPolicyConformance  ∘  aggregationOfPolicyPolicyConformance
 
 
 

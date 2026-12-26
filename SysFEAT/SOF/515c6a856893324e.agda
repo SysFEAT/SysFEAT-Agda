@@ -30,6 +30,14 @@ st-515c6a856893324e-746ac18368905aa2 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Asset Property: -}
+specializedAssetProperty :  Linkage AssetProperty AssetProperty
+specializedAssetProperty = make_subTypeOf "Specialized Asset Property" "Specialized Asset Property"
+
+postulate -- specializedAssetProperty is subTypeOf specializedProperty
+  st-1e254acd6b30223a-1662112a68925f90  : specializedAssetProperty  ⊏⋆ᵣ  specializedProperty
+
+-- -------------------------------------------------------------------------------------------- 
 {- Asset Property Type: -}
 assetPropertyType :  Linkage AssetProperty AssetPropertyType
 assetPropertyType = make_instanceOf "Asset Property Type" "Asset Property Type"

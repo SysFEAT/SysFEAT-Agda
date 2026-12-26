@@ -19,8 +19,8 @@ open import SysFEAT.SOF.ca35f48a5fc48686 public -- OperatingEcoSystem
 open import SysFEAT.SOF.79368381561716a6 public -- AgentType
 open import SysFEAT.SOF.30223b5c5ec90c01 public -- OutcomeEvent
 
-InteractionProcessTypeEnvironment : IndividualMetaClass
-InteractionProcessTypeEnvironment = ClassOfIndividual
+InteractionProcessTypeEnvironment : OperatingEcoSystemMetaClass
+InteractionProcessTypeEnvironment = OperatingEcoSystem
 
 
 --  InteractionProcessTypeEnvironment is subTypeOf OperatingEcoSystem
@@ -29,6 +29,70 @@ st-ca3513af5fc59413-ca35f48a5fc48686 = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Partner Agent: 
+Agent Types which are partners of the Subject Agent of an Interaction Process Type Environment.
+-}
+-- Aggregate Member : Partner Agent
+PartnerAgent : IndividualMetaClass
+PartnerAgent = ClassOfIndividual
+
+
+
+--  PartnerAgent is subTypeOf ScenarioParticipant
+st-ca35159e5fc5978d-ca3518a45fc59e76 : PartnerAgent ⊏ₑ ScenarioParticipant
+st-ca35159e5fc5978d-ca3518a45fc59e76 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfPartnerAgent :  Linkage InteractionProcessTypeEnvironment PartnerAgent
+membershipOfPartnerAgent = make_upwardNestingRelation "partnerAgent membership" "nested partnerAgent"
+
+-- Aggregation relation
+aggregationOfAgentTypePartnerAgent :  Linkage PartnerAgent AgentType
+aggregationOfAgentTypePartnerAgent = make_Relation "AgentType aggregation" "aggregated AgentType"
+
+{- partnerAgent : derived relation obtained by composing
+   membershipOfPartnerAgent and aggregationOfAgentTypePartnerAgent
+   It directly links an Interaction Process Type Environment to the final aggregated AgentType
+   hiding the reifying PartnerAgent
+-}
+partnerAgent : Linkage InteractionProcessTypeEnvironment AgentType
+partnerAgent = membershipOfPartnerAgent  ∘  aggregationOfAgentTypePartnerAgent
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Subject Agent: 
+Agent Type that is the subject of the Interaction Process Type Environment.
+-}
+-- Aggregate Member : Subject Agent
+SubjectAgent : IndividualMetaClass
+SubjectAgent = ClassOfIndividual
+
+
+
+--  SubjectAgent is subTypeOf ScenarioParticipant
+st-ca3514125fc59538-ca3518a45fc59e76 : SubjectAgent ⊏ₑ ScenarioParticipant
+st-ca3514125fc59538-ca3518a45fc59e76 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfSubjectAgent :  Linkage InteractionProcessTypeEnvironment SubjectAgent
+membershipOfSubjectAgent = make_upwardNestingRelation "subjectAgent membership" "nested subjectAgent"
+
+-- Aggregation relation
+aggregationOfAgentTypeSubjectAgent :  Linkage SubjectAgent AgentType
+aggregationOfAgentTypeSubjectAgent = make_Relation "AgentType aggregation" "aggregated AgentType"
+
+{- subjectAgent : derived relation obtained by composing
+   membershipOfSubjectAgent and aggregationOfAgentTypeSubjectAgent
+   It directly links an Interaction Process Type Environment to the final aggregated AgentType
+   hiding the reifying SubjectAgent
+-}
+subjectAgent : Linkage InteractionProcessTypeEnvironment AgentType
+subjectAgent = membershipOfSubjectAgent  ∘  aggregationOfAgentTypeSubjectAgent
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Scenario Participant: -}
@@ -87,69 +151,5 @@ aggregationOfOutcomeEventObjectFlow = make_Relation "OutcomeEvent aggregation" "
 -}
 objectFlow : Linkage InteractionProcessTypeEnvironment OutcomeEvent
 objectFlow = membershipOfObjectFlow  ∘  aggregationOfOutcomeEventObjectFlow
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Subject Agent: 
-Agent Type that is the subject of the Interaction Process Type Environment.
--}
--- Aggregate Member : Subject Agent
-SubjectAgent : IndividualMetaClass
-SubjectAgent = ClassOfIndividual
-
-
-
---  SubjectAgent is subTypeOf ScenarioParticipant
-st-ca3514125fc59538-ca3518a45fc59e76 : SubjectAgent ⊏ₑ ScenarioParticipant
-st-ca3514125fc59538-ca3518a45fc59e76 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfSubjectAgent :  Linkage InteractionProcessTypeEnvironment SubjectAgent
-membershipOfSubjectAgent = make_upwardNestingRelation "subjectAgent membership" "nested subjectAgent"
-
--- Aggregation relation
-aggregationOfAgentTypeSubjectAgent :  Linkage SubjectAgent AgentType
-aggregationOfAgentTypeSubjectAgent = make_Relation "AgentType aggregation" "aggregated AgentType"
-
-{- subjectAgent : derived relation obtained by composing
-   membershipOfSubjectAgent and aggregationOfAgentTypeSubjectAgent
-   It directly links an Interaction Process Type Environment to the final aggregated AgentType
-   hiding the reifying SubjectAgent
--}
-subjectAgent : Linkage InteractionProcessTypeEnvironment AgentType
-subjectAgent = membershipOfSubjectAgent  ∘  aggregationOfAgentTypeSubjectAgent
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Partner Agent: 
-Agent Types which are partners of the Subject Agent of an Interaction Process Type Environment.
--}
--- Aggregate Member : Partner Agent
-PartnerAgent : IndividualMetaClass
-PartnerAgent = ClassOfIndividual
-
-
-
---  PartnerAgent is subTypeOf ScenarioParticipant
-st-ca35159e5fc5978d-ca3518a45fc59e76 : PartnerAgent ⊏ₑ ScenarioParticipant
-st-ca35159e5fc5978d-ca3518a45fc59e76 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfPartnerAgent :  Linkage InteractionProcessTypeEnvironment PartnerAgent
-membershipOfPartnerAgent = make_upwardNestingRelation "partnerAgent membership" "nested partnerAgent"
-
--- Aggregation relation
-aggregationOfAgentTypePartnerAgent :  Linkage PartnerAgent AgentType
-aggregationOfAgentTypePartnerAgent = make_Relation "AgentType aggregation" "aggregated AgentType"
-
-{- partnerAgent : derived relation obtained by composing
-   membershipOfPartnerAgent and aggregationOfAgentTypePartnerAgent
-   It directly links an Interaction Process Type Environment to the final aggregated AgentType
-   hiding the reifying PartnerAgent
--}
-partnerAgent : Linkage InteractionProcessTypeEnvironment AgentType
-partnerAgent = membershipOfPartnerAgent  ∘  aggregationOfAgentTypePartnerAgent
 
 

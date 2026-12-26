@@ -76,6 +76,22 @@ behaviorOrdering = membershipOfBehaviorOrdering  ∘  aggregationOfBehavioralEve
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Realized Behavior: -}
+realizedBehavior :  Linkage BehaviorType BehaviorType
+realizedBehavior = make_subTypeOf "Realized Behavior" "Realized Behavior"
+
+postulate -- realizedBehavior is subTypeOf realizedOperatingAsset
+  st-2b5b45a466ed5920-7dc193da6849536c  : realizedBehavior  ⊏⋆ᵣ  realizedOperatingAsset
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Behavior: -}
+specializedBehavior :  Linkage BehaviorType BehaviorType
+specializedBehavior = make_subTypeOf "Specialized Behavior" "Specialized Behavior"
+
+postulate -- specializedBehavior is subTypeOf specializedOperatingAsset
+  st-2b5b452d66ed5855-6a70772167873276  : specializedBehavior  ⊏⋆ᵣ  specializedOperatingAsset
+
+-- -------------------------------------------------------------------------------------------- 
 {- Behavior Participant: 
 A Behavior Participant is the participation of an Agent Type in a Behavior Type.
 -}
@@ -85,8 +101,8 @@ BehaviorParticipant = ClassOfIndividual
 
 
 
---  BehaviorParticipant is subTypeOf AggregateHolonymyType
-st-e0e86fad65789c43-f6e6dfef6b2e77c7 : BehaviorParticipant ⊏ₑ AggregateHolonymyType
+--  BehaviorParticipant is subTypeOf UnboundedHolonymyType
+st-e0e86fad65789c43-f6e6dfef6b2e77c7 : BehaviorParticipant ⊏ₑ UnboundedHolonymyType
 st-e0e86fad65789c43-f6e6dfef6b2e77c7 = polySubTypeOf-identity
 
 -- Membership relation
@@ -138,19 +154,3 @@ behaviorPartType : Linkage BehaviorType BehaviorType
 behaviorPartType = membershipOfBehaviorPartType  ∘  aggregationOfBehaviorTypeBehaviorPartType
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Behavior: -}
-specializedBehavior :  Linkage BehaviorType BehaviorType
-specializedBehavior = make_subTypeOf "Specialized Behavior" "Specialized Behavior"
-
-postulate -- specializedBehavior is subTypeOf specializedOperatingAsset
-  st-2b5b452d66ed5855-6a70772167873276  : specializedBehavior  ⊏⋆ᵣ  specializedOperatingAsset
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Behavior: -}
-realizedBehavior :  Linkage BehaviorType BehaviorType
-realizedBehavior = make_subTypeOf "Realized Behavior" "Realized Behavior"
-
-postulate -- realizedBehavior is subTypeOf realizedOperatingAsset
-  st-2b5b45a466ed5920-7dc193da6849536c  : realizedBehavior  ⊏⋆ᵣ  realizedOperatingAsset

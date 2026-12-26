@@ -43,6 +43,7 @@ open import SysFEAT.SOF.515c13db68953887 public -- Capability
 open import SysFEAT.SOF.ca35f48a5fc48686 public -- Operating Eco-System
 open import SysFEAT.SOF.ca3513af5fc59413 public -- Interaction Process Type Environment
 open import SysFEAT.SOF.d6cd0fd95ab9744b public -- Agent Type Environment
+open import SysFEAT.SOF.a8efac946b2f8419 public -- Operating Eco-System MetaClass
 open import SysFEAT.SOF.e0e9b20b657864ec public -- Time Event
 open import SysFEAT.SOF.a273b4f465b7a81f public -- Individual Process
 open import SysFEAT.SOF.9f61cf9166833fb7 public -- Individual Operating Asset

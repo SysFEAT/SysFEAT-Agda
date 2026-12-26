@@ -43,8 +43,8 @@ postulate -- SetOfConditionProperties is PowerInstanceOf Set of Environmental Co
 And combination of a Condition Propertys.
 -}
 -- Aggregate Member : Combined Property
-CombinedProperty : AbstractEntityMetaClass
-CombinedProperty = ClassOfAbstractEntity
+CombinedProperty : PropertyType
+CombinedProperty = Property
 
 
 

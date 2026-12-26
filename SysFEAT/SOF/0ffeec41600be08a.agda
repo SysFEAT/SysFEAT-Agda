@@ -21,10 +21,10 @@ open import Agda.Primitive
 open import SysFEAT.UpperOntology.23d5aa4868513f43 public -- BlockCollection
 open import SysFEAT.SOF.01ce05f9685979d8 public -- InitiativeBlock
 open import SysFEAT.UpperOntology.28f07b2354be0d69 public -- BoundedIndividual
-open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
-open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
-open import SysFEAT.SOF.a273b4f465b7a81f public -- IndividualProcess
 open import SysFEAT.SOF.c7dad03f5ae92ae9 public -- PurposefulAgent
+open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
+open import SysFEAT.SOF.a273b4f465b7a81f public -- IndividualProcess
+open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 
 Initiative : ClassOfBoundedIndividual
 Initiative = BoundedIndividual
@@ -44,6 +44,14 @@ st-0ffeec41600be08a-28f07b2354be0d69 = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Steering Authority: -}
+steeringAuthority :  Linkage Initiative PurposefulAgent
+steeringAuthority = make_holonymyRelation "Steering Authority" "Steering Authority"
+
+postulate -- steeringAuthority is subTypeOf referenceHolonymy
+  st-b2f2d64d5f47e364-9653a95669701e02  : steeringAuthority  ⊏⋆ᵣ  referenceHolonymy
 
 -- -------------------------------------------------------------------------------------------- 
 {- Initiative Subject: 
@@ -82,36 +90,6 @@ initiativeSubject {w}  = membershipOfInitiativeSubject  ∘  aggregationOfAssetB
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Desired Result: -}
--- Aggregate Member : Desired Result
-DesiredResult : PropertyType
-DesiredResult = Property
-
-
-
---  DesiredResult is subTypeOf AggregatedPropertyOfIndividual
-st-a56ba5d1689c4ba1-8c569b806b227b25 : DesiredResult ⊏⋆ₑ AggregatedPropertyOfIndividual
-st-a56ba5d1689c4ba1-8c569b806b227b25 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfDesiredResult :  Linkage Initiative DesiredResult
-membershipOfDesiredResult = make_upwardNestingRelation "desiredResult membership" "nested desiredResult"
-
--- Aggregation relation
-aggregationOfAssetPropertyDesiredResult :  Linkage DesiredResult AssetProperty
-aggregationOfAssetPropertyDesiredResult = make_Relation "AssetProperty aggregation" "aggregated AssetProperty"
-
-{- desiredResult : derived relation obtained by composing
-   membershipOfDesiredResult and aggregationOfAssetPropertyDesiredResult
-   It directly links an Initiative to the final aggregated AssetProperty
-   hiding the reifying DesiredResult
--}
-desiredResult : Linkage Initiative AssetProperty
-desiredResult = membershipOfDesiredResult  ∘  aggregationOfAssetPropertyDesiredResult
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Course of Action: 
 A plan recognized by an enterprise as being essential to achieving its goals - i.e. a strategic specification of what the enterprise does. In other words, a Course of Action channels efforts towards Desired Results.Business Capabilities might be required by an Enterprise to conduct its Courses of Action.
 -}
@@ -144,9 +122,31 @@ courseOfAction = membershipOfCourseOfAction  ∘  a56BAA0C689C4E83
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Steering Authority: -}
-steeringAuthority :  Linkage Initiative PurposefulAgent
-steeringAuthority = make_holonymyRelation "Steering Authority" "Steering Authority"
+{- Desired Result: -}
+-- Aggregate Member : Desired Result
+DesiredResult : PropertyType
+DesiredResult = Property
 
-postulate -- steeringAuthority is subTypeOf referenceHolonymy
-  st-b2f2d64d5f47e364-9653a95669701e02  : steeringAuthority  ⊏⋆ᵣ  referenceHolonymy
+
+
+--  DesiredResult is subTypeOf AggregatedPropertyOfIndividual
+st-a56ba5d1689c4ba1-8c569b806b227b25 : DesiredResult ⊏⋆ₑ AggregatedPropertyOfIndividual
+st-a56ba5d1689c4ba1-8c569b806b227b25 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfDesiredResult :  Linkage Initiative DesiredResult
+membershipOfDesiredResult = make_upwardNestingRelation "desiredResult membership" "nested desiredResult"
+
+-- Aggregation relation
+aggregationOfAssetPropertyDesiredResult :  Linkage DesiredResult AssetProperty
+aggregationOfAssetPropertyDesiredResult = make_Relation "AssetProperty aggregation" "aggregated AssetProperty"
+
+{- desiredResult : derived relation obtained by composing
+   membershipOfDesiredResult and aggregationOfAssetPropertyDesiredResult
+   It directly links an Initiative to the final aggregated AssetProperty
+   hiding the reifying DesiredResult
+-}
+desiredResult : Linkage Initiative AssetProperty
+desiredResult = membershipOfDesiredResult  ∘  aggregationOfAssetPropertyDesiredResult
+
+
