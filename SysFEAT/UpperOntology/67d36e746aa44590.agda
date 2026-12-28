@@ -22,7 +22,7 @@ Term : AbstractEntityMetaClass
 Term = ClassOfAbstractEntity
 
 
---  Term withAspect VocabularyBlock
+--  Term is aspectSubTypeOf VocabularyBlock
 st-67d36e746aa44590-3f066af36858706e : Term ⊏ₐₑ VocabularyBlock (lsuc( lzero))
 st-67d36e746aa44590-3f066af36858706e = polySubTypeOf-identity
 

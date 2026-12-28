@@ -25,7 +25,7 @@ CompositeProperty : CompositePropertyType
 CompositeProperty = Property
 
 
---  CompositeProperty withAspect AggregateEntityBlock
+--  CompositeProperty is aspectSubTypeOf AggregateEntityBlock
 st-3e525e406ab05b0d-23d56d9868525869 : CompositeProperty ⊏ₐₑ AggregateEntityBlock (lsuc( lzero))
 st-3e525e406ab05b0d-23d56d9868525869 = polySubTypeOf-identity
 
@@ -52,7 +52,7 @@ PropertyPart = Property
 st-3e5261066ab05e0f-746ac18368905aa2 : PropertyPart ⊏ₑ Property
 st-3e5261066ab05e0f-746ac18368905aa2 = polySubTypeOf-identity
 
---  PropertyPart withAspect UnboundedMember
+--  PropertyPart is aspectSubTypeOf UnboundedMember
 st-3e5261066ab05e0f-8cfaf71a6852b042 : PropertyPart ⊏ₐₑ UnboundedMember (lsuc( lzero))
 st-3e5261066ab05e0f-8cfaf71a6852b042 = polySubTypeOf-identity
 

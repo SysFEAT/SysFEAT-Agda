@@ -19,8 +19,8 @@ module SysFEAT.UpperOntology.342f74b166156e02 where -- ========== WholeLifeIndiv
 
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.28f07b2354be0d69 public -- BoundedIndividual
-open import SysFEAT.UpperOntology.00ae5d3b667038fc public -- WholeLifeClass
 open import SysFEAT.UpperOntology.29cd2db0661546c4 public -- IndividualState
+open import SysFEAT.UpperOntology.00ae5d3b667038fc public -- WholeLifeClass
 
 WholeLifeIndividual : WholeLifeClass
 WholeLifeIndividual = BoundedIndividual
