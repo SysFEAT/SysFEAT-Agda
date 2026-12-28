@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Bounded Individual: 
-Bounded Individuals are Individuals which have a life cycle, bounded by Temporal Boundings. Because of its composite nature, Bounded Individual is a sub-type of Bounded Aggregate.Bounded Individuals shall be made distinct from Class of Bounded Individual which they are instance of.Bounded Individuals are represented with light orange boxes (see the Meta-Model Legend).Examples:. The Eiffel tower (31st March 1889 - ...).. William Shakespeare in its Early Theatrical Career (1592-1600).. Confucius (685-758).. Mount Vesuvius eruption (Aug. 24-25, A.D. 79).. Oackland digital hospital after its renovation (2022 - ...). The execution of the registration process at the Oackland digital hospital, by John Smith, on 17 March 2020.
+Bounded Individuals are Aggregate Individuals which have a life cycle, bounded by Temporal Boundings. Because of its composite nature, Bounded Individual is an aspect sub-type of Bounded Aggregate.Examples:. The Eiffel tower (31st March 1889 - ...).. William Shakespeare in its Early Theatrical Career (1592-1600).. Confucius (685-758).. Mount Vesuvius eruption (Aug. 24-25, A.D. 79).. Oackland digital hospital after its renovation (2022 - ...). The execution of the registration process at the Oackland digital hospital, by John Smith, on 17 March 2022.
 
 Documentation : https://framework.sysfeat.com/pages/28f07b2354be0d69.htm
 
@@ -32,7 +32,7 @@ BoundedIndividual : ClassOfBoundedIndividual
 BoundedIndividual = AggregateIndividual
 
 
---  BoundedIndividual withAspect BoundedAggregate
+--  BoundedIndividual is aspectSubTypeOf BoundedAggregate
 st-28f07b2354be0d69-8cfa941b6852781f : BoundedIndividual ⊏ₐₑ BoundedAggregate lzero
 st-28f07b2354be0d69-8cfa941b6852781f = polySubTypeOf-identity
 
@@ -46,41 +46,39 @@ postulate -- BoundedIndividual is PowerInstanceOf Class of Bounded Individual
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Aggregate Holonymy: 
-Aggregate Holonymy is a reified Holonymy Relation where the composed Bounded Individual becomes a Bounded Member of the whole Bounded Individual.
+{- Bounded Member Individual: 
+A Bounded Member Individual is a Member Individual whose spatio-temporal extent coincides exactly with that of its part Bounded Individual.The spatio-temporal extent of the whole Bounded Individual encompasses at least the mereological sum of its Bounded Member Individuals, as connected by its Temporal Ordering.Example:- Step of a process.- Part of an agent.
 -}
--- Aggregate Member : Aggregate Holonymy
-AggregateHolonymy : BoundedHolonymyType
-AggregateHolonymy = Individual
+-- Aggregate Member : Bounded Member Individual
+BoundedMemberIndividual : BoundedMemberClassOfIndividual
+BoundedMemberIndividual = MemberIndividual
 
 
 
---  AggregateHolonymy is subTypeOf Individual
-st-c2f2c9a166ea50e2-4df9512266826e23 : AggregateHolonymy ⊏ₑ Individual
-st-c2f2c9a166ea50e2-4df9512266826e23 = polySubTypeOf-identity
+--  BoundedMemberIndividual is subTypeOf MemberIndividual
+st-c2f2c9a166ea50e2-1e2541236b325825 : BoundedMemberIndividual ⊏ₑ MemberIndividual
+st-c2f2c9a166ea50e2-1e2541236b325825 = polySubTypeOf-identity
 
---  AggregateHolonymy withAspect BoundedMember
-st-c2f2c9a166ea50e2-0eb999956855e070 : AggregateHolonymy ⊏ₐₑ BoundedMember lzero
+--  BoundedMemberIndividual is aspectSubTypeOf BoundedMember
+st-c2f2c9a166ea50e2-0eb999956855e070 : BoundedMemberIndividual ⊏ₐₑ BoundedMember lzero
 st-c2f2c9a166ea50e2-0eb999956855e070 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfAggregateHolonymy :  Linkage BoundedIndividual AggregateHolonymy
-membershipOfAggregateHolonymy = make_upwardNestingRelation "aggregateHolonymy membership" "nested aggregateHolonymy"
+membershipOfBoundedMemberIndividual :  Linkage BoundedIndividual BoundedMemberIndividual
+membershipOfBoundedMemberIndividual = make_upwardNestingRelation "boundedMemberIndividual membership" "nested boundedMemberIndividual"
 
 -- Aggregation relation
-aggregationOfBoundedIndividualAggregateHolonymy :  Linkage AggregateHolonymy BoundedIndividual
-aggregationOfBoundedIndividualAggregateHolonymy = make_Relation "BoundedIndividual aggregation" "aggregated BoundedIndividual"
+aggregationOfBoundedIndividualBoundedMemberIndividual :  Linkage BoundedMemberIndividual BoundedIndividual
+aggregationOfBoundedIndividualBoundedMemberIndividual = make_Relation "BoundedIndividual aggregation" "aggregated BoundedIndividual"
 
-{- aggregateHolonymy : derived relation obtained by composing
-   membershipOfAggregateHolonymy and aggregationOfBoundedIndividualAggregateHolonymy
+{- boundedMemberIndividual : derived relation obtained by composing
+   membershipOfBoundedMemberIndividual and aggregationOfBoundedIndividualBoundedMemberIndividual
    It directly links an Bounded Individual to the final aggregated BoundedIndividual
-   hiding the reifying AggregateHolonymy
+   hiding the reifying BoundedMemberIndividual
 -}
-aggregateHolonymy : Linkage BoundedIndividual BoundedIndividual
-aggregateHolonymy = membershipOfAggregateHolonymy  ∘  aggregationOfBoundedIndividualAggregateHolonymy
+boundedMemberIndividual : Linkage BoundedIndividual BoundedIndividual
+boundedMemberIndividual = membershipOfBoundedMemberIndividual  ∘  aggregationOfBoundedIndividualBoundedMemberIndividual
 
-postulate -- aggregateHolonymy is subTypeOf holonymyRelation
-  st-c2f2c9a166ea50e2-f626f77b6ad475d4  : aggregateHolonymy  ⊏⋆ᵣ  holonymyRelation
 
 
 -- -------------------------------------------------------------------------------------------- 
@@ -95,7 +93,7 @@ TemporalOrdering = Individual
 st-255744cb6758a69e-4df9512266826e23 : TemporalOrdering ⊏ₑ Individual
 st-255744cb6758a69e-4df9512266826e23 = polySubTypeOf-identity
 
---  TemporalOrdering withAspect OrderingConnector
+--  TemporalOrdering is aspectSubTypeOf OrderingConnector
 st-255744cb6758a69e-478a4a4468565425 : TemporalOrdering ⊏ₐₑ OrderingConnector lzero
 st-255744cb6758a69e-478a4a4468565425 = polySubTypeOf-identity
 

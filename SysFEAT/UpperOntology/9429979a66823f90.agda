@@ -22,7 +22,7 @@ TemporalBoundingType : IndividualMetaClass
 TemporalBoundingType = ClassOfIndividual
 
 
---  TemporalBoundingType withAspect OrderingConnection
+--  TemporalBoundingType is aspectSubTypeOf OrderingConnection
 st-9429979a66823f90-23d5eaba68515533 : TemporalBoundingType ⊏ₐₑ OrderingConnection (lsuc( lzero))
 st-9429979a66823f90-23d5eaba68515533 = polySubTypeOf-identity
 

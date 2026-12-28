@@ -24,7 +24,7 @@ Language : AbstractEntityMetaClass
 Language = ClassOfAbstractEntity
 
 
---  Language withAspect VocabularyBlock
+--  Language is aspectSubTypeOf VocabularyBlock
 st-d2b1d72f6ab77a41-3f066af36858706e : Language ⊏ₐₑ VocabularyBlock (lsuc( lzero))
 st-d2b1d72f6ab77a41-3f066af36858706e = polySubTypeOf-identity
 

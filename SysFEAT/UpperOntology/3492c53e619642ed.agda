@@ -31,7 +31,7 @@ ClassOfBoundedIndividual : BoundedIndividualMetaClass
 ClassOfBoundedIndividual = ClassOfAggregateIndividual
 
 
---  ClassOfBoundedIndividual withAspect BoundedAggregate
+--  ClassOfBoundedIndividual is aspectSubTypeOf BoundedAggregate
 st-3492c53e619642ed-8cfa941b6852781f : ClassOfBoundedIndividual ⊏ₐₑ BoundedAggregate (lsuc( lzero))
 st-3492c53e619642ed-8cfa941b6852781f = polySubTypeOf-identity
 
@@ -56,7 +56,7 @@ TemporalOrderingType = ClassOfIndividual
 st-2557481f6758a91a-6aa8cbcb65b32971 : TemporalOrderingType ⊏ₑ ClassOfIndividual
 st-2557481f6758a91a-6aa8cbcb65b32971 = polySubTypeOf-identity
 
---  TemporalOrderingType withAspect OrderingConnector
+--  TemporalOrderingType is aspectSubTypeOf OrderingConnector
 st-2557481f6758a91a-478a4a4468565425 : TemporalOrderingType ⊏ₐₑ OrderingConnector (lsuc( lzero))
 st-2557481f6758a91a-478a4a4468565425 = polySubTypeOf-identity
 
@@ -79,38 +79,38 @@ temporalOrderingType = membershipOfTemporalOrderingType  ∘  aggregationOfTempo
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Bounded Holonymy Type: 
-A Bounded Holonymy Type is a reified flavor of Class of Holonymy whereby the referenced Class of Bounded Individual is aggregated in its parent (whole) Class of Bounded Individual.Example:1) A Process Step Type is the reification of the composition of a child process in a parent process.2) An Agent Type Part  is the reification of the composition of a child Agent Type in a parent Agent Type.
+{- Bounded Member Class of Individual: 
+A Bounded Member Class of Individual is a Member Class of Individual whose instances are Bounded Member Individuals: the spatio-temporal extent of each instance coincides exactly with that of the instance of its part Class of Bounded Individual.The spatio-temporal extent of each instance of the whole Class of Bounded Individual encompasses at least the mereological sum of the instances of its Bounded Member Class of Individual, as connected by the Temporal Ordering Type of the whole.Example:- A Process Step Type is the reification of the composition of a child process in a parent process.- An Agent Type Part  is the reification of the composition of a child Agent Type in a parent Agent Type.
 -}
--- Aggregate Member : Bounded Holonymy Type
-BoundedHolonymyType : IndividualMetaClass
-BoundedHolonymyType = ClassOfIndividual
+-- Aggregate Member : Bounded Member Class of Individual
+BoundedMemberClassOfIndividual : IndividualMetaClass
+BoundedMemberClassOfIndividual = ClassOfIndividual
 
 
 
---  BoundedHolonymyType is subTypeOf AggregateHolonymyType
-st-c2f2c83b66ea4d78-e3d08b486b2f343d : BoundedHolonymyType ⊏ₑ AggregateHolonymyType
+--  BoundedMemberClassOfIndividual is subTypeOf MemberClassOfIndividual
+st-c2f2c83b66ea4d78-e3d08b486b2f343d : BoundedMemberClassOfIndividual ⊏ₑ MemberClassOfIndividual
 st-c2f2c83b66ea4d78-e3d08b486b2f343d = polySubTypeOf-identity
 
---  BoundedHolonymyType withAspect BoundedMember
-st-c2f2c83b66ea4d78-0eb999956855e070 : BoundedHolonymyType ⊏ₐₑ BoundedMember (lsuc( lzero))
+--  BoundedMemberClassOfIndividual is aspectSubTypeOf BoundedMember
+st-c2f2c83b66ea4d78-0eb999956855e070 : BoundedMemberClassOfIndividual ⊏ₐₑ BoundedMember (lsuc( lzero))
 st-c2f2c83b66ea4d78-0eb999956855e070 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfBoundedHolonymyType :  Linkage ClassOfBoundedIndividual BoundedHolonymyType
-membershipOfBoundedHolonymyType = make_upwardNestingRelation "boundedHolonymyType membership" "nested boundedHolonymyType"
+membershipOfBoundedMemberClassOfIndividual :  Linkage ClassOfBoundedIndividual BoundedMemberClassOfIndividual
+membershipOfBoundedMemberClassOfIndividual = make_upwardNestingRelation "boundedMemberClassOfIndividual membership" "nested boundedMemberClassOfIndividual"
 
 -- Aggregation relation
-aggregationOfClassOfBoundedIndividualBoundedHolonymyType :  Linkage BoundedHolonymyType ClassOfBoundedIndividual
-aggregationOfClassOfBoundedIndividualBoundedHolonymyType = make_Relation "ClassOfBoundedIndividual aggregation" "aggregated ClassOfBoundedIndividual"
+aggregationOfClassOfBoundedIndividualBoundedMemberClassOfIndividual :  Linkage BoundedMemberClassOfIndividual ClassOfBoundedIndividual
+aggregationOfClassOfBoundedIndividualBoundedMemberClassOfIndividual = make_Relation "ClassOfBoundedIndividual aggregation" "aggregated ClassOfBoundedIndividual"
 
-{- boundedHolonymyType : derived relation obtained by composing
-   membershipOfBoundedHolonymyType and aggregationOfClassOfBoundedIndividualBoundedHolonymyType
+{- boundedMemberClassOfIndividual : derived relation obtained by composing
+   membershipOfBoundedMemberClassOfIndividual and aggregationOfClassOfBoundedIndividualBoundedMemberClassOfIndividual
    It directly links an Class of Bounded Individual to the final aggregated ClassOfBoundedIndividual
-   hiding the reifying BoundedHolonymyType
+   hiding the reifying BoundedMemberClassOfIndividual
 -}
-boundedHolonymyType : Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
-boundedHolonymyType = membershipOfBoundedHolonymyType  ∘  aggregationOfClassOfBoundedIndividualBoundedHolonymyType
+boundedMemberClassOfIndividual : Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
+boundedMemberClassOfIndividual = membershipOfBoundedMemberClassOfIndividual  ∘  aggregationOfClassOfBoundedIndividualBoundedMemberClassOfIndividual
 
 
 

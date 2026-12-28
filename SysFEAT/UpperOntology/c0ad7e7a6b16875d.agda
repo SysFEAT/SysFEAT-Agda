@@ -24,7 +24,7 @@ SpeechCommunity : ClassOfAbstractEntity
 SpeechCommunity = AbstractEntity
 
 
---  SpeechCommunity withAspect VocabularyBlock
+--  SpeechCommunity is aspectSubTypeOf VocabularyBlock
 st-c0ad7e7a6b16875d-3f066af36858706e : SpeechCommunity ⊏ₐₑ VocabularyBlock lzero
 st-c0ad7e7a6b16875d-3f066af36858706e = polySubTypeOf-identity
 
