@@ -24,8 +24,8 @@ open import Agda.Primitive
 open import SysFEAT.SOF.9397c3d86877842f public -- PolicyAsset
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.UpperOntology.3e525e406ab05b0d public -- CompositeProperty
-open import SysFEAT.SOF.7e3474f06af36c2f public -- PolicyCategoryType
 open import SysFEAT.UpperOntology.155152656b1d49d2 public -- ClassOfAggregateIndividual
+open import SysFEAT.SOF.7e3474f06af36c2f public -- PolicyCategoryType
 
 Directive : CompositePropertyType
 Directive = CompositeProperty
@@ -53,14 +53,6 @@ specializedDirective = make_subTypeOf "Specialized Directive" "Specialized Direc
 
 postulate -- specializedDirective is subTypeOf specializedAssetProperty
   st-190c79c26896690d-1e254acd6b30223a  : specializedDirective  ⊏⋆ᵣ  specializedAssetProperty
-
--- -------------------------------------------------------------------------------------------- 
-{- Policy Categorization: -}
-policyCategorization : ∀ {u} →  Linkage Directive (PolicyCategoryType u)
-policyCategorization = make_subTypeOf "Policy Categorization" "Policy Categorization"
-
-postulate -- policyCategorization is subTypeOf conceptCategorization
-  st-7e3475256af36cd1-8d1fcd3c6ae82f99  : ∀ {u} → policyCategorization {u}  ⊏⋆ᵣ  conceptCategorization {lzero} {u}
 
 -- -------------------------------------------------------------------------------------------- 
 {- Realized Directive: -}
@@ -105,3 +97,11 @@ directiveSubject : Linkage Directive ClassOfAggregateIndividual
 directiveSubject = membershipOfDirectiveSubject  ∘  aggregationOfClassOfAggregateIndividualDirectiveSubject
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Policy Categorization: -}
+policyCategorization : ∀ {u} →  Linkage Directive (PolicyCategoryType u)
+policyCategorization = make_subTypeOf "Policy Categorization" "Policy Categorization"
+
+postulate -- policyCategorization is subTypeOf conceptCategorization
+  st-7e3475256af36cd1-8d1fcd3c6ae82f99  : ∀ {u} → policyCategorization {u}  ⊏⋆ᵣ  conceptCategorization {lzero} {u}

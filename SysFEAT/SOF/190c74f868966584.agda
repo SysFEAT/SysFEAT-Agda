@@ -19,8 +19,8 @@ module SysFEAT.SOF.190c74f868966584 where -- ========== BehavioralRule
 
 open import Agda.Primitive
 open import SysFEAT.SOF.515c6b23689335c3 public -- Directive
-open import SysFEAT.SOF.190c7429689664b5 public -- Policy
 open import SysFEAT.SOF.e52cf4fe6b24b9f9 public -- BehaviorRuleMetaClass
+open import SysFEAT.SOF.190c7429689664b5 public -- Policy
 
 BehavioralRule : BehaviorRuleMetaClass
 BehavioralRule = Directive
@@ -34,14 +34,6 @@ postulate -- BehavioralRule is PowerInstanceOf Behavior Rule MetaClass
   pi-e52cf5176b24baaf : BehavioralRule ∷ₚₑ BehaviorRuleMetaClass
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Behavioral Rule: -}
-specializedBehavioralRule :  Linkage BehavioralRule BehavioralRule
-specializedBehavioralRule = make_subTypeOf "Specialized Behavioral Rule" "Specialized Behavioral Rule"
-
-postulate -- specializedBehavioralRule is subTypeOf specializedDirective
-  st-01f10e56689b5157-190c79c26896690d  : specializedBehavioralRule  ⊏⋆ᵣ  specializedDirective
 
 -- -------------------------------------------------------------------------------------------- 
 {- Policy Derivation: 
@@ -76,3 +68,11 @@ policyDerivation = membershipOfPolicyDerivation  ∘  aggregationOfPolicyPolicyD
 postulate -- policyDerivation is subTypeOf realizedDirective
   st-7bc2add56899a8e3-190c7a7f6896696e  : policyDerivation  ⊏⋆ᵣ  realizedDirective
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Behavioral Rule: -}
+specializedBehavioralRule :  Linkage BehavioralRule BehavioralRule
+specializedBehavioralRule = make_subTypeOf "Specialized Behavioral Rule" "Specialized Behavioral Rule"
+
+postulate -- specializedBehavioralRule is subTypeOf specializedDirective
+  st-01f10e56689b5157-190c79c26896690d  : specializedBehavioralRule  ⊏⋆ᵣ  specializedDirective

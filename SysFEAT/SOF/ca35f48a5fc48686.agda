@@ -3,8 +3,8 @@
    This work is released under the MIT License.
    framework.sysfeat.com
 
-Operating Eco-System: 
-An Operating Eco-System is an Operating Context in which an Agent Type exists or lives for a specific purpose, interacting with partners.For instance, the operating context of an enterprise includes its customers and suppliers.
+Operating Eco-System Type: 
+An Operating Eco-System Type is an Operating Context in which an Agent Type exists or lives for a specific purpose, interacting with partners.For instance, the operating context of an enterprise includes its customers and suppliers.
 
 Documentation : https://framework.sysfeat.com/pages/ca35f48a5fc48686.htm
 
@@ -16,29 +16,29 @@ External references:
 
 {-# OPTIONS --cubical --guardedness #-}
 
-module SysFEAT.SOF.ca35f48a5fc48686 where -- ========== OperatingEcoSystem
+module SysFEAT.SOF.ca35f48a5fc48686 where -- ========== OperatingEcoSystemType
 
 open import Agda.Primitive
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnectionType
-open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
 open import SysFEAT.SOF.a8efac946b2f8419 public -- OperatingEcoSystemMetaClass
+open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
 
-OperatingEcoSystem : OperatingEcoSystemMetaClass
-OperatingEcoSystem = AssetType
+OperatingEcoSystemType : OperatingEcoSystemMetaClass
+OperatingEcoSystemType = AssetType
 
 
---  OperatingEcoSystem is aspectSubTypeOf AssetBlock
-st-ca35f48a5fc48686-0eb95f356855bf94 : OperatingEcoSystem ⊏ₐₑ AssetBlock (lsuc( lzero))
+--  OperatingEcoSystemType is aspectSubTypeOf AssetBlock
+st-ca35f48a5fc48686-0eb95f356855bf94 : OperatingEcoSystemType ⊏ₐₑ AssetBlock (lsuc( lzero))
 st-ca35f48a5fc48686-0eb95f356855bf94 = polySubTypeOf-identity
 
---  OperatingEcoSystem is subTypeOf AssetType
-st-ca35f48a5fc48686-a4a5b3f855585ce1 : OperatingEcoSystem ⊏ₑ AssetType
+--  OperatingEcoSystemType is subTypeOf AssetType
+st-ca35f48a5fc48686-a4a5b3f855585ce1 : OperatingEcoSystemType ⊏ₑ AssetType
 st-ca35f48a5fc48686-a4a5b3f855585ce1 = polySubTypeOf-identity
 
-postulate -- OperatingEcoSystem is PowerInstanceOf Operating Eco-System MetaClass
-  pi-a8efacaa6b2f84cf : OperatingEcoSystem ∷ₚₑ OperatingEcoSystemMetaClass
+postulate -- OperatingEcoSystemType is PowerInstanceOf Operating Eco-System MetaClass
+  pi-a8efacaa6b2f84cf : OperatingEcoSystemType ∷ₚₑ OperatingEcoSystemMetaClass
 
 -- == Relations =======================
 
@@ -59,7 +59,7 @@ st-3d3f4b4062013550-478a4a4468565425 : OperatingConnector ⊏ₐₑ OrderingConn
 st-3d3f4b4062013550-478a4a4468565425 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfOperatingConnector :  Linkage OperatingEcoSystem OperatingConnector
+membershipOfOperatingConnector :  Linkage OperatingEcoSystemType OperatingConnector
 membershipOfOperatingConnector = make_upwardNestingRelation "operatingConnector membership" "nested operatingConnector"
 
 -- Aggregation relation
@@ -68,10 +68,10 @@ aggregationOfOperatingConnectionTypeOperatingConnector = make_Relation "Operatin
 
 {- operatingConnector : derived relation obtained by composing
    membershipOfOperatingConnector and aggregationOfOperatingConnectionTypeOperatingConnector
-   It directly links an Operating Eco-System to the final aggregated OperatingConnectionType
+   It directly links an Operating Eco-System Type to the final aggregated OperatingConnectionType
    hiding the reifying OperatingConnector
 -}
-operatingConnector : Linkage OperatingEcoSystem OperatingConnectionType
+operatingConnector : Linkage OperatingEcoSystemType OperatingConnectionType
 operatingConnector = membershipOfOperatingConnector  ∘  aggregationOfOperatingConnectionTypeOperatingConnector
 
 
@@ -84,12 +84,12 @@ EcosystemMember = ClassOfIndividual
 
 
 
---  EcosystemMember is subTypeOf BoundedMemberClassOfIndividual
-st-3d3f4aed6201346c-c2f2c83b66ea4d78 : EcosystemMember ⊏ₑ BoundedMemberClassOfIndividual
+--  EcosystemMember is subTypeOf ClassOfBoundedIndividualPart
+st-3d3f4aed6201346c-c2f2c83b66ea4d78 : EcosystemMember ⊏ₑ ClassOfBoundedIndividualPart
 st-3d3f4aed6201346c-c2f2c83b66ea4d78 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfEcosystemMember :  Linkage OperatingEcoSystem EcosystemMember
+membershipOfEcosystemMember :  Linkage OperatingEcoSystemType EcosystemMember
 membershipOfEcosystemMember = make_upwardNestingRelation "ecosystemMember membership" "nested ecosystemMember"
 
 -- Aggregation relation
@@ -98,10 +98,10 @@ aggregationOfOperatingAssetTypeEcosystemMember = make_Relation "OperatingAssetTy
 
 {- ecosystemMember : derived relation obtained by composing
    membershipOfEcosystemMember and aggregationOfOperatingAssetTypeEcosystemMember
-   It directly links an Operating Eco-System to the final aggregated OperatingAssetType
+   It directly links an Operating Eco-System Type to the final aggregated OperatingAssetType
    hiding the reifying EcosystemMember
 -}
-ecosystemMember : Linkage OperatingEcoSystem OperatingAssetType
+ecosystemMember : Linkage OperatingEcoSystemType OperatingAssetType
 ecosystemMember = membershipOfEcosystemMember  ∘  aggregationOfOperatingAssetTypeEcosystemMember
 
 

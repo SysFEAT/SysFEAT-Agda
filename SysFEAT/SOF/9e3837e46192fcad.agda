@@ -19,8 +19,9 @@ module SysFEAT.SOF.9e3837e46192fcad where -- ========== IndividualAgent
 
 open import Agda.Primitive
 open import SysFEAT.SOF.9f61cf9166833fb7 public -- IndividualOperatingAsset
-open import SysFEAT.SOF.79368381561716a6 public -- AgentType
+open import SysFEAT.SOF.0ce825456b186602 public -- ServiceInterchange
 open import SysFEAT.SOF.a273b4f465b7a81f public -- IndividualProcess
+open import SysFEAT.SOF.79368381561716a6 public -- AgentType
 
 IndividualAgent : AgentType
 IndividualAgent = IndividualOperatingAsset
@@ -36,11 +37,41 @@ postulate -- IndividualAgent is PowerInstanceOf Agent Type
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Interaction Channel: -}
+-- Aggregate Member : Interaction Channel
+InteractionChannel : TemporalOrderingType
+InteractionChannel = TemporalOrdering
+
+
+
+--  InteractionChannel is subTypeOf TemporalOrdering
+st-86a58f456b3312e8-255744cb6758a69e : InteractionChannel ⊏ₑ TemporalOrdering
+st-86a58f456b3312e8-255744cb6758a69e = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfInteractionChannel :  Linkage IndividualAgent InteractionChannel
+membershipOfInteractionChannel = make_upwardNestingRelation "interactionChannel membership" "nested interactionChannel"
+
+-- Aggregation relation
+aggregationOfServiceInterchangeInteractionChannel :  Linkage InteractionChannel ServiceInterchange
+aggregationOfServiceInterchangeInteractionChannel = make_Relation "ServiceInterchange aggregation" "aggregated ServiceInterchange"
+
+{- interactionChannel : derived relation obtained by composing
+   membershipOfInteractionChannel and aggregationOfServiceInterchangeInteractionChannel
+   It directly links an Individual Agent to the final aggregated ServiceInterchange
+   hiding the reifying InteractionChannel
+-}
+interactionChannel : Linkage IndividualAgent ServiceInterchange
+interactionChannel = membershipOfInteractionChannel  ∘  aggregationOfServiceInterchangeInteractionChannel
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Agent Part: 
-An Agent Part is the Bounded Member Individual of an Individual Agent in a parent Individual Agent.
+An Agent Part is an Individual Operating Part whose spatio-temporal extent coincides exactly with that of its part Agent Part.The spatio-temporal extent of the whole Individual Agent encompasses at least the mereological sum of its Agent Parts, as connected by its Interaction Channel.
 -}
 -- Aggregate Member : Agent Part
-AgentPart : AgentTypePart
+AgentPart : AgentPartType
 AgentPart = IndividualOperatingPart
 
 
@@ -70,8 +101,8 @@ agentPart = membershipOfAgentPart  ∘  aggregationOfIndividualAgentAgentPart
 -- -------------------------------------------------------------------------------------------- 
 {- Performed Process: -}
 -- Aggregate Member : Performed Process
-PerformedProcess : BoundedMemberClassOfIndividual
-PerformedProcess = BoundedMemberIndividual
+PerformedProcess : ClassOfBoundedIndividualPart
+PerformedProcess = BoundedIndividualPart
 
 
 

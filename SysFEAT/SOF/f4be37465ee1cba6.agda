@@ -32,13 +32,13 @@ st-f4be37465ee1cba6-1737b76a5fe28204 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Finding: -}
 -- Aggregate Member : Finding
-Finding : ClassOfIndividual
-Finding = Individual
+Finding : AssetPartType
+Finding = AssetPart
 
 
 
---  Finding is subTypeOf MemberAsset
-st-8339882968e33e98-1e25f4626b32b4cd : Finding ⊏ₑ MemberAsset
+--  Finding is subTypeOf AssetPart
+st-8339882968e33e98-1e25f4626b32b4cd : Finding ⊏ₑ AssetPart
 st-8339882968e33e98-1e25f4626b32b4cd = polySubTypeOf-identity
 
 -- Membership relation

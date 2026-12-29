@@ -36,17 +36,21 @@ st-9f61cf9166833fb7-ebcfaeac5ad76ed7 = polySubTypeOf-identity
 
 -- -------------------------------------------------------------------------------------------- 
 {- Individual Operating Part: 
-An Individual Operating Part is the Bounded Member Individual of an Individual Operating Asset within a parent Individual Operating Asset.
+An Individual Operating Part is a Bounded Individual Part whose spatio-temporal extent coincides exactly with that of its part Individual Operating Asset.The spatio-temporal extent of the whole Individual Operating Asset encompasses at least the mereological sum of its Individual Operating Parts, as connected by its Temporal Ordering.
 -}
 -- Aggregate Member : Individual Operating Part
-IndividualOperatingPart : BoundedMemberClassOfIndividual
-IndividualOperatingPart = BoundedMemberIndividual
+IndividualOperatingPart : ClassOfBoundedIndividualPart
+IndividualOperatingPart = BoundedIndividualPart
 
 
 
---  IndividualOperatingPart is subTypeOf BoundedMemberIndividual
-st-d8ee780d68d224c2-c2f2c9a166ea50e2 : IndividualOperatingPart ⊏ₑ BoundedMemberIndividual
+--  IndividualOperatingPart is subTypeOf BoundedIndividualPart
+st-d8ee780d68d224c2-c2f2c9a166ea50e2 : IndividualOperatingPart ⊏ₑ BoundedIndividualPart
 st-d8ee780d68d224c2-c2f2c9a166ea50e2 = polySubTypeOf-identity
+
+--  IndividualOperatingPart is subTypeOf AssetPart
+st-d8ee780d68d224c2-1e25f4626b32b4cd : IndividualOperatingPart ⊏ₑ AssetPart
+st-d8ee780d68d224c2-1e25f4626b32b4cd = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfIndividualOperatingPart :  Linkage IndividualOperatingAsset IndividualOperatingPart

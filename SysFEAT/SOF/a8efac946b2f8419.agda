@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Operating Eco-System MetaClass: 
-The MetaClass of Operating Eco-Systems.
+The MetaClass of Operating Eco-System Types.
 
 Documentation : https://framework.sysfeat.com/pages/a8efac946b2f8419.htm
 

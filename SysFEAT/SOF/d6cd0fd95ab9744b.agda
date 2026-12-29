@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Agent Type Environment: 
-An Agent Type Environment is an Operating Eco-System which defines the interactions (Service Channel) of an Agent Type with its partners (Partner Agent).
+An Agent Type Environment is an Operating Eco-System Type which defines the interactions (Service Channel) of an Agent Type with its partners (Partner Agent).
 
 Documentation : https://framework.sysfeat.com/pages/d6cd0fd95ab9744b.htm
 
@@ -17,79 +17,51 @@ External references:
 module SysFEAT.SOF.d6cd0fd95ab9744b where -- ========== AgentTypeEnvironment
 
 open import Agda.Primitive
-open import SysFEAT.SOF.ca35f48a5fc48686 public -- OperatingEcoSystem
-open import SysFEAT.SOF.24ae31b55ed1c66d public -- ServiceInterface
-open import SysFEAT.SOF.79368381561716a6 public -- AgentType
+open import SysFEAT.SOF.ca35f48a5fc48686 public -- OperatingEcoSystemType
 open import SysFEAT.SOF.ca3513af5fc59413 public -- InteractionProcessTypeEnvironment
+open import SysFEAT.SOF.79368381561716a6 public -- AgentType
+open import SysFEAT.SOF.24ae31b55ed1c66d public -- ServiceInterface
 
 AgentTypeEnvironment : OperatingEcoSystemMetaClass
-AgentTypeEnvironment = OperatingEcoSystem
+AgentTypeEnvironment = OperatingEcoSystemType
 
 
---  AgentTypeEnvironment is subTypeOf OperatingEcoSystem
-st-d6cd0fd95ab9744b-ca35f48a5fc48686 : AgentTypeEnvironment ⊏ₑ OperatingEcoSystem
+--  AgentTypeEnvironment is subTypeOf OperatingEcoSystemType
+st-d6cd0fd95ab9744b-ca35f48a5fc48686 : AgentTypeEnvironment ⊏ₑ OperatingEcoSystemType
 st-d6cd0fd95ab9744b-ca35f48a5fc48686 = polySubTypeOf-identity
 
 
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Service Channel: -}
--- Aggregate Member : Service Channel
-ServiceChannel : IndividualMetaClass
-ServiceChannel = ClassOfIndividual
+{- Performed Interaction: 
+set of interactions processes performed in the context of an Operating Eco-System Type.
+-}
+-- Aggregate Member : Performed Interaction
+PerformedInteraction : IndividualMetaClass
+PerformedInteraction = ClassOfIndividual
 
 
 
---  ServiceChannel is subTypeOf OperatingConnector
-st-80be29065fc2a83d-3d3f4b4062013550 : ServiceChannel ⊏ₑ OperatingConnector
-st-80be29065fc2a83d-3d3f4b4062013550 = polySubTypeOf-identity
+--  PerformedInteraction is subTypeOf ClassOfBoundedIndividualPart
+st-26cb2d5769610945-c2f2c83b66ea4d78 : PerformedInteraction ⊏ₑ ClassOfBoundedIndividualPart
+st-26cb2d5769610945-c2f2c83b66ea4d78 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfServiceChannel :  Linkage AgentTypeEnvironment ServiceChannel
-membershipOfServiceChannel = make_upwardNestingRelation "serviceChannel membership" "nested serviceChannel"
+membershipOfPerformedInteraction :  Linkage AgentTypeEnvironment PerformedInteraction
+membershipOfPerformedInteraction = make_upwardNestingRelation "performedInteraction membership" "nested performedInteraction"
 
 -- Aggregation relation
-aggregationOfServiceInterfaceServiceChannel :  Linkage ServiceChannel ServiceInterface
-aggregationOfServiceInterfaceServiceChannel = make_Relation "ServiceInterface aggregation" "aggregated ServiceInterface"
+aggregationOfInteractionProcessTypeEnvironmentPerformedInteraction :  Linkage PerformedInteraction InteractionProcessTypeEnvironment
+aggregationOfInteractionProcessTypeEnvironmentPerformedInteraction = make_Relation "InteractionProcessTypeEnvironment aggregation" "aggregated InteractionProcessTypeEnvironment"
 
-{- serviceChannel : derived relation obtained by composing
-   membershipOfServiceChannel and aggregationOfServiceInterfaceServiceChannel
-   It directly links an Agent Type Environment to the final aggregated ServiceInterface
-   hiding the reifying ServiceChannel
+{- performedInteraction : derived relation obtained by composing
+   membershipOfPerformedInteraction and aggregationOfInteractionProcessTypeEnvironmentPerformedInteraction
+   It directly links an Agent Type Environment to the final aggregated InteractionProcessTypeEnvironment
+   hiding the reifying PerformedInteraction
 -}
-serviceChannel : Linkage AgentTypeEnvironment ServiceInterface
-serviceChannel = membershipOfServiceChannel  ∘  aggregationOfServiceInterfaceServiceChannel
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Partner Agent: -}
--- Aggregate Member : Partner Agent
-PartnerAgent : IndividualMetaClass
-PartnerAgent = ClassOfIndividual
-
-
-
---  PartnerAgent is subTypeOf ParticipantAgent
-st-fa4ffc235ec86276-80be28965fc2a6b8 : PartnerAgent ⊏ₑ ParticipantAgent
-st-fa4ffc235ec86276-80be28965fc2a6b8 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfPartnerAgent :  Linkage AgentTypeEnvironment PartnerAgent
-membershipOfPartnerAgent = make_upwardNestingRelation "partnerAgent membership" "nested partnerAgent"
-
--- Aggregation relation
-aggregationOfAgentTypePartnerAgent :  Linkage PartnerAgent AgentType
-aggregationOfAgentTypePartnerAgent = make_Relation "AgentType aggregation" "aggregated AgentType"
-
-{- partnerAgent : derived relation obtained by composing
-   membershipOfPartnerAgent and aggregationOfAgentTypePartnerAgent
-   It directly links an Agent Type Environment to the final aggregated AgentType
-   hiding the reifying PartnerAgent
--}
-partnerAgent : Linkage AgentTypeEnvironment AgentType
-partnerAgent = membershipOfPartnerAgent  ∘  aggregationOfAgentTypePartnerAgent
+performedInteraction : Linkage AgentTypeEnvironment InteractionProcessTypeEnvironment
+performedInteraction = membershipOfPerformedInteraction  ∘  aggregationOfInteractionProcessTypeEnvironmentPerformedInteraction
 
 
 
@@ -154,34 +126,62 @@ subjectAgent = membershipOfSubjectAgent  ∘  aggregationOfAgentTypeSubjectAgent
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Performed Interaction: 
-set of interactions processes performed in the context of an Operating Eco-System.
--}
--- Aggregate Member : Performed Interaction
-PerformedInteraction : IndividualMetaClass
-PerformedInteraction = ClassOfIndividual
+{- Partner Agent: -}
+-- Aggregate Member : Partner Agent
+PartnerAgent : IndividualMetaClass
+PartnerAgent = ClassOfIndividual
 
 
 
---  PerformedInteraction is subTypeOf BoundedMemberClassOfIndividual
-st-26cb2d5769610945-c2f2c83b66ea4d78 : PerformedInteraction ⊏ₑ BoundedMemberClassOfIndividual
-st-26cb2d5769610945-c2f2c83b66ea4d78 = polySubTypeOf-identity
+--  PartnerAgent is subTypeOf ParticipantAgent
+st-fa4ffc235ec86276-80be28965fc2a6b8 : PartnerAgent ⊏ₑ ParticipantAgent
+st-fa4ffc235ec86276-80be28965fc2a6b8 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfPerformedInteraction :  Linkage AgentTypeEnvironment PerformedInteraction
-membershipOfPerformedInteraction = make_upwardNestingRelation "performedInteraction membership" "nested performedInteraction"
+membershipOfPartnerAgent :  Linkage AgentTypeEnvironment PartnerAgent
+membershipOfPartnerAgent = make_upwardNestingRelation "partnerAgent membership" "nested partnerAgent"
 
 -- Aggregation relation
-aggregationOfInteractionProcessTypeEnvironmentPerformedInteraction :  Linkage PerformedInteraction InteractionProcessTypeEnvironment
-aggregationOfInteractionProcessTypeEnvironmentPerformedInteraction = make_Relation "InteractionProcessTypeEnvironment aggregation" "aggregated InteractionProcessTypeEnvironment"
+aggregationOfAgentTypePartnerAgent :  Linkage PartnerAgent AgentType
+aggregationOfAgentTypePartnerAgent = make_Relation "AgentType aggregation" "aggregated AgentType"
 
-{- performedInteraction : derived relation obtained by composing
-   membershipOfPerformedInteraction and aggregationOfInteractionProcessTypeEnvironmentPerformedInteraction
-   It directly links an Agent Type Environment to the final aggregated InteractionProcessTypeEnvironment
-   hiding the reifying PerformedInteraction
+{- partnerAgent : derived relation obtained by composing
+   membershipOfPartnerAgent and aggregationOfAgentTypePartnerAgent
+   It directly links an Agent Type Environment to the final aggregated AgentType
+   hiding the reifying PartnerAgent
 -}
-performedInteraction : Linkage AgentTypeEnvironment InteractionProcessTypeEnvironment
-performedInteraction = membershipOfPerformedInteraction  ∘  aggregationOfInteractionProcessTypeEnvironmentPerformedInteraction
+partnerAgent : Linkage AgentTypeEnvironment AgentType
+partnerAgent = membershipOfPartnerAgent  ∘  aggregationOfAgentTypePartnerAgent
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Service Channel: -}
+-- Aggregate Member : Service Channel
+ServiceChannel : IndividualMetaClass
+ServiceChannel = ClassOfIndividual
+
+
+
+--  ServiceChannel is subTypeOf OperatingConnector
+st-80be29065fc2a83d-3d3f4b4062013550 : ServiceChannel ⊏ₑ OperatingConnector
+st-80be29065fc2a83d-3d3f4b4062013550 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfServiceChannel :  Linkage AgentTypeEnvironment ServiceChannel
+membershipOfServiceChannel = make_upwardNestingRelation "serviceChannel membership" "nested serviceChannel"
+
+-- Aggregation relation
+aggregationOfServiceInterfaceServiceChannel :  Linkage ServiceChannel ServiceInterface
+aggregationOfServiceInterfaceServiceChannel = make_Relation "ServiceInterface aggregation" "aggregated ServiceInterface"
+
+{- serviceChannel : derived relation obtained by composing
+   membershipOfServiceChannel and aggregationOfServiceInterfaceServiceChannel
+   It directly links an Agent Type Environment to the final aggregated ServiceInterface
+   hiding the reifying ServiceChannel
+-}
+serviceChannel : Linkage AgentTypeEnvironment ServiceInterface
+serviceChannel = membershipOfServiceChannel  ∘  aggregationOfServiceInterfaceServiceChannel
 
 
 

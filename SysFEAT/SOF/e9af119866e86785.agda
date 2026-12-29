@@ -39,8 +39,8 @@ postulate -- IndividualBehavior is PowerInstanceOf Behavior Type
 An  Individual Participant is the temporal extent type of an Individual Agents involvement in an Individual Behavior.
 -}
 -- Aggregate Member : Individual Participant
-IndividualParticipant : BoundedMemberClassOfIndividual
-IndividualParticipant = BoundedMemberIndividual
+IndividualParticipant : ClassOfBoundedIndividualPart
+IndividualParticipant = BoundedIndividualPart
 
 
 
@@ -68,7 +68,7 @@ individualParticipant = membershipOfIndividualParticipant  ∘  aggregationOfInd
 
 -- -------------------------------------------------------------------------------------------- 
 {- Individual Behavior Part: 
-An Individual Behavior Part is the Bounded Member Individual of an Individual Behavior in a parent Individual Behavior.
+An Individual Behavior Part is the Bounded Individual Part of an Individual Behavior in a parent Individual Behavior.
 -}
 -- Aggregate Member : Individual Behavior Part
 IndividualBehaviorPart : BehaviorPartType

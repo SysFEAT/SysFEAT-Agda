@@ -36,13 +36,13 @@ st-1737b76a5fe28204-e9af119866e86785 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Governance Activity Part: -}
 -- Aggregate Member : Governance Activity Part
-GovernanceActivityPart : BoundedMemberClassOfIndividual
-GovernanceActivityPart = BoundedMemberIndividual
+GovernanceActivityPart : ClassOfBoundedIndividualPart
+GovernanceActivityPart = BoundedIndividualPart
 
 
 
---  GovernanceActivityPart is subTypeOf BoundedMemberIndividual
-st-fee30a85695d0bb0-c2f2c9a166ea50e2 : GovernanceActivityPart ⊏ₑ BoundedMemberIndividual
+--  GovernanceActivityPart is subTypeOf BoundedIndividualPart
+st-fee30a85695d0bb0-c2f2c9a166ea50e2 : GovernanceActivityPart ⊏ₑ BoundedIndividualPart
 st-fee30a85695d0bb0-c2f2c9a166ea50e2 = polySubTypeOf-identity
 
 -- Membership relation
