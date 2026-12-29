@@ -1,0 +1,108 @@
+== Every module (scope: UpperOntology SOF C-SOF) ==
+  FAIL  SysFEAT/UpperOntology/37a0462f6aea4c24.agda
+        SysFEAT\UpperOntology\cd90d8756ae17cc9.agda:33.27-45: error: [UnequalSorts]
+  FAIL  SysFEAT/UpperOntology/7d356ce368f37746.agda
+        SysFEAT\UpperOntology\cd90d8756ae17cc9.agda:33.27-45: error: [UnequalSorts]
+  FAIL  SysFEAT/UpperOntology/cd90d8756ae17cc9.agda
+        SysFEAT\UpperOntology\cd90d8756ae17cc9.agda:33.27-45: error: [UnequalSorts]
+  FAIL  SysFEAT/UpperOntology/d2b1093d6ab87cad.agda
+        error: [UnsolvedConstraints]
+  FAIL  SysFEAT/UpperOntology/d2b109d66ab87e76.agda
+        error: [UnsolvedConstraints]
+  FAIL  SysFEAT/UpperOntology/d2b1d3fd6ab779a3.agda
+        error: [UnsolvedConstraints]
+  FAIL  SysFEAT/UpperOntology/f69619236a0f8dcd.agda
+        SysFEAT\UpperOntology\f69619236a0f8dcd.agda:24.78-98: error: [NotInScope]
+  FAIL  SysFEAT/SOF/0eb95f1b6855bf64.agda
+        SysFEAT\SOF\0eb95f1b6855bf64.agda:45.97-119: error: [NotInScope]
+  FAIL  SysFEAT/SOF/3aca3fad6aa639da.agda
+        SysFEAT\SOF\0eb95f1b6855bf64.agda:45.97-119: error: [NotInScope]
+  FAIL  SysFEAT/SOF/3aca50c46aa63f3b.agda
+        SysFEAT\SOF\0eb95f1b6855bf64.agda:45.97-119: error: [NotInScope]
+  FAIL  SysFEAT/SOF/ca3513af5fc59413.agda
+        SysFEAT\SOF\ca3513af5fc59413.agda:36.1-11: error: [ClashingDefinition]
+  FAIL  SysFEAT/SOF/d6cd0fd95ab9744b.agda
+        SysFEAT\SOF\ca3513af5fc59413.agda:36.1-11: error: [ClashingDefinition]
+  FAIL  SysFEAT/SOF/d745ed256aa38edc.agda
+        SysFEAT\SOF\d745ed256aa38edc.agda:45.86-104: error: [NotInScope]
+  FAIL  SysFEAT/C-SOF/0626070868b25f1d.agda
+        SysFEAT\C-SOF\0626070868b25f1d.agda:31.1-37: error: [ClashingDefinition]
+  FAIL  SysFEAT/C-SOF/0626079a68b25fd6.agda
+        SysFEAT\C-SOF\346a3677655b5325.agda:33.40-62: error: [UnequalLevel]
+  FAIL  SysFEAT/C-SOF/346a3677655b5325.agda
+        SysFEAT\C-SOF\346a3677655b5325.agda:33.40-62: error: [UnequalLevel]
+  FAIL  SysFEAT/C-SOF/362fc4365b3c39b8.agda
+        SysFEAT\C-SOF\362fc4365b3c39b8.agda:50.3-95: error: [ClashingDefinition]
+  FAIL  SysFEAT/C-SOF/362ff6c05b3c47a3.agda
+        SysFEAT\C-SOF\346a3677655b5325.agda:33.40-62: error: [UnequalLevel]
+  FAIL  SysFEAT/C-SOF/622b76b06ae334e6.agda
+        SysFEAT\C-SOF\855a872c6ae37d5b.agda:18.1-50: error: [CyclicModuleDependency]
+  FAIL  SysFEAT/C-SOF/67d3688d6aa43c12.agda
+        SysFEAT\SOF\d745ed256aa38edc.agda:45.86-104: error: [NotInScope]
+  FAIL  SysFEAT/C-SOF/7c4097c855271c8e.agda
+        SysFEAT\SOF\ca3513af5fc59413.agda:36.1-11: error: [ClashingDefinition]
+  FAIL  SysFEAT/C-SOF/855a872c6ae37d5b.agda
+        SysFEAT\C-SOF\855a87506ae37dbc.agda:19.1-50: error: [CyclicModuleDependency]
+  FAIL  SysFEAT/C-SOF/855a87506ae37dbc.agda
+        SysFEAT\C-SOF\855a872c6ae37d5b.agda:18.1-50: error: [CyclicModuleDependency]
+  FAIL  SysFEAT/C-SOF/f97e4315632b38d5.agda
+        SysFEAT\SOF\ca3513af5fc59413.agda:36.1-11: error: [ClashingDefinition]
+
+-- passed: 263   failed: 24   pending: 0   skipped: 31
+-- failures:
+     SysFEAT/UpperOntology/37a0462f6aea4c24.agda
+     SysFEAT/UpperOntology/7d356ce368f37746.agda
+     SysFEAT/UpperOntology/cd90d8756ae17cc9.agda
+     SysFEAT/UpperOntology/d2b1093d6ab87cad.agda
+     SysFEAT/UpperOntology/d2b109d66ab87e76.agda
+     SysFEAT/UpperOntology/d2b1d3fd6ab779a3.agda
+     SysFEAT/UpperOntology/f69619236a0f8dcd.agda
+     SysFEAT/SOF/0eb95f1b6855bf64.agda
+     SysFEAT/SOF/3aca3fad6aa639da.agda
+     SysFEAT/SOF/3aca50c46aa63f3b.agda
+     SysFEAT/SOF/ca3513af5fc59413.agda
+     SysFEAT/SOF/d6cd0fd95ab9744b.agda
+     SysFEAT/SOF/d745ed256aa38edc.agda
+     SysFEAT/C-SOF/0626070868b25f1d.agda
+     SysFEAT/C-SOF/0626079a68b25fd6.agda
+     SysFEAT/C-SOF/346a3677655b5325.agda
+     SysFEAT/C-SOF/362fc4365b3c39b8.agda
+     SysFEAT/C-SOF/362ff6c05b3c47a3.agda
+     SysFEAT/C-SOF/622b76b06ae334e6.agda
+     SysFEAT/C-SOF/67d3688d6aa43c12.agda
+     SysFEAT/C-SOF/7c4097c855271c8e.agda
+     SysFEAT/C-SOF/855a872c6ae37d5b.agda
+     SysFEAT/C-SOF/855a87506ae37dbc.agda
+     SysFEAT/C-SOF/f97e4315632b38d5.agda
+-- skipped (scripts/exclusions.txt):
+     SysFEAT/UpperOntology/085717d25ed13f02.agda -- Past: concept not finalised yet
+     SysFEAT/UpperOntology/085717e35ed13f34.agda -- Today: concept not finalised yet
+     SysFEAT/UpperOntology/085717ea5ed13f63.agda -- Future: concept not finalised yet
+     SysFEAT/UpperOntology/0eb93b276855b2c1.agda -- Linkage: documentation-only duplicate of Element/ClassOfElement, ignored by decision
+     SysFEAT/UpperOntology/b85efd0868df48b1.agda -- Property Value: known bug (Individual not in scope), ignored for this work
+     SysFEAT/UpperOntology/sysfeat-domain-36166b8c6157b6b4.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-3616864f6157d242.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-3aca56b16aa64950.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-ae26f9c25acd52d4.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-c0ada1f76b16a875.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-e278fa2568f06541.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-f0fd779f65a18c5d.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/UpperOntology/sysfeat-domain-fb342c5665561f29.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-02af0a4b5a182417.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-0c450d696a031e95.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-36195a0461589079.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-69346af86005efa9.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-8350a1e86759fc48.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-83bb9d30619233b2.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-83bb9d706192357b.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-8d6d915c685f8689.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-ab6f0af4681b75db.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-ab6f7f85681a69f1.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-af4db12d62993434.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-c30bd1505a5d97f9.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-d6cd2c8b5ab98da5.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-dc0bed9d5ae95bc0.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-e073fb4561d211a3.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/SOF/sysfeat-domain-f6e64aff6b2523c3.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/C-SOF/sysfeat-domain-07e72dd55ecc888a.agda -- domain aggregators: out of scope for the migration work on this branch
+     SysFEAT/C-SOF/sysfeat-domain-19dc1a30555649d9.agda -- domain aggregators: out of scope for the migration work on this branch
