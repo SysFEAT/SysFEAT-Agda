@@ -21,7 +21,7 @@ ProcessFamily : MetaClass
 ProcessFamily = MetaClass
 
 
---  ProcessFamily withAspect AssetCategorizationSchema
+--  ProcessFamily is aspectSubTypeOf AssetCategorizationSchema
 st-82a9892166ec3b89-f69620466a0f9c2f : ProcessFamily ⊏ₐₑ AssetCategorizationSchema lzero
 st-82a9892166ec3b89-f69620466a0f9c2f = polySubTypeOf-identity
 

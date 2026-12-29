@@ -46,9 +46,9 @@ TechnologyConnection = ClassOfIndividual
 
 
 
---  TechnologyConnection is subTypeOf OperatingAssetConnector
-st-d1600add62e090a8-11441a416b1f40cc : TechnologyConnection ⊏ₑ OperatingAssetConnector
-st-d1600add62e090a8-11441a416b1f40cc = polySubTypeOf-identity
+--  TechnologyConnection is subTypeOf ResourceOperatingConnector
+st-d1600add62e090a8-1e25543f6b3032db : TechnologyConnection ⊏ₑ ResourceOperatingConnector
+st-d1600add62e090a8-1e25543f6b3032db = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfTechnologyConnection :  Linkage TechnologySystem TechnologyConnection
@@ -69,35 +69,35 @@ technologyConnection = membershipOfTechnologyConnection  ∘  aggregationOfTechn
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Technology System Member: -}
--- Aggregate Member : Technology System Member
-TechnologySystemMember : IndividualMetaClass
-TechnologySystemMember = ClassOfIndividual
+{- Technology System Part: -}
+-- Aggregate Member : Technology System Part
+TechnologySystemPart : IndividualMetaClass
+TechnologySystemPart = ClassOfIndividual
 
 
 
---  TechnologySystemMember is subTypeOf TechnologyOperatingAssetPart
-st-d1600a8f62e08fb2-d265d98e68b13ce4 : TechnologySystemMember ⊏ₑ TechnologyOperatingAssetPart
+--  TechnologySystemPart is subTypeOf TechnologyOperatingAssetPart
+st-d1600a8f62e08fb2-d265d98e68b13ce4 : TechnologySystemPart ⊏ₑ TechnologyOperatingAssetPart
 st-d1600a8f62e08fb2-d265d98e68b13ce4 = polySubTypeOf-identity
 
---  TechnologySystemMember is subTypeOf ResourceAgentPart
-st-d1600a8f62e08fb2-e2ef09de62147eb7 : TechnologySystemMember ⊏ₑ ResourceAgentPart
+--  TechnologySystemPart is subTypeOf ResourceAgentPart
+st-d1600a8f62e08fb2-e2ef09de62147eb7 : TechnologySystemPart ⊏ₑ ResourceAgentPart
 st-d1600a8f62e08fb2-e2ef09de62147eb7 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfTechnologySystemMember :  Linkage TechnologySystem TechnologySystemMember
-membershipOfTechnologySystemMember = make_upwardNestingRelation "technologySystemMember membership" "nested technologySystemMember"
+membershipOfTechnologySystemPart :  Linkage TechnologySystem TechnologySystemPart
+membershipOfTechnologySystemPart = make_upwardNestingRelation "technologySystemPart membership" "nested technologySystemPart"
 
 -- Aggregation relation
-aggregationOfTechnologyOperatingAssetTechnologySystemMember :  Linkage TechnologySystemMember TechnologyOperatingAsset
-aggregationOfTechnologyOperatingAssetTechnologySystemMember = make_Relation "TechnologyOperatingAsset aggregation" "aggregated TechnologyOperatingAsset"
+aggregationOfTechnologyOperatingAssetTechnologySystemPart :  Linkage TechnologySystemPart TechnologyOperatingAsset
+aggregationOfTechnologyOperatingAssetTechnologySystemPart = make_Relation "TechnologyOperatingAsset aggregation" "aggregated TechnologyOperatingAsset"
 
-{- technologySystemMember : derived relation obtained by composing
-   membershipOfTechnologySystemMember and aggregationOfTechnologyOperatingAssetTechnologySystemMember
+{- technologySystemPart : derived relation obtained by composing
+   membershipOfTechnologySystemPart and aggregationOfTechnologyOperatingAssetTechnologySystemPart
    It directly links an Technology System to the final aggregated TechnologyOperatingAsset
-   hiding the reifying TechnologySystemMember
+   hiding the reifying TechnologySystemPart
 -}
-technologySystemMember : Linkage TechnologySystem TechnologyOperatingAsset
-technologySystemMember = membershipOfTechnologySystemMember  ∘  aggregationOfTechnologyOperatingAssetTechnologySystemMember
+technologySystemPart : Linkage TechnologySystem TechnologyOperatingAsset
+technologySystemPart = membershipOfTechnologySystemPart  ∘  aggregationOfTechnologyOperatingAssetTechnologySystemPart
 
 

@@ -36,6 +36,16 @@ st-7d337d67628134c5-333f35ee5dde0c8c = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Enterprise Scenario: -}
+specializedEnterpriseScenario :  Linkage ResourceInteractionProcess ResourceInteractionProcess
+specializedEnterpriseScenario = make_subTypeOf "Specialized Enterprise Scenario" "Specialized Enterprise Scenario"
+
+postulate -- specializedEnterpriseScenario is subTypeOf specializedResourceBehavior
+  st-325a37b666f34c03-325a376866f343d3  : specializedEnterpriseScenario  ⊏⋆ᵣ  specializedResourceBehavior
+postulate -- specializedEnterpriseScenario is subTypeOf specializedScenario
+  st-325a37b666f34c03-325a373a66f33d61  : specializedEnterpriseScenario  ⊏⋆ᵣ  specializedScenario
+
+-- -------------------------------------------------------------------------------------------- 
 {- Resource Object Flow: -}
 -- Aggregate Member : Resource Object Flow
 ResourceObjectFlow : IndividualMetaClass
@@ -66,24 +76,6 @@ resourceObjectFlow = membershipOfResourceObjectFlow  ∘  aggregationOfResourceO
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Realized Enterprise Scenario: -}
-realizedEnterpriseScenario :  Linkage ResourceInteractionProcess ResourceInteractionProcess
-realizedEnterpriseScenario = make_subTypeOf "Realized Enterprise Scenario" "Realized Enterprise Scenario"
-
-postulate -- realizedEnterpriseScenario is subTypeOf realizedScenario
-  st-325a3a1366f359ea-325a3a0e66f356d7  : realizedEnterpriseScenario  ⊏⋆ᵣ  realizedScenario
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Enterprise Scenario: -}
-specializedEnterpriseScenario :  Linkage ResourceInteractionProcess ResourceInteractionProcess
-specializedEnterpriseScenario = make_subTypeOf "Specialized Enterprise Scenario" "Specialized Enterprise Scenario"
-
-postulate -- specializedEnterpriseScenario is subTypeOf specializedResourceBehavior
-  st-325a37b666f34c03-325a376866f343d3  : specializedEnterpriseScenario  ⊏⋆ᵣ  specializedResourceBehavior
-postulate -- specializedEnterpriseScenario is subTypeOf specializedScenario
-  st-325a37b666f34c03-325a373a66f33d61  : specializedEnterpriseScenario  ⊏⋆ᵣ  specializedScenario
-
--- -------------------------------------------------------------------------------------------- 
 {- Resource Scenario Participant: -}
 -- Aggregate Member : Resource Scenario Participant
 ResourceScenarioParticipant : IndividualMetaClass
@@ -104,15 +96,23 @@ membershipOfResourceScenarioParticipant :  Linkage ResourceInteractionProcess Re
 membershipOfResourceScenarioParticipant = make_upwardNestingRelation "resourceScenarioParticipant membership" "nested resourceScenarioParticipant"
 
 -- Aggregation relation
-7D337DDF628136B7 :  Linkage ResourceScenarioParticipant ResourceOperatingAssetType
-7D337DDF628136B7 = make_Relation "ResourceOperatingAssetType aggregation" "aggregated ResourceOperatingAssetType"
+aggregationOfResourceOperatingAssetTypeResourceScenarioParticipant :  Linkage ResourceScenarioParticipant ResourceOperatingAssetType
+aggregationOfResourceOperatingAssetTypeResourceScenarioParticipant = make_Relation "ResourceOperatingAssetType aggregation" "aggregated ResourceOperatingAssetType"
 
 {- resourceScenarioParticipant : derived relation obtained by composing
-   membershipOfResourceScenarioParticipant and 7D337DDF628136B7
+   membershipOfResourceScenarioParticipant and aggregationOfResourceOperatingAssetTypeResourceScenarioParticipant
    It directly links an Resource Interaction Process to the final aggregated ResourceOperatingAssetType
    hiding the reifying ResourceScenarioParticipant
 -}
 resourceScenarioParticipant : Linkage ResourceInteractionProcess ResourceOperatingAssetType
-resourceScenarioParticipant = membershipOfResourceScenarioParticipant  ∘  7D337DDF628136B7
+resourceScenarioParticipant = membershipOfResourceScenarioParticipant  ∘  aggregationOfResourceOperatingAssetTypeResourceScenarioParticipant
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Enterprise Scenario: -}
+realizedEnterpriseScenario :  Linkage ResourceInteractionProcess ResourceInteractionProcess
+realizedEnterpriseScenario = make_subTypeOf "Realized Enterprise Scenario" "Realized Enterprise Scenario"
+
+postulate -- realizedEnterpriseScenario is subTypeOf realizedScenario
+  st-325a3a1366f359ea-325a3a0e66f356d7  : realizedEnterpriseScenario  ⊏⋆ᵣ  realizedScenario

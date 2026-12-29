@@ -21,9 +21,8 @@ module SysFEAT.R-SOF.46194939560d374f where -- ========== SystemProcess
 open import Agda.Primitive
 open import SysFEAT.R-SOF.7c40c3c85527466b public -- BusinessResourceProcess
 open import SysFEAT.R-SOF.6246927f61b81996 public -- BusinessSystemAsset
-open import SysFEAT.R-SOF.278675d65b252f4d public -- BusinessSystem
-open import SysFEAT.R-SOF.302238be5ec9020a public -- InformationOutcomeEvent
 open import SysFEAT.SOF.24ae31d75ed1c747 public -- BehavioralEvent
+open import SysFEAT.R-SOF.302238be5ec9020a public -- InformationOutcomeEvent
 open import SysFEAT.S-SOF.028f03ff5b4f55ee public -- PhysicalDataDomain
 
 SystemProcess : ResourceBehaviorMetaClass
@@ -40,108 +39,6 @@ st-46194939560d374f-6246927f61b81996 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Sytem Process: -}
-specializedSytemProcess :  Linkage SystemProcess SystemProcess
-specializedSytemProcess = make_subTypeOf "Specialized Sytem Process" "Specialized Sytem Process"
-
-postulate -- specializedSytemProcess is subTypeOf specializedBusinessSystemAsset
-  st-325a37b766f34c76-325a37b966f34e1e  : specializedSytemProcess  ⊏⋆ᵣ  specializedBusinessSystemAsset
-postulate -- specializedSytemProcess is subTypeOf specializedResourceProcess
-  st-325a37b766f34c76-325a376666f34350  : specializedSytemProcess  ⊏⋆ᵣ  specializedResourceProcess
-
--- -------------------------------------------------------------------------------------------- 
-{- System Process Participant: 
-A participant defines a partition of the actions of a process that will be assigned to a same agent.A participant can be decomposed into sub-partition to delegate responsibility for a subset of its actions.
--}
--- Aggregate Member : System Process Participant
-SystemProcessParticipant : IndividualMetaClass
-SystemProcessParticipant = ClassOfIndividual
-
-
-
---  SystemProcessParticipant is subTypeOf ParticipantBusinessAgent
-st-0c9b0d1b5ebd8260-b4ebbe325ffdca40 : SystemProcessParticipant ⊏ₑ ParticipantBusinessAgent
-st-0c9b0d1b5ebd8260-b4ebbe325ffdca40 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfSystemProcessParticipant :  Linkage SystemProcess SystemProcessParticipant
-membershipOfSystemProcessParticipant = make_upwardNestingRelation "systemProcessParticipant membership" "nested systemProcessParticipant"
-
--- Aggregation relation
-aggregationOfBusinessSystemSystemProcessParticipant :  Linkage SystemProcessParticipant BusinessSystem
-aggregationOfBusinessSystemSystemProcessParticipant = make_Relation "BusinessSystem aggregation" "aggregated BusinessSystem"
-
-{- systemProcessParticipant : derived relation obtained by composing
-   membershipOfSystemProcessParticipant and aggregationOfBusinessSystemSystemProcessParticipant
-   It directly links an System Process to the final aggregated BusinessSystem
-   hiding the reifying SystemProcessParticipant
--}
-systemProcessParticipant : Linkage SystemProcess BusinessSystem
-systemProcessParticipant = membershipOfSystemProcessParticipant  ∘  aggregationOfBusinessSystemSystemProcessParticipant
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- System Flow: -}
--- Aggregate Member : System Flow
-SystemFlow : IndividualMetaClass
-SystemFlow = ClassOfIndividual
-
-
-
---  SystemFlow is subTypeOf ResourceFlow
-st-3e1fb6c05faab2ce-4d120c1861b28997 : SystemFlow ⊏ₑ ResourceFlow
-st-3e1fb6c05faab2ce-4d120c1861b28997 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfSystemFlow :  Linkage SystemProcess SystemFlow
-membershipOfSystemFlow = make_upwardNestingRelation "systemFlow membership" "nested systemFlow"
-
--- Aggregation relation
-aggregationOfInformationOutcomeEventSystemFlow :  Linkage SystemFlow InformationOutcomeEvent
-aggregationOfInformationOutcomeEventSystemFlow = make_Relation "InformationOutcomeEvent aggregation" "aggregated InformationOutcomeEvent"
-
-{- systemFlow : derived relation obtained by composing
-   membershipOfSystemFlow and aggregationOfInformationOutcomeEventSystemFlow
-   It directly links an System Process to the final aggregated InformationOutcomeEvent
-   hiding the reifying SystemFlow
--}
-systemFlow : Linkage SystemProcess InformationOutcomeEvent
-systemFlow = membershipOfSystemFlow  ∘  aggregationOfInformationOutcomeEventSystemFlow
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- System Sequence: -}
--- Aggregate Member : System Sequence
-SystemSequence : IndividualMetaClass
-SystemSequence = ClassOfIndividual
-
-
-
---  SystemSequence is subTypeOf ResourceActivitySequence
-st-9d38a80a61c42300-9d38a85a61c4245a : SystemSequence ⊏ₑ ResourceActivitySequence
-st-9d38a80a61c42300-9d38a85a61c4245a = polySubTypeOf-identity
-
--- Membership relation
-membershipOfSystemSequence :  Linkage SystemProcess SystemSequence
-membershipOfSystemSequence = make_upwardNestingRelation "systemSequence membership" "nested systemSequence"
-
--- Aggregation relation
-aggregationOfBehavioralEventSystemSequence :  Linkage SystemSequence BehavioralEvent
-aggregationOfBehavioralEventSystemSequence = make_Relation "BehavioralEvent aggregation" "aggregated BehavioralEvent"
-
-{- systemSequence : derived relation obtained by composing
-   membershipOfSystemSequence and aggregationOfBehavioralEventSystemSequence
-   It directly links an System Process to the final aggregated BehavioralEvent
-   hiding the reifying SystemSequence
--}
-systemSequence : Linkage SystemProcess BehavioralEvent
-systemSequence = membershipOfSystemSequence  ∘  aggregationOfBehavioralEventSystemSequence
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- System Process Step: 
@@ -176,6 +73,98 @@ systemProcessStep = membershipOfSystemProcessStep  ∘  aggregationOfSystemProce
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- System Process Participant: 
+A participant defines a partition of the actions of a process that will be assigned to a same agent.A participant can be decomposed into sub-partition to delegate responsibility for a subset of its actions.
+-}
+-- Aggregate Member : System Process Participant
+SystemProcessParticipant : IndividualMetaClass
+SystemProcessParticipant = ClassOfIndividual
+
+
+
+--  SystemProcessParticipant is subTypeOf ParticipantBusinessAgent
+st-0c9b0d1b5ebd8260-b4ebbe325ffdca40 : SystemProcessParticipant ⊏ₑ ParticipantBusinessAgent
+st-0c9b0d1b5ebd8260-b4ebbe325ffdca40 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfSystemProcessParticipant :  Linkage SystemProcess SystemProcessParticipant
+membershipOfSystemProcessParticipant = make_upwardNestingRelation "systemProcessParticipant membership" "nested systemProcessParticipant"
+
+-- Aggregation relation
+aggregationOfBusinessSystemAssetSystemProcessParticipant :  Linkage SystemProcessParticipant BusinessSystemAsset
+aggregationOfBusinessSystemAssetSystemProcessParticipant = make_Relation "BusinessSystemAsset aggregation" "aggregated BusinessSystemAsset"
+
+{- systemProcessParticipant : derived relation obtained by composing
+   membershipOfSystemProcessParticipant and aggregationOfBusinessSystemAssetSystemProcessParticipant
+   It directly links an System Process to the final aggregated BusinessSystemAsset
+   hiding the reifying SystemProcessParticipant
+-}
+systemProcessParticipant : Linkage SystemProcess BusinessSystemAsset
+systemProcessParticipant = membershipOfSystemProcessParticipant  ∘  aggregationOfBusinessSystemAssetSystemProcessParticipant
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- System Sequence: -}
+-- Aggregate Member : System Sequence
+SystemSequence : IndividualMetaClass
+SystemSequence = ClassOfIndividual
+
+
+
+--  SystemSequence is subTypeOf ResourceActivitySequence
+st-9d38a80a61c42300-9d38a85a61c4245a : SystemSequence ⊏ₑ ResourceActivitySequence
+st-9d38a80a61c42300-9d38a85a61c4245a = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfSystemSequence :  Linkage SystemProcess SystemSequence
+membershipOfSystemSequence = make_upwardNestingRelation "systemSequence membership" "nested systemSequence"
+
+-- Aggregation relation
+aggregationOfBehavioralEventSystemSequence :  Linkage SystemSequence BehavioralEvent
+aggregationOfBehavioralEventSystemSequence = make_Relation "BehavioralEvent aggregation" "aggregated BehavioralEvent"
+
+{- systemSequence : derived relation obtained by composing
+   membershipOfSystemSequence and aggregationOfBehavioralEventSystemSequence
+   It directly links an System Process to the final aggregated BehavioralEvent
+   hiding the reifying SystemSequence
+-}
+systemSequence : Linkage SystemProcess BehavioralEvent
+systemSequence = membershipOfSystemSequence  ∘  aggregationOfBehavioralEventSystemSequence
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- System Flow: -}
+-- Aggregate Member : System Flow
+SystemFlow : IndividualMetaClass
+SystemFlow = ClassOfIndividual
+
+
+
+--  SystemFlow is subTypeOf ResourceFlow
+st-3e1fb6c05faab2ce-4d120c1861b28997 : SystemFlow ⊏ₑ ResourceFlow
+st-3e1fb6c05faab2ce-4d120c1861b28997 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfSystemFlow :  Linkage SystemProcess SystemFlow
+membershipOfSystemFlow = make_upwardNestingRelation "systemFlow membership" "nested systemFlow"
+
+-- Aggregation relation
+aggregationOfInformationOutcomeEventSystemFlow :  Linkage SystemFlow InformationOutcomeEvent
+aggregationOfInformationOutcomeEventSystemFlow = make_Relation "InformationOutcomeEvent aggregation" "aggregated InformationOutcomeEvent"
+
+{- systemFlow : derived relation obtained by composing
+   membershipOfSystemFlow and aggregationOfInformationOutcomeEventSystemFlow
+   It directly links an System Process to the final aggregated InformationOutcomeEvent
+   hiding the reifying SystemFlow
+-}
+systemFlow : Linkage SystemProcess InformationOutcomeEvent
+systemFlow = membershipOfSystemFlow  ∘  aggregationOfInformationOutcomeEventSystemFlow
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Data Store: -}
 -- Aggregate Member : Data Store
 DataStore : IndividualMetaClass
@@ -204,3 +193,13 @@ dataStore : Linkage SystemProcess PhysicalDataDomain
 dataStore = membershipOfDataStore  ∘  aggregationOfPhysicalDataDomainDataStore
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Sytem Process: -}
+specializedSytemProcess :  Linkage SystemProcess SystemProcess
+specializedSytemProcess = make_subTypeOf "Specialized Sytem Process" "Specialized Sytem Process"
+
+postulate -- specializedSytemProcess is subTypeOf specializedBusinessSystemAsset
+  st-325a37b766f34c76-325a37b966f34e1e  : specializedSytemProcess  ⊏⋆ᵣ  specializedBusinessSystemAsset
+postulate -- specializedSytemProcess is subTypeOf specializedResourceProcess
+  st-325a37b766f34c76-325a376666f34350  : specializedSytemProcess  ⊏⋆ᵣ  specializedResourceProcess

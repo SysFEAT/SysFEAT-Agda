@@ -39,7 +39,7 @@ postulate -- IndividualResourceAgent is PowerInstanceOf Resource Agent Type
 -- -------------------------------------------------------------------------------------------- 
 {- Individual Resource Agent Part: -}
 -- Aggregate Member : Individual Resource Agent Part
-IndividualResourceAgentPart : AgentTypePart
+IndividualResourceAgentPart : AgentPartType
 IndividualResourceAgentPart = AgentPart
 
 

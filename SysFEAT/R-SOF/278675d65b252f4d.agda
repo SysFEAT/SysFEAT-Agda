@@ -24,9 +24,9 @@ open import Agda.Primitive
 open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
 open import SysFEAT.R-SOF.6246927f61b81996 public -- BusinessSystemAsset
 open import SysFEAT.R-SOF.ffdf5eb7686083b4 public -- ArtifactType
-open import SysFEAT.R-SOF.0cbd1fa663fe18ac public -- TechnologySystem
 open import SysFEAT.R-SOF.7a0a06c45ddf969e public -- BusinessSystemInteractionProcess
 open import SysFEAT.R-SOF.46194939560d374f public -- SystemProcess
+open import SysFEAT.R-SOF.0cbd1fa663fe18ac public -- TechnologySystem
 
 BusinessSystem : ArtifactMetaClass
 BusinessSystem = ArtifactType
@@ -48,10 +48,14 @@ st-278675d65b252f4d-ffdf5eb7686083b4 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Enabler Technology System: -}
-enablerTechnologySystem :  Linkage BusinessSystem TechnologySystem
-enablerTechnologySystem = make_classOfHolonymy "Enabler Technology System" "Enabler Technology System"
+{- Specialized Business System: -}
+specializedBusinessSystem :  Linkage BusinessSystem BusinessSystem
+specializedBusinessSystem = make_subTypeOf "Specialized Business System" "Specialized Business System"
 
+postulate -- specializedBusinessSystem is subTypeOf specializedResourceAgent
+  st-325a375d66f34096-52c3540066f226f4  : specializedBusinessSystem  ⊏⋆ᵣ  specializedResourceAgent
+postulate -- specializedBusinessSystem is subTypeOf specializedBusinessSystemAsset
+  st-325a375d66f34096-325a37b966f34e1e  : specializedBusinessSystem  ⊏⋆ᵣ  specializedBusinessSystemAsset
 
 -- -------------------------------------------------------------------------------------------- 
 {- Performed Business System Scenario: -}
@@ -82,16 +86,6 @@ performedBusinessSystemScenario : Linkage BusinessSystem BusinessSystemInteracti
 performedBusinessSystemScenario = membershipOfPerformedBusinessSystemScenario  ∘  aggregationOfBusinessSystemInteractionProcessPerformedBusinessSystemScenario
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Business System: -}
-specializedBusinessSystem :  Linkage BusinessSystem BusinessSystem
-specializedBusinessSystem = make_subTypeOf "Specialized Business System" "Specialized Business System"
-
-postulate -- specializedBusinessSystem is subTypeOf specializedResourceAgent
-  st-325a375d66f34096-52c3540066f226f4  : specializedBusinessSystem  ⊏⋆ᵣ  specializedResourceAgent
-postulate -- specializedBusinessSystem is subTypeOf specializedBusinessSystemAsset
-  st-325a375d66f34096-325a37b966f34e1e  : specializedBusinessSystem  ⊏⋆ᵣ  specializedBusinessSystemAsset
 
 -- -------------------------------------------------------------------------------------------- 
 {- Performed System Process: 
@@ -127,4 +121,10 @@ aggregationOfSystemProcessPerformedSystemProcess = make_Relation "SystemProcess 
 performedSystemProcess : Linkage BusinessSystem SystemProcess
 performedSystemProcess = membershipOfPerformedSystemProcess  ∘  aggregationOfSystemProcessPerformedSystemProcess
 
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Enabler Technology System: -}
+enablerTechnologySystem :  Linkage BusinessSystem TechnologySystem
+enablerTechnologySystem = make_classOfHolonymy "Enabler Technology System" "Enabler Technology System"
 

@@ -16,47 +16,36 @@ module SysFEAT.R-SOF.f8e64b51621dd3f3 where -- ========== ResourceOperatingEcosy
 
 open import Agda.Primitive
 open import SysFEAT.SOF.1a461f766afb5920 public -- ResourceLevel
-open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnection
+open import SysFEAT.SOF.ca35f48a5fc48686 public -- OperatingEcoSystemType
 open import SysFEAT.R-SOF.e2ef091962147ad7 public -- ResourceAgentType
+open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnectionType
+
+ResourceOperatingEcosystem : OperatingEcoSystemMetaClass
+ResourceOperatingEcosystem = OperatingEcoSystemType
 
 
-
---  ResourceOperatingEcosystem withAspect ResourceLevel
+--  ResourceOperatingEcosystem is aspectSubTypeOf ResourceLevel
 st-f8e64b51621dd3f3-1a461f766afb5920 : ResourceOperatingEcosystem ⊏ₐₑ ResourceLevel lzero
 st-f8e64b51621dd3f3-1a461f766afb5920 = polySubTypeOf-identity
+
+--  ResourceOperatingEcosystem is subTypeOf OperatingEcoSystemType
+st-f8e64b51621dd3f3-ca35f48a5fc48686 : ResourceOperatingEcosystem ⊏ₑ OperatingEcoSystemType
+st-f8e64b51621dd3f3-ca35f48a5fc48686 = polySubTypeOf-identity
 
 
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Resource Ecosystem Connection: -}
--- Aggregate Member : Resource Ecosystem Connection
-
-
-
--- Membership relation
-membershipOfResourceEcosystemConnection :  Linkage ResourceOperatingEcosystem ResourceEcosystemConnection
-membershipOfResourceEcosystemConnection = make_upwardNestingRelation "resourceEcosystemConnection membership" "nested resourceEcosystemConnection"
-
--- Aggregation relation
-aggregationOfOperatingConnectionResourceEcosystemConnection :  Linkage ResourceEcosystemConnection OperatingConnection
-aggregationOfOperatingConnectionResourceEcosystemConnection = make_Relation "OperatingConnection aggregation" "aggregated OperatingConnection"
-
-{- resourceEcosystemConnection : derived relation obtained by composing
-   membershipOfResourceEcosystemConnection and aggregationOfOperatingConnectionResourceEcosystemConnection
-   It directly links an Resource Operating Ecosystem to the final aggregated OperatingConnection
-   hiding the reifying ResourceEcosystemConnection
--}
-resourceEcosystemConnection : Linkage ResourceOperatingEcosystem OperatingConnection
-resourceEcosystemConnection = membershipOfResourceEcosystemConnection  ∘  aggregationOfOperatingConnectionResourceEcosystemConnection
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Resource Ecosystem Part: -}
 -- Aggregate Member : Resource Ecosystem Part
+ResourceEcosystemPart : IndividualMetaClass
+ResourceEcosystemPart = ClassOfIndividual
 
 
+
+--  ResourceEcosystemPart is subTypeOf EcosystemMember
+st-f8e6b83c621fffe6-3d3f4aed6201346c : ResourceEcosystemPart ⊏ₑ EcosystemMember
+st-f8e6b83c621fffe6-3d3f4aed6201346c = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfResourceEcosystemPart :  Linkage ResourceOperatingEcosystem ResourceEcosystemPart
@@ -73,5 +62,35 @@ aggregationOfResourceAgentTypeResourceEcosystemPart = make_Relation "ResourceAge
 -}
 resourceEcosystemPart : Linkage ResourceOperatingEcosystem ResourceAgentType
 resourceEcosystemPart = membershipOfResourceEcosystemPart  ∘  aggregationOfResourceAgentTypeResourceEcosystemPart
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Resource Ecosystem Connection: -}
+-- Aggregate Member : Resource Ecosystem Connection
+ResourceEcosystemConnection : IndividualMetaClass
+ResourceEcosystemConnection = ClassOfIndividual
+
+
+
+--  ResourceEcosystemConnection is subTypeOf OperatingConnector
+st-f8e7b91f621f01e9-3d3f4b4062013550 : ResourceEcosystemConnection ⊏ₑ OperatingConnector
+st-f8e7b91f621f01e9-3d3f4b4062013550 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfResourceEcosystemConnection :  Linkage ResourceOperatingEcosystem ResourceEcosystemConnection
+membershipOfResourceEcosystemConnection = make_upwardNestingRelation "resourceEcosystemConnection membership" "nested resourceEcosystemConnection"
+
+-- Aggregation relation
+aggregationOfOperatingConnectionTypeResourceEcosystemConnection :  Linkage ResourceEcosystemConnection OperatingConnectionType
+aggregationOfOperatingConnectionTypeResourceEcosystemConnection = make_Relation "OperatingConnectionType aggregation" "aggregated OperatingConnectionType"
+
+{- resourceEcosystemConnection : derived relation obtained by composing
+   membershipOfResourceEcosystemConnection and aggregationOfOperatingConnectionTypeResourceEcosystemConnection
+   It directly links an Resource Operating Ecosystem to the final aggregated OperatingConnectionType
+   hiding the reifying ResourceEcosystemConnection
+-}
+resourceEcosystemConnection : Linkage ResourceOperatingEcosystem OperatingConnectionType
+resourceEcosystemConnection = membershipOfResourceEcosystemConnection  ∘  aggregationOfOperatingConnectionTypeResourceEcosystemConnection
 
 

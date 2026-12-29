@@ -3,21 +3,21 @@
    This work is released under the MIT License.
    framework.sysfeat.com
 
-SOF - Business Resource Operating Pattern (B-SOF): 
-The SOF - Business Resource Operating Pattern (B-SOF) domain defines concepts and relations used to model how physical resources (Business Operating Assets) operates/functions in Business Resource Ecosystems to deliver Business Outcome Events.Business Operating Asset is an abstraction for Org-Unit Type, Business Software System, Concrete Hardware System and Networking System and their behaviors (Business Resource Process, Business Resource Interaction Process).The SOF - Business Resource Operating Pattern (B-SOF) is used as a template for all concrete operating domains such as People &amp; Accountability or Application Functional Architecture.
+B-SOF - Business Resource Operating Pattern: 
+The B-SOF - Business Resource Operating Pattern domain defines assets that directly contribute to the operating model of an enterprise.Business Operating Assets operates/functions in Business Resource Ecosystems to deliver Business Outcome Events.Business Operating Asset is an abstraction for Org-Unit Type, Business Software System, Concrete Hardware System and Networking System and their behaviors (Business Resource Process, Business Resource Interaction Process).The B-SOF - Business Resource Operating Pattern is used as a template for all concrete operating domains such as People &amp; Accountability or Application Functional Architecture.
 
 Documentation : https://framework.sysfeat.com/pages/d670b6155ffe8bb1.htm
 
  - ============================== -}
 
 {-# OPTIONS --cubical --guardedness #-}
-module SysFEAT.R-SOF.sysfeat-domain-d670b6155ffe8bb1 where -- ========== SOF - Business Resource Operating Pattern (B-SOF)
+module SysFEAT.R-SOF.sysfeat-domain-d670b6155ffe8bb1 where -- ========== B-SOF - Business Resource Operating Pattern
 
-open import SysFEAT.R-SOF.sysfeat-domain-e2ef086d62147802 public -- SOF - Resource System Operating Model (R-SOF)
+open import SysFEAT.R-SOF.sysfeat-domain-e2ef086d62147802 public -- R-SOF - Resource System Operating Model
 open import SysFEAT.C-SOF.sysfeat-domain-19dc1a30555649d9 public -- Conceptual Operating Model
-open import SysFEAT.SOF.sysfeat-domain-02af0a4b5a182417 public -- System Operating Framework - SOF
-open import SysFEAT.R-SOF.sysfeat-domain-2b58a67a5eec0662 public -- Data Domain
-open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets
+open import SysFEAT.SOF.sysfeat-domain-02af0a4b5a182417 public -- SOF - System Operating Framework
+open import SysFEAT.R-SOF.sysfeat-domain-2b58a67a5eec0662 public -- Data Assets
+open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets and Properties
 
 open import SysFEAT.R-SOF.62ff75f363765899 public -- Individual Business Asset
 open import SysFEAT.R-SOF.2b6f332061bae622 public -- Business Resource Ecosystem

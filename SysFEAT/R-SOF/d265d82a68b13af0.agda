@@ -17,8 +17,8 @@ module SysFEAT.R-SOF.d265d82a68b13af0 where -- ========== TechnologyRule
 open import Agda.Primitive
 open import SysFEAT.SOF.190c74f868966584 public -- BehavioralRule
 
-TechnologyRule : AssetPropertyType
-TechnologyRule = AssetProperty
+TechnologyRule : BehaviorRuleMetaClass
+TechnologyRule = BehavioralRule
 
 
 --  TechnologyRule is subTypeOf BehavioralRule

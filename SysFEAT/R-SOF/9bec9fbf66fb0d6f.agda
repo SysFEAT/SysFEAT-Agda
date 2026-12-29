@@ -22,7 +22,7 @@ ResourceAssetType : IndividualMetaClass
 ResourceAssetType = ClassOfIndividual
 
 
---  ResourceAssetType withAspect ResourceLevel
+--  ResourceAssetType is aspectSubTypeOf ResourceLevel
 st-9bec9fbf66fb0d6f-1a461f766afb5920 : ResourceAssetType ⊏ₐₑ ResourceLevel lzero
 st-9bec9fbf66fb0d6f-1a461f766afb5920 = polySubTypeOf-identity
 

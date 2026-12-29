@@ -31,8 +31,8 @@ st-9b089d1868a45ed3-dd26288968a05d00 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Physical Capability Part: -}
 -- Aggregate Member : Physical Capability Part
-PhysicalCapabilityPart : AbstractEntityMetaClass
-PhysicalCapabilityPart = ClassOfAbstractEntity
+PhysicalCapabilityPart : PropertyType
+PhysicalCapabilityPart = Property
 
 
 

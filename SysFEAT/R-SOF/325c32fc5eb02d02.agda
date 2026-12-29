@@ -38,40 +38,6 @@ st-325c32fc5eb02d02-d6cd2cea5ab98e5f = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Attribute: -}
--- Aggregate Member : Attribute
-Attribute : PropertyType
-Attribute = Property
-
-
-
---  Attribute is subTypeOf DataObjectMember
-st-8f1c9ad668ca8db4-b6e3cdf35fbb6ad1 : Attribute ⊏ₑ DataObjectMember
-st-8f1c9ad668ca8db4-b6e3cdf35fbb6ad1 = polySubTypeOf-identity
-
---  Attribute is subTypeOf QualifyingInformationProperty
-st-8f1c9ad668ca8db4-c189d89268ae51cd : Attribute ⊏ₑ QualifyingInformationProperty
-st-8f1c9ad668ca8db4-c189d89268ae51cd = polySubTypeOf-identity
-
--- Membership relation
-membershipOfAttribute :  Linkage DataEntity Attribute
-membershipOfAttribute = make_upwardNestingRelation "attribute membership" "nested attribute"
-
--- Aggregation relation
-aggregationOfDataPropertyAttribute :  Linkage Attribute DataProperty
-aggregationOfDataPropertyAttribute = make_Relation "DataProperty aggregation" "aggregated DataProperty"
-
-{- attribute : derived relation obtained by composing
-   membershipOfAttribute and aggregationOfDataPropertyAttribute
-   It directly links an Data Entity to the final aggregated DataProperty
-   hiding the reifying Attribute
--}
-attribute : Linkage DataEntity DataProperty
-attribute = membershipOfAttribute  ∘  aggregationOfDataPropertyAttribute
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Specialized Data Entity: -}
 specializedDataEntity :  Linkage DataEntity DataEntity
 specializedDataEntity = make_subTypeOf "Specialized Data Entity" "Specialized Data Entity"
@@ -90,10 +56,6 @@ Relationship : IndividualMetaClass
 Relationship = ClassOfIndividual
 
 
-
---  Relationship is subTypeOf DataObjectMember
-st-b6e3cc7a5fbb6878-b6e3cdf35fbb6ad1 : Relationship ⊏ₑ DataObjectMember
-st-b6e3cc7a5fbb6878-b6e3cdf35fbb6ad1 = polySubTypeOf-identity
 
 --  Relationship is subTypeOf InformationRelation
 st-b6e3cc7a5fbb6878-dfa4e2305ebb4d2b : Relationship ⊏ₑ InformationRelation
@@ -114,5 +76,35 @@ aggregationOfDataEntityRelationship = make_Relation "DataEntity aggregation" "ag
 -}
 relationship : Linkage DataEntity DataEntity
 relationship = membershipOfRelationship  ∘  aggregationOfDataEntityRelationship
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Attribute: -}
+-- Aggregate Member : Attribute
+Attribute : PropertyType
+Attribute = Property
+
+
+
+--  Attribute is subTypeOf QualifyingInformationProperty
+st-8f1c9ad668ca8db4-c189d89268ae51cd : Attribute ⊏ₑ QualifyingInformationProperty
+st-8f1c9ad668ca8db4-c189d89268ae51cd = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfAttribute :  Linkage DataEntity Attribute
+membershipOfAttribute = make_upwardNestingRelation "attribute membership" "nested attribute"
+
+-- Aggregation relation
+aggregationOfDataPropertyAttribute :  Linkage Attribute DataProperty
+aggregationOfDataPropertyAttribute = make_Relation "DataProperty aggregation" "aggregated DataProperty"
+
+{- attribute : derived relation obtained by composing
+   membershipOfAttribute and aggregationOfDataPropertyAttribute
+   It directly links an Data Entity to the final aggregated DataProperty
+   hiding the reifying Attribute
+-}
+attribute : Linkage DataEntity DataProperty
+attribute = membershipOfAttribute  ∘  aggregationOfDataPropertyAttribute
 
 

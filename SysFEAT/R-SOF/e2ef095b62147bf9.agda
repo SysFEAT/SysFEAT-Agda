@@ -19,10 +19,10 @@ module SysFEAT.R-SOF.e2ef095b62147bf9 where -- ========== ResourceActionProcessT
 open import Agda.Primitive
 open import SysFEAT.R-SOF.0185cd936221bd72 public -- ResourceBehaviorType
 open import SysFEAT.SOF.d682ef5e56144e77 public -- ActionProcessType
-open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
 open import SysFEAT.EA.0185cc626221bb37 public -- BusinessEvent
-open import SysFEAT.R-SOF.6a70c0b36787698c public -- ResourceOutcomeEvent
 open import SysFEAT.R-SOF.f8e61da0621db6fa public -- ResourceOperatingAssetType
+open import SysFEAT.R-SOF.6a70c0b36787698c public -- ResourceOutcomeEvent
+open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
 
 ResourceActionProcessType : ResourceBehaviorMetaClass
 ResourceActionProcessType = ResourceBehaviorType
@@ -40,34 +40,22 @@ st-e2ef095b62147bf9-d682ef5e56144e77 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Operating Process Store: -}
--- Aggregate Member : Operating Process Store
-OperatingProcessStore : IndividualMetaClass
-OperatingProcessStore = ClassOfIndividual
+{- Specialized Resource Process: -}
+specializedResourceProcess :  Linkage ResourceActionProcessType ResourceActionProcessType
+specializedResourceProcess = make_subTypeOf "Specialized Resource Process" "Specialized Resource Process"
 
+postulate -- specializedResourceProcess is subTypeOf specializedProcess
+  st-325a39d966f353be-325a376e66f345e2  : specializedResourceProcess  ⊏⋆ᵣ  specializedProcess
+postulate -- specializedResourceProcess is subTypeOf specializedResourceBehavior
+  st-325a39d966f353be-325a376866f343d3  : specializedResourceProcess  ⊏⋆ᵣ  specializedResourceBehavior
 
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Operating Process: -}
+realizedOperatingProcess :  Linkage ResourceActionProcessType ResourceActionProcessType
+realizedOperatingProcess = make_subTypeOf "Realized Operating Process" "Realized Operating Process"
 
---  OperatingProcessStore is subTypeOf ProcessStore
-st-d69196306228f16e-e4c003255ed1f037 : OperatingProcessStore ⊏ₑ ProcessStore
-st-d69196306228f16e-e4c003255ed1f037 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfOperatingProcessStore :  Linkage ResourceActionProcessType OperatingProcessStore
-membershipOfOperatingProcessStore = make_upwardNestingRelation "operatingProcessStore membership" "nested operatingProcessStore"
-
--- Aggregation relation
-aggregationOfInformationDomainClassOperatingProcessStore :  Linkage OperatingProcessStore InformationDomainClass
-aggregationOfInformationDomainClassOperatingProcessStore = make_Relation "InformationDomainClass aggregation" "aggregated InformationDomainClass"
-
-{- operatingProcessStore : derived relation obtained by composing
-   membershipOfOperatingProcessStore and aggregationOfInformationDomainClassOperatingProcessStore
-   It directly links an Resource Action Process Type to the final aggregated InformationDomainClass
-   hiding the reifying OperatingProcessStore
--}
-operatingProcessStore : Linkage ResourceActionProcessType InformationDomainClass
-operatingProcessStore = membershipOfOperatingProcessStore  ∘  aggregationOfInformationDomainClassOperatingProcessStore
-
-
+postulate -- realizedOperatingProcess is subTypeOf realizedProces
+  st-325a3a1666f35c35-325a3a1466f35b22  : realizedOperatingProcess  ⊏⋆ᵣ  realizedProces
 
 -- -------------------------------------------------------------------------------------------- 
 {- Sequence Flow: -}
@@ -100,22 +88,38 @@ sequenceFlow = membershipOfSequenceFlow  ∘  aggregationOfBusinessEventSequence
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Realized Operating Process: -}
-realizedOperatingProcess :  Linkage ResourceActionProcessType ResourceActionProcessType
-realizedOperatingProcess = make_subTypeOf "Realized Operating Process" "Realized Operating Process"
+{- Participant Resource Agent: -}
+-- Aggregate Member : Participant Resource Agent
+ParticipantResourceAgent : IndividualMetaClass
+ParticipantResourceAgent = ClassOfIndividual
 
-postulate -- realizedOperatingProcess is subTypeOf realizedProces
-  st-325a3a1666f35c35-325a3a1466f35b22  : realizedOperatingProcess  ⊏⋆ᵣ  realizedProces
 
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Resource Process: -}
-specializedResourceProcess :  Linkage ResourceActionProcessType ResourceActionProcessType
-specializedResourceProcess = make_subTypeOf "Specialized Resource Process" "Specialized Resource Process"
 
-postulate -- specializedResourceProcess is subTypeOf specializedProcess
-  st-325a39d966f353be-325a376e66f345e2  : specializedResourceProcess  ⊏⋆ᵣ  specializedProcess
-postulate -- specializedResourceProcess is subTypeOf specializedResourceBehavior
-  st-325a39d966f353be-325a376866f343d3  : specializedResourceProcess  ⊏⋆ᵣ  specializedResourceBehavior
+--  ParticipantResourceAgent is subTypeOf ResourceBehaviorParticipant
+st-f8e61ffd621dbebc-e0e874626578a341 : ParticipantResourceAgent ⊏ₑ ResourceBehaviorParticipant
+st-f8e61ffd621dbebc-e0e874626578a341 = polySubTypeOf-identity
+
+--  ParticipantResourceAgent is subTypeOf ActiveParticipantType
+st-f8e61ffd621dbebc-004b041f5ebd1119 : ParticipantResourceAgent ⊏ₑ ActiveParticipantType
+st-f8e61ffd621dbebc-004b041f5ebd1119 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfParticipantResourceAgent :  Linkage ResourceActionProcessType ParticipantResourceAgent
+membershipOfParticipantResourceAgent = make_upwardNestingRelation "participantResourceAgent membership" "nested participantResourceAgent"
+
+-- Aggregation relation
+aggregationOfResourceOperatingAssetTypeParticipantResourceAgent :  Linkage ParticipantResourceAgent ResourceOperatingAssetType
+aggregationOfResourceOperatingAssetTypeParticipantResourceAgent = make_Relation "ResourceOperatingAssetType aggregation" "aggregated ResourceOperatingAssetType"
+
+{- participantResourceAgent : derived relation obtained by composing
+   membershipOfParticipantResourceAgent and aggregationOfResourceOperatingAssetTypeParticipantResourceAgent
+   It directly links an Resource Action Process Type to the final aggregated ResourceOperatingAssetType
+   hiding the reifying ParticipantResourceAgent
+-}
+participantResourceAgent : Linkage ResourceActionProcessType ResourceOperatingAssetType
+participantResourceAgent = membershipOfParticipantResourceAgent  ∘  aggregationOfResourceOperatingAssetTypeParticipantResourceAgent
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Resource Object Flow: -}
@@ -148,6 +152,36 @@ resourceObjectFlow = membershipOfResourceObjectFlow  ∘  aggregationOfResourceO
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Operating Process Store: -}
+-- Aggregate Member : Operating Process Store
+OperatingProcessStore : IndividualMetaClass
+OperatingProcessStore = ClassOfIndividual
+
+
+
+--  OperatingProcessStore is subTypeOf ProcessStore
+st-d69196306228f16e-e4c003255ed1f037 : OperatingProcessStore ⊏ₑ ProcessStore
+st-d69196306228f16e-e4c003255ed1f037 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfOperatingProcessStore :  Linkage ResourceActionProcessType OperatingProcessStore
+membershipOfOperatingProcessStore = make_upwardNestingRelation "operatingProcessStore membership" "nested operatingProcessStore"
+
+-- Aggregation relation
+aggregationOfInformationDomainClassOperatingProcessStore :  Linkage OperatingProcessStore InformationDomainClass
+aggregationOfInformationDomainClassOperatingProcessStore = make_Relation "InformationDomainClass aggregation" "aggregated InformationDomainClass"
+
+{- operatingProcessStore : derived relation obtained by composing
+   membershipOfOperatingProcessStore and aggregationOfInformationDomainClassOperatingProcessStore
+   It directly links an Resource Action Process Type to the final aggregated InformationDomainClass
+   hiding the reifying OperatingProcessStore
+-}
+operatingProcessStore : Linkage ResourceActionProcessType InformationDomainClass
+operatingProcessStore = membershipOfOperatingProcessStore  ∘  aggregationOfInformationDomainClassOperatingProcessStore
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Resource Process Step: -}
 -- Aggregate Member : Resource Process Step
 ResourceProcessStep : IndividualMetaClass
@@ -155,8 +189,8 @@ ResourceProcessStep = ClassOfIndividual
 
 
 
---  ResourceProcessStep is subTypeOf ProcessStep
-st-f8e62045621dbffb-8e1390925ebe3db7 : ResourceProcessStep ⊏ₑ ProcessStep
+--  ResourceProcessStep is subTypeOf ProcessStepType
+st-f8e62045621dbffb-8e1390925ebe3db7 : ResourceProcessStep ⊏ₑ ProcessStepType
 st-f8e62045621dbffb-8e1390925ebe3db7 = polySubTypeOf-identity
 
 -- Membership relation
@@ -164,49 +198,15 @@ membershipOfResourceProcessStep :  Linkage ResourceActionProcessType ResourcePro
 membershipOfResourceProcessStep = make_upwardNestingRelation "resourceProcessStep membership" "nested resourceProcessStep"
 
 -- Aggregation relation
-aggregationOfResourceActionProcessTypeResourceProcessStep :  Linkage ResourceProcessStep ResourceActionProcessType
-aggregationOfResourceActionProcessTypeResourceProcessStep = make_Relation "ResourceActionProcessType aggregation" "aggregated ResourceActionProcessType"
+aggregationOfResourceBehaviorTypeResourceProcessStep :  Linkage ResourceProcessStep ResourceBehaviorType
+aggregationOfResourceBehaviorTypeResourceProcessStep = make_Relation "ResourceBehaviorType aggregation" "aggregated ResourceBehaviorType"
 
 {- resourceProcessStep : derived relation obtained by composing
-   membershipOfResourceProcessStep and aggregationOfResourceActionProcessTypeResourceProcessStep
-   It directly links an Resource Action Process Type to the final aggregated ResourceActionProcessType
+   membershipOfResourceProcessStep and aggregationOfResourceBehaviorTypeResourceProcessStep
+   It directly links an Resource Action Process Type to the final aggregated ResourceBehaviorType
    hiding the reifying ResourceProcessStep
 -}
-resourceProcessStep : Linkage ResourceActionProcessType ResourceActionProcessType
-resourceProcessStep = membershipOfResourceProcessStep  ∘  aggregationOfResourceActionProcessTypeResourceProcessStep
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Participant Resource Agent: -}
--- Aggregate Member : Participant Resource Agent
-ParticipantResourceAgent : IndividualMetaClass
-ParticipantResourceAgent = ClassOfIndividual
-
-
-
---  ParticipantResourceAgent is subTypeOf ResourceBehaviorParticipant
-st-f8e61ffd621dbebc-e0e874626578a341 : ParticipantResourceAgent ⊏ₑ ResourceBehaviorParticipant
-st-f8e61ffd621dbebc-e0e874626578a341 = polySubTypeOf-identity
-
---  ParticipantResourceAgent is subTypeOf ActiveParticipant
-st-f8e61ffd621dbebc-004b041f5ebd1119 : ParticipantResourceAgent ⊏ₑ ActiveParticipant
-st-f8e61ffd621dbebc-004b041f5ebd1119 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfParticipantResourceAgent :  Linkage ResourceActionProcessType ParticipantResourceAgent
-membershipOfParticipantResourceAgent = make_upwardNestingRelation "participantResourceAgent membership" "nested participantResourceAgent"
-
--- Aggregation relation
-f8E61FFD621DBED7 :  Linkage ParticipantResourceAgent ResourceOperatingAssetType
-f8E61FFD621DBED7 = make_Relation "ResourceOperatingAssetType aggregation" "aggregated ResourceOperatingAssetType"
-
-{- participantResourceAgent : derived relation obtained by composing
-   membershipOfParticipantResourceAgent and f8E61FFD621DBED7
-   It directly links an Resource Action Process Type to the final aggregated ResourceOperatingAssetType
-   hiding the reifying ParticipantResourceAgent
--}
-participantResourceAgent : Linkage ResourceActionProcessType ResourceOperatingAssetType
-participantResourceAgent = membershipOfParticipantResourceAgent  ∘  f8E61FFD621DBED7
+resourceProcessStep : Linkage ResourceActionProcessType ResourceBehaviorType
+resourceProcessStep = membershipOfResourceProcessStep  ∘  aggregationOfResourceBehaviorTypeResourceProcessStep
 
 

@@ -35,44 +35,6 @@ st-dd26aa0568a1f939-dd26288968a05d00 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Functionality Part: -}
--- Aggregate Member : Functionality Part
-FunctionalityPart : AbstractEntityMetaClass
-FunctionalityPart = ClassOfAbstractEntity
-
-
-
---  FunctionalityPart is subTypeOf BusinessResourceCapabilityPart
-st-dd27aeb768a10434-dd27af0168a10530 : FunctionalityPart ⊏⋆ₑ BusinessResourceCapabilityPart
-st-dd27aeb768a10434-dd27af0168a10530 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfFunctionalityPart :  Linkage Functionality FunctionalityPart
-membershipOfFunctionalityPart = make_upwardNestingRelation "functionalityPart membership" "nested functionalityPart"
-
--- Aggregation relation
-aggregationOfFunctionalityFunctionalityPart :  Linkage FunctionalityPart Functionality
-aggregationOfFunctionalityFunctionalityPart = make_Relation "Functionality aggregation" "aggregated Functionality"
-
-{- functionalityPart : derived relation obtained by composing
-   membershipOfFunctionalityPart and aggregationOfFunctionalityFunctionalityPart
-   It directly links an Functionality to the final aggregated Functionality
-   hiding the reifying FunctionalityPart
--}
-functionalityPart : Linkage Functionality Functionality
-functionalityPart = membershipOfFunctionalityPart  ∘  aggregationOfFunctionalityFunctionalityPart
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Functionality: -}
-specializedFunctionality :  Linkage Functionality Functionality
-specializedFunctionality = make_subTypeOf "Specialized Functionality" "Specialized Functionality"
-
-postulate -- specializedFunctionality is subTypeOf specializedBusinessResourceCapability
-  st-dd26aafe68a1f9da-dd2683b668a1bbb3  : specializedFunctionality  ⊏⋆ᵣ  specializedBusinessResourceCapability
-
--- -------------------------------------------------------------------------------------------- 
 {- Involved Data Element: -}
 -- Aggregate Member : Involved Data Element
 InvolvedDataElement : SecondOrderClass
@@ -99,5 +61,43 @@ aggregationOfDataAssetTypeInvolvedDataElement = make_Relation "DataAssetType agg
 -}
 involvedDataElement : Linkage Functionality DataAssetType
 involvedDataElement = membershipOfInvolvedDataElement  ∘  aggregationOfDataAssetTypeInvolvedDataElement
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Functionality: -}
+specializedFunctionality :  Linkage Functionality Functionality
+specializedFunctionality = make_subTypeOf "Specialized Functionality" "Specialized Functionality"
+
+postulate -- specializedFunctionality is subTypeOf specializedBusinessResourceCapability
+  st-dd26aafe68a1f9da-dd2683b668a1bbb3  : specializedFunctionality  ⊏⋆ᵣ  specializedBusinessResourceCapability
+
+-- -------------------------------------------------------------------------------------------- 
+{- Functionality Part: -}
+-- Aggregate Member : Functionality Part
+FunctionalityPart : PropertyType
+FunctionalityPart = Property
+
+
+
+--  FunctionalityPart is subTypeOf BusinessResourceCapabilityPart
+st-dd27aeb768a10434-dd27af0168a10530 : FunctionalityPart ⊏⋆ₑ BusinessResourceCapabilityPart
+st-dd27aeb768a10434-dd27af0168a10530 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfFunctionalityPart :  Linkage Functionality FunctionalityPart
+membershipOfFunctionalityPart = make_upwardNestingRelation "functionalityPart membership" "nested functionalityPart"
+
+-- Aggregation relation
+aggregationOfFunctionalityFunctionalityPart :  Linkage FunctionalityPart Functionality
+aggregationOfFunctionalityFunctionalityPart = make_Relation "Functionality aggregation" "aggregated Functionality"
+
+{- functionalityPart : derived relation obtained by composing
+   membershipOfFunctionalityPart and aggregationOfFunctionalityFunctionalityPart
+   It directly links an Functionality to the final aggregated Functionality
+   hiding the reifying FunctionalityPart
+-}
+functionalityPart : Linkage Functionality Functionality
+functionalityPart = membershipOfFunctionalityPart  ∘  aggregationOfFunctionalityFunctionalityPart
 
 

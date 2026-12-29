@@ -37,6 +37,12 @@ st-be94e82f655c90e7-340f52dc686212f5 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Fulfilled Physical Capability: -}
+fulfilledPhysicalCapability :  Linkage PhysicalBusinessAgent PhysicalCapability
+fulfilledPhysicalCapability = make_subTypeOf "Fulfilled Physical Capability" "Fulfilled Physical Capability"
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Physical Resource Agent Part: 
 Structural composition of a Physical Business Agent.
 -}
@@ -66,10 +72,4 @@ aggregationOfPhysicalBusinessAgentPhysicalResourceAgentPart = make_Relation "Phy
 physicalResourceAgentPart : Linkage PhysicalBusinessAgent PhysicalBusinessAgent
 physicalResourceAgentPart = membershipOfPhysicalResourceAgentPart  ∘  aggregationOfPhysicalBusinessAgentPhysicalResourceAgentPart
 
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Fulfilled Physical Capability: -}
-fulfilledPhysicalCapability :  Linkage PhysicalBusinessAgent PhysicalCapability
-fulfilledPhysicalCapability = make_subTypeOf "Fulfilled Physical Capability" "Fulfilled Physical Capability"
 

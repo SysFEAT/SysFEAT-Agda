@@ -3,8 +3,8 @@
    This work is released under the MIT License.
    framework.sysfeat.com
 
-EA Pattern - Technology Operating Pattern: 
-The EA Pattern - Technology Operating Pattern is used to describe the common features of Technology Operating Assets.
+T-SOF - Technology Operating Pattern: 
+The T-SOF - Technology Operating Pattern is used to describe the common features of enabling resources of an resource operating model.
 
 Documentation : https://framework.sysfeat.com/pages/d160039d62e081a5.htm
 
@@ -13,11 +13,11 @@ External references:
  - ============================== -}
 
 {-# OPTIONS --cubical --guardedness #-}
-module SysFEAT.R-SOF.sysfeat-domain-d160039d62e081a5 where -- ========== EA Pattern - Technology Operating Pattern
+module SysFEAT.R-SOF.sysfeat-domain-d160039d62e081a5 where -- ========== T-SOF - Technology Operating Pattern
 
-open import SysFEAT.R-SOF.sysfeat-domain-e2ef086d62147802 public -- SOF - Resource System Operating Model (R-SOF)
+open import SysFEAT.R-SOF.sysfeat-domain-e2ef086d62147802 public -- R-SOF - Resource System Operating Model
 open import SysFEAT.EA.sysfeat-domain-fe663f0d61817c3e public -- Asset Portfolio Pattern
-open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets
+open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets and Properties
 
 open import SysFEAT.R-SOF.d16006d362e085f2 public -- Technology Operating Asset
 open import SysFEAT.R-SOF.26b8382f5eeae265 public -- Technology Interface

@@ -30,6 +30,14 @@ st-dd26288968a05d00-dd265414689f5987 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Realized Business Capability: -}
+realizedBusinessCapability :  Linkage BusinessResourceCapability BusinessCapability
+realizedBusinessCapability = make_subTypeOf "Realized Business Capability" "Realized Business Capability"
+
+postulate -- realizedBusinessCapability is subTypeOf specializedProperty
+  st-dd2682fc68a1bb2d-1662112a68925f90  : realizedBusinessCapability  ⊏⋆ᵣ  specializedProperty
+
+-- -------------------------------------------------------------------------------------------- 
 {- Specialized Business Resource Capability: -}
 specializedBusinessResourceCapability :  Linkage BusinessResourceCapability BusinessResourceCapability
 specializedBusinessResourceCapability = make_subTypeOf "Specialized Business Resource Capability" "Specialized Business Resource Capability"
@@ -40,8 +48,8 @@ postulate -- specializedBusinessResourceCapability is subTypeOf specializedResou
 -- -------------------------------------------------------------------------------------------- 
 {- Business Resource Capability Part: -}
 -- Aggregate Member : Business Resource Capability Part
-BusinessResourceCapabilityPart : AbstractEntityMetaClass
-BusinessResourceCapabilityPart = ClassOfAbstractEntity
+BusinessResourceCapabilityPart : PropertyType
+BusinessResourceCapabilityPart = Property
 
 
 
@@ -66,11 +74,3 @@ businessResourceCapabilityPart : Linkage BusinessResourceCapability BusinessReso
 businessResourceCapabilityPart = membershipOfBusinessResourceCapabilityPart  ∘  aggregationOfBusinessResourceCapabilityBusinessResourceCapabilityPart
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Business Capability: -}
-realizedBusinessCapability :  Linkage BusinessResourceCapability BusinessCapability
-realizedBusinessCapability = make_subTypeOf "Realized Business Capability" "Realized Business Capability"
-
-postulate -- realizedBusinessCapability is subTypeOf specializedProperty
-  st-dd2682fc68a1bb2d-1662112a68925f90  : realizedBusinessCapability  ⊏⋆ᵣ  specializedProperty

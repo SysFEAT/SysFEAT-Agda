@@ -20,8 +20,8 @@ module SysFEAT.R-SOF.df7ce6c363682f79 where -- ========== Requirement
 open import Agda.Primitive
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 
-Requirement : AssetPropertyType
-Requirement = AssetProperty
+Requirement : PropertyType
+Requirement = Property
 
 
 --  Requirement is subTypeOf AssetProperty

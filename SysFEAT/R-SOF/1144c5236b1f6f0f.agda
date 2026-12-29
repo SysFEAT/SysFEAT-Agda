@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 Nature Resource MetaClass: 
-The Meta-Class of .
+The Meta-Class of Natural Resource Type.
 
 Documentation : https://framework.sysfeat.com/pages/1144c5236b1f6f0f.htm
 
