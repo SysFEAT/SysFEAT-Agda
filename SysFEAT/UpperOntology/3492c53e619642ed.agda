@@ -79,38 +79,38 @@ temporalOrderingType = membershipOfTemporalOrderingType  ∘  aggregationOfTempo
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Bounded Member Class of Individual: 
-A Bounded Member Class of Individual is a Member Class of Individual whose instances are Bounded Member Individuals: the spatio-temporal extent of each instance coincides exactly with that of the instance of its part Class of Bounded Individual.The spatio-temporal extent of each instance of the whole Class of Bounded Individual encompasses at least the mereological sum of the instances of its Bounded Member Class of Individual, as connected by the Temporal Ordering Type of the whole.Example:- A Process Step Type is the reification of the composition of a child process in a parent process.- An Agent Type Part  is the reification of the composition of a child Agent Type in a parent Agent Type.
+{- Class Of Bounded Individual Part: 
+A Class Of Bounded Individual Part is a Class of Individual Part whose instances are Bounded Individual Parts: the spatio-temporal extent of each instance coincides exactly with that of the instance of its part Class of Bounded Individual.The spatio-temporal extent of each instance of the whole Class of Bounded Individual encompasses at least the mereological sum of the instances of its Class Of Bounded Individual Part, as connected by the Temporal Ordering Type of the whole.Example:- A Process Step Type is the reification of the composition of a child process in a parent process.- An Agent Type Part  is the reification of the composition of a child Agent Type in a parent Agent Type.
 -}
--- Aggregate Member : Bounded Member Class of Individual
-BoundedMemberClassOfIndividual : IndividualMetaClass
-BoundedMemberClassOfIndividual = ClassOfIndividual
+-- Aggregate Member : Class Of Bounded Individual Part
+ClassOfBoundedIndividualPart : IndividualMetaClass
+ClassOfBoundedIndividualPart = ClassOfIndividual
 
 
 
---  BoundedMemberClassOfIndividual is subTypeOf MemberClassOfIndividual
-st-c2f2c83b66ea4d78-e3d08b486b2f343d : BoundedMemberClassOfIndividual ⊏ₑ MemberClassOfIndividual
+--  ClassOfBoundedIndividualPart is subTypeOf ClassOfIndividualPart
+st-c2f2c83b66ea4d78-e3d08b486b2f343d : ClassOfBoundedIndividualPart ⊏ₑ ClassOfIndividualPart
 st-c2f2c83b66ea4d78-e3d08b486b2f343d = polySubTypeOf-identity
 
---  BoundedMemberClassOfIndividual is aspectSubTypeOf BoundedMember
-st-c2f2c83b66ea4d78-0eb999956855e070 : BoundedMemberClassOfIndividual ⊏ₐₑ BoundedMember (lsuc( lzero))
+--  ClassOfBoundedIndividualPart is aspectSubTypeOf BoundedMember
+st-c2f2c83b66ea4d78-0eb999956855e070 : ClassOfBoundedIndividualPart ⊏ₐₑ BoundedMember (lsuc( lzero))
 st-c2f2c83b66ea4d78-0eb999956855e070 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfBoundedMemberClassOfIndividual :  Linkage ClassOfBoundedIndividual BoundedMemberClassOfIndividual
-membershipOfBoundedMemberClassOfIndividual = make_upwardNestingRelation "boundedMemberClassOfIndividual membership" "nested boundedMemberClassOfIndividual"
+membershipOfClassOfBoundedIndividualPart :  Linkage ClassOfBoundedIndividual ClassOfBoundedIndividualPart
+membershipOfClassOfBoundedIndividualPart = make_upwardNestingRelation "classOfBoundedIndividualPart membership" "nested classOfBoundedIndividualPart"
 
 -- Aggregation relation
-aggregationOfClassOfBoundedIndividualBoundedMemberClassOfIndividual :  Linkage BoundedMemberClassOfIndividual ClassOfBoundedIndividual
-aggregationOfClassOfBoundedIndividualBoundedMemberClassOfIndividual = make_Relation "ClassOfBoundedIndividual aggregation" "aggregated ClassOfBoundedIndividual"
+aggregationOfClassOfBoundedIndividualClassOfBoundedIndividualPart :  Linkage ClassOfBoundedIndividualPart ClassOfBoundedIndividual
+aggregationOfClassOfBoundedIndividualClassOfBoundedIndividualPart = make_Relation "ClassOfBoundedIndividual aggregation" "aggregated ClassOfBoundedIndividual"
 
-{- boundedMemberClassOfIndividual : derived relation obtained by composing
-   membershipOfBoundedMemberClassOfIndividual and aggregationOfClassOfBoundedIndividualBoundedMemberClassOfIndividual
+{- classOfBoundedIndividualPart : derived relation obtained by composing
+   membershipOfClassOfBoundedIndividualPart and aggregationOfClassOfBoundedIndividualClassOfBoundedIndividualPart
    It directly links an Class of Bounded Individual to the final aggregated ClassOfBoundedIndividual
-   hiding the reifying BoundedMemberClassOfIndividual
+   hiding the reifying ClassOfBoundedIndividualPart
 -}
-boundedMemberClassOfIndividual : Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
-boundedMemberClassOfIndividual = membershipOfBoundedMemberClassOfIndividual  ∘  aggregationOfClassOfBoundedIndividualBoundedMemberClassOfIndividual
+classOfBoundedIndividualPart : Linkage ClassOfBoundedIndividual ClassOfBoundedIndividual
+classOfBoundedIndividualPart = membershipOfClassOfBoundedIndividualPart  ∘  aggregationOfClassOfBoundedIndividualClassOfBoundedIndividualPart
 
 
 

@@ -20,8 +20,8 @@ module SysFEAT.UpperOntology.6aa8cbcb65b32971 where -- ========== ClassOfIndivid
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.8d1fa46c6ae82899 public -- ConceptClass
 open import SysFEAT.UpperOntology.c463c6106aa23c35 public -- FirstOrderClass
-open import SysFEAT.UpperOntology.608767a668de7fb6 public -- IndividualMetaClass
 open import SysFEAT.UpperOntology.746ac18368905aa2 public -- Property
+open import SysFEAT.UpperOntology.608767a668de7fb6 public -- IndividualMetaClass
 
 ClassOfIndividual : IndividualMetaClass
 ClassOfIndividual = FirstOrderClass
