@@ -27,9 +27,9 @@ open import Agda.Primitive
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.UpperOntology.3e525e406ab05b0d public -- CompositeProperty
-open import SysFEAT.SOF.190c7429689664b5 public -- Policy
-open import SysFEAT.SOF.114418a56b1f3b6c public -- CapabilityMetaClass
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
+open import SysFEAT.SOF.114418a56b1f3b6c public -- CapabilityMetaClass
+open import SysFEAT.SOF.190c7429689664b5 public -- Policy
 
 Capability : CapabilityMetaClass
 Capability = AssetProperty
@@ -53,38 +53,38 @@ postulate -- Capability is PowerInstanceOf Capability MetaClass
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Capability Part: 
-Sub-Capability with a capability.Sub-Capabilities can have dependencies whereby a dependent capability needs the outcome of a required capability for one of its outcome to be delivered. 
+{- Outcome Production: 
+Asset Type or state of Asset Type that  Operating Asset Types having the Capability are capable to produce.
 -}
--- Aggregate Member : Capability Part
-CapabilityPart : PropertyType
-CapabilityPart = Property
+-- Aggregate Member : Outcome Production
+OutcomeProduction : SecondOrderClass
+OutcomeProduction = FirstOrderClass
 
 
 
---  CapabilityPart is subTypeOf PropertyPart
-st-01f11c59689b68fe-3e5261066ab05e0f : CapabilityPart ⊏ₑ PropertyPart
-st-01f11c59689b68fe-3e5261066ab05e0f = polySubTypeOf-identity
+--  OutcomeProduction is subTypeOf FirstOrderClass
+st-01f11a37689b6677-c463c6106aa23c35 : OutcomeProduction ⊏ₑ FirstOrderClass
+st-01f11a37689b6677-c463c6106aa23c35 = polySubTypeOf-identity
 
---  CapabilityPart is aspectSubTypeOf UnboundedMember
-st-01f11c59689b68fe-8cfaf71a6852b042 : CapabilityPart ⊏ₐₑ UnboundedMember (lsuc( lzero))
-st-01f11c59689b68fe-8cfaf71a6852b042 = polySubTypeOf-identity
+--  OutcomeProduction is aspectSubTypeOf UnboundedMember
+st-01f11a37689b6677-8cfaf71a6852b042 : OutcomeProduction ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-01f11a37689b6677-8cfaf71a6852b042 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfCapabilityPart :  Linkage Capability CapabilityPart
-membershipOfCapabilityPart = make_upwardNestingRelation "capabilityPart membership" "nested capabilityPart"
+membershipOfOutcomeProduction :  Linkage Capability OutcomeProduction
+membershipOfOutcomeProduction = make_upwardNestingRelation "outcomeProduction membership" "nested outcomeProduction"
 
 -- Aggregation relation
-aggregationOfCapabilityCapabilityPart :  Linkage CapabilityPart Capability
-aggregationOfCapabilityCapabilityPart = make_Relation "Capability aggregation" "aggregated Capability"
+aggregationOfAssetTypeOutcomeProduction :  Linkage OutcomeProduction AssetType
+aggregationOfAssetTypeOutcomeProduction = make_Relation "AssetType aggregation" "aggregated AssetType"
 
-{- capabilityPart : derived relation obtained by composing
-   membershipOfCapabilityPart and aggregationOfCapabilityCapabilityPart
-   It directly links an Capability to the final aggregated Capability
-   hiding the reifying CapabilityPart
+{- outcomeProduction : derived relation obtained by composing
+   membershipOfOutcomeProduction and aggregationOfAssetTypeOutcomeProduction
+   It directly links an Capability to the final aggregated AssetType
+   hiding the reifying OutcomeProduction
 -}
-capabilityPart : Linkage Capability Capability
-capabilityPart = membershipOfCapabilityPart  ∘  aggregationOfCapabilityCapabilityPart
+outcomeProduction : Linkage Capability AssetType
+outcomeProduction = membershipOfOutcomeProduction  ∘  aggregationOfAssetTypeOutcomeProduction
 
 
 
@@ -127,45 +127,45 @@ postulate -- constrainingPolicy is subTypeOf specializedAssetProperty
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Outcome Production: 
-Asset Type or state of Asset Type that  Operating Asset Types having the Capability are capable to produce.
--}
--- Aggregate Member : Outcome Production
-OutcomeProduction : SecondOrderClass
-OutcomeProduction = FirstOrderClass
-
-
-
---  OutcomeProduction is subTypeOf FirstOrderClass
-st-01f11a37689b6677-c463c6106aa23c35 : OutcomeProduction ⊏ₑ FirstOrderClass
-st-01f11a37689b6677-c463c6106aa23c35 = polySubTypeOf-identity
-
---  OutcomeProduction is aspectSubTypeOf UnboundedMember
-st-01f11a37689b6677-8cfaf71a6852b042 : OutcomeProduction ⊏ₐₑ UnboundedMember (lsuc( lzero))
-st-01f11a37689b6677-8cfaf71a6852b042 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfOutcomeProduction :  Linkage Capability OutcomeProduction
-membershipOfOutcomeProduction = make_upwardNestingRelation "outcomeProduction membership" "nested outcomeProduction"
-
--- Aggregation relation
-aggregationOfAssetTypeOutcomeProduction :  Linkage OutcomeProduction AssetType
-aggregationOfAssetTypeOutcomeProduction = make_Relation "AssetType aggregation" "aggregated AssetType"
-
-{- outcomeProduction : derived relation obtained by composing
-   membershipOfOutcomeProduction and aggregationOfAssetTypeOutcomeProduction
-   It directly links an Capability to the final aggregated AssetType
-   hiding the reifying OutcomeProduction
--}
-outcomeProduction : Linkage Capability AssetType
-outcomeProduction = membershipOfOutcomeProduction  ∘  aggregationOfAssetTypeOutcomeProduction
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Specialized Capability: -}
 specializedCapability :  Linkage Capability Capability
 specializedCapability = make_subTypeOf "Specialized Capability" "Specialized Capability"
 
 postulate -- specializedCapability is subTypeOf specializedProperty
   st-01f11e77689b6b10-1662112a68925f90  : specializedCapability  ⊏⋆ᵣ  specializedProperty
+
+-- -------------------------------------------------------------------------------------------- 
+{- Capability Part: 
+Sub-Capability with a capability.Sub-Capabilities can have dependencies whereby a dependent capability needs the outcome of a required capability for one of its outcome to be delivered. 
+-}
+-- Aggregate Member : Capability Part
+CapabilityPart : PropertyType
+CapabilityPart = Property
+
+
+
+--  CapabilityPart is subTypeOf PropertyPart
+st-01f11c59689b68fe-3e5261066ab05e0f : CapabilityPart ⊏ₑ PropertyPart
+st-01f11c59689b68fe-3e5261066ab05e0f = polySubTypeOf-identity
+
+--  CapabilityPart is aspectSubTypeOf UnboundedMember
+st-01f11c59689b68fe-8cfaf71a6852b042 : CapabilityPart ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-01f11c59689b68fe-8cfaf71a6852b042 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfCapabilityPart :  Linkage Capability CapabilityPart
+membershipOfCapabilityPart = make_upwardNestingRelation "capabilityPart membership" "nested capabilityPart"
+
+-- Aggregation relation
+aggregationOfCapabilityCapabilityPart :  Linkage CapabilityPart Capability
+aggregationOfCapabilityCapabilityPart = make_Relation "Capability aggregation" "aggregated Capability"
+
+{- capabilityPart : derived relation obtained by composing
+   membershipOfCapabilityPart and aggregationOfCapabilityCapabilityPart
+   It directly links an Capability to the final aggregated Capability
+   hiding the reifying CapabilityPart
+-}
+capabilityPart : Linkage Capability Capability
+capabilityPart = membershipOfCapabilityPart  ∘  aggregationOfCapabilityCapabilityPart
+
+

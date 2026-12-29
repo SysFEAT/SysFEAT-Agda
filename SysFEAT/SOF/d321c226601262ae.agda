@@ -18,10 +18,10 @@ open import Agda.Primitive
 open import SysFEAT.SOF.0eb95dce6855be2e public -- ModelContainer
 open import SysFEAT.SOF.0ffeec41600be08a public -- Initiative
 open import SysFEAT.UpperOntology.342f74b166156e02 public -- WholeLifeIndividual
-open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
-open import SysFEAT.SOF.01ce05606859794a public -- InitiativeInstrument
 open import SysFEAT.SOF.e52ce8da6b248410 public -- ClassOfEnduringInitiative
+open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.SOF.e78c5eb0661989f9 public -- InitiativeStage
+open import SysFEAT.SOF.01ce05606859794a public -- InitiativeInstrument
 
 EnduringInitiative : ClassOfEnduringInitiative
 EnduringInitiative = Initiative
@@ -43,6 +43,16 @@ postulate -- EnduringInitiative is PowerInstanceOf Class of Enduring Initiative
   pi-e52ce8f26b2484c8 : EnduringInitiative ∷ₚₑ ClassOfEnduringInitiative
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Sub-Initiative: -}
+subInitiative :  Linkage EnduringInitiative EnduringInitiative
+subInitiative = make_holonymyRelation "Sub-Initiative" "Sub-Initiative"
+
+postulate -- subInitiative is subTypeOf holonymyRelation
+  st-5b7a0ecf61f5650a-f626f77b6ad475d4  : subInitiative  ⊏⋆ᵣ  holonymyRelation
+postulate -- subInitiative is subTypeOf scopedModelBlock
+  st-5b7a0ecf61f5650a-0eb96a306855c816  : subInitiative  ⊏⋆ᵣ  scopedModelBlock {lzero} {lzero}
 
 -- -------------------------------------------------------------------------------------------- 
 {- Goal: 
@@ -77,24 +87,6 @@ goal = membershipOfGoal  ∘  aggregationOfAssetPropertyGoal
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Packaged Initiative Resource: -}
-packagedInitiativeResource : ∀ {u} →  Linkage EnduringInitiative (InitiativeInstrument u)
-packagedInitiativeResource = make_nestingRelation "Packaged Initiative Resource" "Packaged Initiative Resource"
-
-postulate -- packagedInitiativeResource is subTypeOf packagedModelBlock
-  st-01ce058868597974-3346b0ad687846e9  : ∀ {u} → packagedInitiativeResource {u}  ⊏⋆ᵣ  packagedModelBlock {lzero} {u}
-
--- -------------------------------------------------------------------------------------------- 
-{- Sub-Initiative: -}
-subInitiative :  Linkage EnduringInitiative EnduringInitiative
-subInitiative = make_holonymyRelation "Sub-Initiative" "Sub-Initiative"
-
-postulate -- subInitiative is subTypeOf holonymyRelation
-  st-5b7a0ecf61f5650a-f626f77b6ad475d4  : subInitiative  ⊏⋆ᵣ  holonymyRelation
-postulate -- subInitiative is subTypeOf scopedModelBlock
-  st-5b7a0ecf61f5650a-0eb96a306855c816  : subInitiative  ⊏⋆ᵣ  scopedModelBlock {lzero} {lzero}
-
--- -------------------------------------------------------------------------------------------- 
 {- Dependent Initiative: -}
 dependentInitiative :  Linkage EnduringInitiative EnduringInitiative
 dependentInitiative = make_holonymyRelation "Dependent Initiative" "Dependent Initiative"
@@ -111,3 +103,11 @@ roadmap = make_holonymyRelation "Roadmap" "Roadmap"
 
 postulate -- roadmap is subTypeOf temporalHolonymy
   st-29df685860086c52-8c56b07e6b22976a  : roadmap  ⊏⋆ᵣ  temporalHolonymy
+
+-- -------------------------------------------------------------------------------------------- 
+{- Packaged Initiative Resource: -}
+packagedInitiativeResource : ∀ {u} →  Linkage EnduringInitiative (InitiativeInstrument u)
+packagedInitiativeResource = make_nestingRelation "Packaged Initiative Resource" "Packaged Initiative Resource"
+
+postulate -- packagedInitiativeResource is subTypeOf packagedModelBlock
+  st-01ce058868597974-3346b0ad687846e9  : ∀ {u} → packagedInitiativeResource {u}  ⊏⋆ᵣ  packagedModelBlock {lzero} {u}

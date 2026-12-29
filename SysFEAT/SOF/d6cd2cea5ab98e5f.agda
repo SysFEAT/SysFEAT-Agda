@@ -37,16 +37,6 @@ st-d6cd2cea5ab98e5f-155152656b1d49d2 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Information Entity: 
-Generalization relationship between a sub-Information Entity and its super-Information Entity.
--}
-specializedInformationEntity :  Linkage InformationEntity InformationEntity
-specializedInformationEntity = make_subTypeOf "Specialized Information Entity" "Specialized Information Entity"
-
-postulate -- specializedInformationEntity is subTypeOf specializedInformationAsset
-  st-325a37b966f34da2-325a372e66f33bca  : specializedInformationEntity  ⊏⋆ᵣ  specializedInformationAsset
-
--- -------------------------------------------------------------------------------------------- 
 {- Qualifying Information Property: -}
 -- Aggregate Member : Qualifying Information Property
 QualifyingInformationProperty : PropertyType
@@ -107,3 +97,13 @@ informationRelation : Linkage InformationEntity InformationEntity
 informationRelation = membershipOfInformationRelation  ∘  aggregationOfInformationEntityInformationRelation
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Information Entity: 
+Generalization relationship between a sub-Information Entity and its super-Information Entity.
+-}
+specializedInformationEntity :  Linkage InformationEntity InformationEntity
+specializedInformationEntity = make_subTypeOf "Specialized Information Entity" "Specialized Information Entity"
+
+postulate -- specializedInformationEntity is subTypeOf specializedInformationAsset
+  st-325a37b966f34da2-325a372e66f33bca  : specializedInformationEntity  ⊏⋆ᵣ  specializedInformationAsset
