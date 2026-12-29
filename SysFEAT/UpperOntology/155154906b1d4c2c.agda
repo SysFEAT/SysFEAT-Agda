@@ -17,8 +17,8 @@ module SysFEAT.UpperOntology.155154906b1d4c2c where -- ========== AggregateIndiv
 open import Agda.Primitive
 open import SysFEAT.UpperOntology.23d56d9868525869 public -- AggregateEntityBlock
 open import SysFEAT.UpperOntology.4df9512266826e23 public -- Individual
-open import SysFEAT.UpperOntology.155152656b1d49d2 public -- ClassOfAggregateIndividual
 open import SysFEAT.UpperOntology.746ac18368905aa2 public -- Property
+open import SysFEAT.UpperOntology.155152656b1d49d2 public -- ClassOfAggregateIndividual
 
 AggregateIndividual : ClassOfAggregateIndividual
 AggregateIndividual = Individual
@@ -38,76 +38,76 @@ postulate -- AggregateIndividual is PowerInstanceOf Class of Aggregate Individua
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Member Individual: 
-A Member Individual is a spatio-temporal subset of a part Aggregate Individual that is made wholly contained within the spatial extent of a whole Aggregate Individual over a specific time interval.It is formalized as an Individual nested within the whole Aggregate Individual by a Holonymy Relation, realizing the syntactic pattern of Aggregate Member.Example:- Sub element of a data structure (Unbounded Member Individual).- Step of a process (Bounded Member Individual).
+{- Individual Part: 
+A Individual Part is a spatio-temporal subset of a part Aggregate Individual that is made wholly contained within the spatial extent of a whole Aggregate Individual over a specific time interval.It is formalized as an Individual nested within the whole Aggregate Individual by a Holonymy Relation, realizing the syntactic pattern of Aggregate Member.Example:- Sub element of a data structure (Unbounded Individual Part).- Step of a process (Bounded Individual Part).
 -}
--- Aggregate Member : Member Individual
-MemberIndividual : ClassOfIndividual
-MemberIndividual = Individual
+-- Aggregate Member : Individual Part
+IndividualPart : ClassOfIndividualPart
+IndividualPart = Individual
 
 
 
---  MemberIndividual is subTypeOf Individual
-st-1e2541236b325825-4df9512266826e23 : MemberIndividual ⊏ₑ Individual
+--  IndividualPart is subTypeOf Individual
+st-1e2541236b325825-4df9512266826e23 : IndividualPart ⊏ₑ Individual
 st-1e2541236b325825-4df9512266826e23 = polySubTypeOf-identity
 
---  MemberIndividual is aspectSubTypeOf AggregateMember
-st-1e2541236b325825-23d5ddef68514dba : MemberIndividual ⊏ₐₑ AggregateMember lzero
+--  IndividualPart is aspectSubTypeOf AggregateMember
+st-1e2541236b325825-23d5ddef68514dba : IndividualPart ⊏ₐₑ AggregateMember lzero
 st-1e2541236b325825-23d5ddef68514dba = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfMemberIndividual :  Linkage AggregateIndividual MemberIndividual
-membershipOfMemberIndividual = make_upwardNestingRelation "memberIndividual membership" "nested memberIndividual"
+membershipOfIndividualPart :  Linkage AggregateIndividual IndividualPart
+membershipOfIndividualPart = make_upwardNestingRelation "individualPart membership" "nested individualPart"
 
 -- Aggregation relation
-aggregationOfAggregateIndividualMemberIndividual :  Linkage MemberIndividual AggregateIndividual
-aggregationOfAggregateIndividualMemberIndividual = make_Relation "AggregateIndividual aggregation" "aggregated AggregateIndividual"
+aggregationOfAggregateIndividualIndividualPart :  Linkage IndividualPart AggregateIndividual
+aggregationOfAggregateIndividualIndividualPart = make_Relation "AggregateIndividual aggregation" "aggregated AggregateIndividual"
 
-{- memberIndividual : derived relation obtained by composing
-   membershipOfMemberIndividual and aggregationOfAggregateIndividualMemberIndividual
+{- individualPart : derived relation obtained by composing
+   membershipOfIndividualPart and aggregationOfAggregateIndividualIndividualPart
    It directly links an Aggregate Individual to the final aggregated AggregateIndividual
-   hiding the reifying MemberIndividual
+   hiding the reifying IndividualPart
 -}
-memberIndividual : Linkage AggregateIndividual AggregateIndividual
-memberIndividual = membershipOfMemberIndividual  ∘  aggregationOfAggregateIndividualMemberIndividual
+individualPart : Linkage AggregateIndividual AggregateIndividual
+individualPart = membershipOfIndividualPart  ∘  aggregationOfAggregateIndividualIndividualPart
 
-postulate -- memberIndividual is subTypeOf holonymyRelation
-  st-1e2541236b325825-f626f77b6ad475d4  : memberIndividual  ⊏⋆ᵣ  holonymyRelation
+postulate -- individualPart is subTypeOf holonymyRelation
+  st-1e2541236b325825-f626f77b6ad475d4  : individualPart  ⊏⋆ᵣ  holonymyRelation
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Unbounded Member Individual: 
-An Unbounded Member Individual is a Member Individual that is spatio-temporally co-extensive with its whole Aggregate Individual.It is formalized as an Individual nested within the whole Aggregate Individual by a Holonymy Relation, realizing the syntactic pattern of Unbounded Member.Example:- Sub element of a data structure.- Individual Participant of an Individual Behavior.
+{- Unbounded Individual Part: 
+An Unbounded Individual Part is a Individual Part that is spatio-temporally co-extensive with its whole Aggregate Individual.It is formalized as an Individual nested within the whole Aggregate Individual by a Holonymy Relation, realizing the syntactic pattern of Unbounded Member.Example:- Sub element of a data structure.- Individual Participant of an Individual Behavior.
 -}
--- Aggregate Member : Unbounded Member Individual
-UnboundedMemberIndividual : ClassOfIndividual
-UnboundedMemberIndividual = Individual
+-- Aggregate Member : Unbounded Individual Part
+UnboundedIndividualPart : ClassOfUnboundedIndividualPart
+UnboundedIndividualPart = IndividualPart
 
 
 
---  UnboundedMemberIndividual is subTypeOf MemberIndividual
-st-1e2543046b325b19-1e2541236b325825 : UnboundedMemberIndividual ⊏ₑ MemberIndividual
+--  UnboundedIndividualPart is subTypeOf IndividualPart
+st-1e2543046b325b19-1e2541236b325825 : UnboundedIndividualPart ⊏ₑ IndividualPart
 st-1e2543046b325b19-1e2541236b325825 = polySubTypeOf-identity
 
---  UnboundedMemberIndividual is aspectSubTypeOf UnboundedMember
-st-1e2543046b325b19-8cfaf71a6852b042 : UnboundedMemberIndividual ⊏ₐₑ UnboundedMember lzero
+--  UnboundedIndividualPart is aspectSubTypeOf UnboundedMember
+st-1e2543046b325b19-8cfaf71a6852b042 : UnboundedIndividualPart ⊏ₐₑ UnboundedMember lzero
 st-1e2543046b325b19-8cfaf71a6852b042 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfUnboundedMemberIndividual :  Linkage AggregateIndividual UnboundedMemberIndividual
-membershipOfUnboundedMemberIndividual = make_upwardNestingRelation "unboundedMemberIndividual membership" "nested unboundedMemberIndividual"
+membershipOfUnboundedIndividualPart :  Linkage AggregateIndividual UnboundedIndividualPart
+membershipOfUnboundedIndividualPart = make_upwardNestingRelation "unboundedIndividualPart membership" "nested unboundedIndividualPart"
 
 -- Aggregation relation
-aggregationOfAggregateIndividualUnboundedMemberIndividual :  Linkage UnboundedMemberIndividual AggregateIndividual
-aggregationOfAggregateIndividualUnboundedMemberIndividual = make_Relation "AggregateIndividual aggregation" "aggregated AggregateIndividual"
+aggregationOfAggregateIndividualUnboundedIndividualPart :  Linkage UnboundedIndividualPart AggregateIndividual
+aggregationOfAggregateIndividualUnboundedIndividualPart = make_Relation "AggregateIndividual aggregation" "aggregated AggregateIndividual"
 
-{- unboundedMemberIndividual : derived relation obtained by composing
-   membershipOfUnboundedMemberIndividual and aggregationOfAggregateIndividualUnboundedMemberIndividual
+{- unboundedIndividualPart : derived relation obtained by composing
+   membershipOfUnboundedIndividualPart and aggregationOfAggregateIndividualUnboundedIndividualPart
    It directly links an Aggregate Individual to the final aggregated AggregateIndividual
-   hiding the reifying UnboundedMemberIndividual
+   hiding the reifying UnboundedIndividualPart
 -}
-unboundedMemberIndividual : Linkage AggregateIndividual AggregateIndividual
-unboundedMemberIndividual = membershipOfUnboundedMemberIndividual  ∘  aggregationOfAggregateIndividualUnboundedMemberIndividual
+unboundedIndividualPart : Linkage AggregateIndividual AggregateIndividual
+unboundedIndividualPart = membershipOfUnboundedIndividualPart  ∘  aggregationOfAggregateIndividualUnboundedIndividualPart
 
 
 

@@ -46,38 +46,38 @@ postulate -- BoundedIndividual is PowerInstanceOf Class of Bounded Individual
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Bounded Member Individual: 
-A Bounded Member Individual is a Member Individual whose spatio-temporal extent coincides exactly with that of its part Bounded Individual.The spatio-temporal extent of the whole Bounded Individual encompasses at least the mereological sum of its Bounded Member Individuals, as connected by its Temporal Ordering.Example:- Step of a process.- Part of an agent.
+{- Bounded Individual Part: 
+A Bounded Individual Part is a Individual Part whose spatio-temporal extent coincides exactly with that of its part Bounded Individual.The spatio-temporal extent of the whole Bounded Individual encompasses at least the mereological sum of its Bounded Individual Parts, as connected by its Temporal Ordering.Example:- Step of a process.- Part of an agent.
 -}
--- Aggregate Member : Bounded Member Individual
-BoundedMemberIndividual : BoundedMemberClassOfIndividual
-BoundedMemberIndividual = MemberIndividual
+-- Aggregate Member : Bounded Individual Part
+BoundedIndividualPart : ClassOfBoundedIndividualPart
+BoundedIndividualPart = IndividualPart
 
 
 
---  BoundedMemberIndividual is subTypeOf MemberIndividual
-st-c2f2c9a166ea50e2-1e2541236b325825 : BoundedMemberIndividual ⊏ₑ MemberIndividual
+--  BoundedIndividualPart is subTypeOf IndividualPart
+st-c2f2c9a166ea50e2-1e2541236b325825 : BoundedIndividualPart ⊏ₑ IndividualPart
 st-c2f2c9a166ea50e2-1e2541236b325825 = polySubTypeOf-identity
 
---  BoundedMemberIndividual is aspectSubTypeOf BoundedMember
-st-c2f2c9a166ea50e2-0eb999956855e070 : BoundedMemberIndividual ⊏ₐₑ BoundedMember lzero
+--  BoundedIndividualPart is aspectSubTypeOf BoundedMember
+st-c2f2c9a166ea50e2-0eb999956855e070 : BoundedIndividualPart ⊏ₐₑ BoundedMember lzero
 st-c2f2c9a166ea50e2-0eb999956855e070 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfBoundedMemberIndividual :  Linkage BoundedIndividual BoundedMemberIndividual
-membershipOfBoundedMemberIndividual = make_upwardNestingRelation "boundedMemberIndividual membership" "nested boundedMemberIndividual"
+membershipOfBoundedIndividualPart :  Linkage BoundedIndividual BoundedIndividualPart
+membershipOfBoundedIndividualPart = make_upwardNestingRelation "boundedIndividualPart membership" "nested boundedIndividualPart"
 
 -- Aggregation relation
-aggregationOfBoundedIndividualBoundedMemberIndividual :  Linkage BoundedMemberIndividual BoundedIndividual
-aggregationOfBoundedIndividualBoundedMemberIndividual = make_Relation "BoundedIndividual aggregation" "aggregated BoundedIndividual"
+aggregationOfBoundedIndividualBoundedIndividualPart :  Linkage BoundedIndividualPart BoundedIndividual
+aggregationOfBoundedIndividualBoundedIndividualPart = make_Relation "BoundedIndividual aggregation" "aggregated BoundedIndividual"
 
-{- boundedMemberIndividual : derived relation obtained by composing
-   membershipOfBoundedMemberIndividual and aggregationOfBoundedIndividualBoundedMemberIndividual
+{- boundedIndividualPart : derived relation obtained by composing
+   membershipOfBoundedIndividualPart and aggregationOfBoundedIndividualBoundedIndividualPart
    It directly links an Bounded Individual to the final aggregated BoundedIndividual
-   hiding the reifying BoundedMemberIndividual
+   hiding the reifying BoundedIndividualPart
 -}
-boundedMemberIndividual : Linkage BoundedIndividual BoundedIndividual
-boundedMemberIndividual = membershipOfBoundedMemberIndividual  ∘  aggregationOfBoundedIndividualBoundedMemberIndividual
+boundedIndividualPart : Linkage BoundedIndividual BoundedIndividual
+boundedIndividualPart = membershipOfBoundedIndividualPart  ∘  aggregationOfBoundedIndividualBoundedIndividualPart
 
 
 
