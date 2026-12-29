@@ -25,7 +25,7 @@ DescriptionNote : ClassOfAbstractEntity
 DescriptionNote = AbstractEntity
 
 
---  DescriptionNote withAspect ElementaryBlock
+--  DescriptionNote is aspectSubTypeOf ElementaryBlock
 st-d745e8936aa388e0-23d5c5fc685142de : DescriptionNote ⊏ₐₑ ElementaryBlock lzero
 st-d745e8936aa388e0-23d5c5fc685142de = polySubTypeOf-identity
 

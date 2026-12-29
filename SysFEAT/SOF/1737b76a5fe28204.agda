@@ -16,19 +16,19 @@ module SysFEAT.SOF.1737b76a5fe28204 where -- ========== GovernanceActivity
 
 open import Agda.Primitive
 open import SysFEAT.SOF.6662916b68dd5f84 public -- GovernanceInstrument
-open import SysFEAT.UpperOntology.342f74b166156e02 public -- WholeLifeIndividual
+open import SysFEAT.SOF.e9af119866e86785 public -- IndividualBehavior
 
-GovernanceActivity : WholeLifeClass
-GovernanceActivity = WholeLifeIndividual
+GovernanceActivity : BehaviorType
+GovernanceActivity = IndividualBehavior
 
 
---  GovernanceActivity withAspect GovernanceInstrument
+--  GovernanceActivity is aspectSubTypeOf GovernanceInstrument
 st-1737b76a5fe28204-6662916b68dd5f84 : GovernanceActivity ⊏ₐₑ GovernanceInstrument lzero
 st-1737b76a5fe28204-6662916b68dd5f84 = polySubTypeOf-identity
 
---  GovernanceActivity is subTypeOf WholeLifeIndividual
-st-1737b76a5fe28204-342f74b166156e02 : GovernanceActivity ⊏ₑ WholeLifeIndividual
-st-1737b76a5fe28204-342f74b166156e02 = polySubTypeOf-identity
+--  GovernanceActivity is subTypeOf IndividualBehavior
+st-1737b76a5fe28204-e9af119866e86785 : GovernanceActivity ⊏ₑ IndividualBehavior
+st-1737b76a5fe28204-e9af119866e86785 = polySubTypeOf-identity
 
 
 -- == Relations =======================
@@ -36,13 +36,13 @@ st-1737b76a5fe28204-342f74b166156e02 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Governance Activity Part: -}
 -- Aggregate Member : Governance Activity Part
-GovernanceActivityPart : BoundedHolonymyType
-GovernanceActivityPart = AggregateHolonymy
+GovernanceActivityPart : BoundedMemberClassOfIndividual
+GovernanceActivityPart = BoundedMemberIndividual
 
 
 
---  GovernanceActivityPart is subTypeOf AggregateHolonymy
-st-fee30a85695d0bb0-c2f2c9a166ea50e2 : GovernanceActivityPart ⊏ₑ AggregateHolonymy
+--  GovernanceActivityPart is subTypeOf BoundedMemberIndividual
+st-fee30a85695d0bb0-c2f2c9a166ea50e2 : GovernanceActivityPart ⊏ₑ BoundedMemberIndividual
 st-fee30a85695d0bb0-c2f2c9a166ea50e2 = polySubTypeOf-identity
 
 -- Membership relation

@@ -64,7 +64,7 @@ interactionFlow = membershipOfInteractionFlow  ∘  aggregationOfOutcomeEventInt
 
 -- -------------------------------------------------------------------------------------------- 
 {- Scenario Participant: 
-A Scenario Participant is a Behavior Participant engaged in Interaction Flow the context of an Interaction Process Type.
+A Scenario Participant is a Behavior Participant Type engaged in Interaction Flow the context of an Interaction Process Type.
 -}
 -- Aggregate Member : Scenario Participant
 ScenarioParticipant : IndividualMetaClass
@@ -72,8 +72,8 @@ ScenarioParticipant = ClassOfIndividual
 
 
 
---  ScenarioParticipant is subTypeOf BehaviorParticipant
-st-07e737495eccd831-e0e86fad65789c43 : ScenarioParticipant ⊏ₑ BehaviorParticipant
+--  ScenarioParticipant is subTypeOf BehaviorParticipantType
+st-07e737495eccd831-e0e86fad65789c43 : ScenarioParticipant ⊏ₑ BehaviorParticipantType
 st-07e737495eccd831-e0e86fad65789c43 = polySubTypeOf-identity
 
 -- Membership relation

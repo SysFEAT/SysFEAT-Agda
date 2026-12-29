@@ -40,7 +40,7 @@ Measurement = MixedOrderEntity
 
 
 
---  Measurement withAspect HierarchicalMember
+--  Measurement is aspectSubTypeOf HierarchicalMember
 st-3b1bc7f668cdaca9-fb660a9068699cde : Measurement ⊏ₐₑ HierarchicalMember (lsuc( lzero))
 st-3b1bc7f668cdaca9-fb660a9068699cde = polySubTypeOf-identity
 

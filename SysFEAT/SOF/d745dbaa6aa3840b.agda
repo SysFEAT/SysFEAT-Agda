@@ -25,7 +25,7 @@ ModelPackage : ClassOfAbstractEntity
 ModelPackage = AbstractEntity
 
 
---  ModelPackage withAspect ModelContainer
+--  ModelPackage is aspectSubTypeOf ModelContainer
 st-d745dbaa6aa3840b-0eb95dce6855be2e : ModelPackage ⊏ₐₑ ModelContainer lzero
 st-d745dbaa6aa3840b-0eb95dce6855be2e = polySubTypeOf-identity
 

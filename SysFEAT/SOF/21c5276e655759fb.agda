@@ -22,7 +22,7 @@ OperatingConnectionType : IndividualMetaClass
 OperatingConnectionType = ClassOfIndividual
 
 
---  OperatingConnectionType withAspect OrderingConnection
+--  OperatingConnectionType is aspectSubTypeOf OrderingConnection
 st-21c5276e655759fb-23d5eaba68515533 : OperatingConnectionType ⊏ₐₑ OrderingConnection (lsuc( lzero))
 st-21c5276e655759fb-23d5eaba68515533 = polySubTypeOf-identity
 

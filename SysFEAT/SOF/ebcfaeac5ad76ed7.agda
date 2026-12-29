@@ -21,15 +21,15 @@ open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.UpperOntology.155154906b1d4c2c public -- AggregateIndividual
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.SOF.21ed231d689c0679 public -- ConditionProperty
-open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.SOF.8d5e986f552e28d5 public -- Location
 open import SysFEAT.SOF.31cf36be6ad16caa public -- Period
+open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 
 IndividualAsset : AssetType
 IndividualAsset = AggregateIndividual
 
 
---  IndividualAsset withAspect AssetBlock
+--  IndividualAsset is aspectSubTypeOf AssetBlock
 st-ebcfaeac5ad76ed7-0eb95f356855bf94 : IndividualAsset ⊏ₐₑ AssetBlock lzero
 st-ebcfaeac5ad76ed7-0eb95f356855bf94 = polySubTypeOf-identity
 
@@ -59,6 +59,38 @@ qualifyingConditionProperty = make_instanceOf "Qualifying Condition Property" "Q
 
 postulate -- qualifyingConditionProperty is subTypeOf qualifyingAssetProperty
   st-21ed5601689c1844-190c414968965640  : qualifyingConditionProperty  ⊏⋆ᵣ  qualifyingAssetProperty
+
+-- -------------------------------------------------------------------------------------------- 
+{- Member Asset: 
+A Member Asset is a Member Individual where the whole and part are Individual Assets.
+-}
+-- Aggregate Member : Member Asset
+MemberAsset : ClassOfIndividual
+MemberAsset = Individual
+
+
+
+--  MemberAsset is subTypeOf MemberIndividual
+st-1e25f4626b32b4cd-1e2541236b325825 : MemberAsset ⊏ₑ MemberIndividual
+st-1e25f4626b32b4cd-1e2541236b325825 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfMemberAsset :  Linkage IndividualAsset MemberAsset
+membershipOfMemberAsset = make_upwardNestingRelation "memberAsset membership" "nested memberAsset"
+
+-- Aggregation relation
+aggregationOfIndividualAssetMemberAsset :  Linkage MemberAsset IndividualAsset
+aggregationOfIndividualAssetMemberAsset = make_Relation "IndividualAsset aggregation" "aggregated IndividualAsset"
+
+{- memberAsset : derived relation obtained by composing
+   membershipOfMemberAsset and aggregationOfIndividualAssetMemberAsset
+   It directly links an Individual Asset to the final aggregated IndividualAsset
+   hiding the reifying MemberAsset
+-}
+memberAsset : Linkage IndividualAsset IndividualAsset
+memberAsset = membershipOfMemberAsset  ∘  aggregationOfIndividualAssetMemberAsset
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Located at: -}

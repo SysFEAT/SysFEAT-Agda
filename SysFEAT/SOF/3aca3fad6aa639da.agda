@@ -24,7 +24,7 @@ Library : ClassOfMixedOrderEntity
 Library = MixedOrderEntity
 
 
---  Library withAspect ArchitectureContainer
+--  Library is aspectSubTypeOf ArchitectureContainer
 st-3aca3fad6aa639da-0eb95f1b6855bf64 : Library ⊏ₐₑ ArchitectureContainer lzero
 st-3aca3fad6aa639da-0eb95f1b6855bf64 = polySubTypeOf-identity
 

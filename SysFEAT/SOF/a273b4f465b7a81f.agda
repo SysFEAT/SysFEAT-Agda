@@ -18,8 +18,8 @@ module SysFEAT.SOF.a273b4f465b7a81f where -- ========== IndividualProcess
 
 open import Agda.Primitive
 open import SysFEAT.SOF.e9af119866e86785 public -- IndividualBehavior
-open import SysFEAT.SOF.9f61cf9166833fb7 public -- IndividualOperatingAsset
 open import SysFEAT.SOF.d682ef5e56144e77 public -- ActionProcessType
+open import SysFEAT.SOF.9f61cf9166833fb7 public -- IndividualOperatingAsset
 
 IndividualProcess : ActionProcessType
 IndividualProcess = IndividualBehavior
@@ -36,7 +36,7 @@ postulate -- IndividualProcess is PowerInstanceOf Action Process Type
 
 -- -------------------------------------------------------------------------------------------- 
 {- Active Participant: 
-An Active Participant is the Aggregate Holonymy of an Individual Agent that indicates that the aggregated Individual Agent is an active participant of the Individual Process.
+An Active Participant is the Bounded Member Individual of an Individual Agent that indicates that the aggregated Individual Agent is an active participant of the Individual Process.
 -}
 -- Aggregate Member : Active Participant
 ActiveParticipant : ActiveParticipantType

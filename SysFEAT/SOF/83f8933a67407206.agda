@@ -22,7 +22,7 @@ GovernancePropertyType : ClassOfMixedOrderEntity
 GovernancePropertyType = MixedOrderEntity
 
 
---  GovernancePropertyType withAspect GovernanceInstrument
+--  GovernancePropertyType is aspectSubTypeOf GovernanceInstrument
 st-83f8933a67407206-6662916b68dd5f84 : GovernancePropertyType ⊏ₐₑ GovernanceInstrument (lsuc(lsuc( lzero)))
 st-83f8933a67407206-6662916b68dd5f84 = polySubTypeOf-identity
 

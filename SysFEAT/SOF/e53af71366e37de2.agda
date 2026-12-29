@@ -22,8 +22,8 @@ module SysFEAT.SOF.e53af71366e37de2 where -- ========== ConditionPropertyType
 
 open import Agda.Primitive
 open import SysFEAT.SOF.83f88fd567406e53 public -- AssetPropertyType
-open import SysFEAT.SOF.6f9c71356a0f3116 public -- MeasurementSchema
 open import SysFEAT.SOF.4efc6c5b6ae48f78 public -- ConditionCategory
+open import SysFEAT.SOF.6f9c71356a0f3116 public -- MeasurementSchema
 
 ConditionPropertyType : ThirdOrderClass
 ConditionPropertyType = SecondOrderClass
@@ -37,12 +37,6 @@ st-e53af71366e37de2-83f88fd567406e53 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Measurement Scheme: -}
-measurementScheme : ∀ {u} →  Linkage ConditionPropertyType (MeasurementSchema u)
-measurementScheme = make_classOfRelation "Measurement Scheme" "Measurement Scheme"
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Condition Category: 
 The Condition Category that a Condition Property Type belongs to.For instance,  Delivery Time  belongs to the  Performance  category.
 -}
@@ -51,3 +45,9 @@ conditionCategory = make_subTypeOf "Condition Category" "Condition Category"
 
 postulate -- conditionCategory is subTypeOf conceptCategorization
   st-4efc6ca86ae4901b-8d1fcd3c6ae82f99  : ∀ {u} → conditionCategory {u}  ⊏⋆ᵣ  conceptCategorization {lzero} {u}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Measurement Scheme: -}
+measurementScheme : ∀ {u} →  Linkage ConditionPropertyType (MeasurementSchema u)
+measurementScheme = make_classOfRelation "Measurement Scheme" "Measurement Scheme"
+

@@ -24,14 +24,14 @@ open import Agda.Primitive
 open import SysFEAT.SOF.9397c3d86877842f public -- PolicyAsset
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.UpperOntology.3e525e406ab05b0d public -- CompositeProperty
-open import SysFEAT.UpperOntology.155152656b1d49d2 public -- ClassOfAggregateIndividual
 open import SysFEAT.SOF.7e3474f06af36c2f public -- PolicyCategoryType
+open import SysFEAT.UpperOntology.155152656b1d49d2 public -- ClassOfAggregateIndividual
 
 Directive : CompositePropertyType
 Directive = CompositeProperty
 
 
---  Directive withAspect PolicyAsset
+--  Directive is aspectSubTypeOf PolicyAsset
 st-515c6b23689335c3-9397c3d86877842f : Directive ⊏ₐₑ PolicyAsset (lsuc( lzero))
 st-515c6b23689335c3-9397c3d86877842f = polySubTypeOf-identity
 
@@ -47,6 +47,30 @@ st-515c6b23689335c3-3e525e406ab05b0d = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Directive: -}
+specializedDirective :  Linkage Directive Directive
+specializedDirective = make_subTypeOf "Specialized Directive" "Specialized Directive"
+
+postulate -- specializedDirective is subTypeOf specializedAssetProperty
+  st-190c79c26896690d-1e254acd6b30223a  : specializedDirective  ⊏⋆ᵣ  specializedAssetProperty
+
+-- -------------------------------------------------------------------------------------------- 
+{- Policy Categorization: -}
+policyCategorization : ∀ {u} →  Linkage Directive (PolicyCategoryType u)
+policyCategorization = make_subTypeOf "Policy Categorization" "Policy Categorization"
+
+postulate -- policyCategorization is subTypeOf conceptCategorization
+  st-7e3475256af36cd1-8d1fcd3c6ae82f99  : ∀ {u} → policyCategorization {u}  ⊏⋆ᵣ  conceptCategorization {lzero} {u}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Directive: -}
+realizedDirective :  Linkage Directive Directive
+realizedDirective = make_subTypeOf "Realized Directive" "Realized Directive"
+
+postulate -- realizedDirective is subTypeOf specializedAssetProperty
+  st-190c7a7f6896696e-1e254acd6b30223a  : realizedDirective  ⊏⋆ᵣ  specializedAssetProperty
+
+-- -------------------------------------------------------------------------------------------- 
 {- Directive Subject: 
 Any Asset Type that is the subject of a Directive.
 -}
@@ -60,7 +84,7 @@ DirectiveSubject = ClassOfIndividual
 st-190c75cc689666a9-6aa8cbcb65b32971 : DirectiveSubject ⊏ₑ ClassOfIndividual
 st-190c75cc689666a9-6aa8cbcb65b32971 = polySubTypeOf-identity
 
---  DirectiveSubject withAspect UnboundedMember
+--  DirectiveSubject is aspectSubTypeOf UnboundedMember
 st-190c75cc689666a9-8cfaf71a6852b042 : DirectiveSubject ⊏ₐₑ UnboundedMember (lsuc( lzero))
 st-190c75cc689666a9-8cfaf71a6852b042 = polySubTypeOf-identity
 
@@ -81,27 +105,3 @@ directiveSubject : Linkage Directive ClassOfAggregateIndividual
 directiveSubject = membershipOfDirectiveSubject  ∘  aggregationOfClassOfAggregateIndividualDirectiveSubject
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Directive: -}
-realizedDirective :  Linkage Directive Directive
-realizedDirective = make_subTypeOf "Realized Directive" "Realized Directive"
-
-postulate -- realizedDirective is subTypeOf specializedAssetProperty
-  st-190c7a7f6896696e-1e254acd6b30223a  : realizedDirective  ⊏⋆ᵣ  specializedAssetProperty
-
--- -------------------------------------------------------------------------------------------- 
-{- Policy Categorization: -}
-policyCategorization : ∀ {u} →  Linkage Directive (PolicyCategoryType u)
-policyCategorization = make_subTypeOf "Policy Categorization" "Policy Categorization"
-
-postulate -- policyCategorization is subTypeOf conceptCategorization
-  st-7e3475256af36cd1-8d1fcd3c6ae82f99  : ∀ {u} → policyCategorization {u}  ⊏⋆ᵣ  conceptCategorization {lzero} {u}
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Directive: -}
-specializedDirective :  Linkage Directive Directive
-specializedDirective = make_subTypeOf "Specialized Directive" "Specialized Directive"
-
-postulate -- specializedDirective is subTypeOf specializedAssetProperty
-  st-190c79c26896690d-1e254acd6b30223a  : specializedDirective  ⊏⋆ᵣ  specializedAssetProperty

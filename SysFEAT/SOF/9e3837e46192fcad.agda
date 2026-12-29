@@ -19,8 +19,8 @@ module SysFEAT.SOF.9e3837e46192fcad where -- ========== IndividualAgent
 
 open import Agda.Primitive
 open import SysFEAT.SOF.9f61cf9166833fb7 public -- IndividualOperatingAsset
-open import SysFEAT.SOF.a273b4f465b7a81f public -- IndividualProcess
 open import SysFEAT.SOF.79368381561716a6 public -- AgentType
+open import SysFEAT.SOF.a273b4f465b7a81f public -- IndividualProcess
 
 IndividualAgent : AgentType
 IndividualAgent = IndividualOperatingAsset
@@ -37,7 +37,7 @@ postulate -- IndividualAgent is PowerInstanceOf Agent Type
 
 -- -------------------------------------------------------------------------------------------- 
 {- Agent Part: 
-An Agent Part is the Aggregate Holonymy of an Individual Agent in a parent Individual Agent.
+An Agent Part is the Bounded Member Individual of an Individual Agent in a parent Individual Agent.
 -}
 -- Aggregate Member : Agent Part
 AgentPart : AgentTypePart
@@ -70,8 +70,8 @@ agentPart = membershipOfAgentPart  ∘  aggregationOfIndividualAgentAgentPart
 -- -------------------------------------------------------------------------------------------- 
 {- Performed Process: -}
 -- Aggregate Member : Performed Process
-PerformedProcess : BoundedHolonymyType
-PerformedProcess = AggregateHolonymy
+PerformedProcess : BoundedMemberClassOfIndividual
+PerformedProcess = BoundedMemberIndividual
 
 
 

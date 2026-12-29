@@ -32,14 +32,14 @@ st-2cc9717155263b89-bcebd0175491272a = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Sub-Committee: -}
 -- Aggregate Member : Sub-Committee
-SubCommittee : BoundedHolonymyType
-SubCommittee = AggregateHolonymy
+SubCommittee : AgentTypePart
+SubCommittee = AgentPart
 
 
 
---  SubCommittee is subTypeOf AggregateHolonymy
-st-18a826a35eeb6934-c2f2c9a166ea50e2 : SubCommittee ⊏ₑ AggregateHolonymy
-st-18a826a35eeb6934-c2f2c9a166ea50e2 = polySubTypeOf-identity
+--  SubCommittee is subTypeOf AgentPart
+st-18a826a35eeb6934-9d389f6761c4127d : SubCommittee ⊏ₑ AgentPart
+st-18a826a35eeb6934-9d389f6761c4127d = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfSubCommittee :  Linkage GovernanceCommittee SubCommittee
@@ -64,14 +64,14 @@ subCommittee = membershipOfSubCommittee  ∘  aggregationOfGovernanceCommitteeSu
 Role of a person in a Governance Committee.
 -}
 -- Aggregate Member : Committee member
-Committeemember : BoundedHolonymyType
-Committeemember = AggregateHolonymy
+Committeemember : AgentTypePart
+Committeemember = AgentPart
 
 
 
---  Committeemember is subTypeOf AggregateHolonymy
-st-24ae430d5ed1f6aa-c2f2c9a166ea50e2 : Committeemember ⊏ₑ AggregateHolonymy
-st-24ae430d5ed1f6aa-c2f2c9a166ea50e2 = polySubTypeOf-identity
+--  Committeemember is subTypeOf AgentPart
+st-24ae430d5ed1f6aa-9d389f6761c4127d : Committeemember ⊏ₑ AgentPart
+st-24ae430d5ed1f6aa-9d389f6761c4127d = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfCommitteemember :  Linkage GovernanceCommittee Committeemember
