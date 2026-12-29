@@ -30,11 +30,11 @@ Initiative : ClassOfBoundedIndividual
 Initiative = BoundedIndividual
 
 
---  Initiative withAspect BlockCollection
+--  Initiative is aspectSubTypeOf BlockCollection
 st-0ffeec41600be08a-23d5aa4868513f43 : Initiative ⊏ₐₑ BlockCollection lzero
 st-0ffeec41600be08a-23d5aa4868513f43 = polySubTypeOf-identity
 
---  Initiative withAspect InitiativeBlock
+--  Initiative is aspectSubTypeOf InitiativeBlock
 st-0ffeec41600be08a-01ce05f9685979d8 : Initiative ⊏ₐₑ InitiativeBlock lzero
 st-0ffeec41600be08a-01ce05f9685979d8 = polySubTypeOf-identity
 
@@ -94,13 +94,13 @@ initiativeSubject {w}  = membershipOfInitiativeSubject  ∘  aggregationOfAssetB
 A plan recognized by an enterprise as being essential to achieving its goals - i.e. a strategic specification of what the enterprise does. In other words, a Course of Action channels efforts towards Desired Results.Business Capabilities might be required by an Enterprise to conduct its Courses of Action.
 -}
 -- Aggregate Member : Course of Action
-CourseOfAction : BoundedHolonymyType
-CourseOfAction = AggregateHolonymy
+CourseOfAction : BoundedMemberClassOfIndividual
+CourseOfAction = BoundedMemberIndividual
 
 
 
---  CourseOfAction is subTypeOf AggregateHolonymy
-st-a56baa0c689c4e7a-c2f2c9a166ea50e2 : CourseOfAction ⊏ₑ AggregateHolonymy
+--  CourseOfAction is subTypeOf BoundedMemberIndividual
+st-a56baa0c689c4e7a-c2f2c9a166ea50e2 : CourseOfAction ⊏ₑ BoundedMemberIndividual
 st-a56baa0c689c4e7a-c2f2c9a166ea50e2 = polySubTypeOf-identity
 
 -- Membership relation
@@ -108,16 +108,16 @@ membershipOfCourseOfAction :  Linkage Initiative CourseOfAction
 membershipOfCourseOfAction = make_upwardNestingRelation "courseOfAction membership" "nested courseOfAction"
 
 -- Aggregation relation
-a56BAA0C689C4E83 :  Linkage CourseOfAction IndividualProcess
-a56BAA0C689C4E83 = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
+aggregationOfIndividualProcessCourseOfAction :  Linkage CourseOfAction IndividualProcess
+aggregationOfIndividualProcessCourseOfAction = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
 
 {- courseOfAction : derived relation obtained by composing
-   membershipOfCourseOfAction and a56BAA0C689C4E83
+   membershipOfCourseOfAction and aggregationOfIndividualProcessCourseOfAction
    It directly links an Initiative to the final aggregated IndividualProcess
    hiding the reifying CourseOfAction
 -}
 courseOfAction : Linkage Initiative IndividualProcess
-courseOfAction = membershipOfCourseOfAction  ∘  a56BAA0C689C4E83
+courseOfAction = membershipOfCourseOfAction  ∘  aggregationOfIndividualProcessCourseOfAction
 
 
 

@@ -23,7 +23,7 @@ Tag : ClassOfAbstractEntity
 Tag = AbstractEntity
 
 
---  Tag withAspect ElementaryBlock
+--  Tag is aspectSubTypeOf ElementaryBlock
 st-d745e99d6aa38a7a-23d5c5fc685142de : Tag ⊏ₐₑ ElementaryBlock lzero
 st-d745e99d6aa38a7a-23d5c5fc685142de = polySubTypeOf-identity
 

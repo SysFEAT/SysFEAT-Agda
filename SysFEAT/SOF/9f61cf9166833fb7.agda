@@ -23,7 +23,7 @@ IndividualOperatingAsset : AssetType
 IndividualOperatingAsset = IndividualAsset
 
 
---  IndividualOperatingAsset withAspect OperatingAsset
+--  IndividualOperatingAsset is aspectSubTypeOf OperatingAsset
 st-9f61cf9166833fb7-0c4559c86a033792 : IndividualOperatingAsset ⊏ₐₑ OperatingAsset lzero
 st-9f61cf9166833fb7-0c4559c86a033792 = polySubTypeOf-identity
 
@@ -36,16 +36,16 @@ st-9f61cf9166833fb7-ebcfaeac5ad76ed7 = polySubTypeOf-identity
 
 -- -------------------------------------------------------------------------------------------- 
 {- Individual Operating Part: 
-An Individual Operating Part is the Aggregate Holonymy of an Individual Operating Asset within a parent Individual Operating Asset.
+An Individual Operating Part is the Bounded Member Individual of an Individual Operating Asset within a parent Individual Operating Asset.
 -}
 -- Aggregate Member : Individual Operating Part
-IndividualOperatingPart : BoundedHolonymyType
-IndividualOperatingPart = AggregateHolonymy
+IndividualOperatingPart : BoundedMemberClassOfIndividual
+IndividualOperatingPart = BoundedMemberIndividual
 
 
 
---  IndividualOperatingPart is subTypeOf AggregateHolonymy
-st-d8ee780d68d224c2-c2f2c9a166ea50e2 : IndividualOperatingPart ⊏ₑ AggregateHolonymy
+--  IndividualOperatingPart is subTypeOf BoundedMemberIndividual
+st-d8ee780d68d224c2-c2f2c9a166ea50e2 : IndividualOperatingPart ⊏ₑ BoundedMemberIndividual
 st-d8ee780d68d224c2-c2f2c9a166ea50e2 = polySubTypeOf-identity
 
 -- Membership relation

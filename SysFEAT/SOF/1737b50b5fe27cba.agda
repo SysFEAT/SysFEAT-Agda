@@ -23,7 +23,7 @@ GovernanceEvent : ClassOfIndividual
 GovernanceEvent = Individual
 
 
---  GovernanceEvent withAspect GovernanceInstrument
+--  GovernanceEvent is aspectSubTypeOf GovernanceInstrument
 st-1737b50b5fe27cba-6662916b68dd5f84 : GovernanceEvent ⊏ₐₑ GovernanceInstrument lzero
 st-1737b50b5fe27cba-6662916b68dd5f84 = polySubTypeOf-identity
 

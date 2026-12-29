@@ -26,11 +26,11 @@ module SysFEAT.SOF.79368381561716a6 where -- ========== AgentType
 
 open import Agda.Primitive
 open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
-open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
-open import SysFEAT.SOF.333f35ee5dde0c8c public -- InteractionProcessType
 open import SysFEAT.SOF.a88110996ad95aaf public -- AgentMetaClass
+open import SysFEAT.SOF.333f35ee5dde0c8c public -- InteractionProcessType
 open import SysFEAT.SOF.24ae31b55ed1c66d public -- ServiceInterface
 open import SysFEAT.SOF.d682ef5e56144e77 public -- ActionProcessType
+open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
 
 AgentType : AgentMetaClass
 AgentType = OperatingAssetType
@@ -46,6 +46,116 @@ postulate -- AgentType is PowerInstanceOf Agent MetaClass
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Realized Agent: -}
+realizedAgent :  Linkage AgentType AgentType
+realizedAgent = make_subTypeOf "Realized Agent" "Realized Agent"
+
+postulate -- realizedAgent is subTypeOf realizedOperatingAsset
+  st-2b5b449f66ed57a2-7dc193da6849536c  : realizedAgent  ⊏⋆ᵣ  realizedOperatingAsset
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Agent: -}
+specializedAgent :  Linkage AgentType AgentType
+specializedAgent = make_subTypeOf "Specialized Agent" "Specialized Agent"
+
+postulate -- specializedAgent is subTypeOf specializedOperatingAsset
+  st-2b5b440b66ed56d4-6a70772167873276  : specializedAgent  ⊏⋆ᵣ  specializedOperatingAsset
+
+-- -------------------------------------------------------------------------------------------- 
+{- Performed Interaction: 
+A Performed Interaction is an Interaction Process Type operated by an Agent Type.
+-}
+-- Aggregate Member : Performed Interaction
+PerformedInteraction : IndividualMetaClass
+PerformedInteraction = ClassOfIndividual
+
+
+
+--  PerformedInteraction is subTypeOf OperatingAssetPartType
+st-07e737925eccd8f1-b776b8c668b04b35 : PerformedInteraction ⊏ₑ OperatingAssetPartType
+st-07e737925eccd8f1-b776b8c668b04b35 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfPerformedInteraction :  Linkage AgentType PerformedInteraction
+membershipOfPerformedInteraction = make_upwardNestingRelation "performedInteraction membership" "nested performedInteraction"
+
+-- Aggregation relation
+aggregationOfInteractionProcessTypePerformedInteraction :  Linkage PerformedInteraction InteractionProcessType
+aggregationOfInteractionProcessTypePerformedInteraction = make_Relation "InteractionProcessType aggregation" "aggregated InteractionProcessType"
+
+{- performedInteraction : derived relation obtained by composing
+   membershipOfPerformedInteraction and aggregationOfInteractionProcessTypePerformedInteraction
+   It directly links an Agent Type to the final aggregated InteractionProcessType
+   hiding the reifying PerformedInteraction
+-}
+performedInteraction : Linkage AgentType InteractionProcessType
+performedInteraction = membershipOfPerformedInteraction  ∘  aggregationOfInteractionProcessTypePerformedInteraction
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Interaction Channel: -}
+-- Aggregate Member : Interaction Channel
+InteractionChannel : IndividualMetaClass
+InteractionChannel = ClassOfIndividual
+
+
+
+--  InteractionChannel is subTypeOf OperatingAssetConnector
+st-24ae34bb5ed1cb17-11441a416b1f40cc : InteractionChannel ⊏ₑ OperatingAssetConnector
+st-24ae34bb5ed1cb17-11441a416b1f40cc = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfInteractionChannel :  Linkage AgentType InteractionChannel
+membershipOfInteractionChannel = make_upwardNestingRelation "interactionChannel membership" "nested interactionChannel"
+
+-- Aggregation relation
+aggregationOfServiceInterfaceInteractionChannel :  Linkage InteractionChannel ServiceInterface
+aggregationOfServiceInterfaceInteractionChannel = make_Relation "ServiceInterface aggregation" "aggregated ServiceInterface"
+
+{- interactionChannel : derived relation obtained by composing
+   membershipOfInteractionChannel and aggregationOfServiceInterfaceInteractionChannel
+   It directly links an Agent Type to the final aggregated ServiceInterface
+   hiding the reifying InteractionChannel
+-}
+interactionChannel : Linkage AgentType ServiceInterface
+interactionChannel = membershipOfInteractionChannel  ∘  aggregationOfServiceInterfaceInteractionChannel
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Performed Process Type: 
+A Performed Process Type is a Action Process Type operated by an Agent Type.
+-}
+-- Aggregate Member : Performed Process Type
+PerformedProcessType : IndividualMetaClass
+PerformedProcessType = ClassOfIndividual
+
+
+
+--  PerformedProcessType is subTypeOf UnboundedMemberClassOfIndividual
+st-004b03b15ebd0fdb-f6e6dfef6b2e77c7 : PerformedProcessType ⊏ₑ UnboundedMemberClassOfIndividual
+st-004b03b15ebd0fdb-f6e6dfef6b2e77c7 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfPerformedProcessType :  Linkage AgentType PerformedProcessType
+membershipOfPerformedProcessType = make_upwardNestingRelation "performedProcessType membership" "nested performedProcessType"
+
+-- Aggregation relation
+aggregationOfActionProcessTypePerformedProcessType :  Linkage PerformedProcessType ActionProcessType
+aggregationOfActionProcessTypePerformedProcessType = make_Relation "ActionProcessType aggregation" "aggregated ActionProcessType"
+
+{- performedProcessType : derived relation obtained by composing
+   membershipOfPerformedProcessType and aggregationOfActionProcessTypePerformedProcessType
+   It directly links an Agent Type to the final aggregated ActionProcessType
+   hiding the reifying PerformedProcessType
+-}
+performedProcessType : Linkage AgentType ActionProcessType
+performedProcessType = membershipOfPerformedProcessType  ∘  aggregationOfActionProcessTypePerformedProcessType
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Information Store: 
 An Information Store is a storage of Information Assets necessary for an Agent Type to carry out its activities.The scope of the necessary Information Assets is given by the Information Domain Class associated with the Information Store.
 -}
@@ -59,7 +169,7 @@ InformationStore = ClassOfIndividual
 st-f4bee5925ee1be5b-6aa8cbcb65b32971 : InformationStore ⊏ₑ ClassOfIndividual
 st-f4bee5925ee1be5b-6aa8cbcb65b32971 = polySubTypeOf-identity
 
---  InformationStore withAspect UnboundedMember
+--  InformationStore is aspectSubTypeOf UnboundedMember
 st-f4bee5925ee1be5b-8cfaf71a6852b042 : InformationStore ⊏ₐₑ UnboundedMember (lsuc( lzero))
 st-f4bee5925ee1be5b-8cfaf71a6852b042 = polySubTypeOf-identity
 
@@ -110,115 +220,5 @@ aggregationOfAgentTypeAgentTypePart = make_Relation "AgentType aggregation" "agg
 -}
 agentTypePart : Linkage AgentType AgentType
 agentTypePart = membershipOfAgentTypePart  ∘  aggregationOfAgentTypeAgentTypePart
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Performed Interaction: 
-A Performed Interaction is an Interaction Process Type operated by an Agent Type.
--}
--- Aggregate Member : Performed Interaction
-PerformedInteraction : IndividualMetaClass
-PerformedInteraction = ClassOfIndividual
-
-
-
---  PerformedInteraction is subTypeOf OperatingAssetPartType
-st-07e737925eccd8f1-b776b8c668b04b35 : PerformedInteraction ⊏ₑ OperatingAssetPartType
-st-07e737925eccd8f1-b776b8c668b04b35 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfPerformedInteraction :  Linkage AgentType PerformedInteraction
-membershipOfPerformedInteraction = make_upwardNestingRelation "performedInteraction membership" "nested performedInteraction"
-
--- Aggregation relation
-aggregationOfInteractionProcessTypePerformedInteraction :  Linkage PerformedInteraction InteractionProcessType
-aggregationOfInteractionProcessTypePerformedInteraction = make_Relation "InteractionProcessType aggregation" "aggregated InteractionProcessType"
-
-{- performedInteraction : derived relation obtained by composing
-   membershipOfPerformedInteraction and aggregationOfInteractionProcessTypePerformedInteraction
-   It directly links an Agent Type to the final aggregated InteractionProcessType
-   hiding the reifying PerformedInteraction
--}
-performedInteraction : Linkage AgentType InteractionProcessType
-performedInteraction = membershipOfPerformedInteraction  ∘  aggregationOfInteractionProcessTypePerformedInteraction
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Agent: -}
-specializedAgent :  Linkage AgentType AgentType
-specializedAgent = make_subTypeOf "Specialized Agent" "Specialized Agent"
-
-postulate -- specializedAgent is subTypeOf specializedOperatingAsset
-  st-2b5b440b66ed56d4-6a70772167873276  : specializedAgent  ⊏⋆ᵣ  specializedOperatingAsset
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Agent: -}
-realizedAgent :  Linkage AgentType AgentType
-realizedAgent = make_subTypeOf "Realized Agent" "Realized Agent"
-
-postulate -- realizedAgent is subTypeOf realizedOperatingAsset
-  st-2b5b449f66ed57a2-7dc193da6849536c  : realizedAgent  ⊏⋆ᵣ  realizedOperatingAsset
-
--- -------------------------------------------------------------------------------------------- 
-{- Interaction Channel: -}
--- Aggregate Member : Interaction Channel
-InteractionChannel : IndividualMetaClass
-InteractionChannel = ClassOfIndividual
-
-
-
---  InteractionChannel is subTypeOf OperatingAssetConnector
-st-24ae34bb5ed1cb17-11441a416b1f40cc : InteractionChannel ⊏ₑ OperatingAssetConnector
-st-24ae34bb5ed1cb17-11441a416b1f40cc = polySubTypeOf-identity
-
--- Membership relation
-membershipOfInteractionChannel :  Linkage AgentType InteractionChannel
-membershipOfInteractionChannel = make_upwardNestingRelation "interactionChannel membership" "nested interactionChannel"
-
--- Aggregation relation
-aggregationOfServiceInterfaceInteractionChannel :  Linkage InteractionChannel ServiceInterface
-aggregationOfServiceInterfaceInteractionChannel = make_Relation "ServiceInterface aggregation" "aggregated ServiceInterface"
-
-{- interactionChannel : derived relation obtained by composing
-   membershipOfInteractionChannel and aggregationOfServiceInterfaceInteractionChannel
-   It directly links an Agent Type to the final aggregated ServiceInterface
-   hiding the reifying InteractionChannel
--}
-interactionChannel : Linkage AgentType ServiceInterface
-interactionChannel = membershipOfInteractionChannel  ∘  aggregationOfServiceInterfaceInteractionChannel
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Performed Process Type: 
-A Performed Process Type is a Action Process Type operated by an Agent Type.
--}
--- Aggregate Member : Performed Process Type
-PerformedProcessType : IndividualMetaClass
-PerformedProcessType = ClassOfIndividual
-
-
-
---  PerformedProcessType is subTypeOf UnboundedHolonymyType
-st-004b03b15ebd0fdb-f6e6dfef6b2e77c7 : PerformedProcessType ⊏ₑ UnboundedHolonymyType
-st-004b03b15ebd0fdb-f6e6dfef6b2e77c7 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfPerformedProcessType :  Linkage AgentType PerformedProcessType
-membershipOfPerformedProcessType = make_upwardNestingRelation "performedProcessType membership" "nested performedProcessType"
-
--- Aggregation relation
-aggregationOfActionProcessTypePerformedProcessType :  Linkage PerformedProcessType ActionProcessType
-aggregationOfActionProcessTypePerformedProcessType = make_Relation "ActionProcessType aggregation" "aggregated ActionProcessType"
-
-{- performedProcessType : derived relation obtained by composing
-   membershipOfPerformedProcessType and aggregationOfActionProcessTypePerformedProcessType
-   It directly links an Agent Type to the final aggregated ActionProcessType
-   hiding the reifying PerformedProcessType
--}
-performedProcessType : Linkage AgentType ActionProcessType
-performedProcessType = membershipOfPerformedProcessType  ∘  aggregationOfActionProcessTypePerformedProcessType
 
 

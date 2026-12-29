@@ -49,7 +49,7 @@ Outcome = ClassOfIndividual
 st-af41ed1265ea77e5-6aa8cbcb65b32971 : Outcome ⊏ₑ ClassOfIndividual
 st-af41ed1265ea77e5-6aa8cbcb65b32971 = polySubTypeOf-identity
 
---  Outcome withAspect UnboundedMember
+--  Outcome is aspectSubTypeOf UnboundedMember
 st-af41ed1265ea77e5-8cfaf71a6852b042 : Outcome ⊏ₐₑ UnboundedMember (lsuc( lzero))
 st-af41ed1265ea77e5-8cfaf71a6852b042 = polySubTypeOf-identity
 

@@ -19,8 +19,8 @@ module SysFEAT.SOF.190c74f868966584 where -- ========== BehavioralRule
 
 open import Agda.Primitive
 open import SysFEAT.SOF.515c6b23689335c3 public -- Directive
-open import SysFEAT.SOF.e52cf4fe6b24b9f9 public -- BehaviorRuleMetaClass
 open import SysFEAT.SOF.190c7429689664b5 public -- Policy
+open import SysFEAT.SOF.e52cf4fe6b24b9f9 public -- BehaviorRuleMetaClass
 
 BehavioralRule : BehaviorRuleMetaClass
 BehavioralRule = Directive

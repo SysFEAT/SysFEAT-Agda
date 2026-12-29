@@ -18,8 +18,8 @@ open import Agda.Primitive
 open import SysFEAT.SOF.1737b76a5fe28204 public -- GovernanceActivity
 open import SysFEAT.SOF.ebcfaeac5ad76ed7 public -- IndividualAsset
 
-Audit : WholeLifeClass
-Audit = WholeLifeIndividual
+Audit : BehaviorType
+Audit = IndividualBehavior
 
 
 --  Audit is subTypeOf GovernanceActivity
@@ -30,46 +30,16 @@ st-f4be37465ee1cba6-1737b76a5fe28204 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Audit Activity: -}
--- Aggregate Member : Audit Activity
-AuditActivity : BoundedHolonymyType
-AuditActivity = AggregateHolonymy
-
-
-
---  AuditActivity is subTypeOf GovernanceActivityPart
-st-833987cd68e33de9-fee30a85695d0bb0 : AuditActivity ⊏ₑ GovernanceActivityPart
-st-833987cd68e33de9-fee30a85695d0bb0 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfAuditActivity :  Linkage Audit AuditActivity
-membershipOfAuditActivity = make_upwardNestingRelation "auditActivity membership" "nested auditActivity"
-
--- Aggregation relation
-aggregationOfAuditAuditActivity :  Linkage AuditActivity Audit
-aggregationOfAuditAuditActivity = make_Relation "Audit aggregation" "aggregated Audit"
-
-{- auditActivity : derived relation obtained by composing
-   membershipOfAuditActivity and aggregationOfAuditAuditActivity
-   It directly links an Audit to the final aggregated Audit
-   hiding the reifying AuditActivity
--}
-auditActivity : Linkage Audit Audit
-auditActivity = membershipOfAuditActivity  ∘  aggregationOfAuditAuditActivity
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Finding: -}
 -- Aggregate Member : Finding
-Finding : ClassOfMixedOrderEntity
-Finding = MixedOrderEntity
+Finding : ClassOfIndividual
+Finding = Individual
 
 
 
---  Finding withAspect UnboundedMember
-st-8339882968e33e98-8cfaf71a6852b042 : Finding ⊏ₐₑ UnboundedMember lzero
-st-8339882968e33e98-8cfaf71a6852b042 = polySubTypeOf-identity
+--  Finding is subTypeOf MemberAsset
+st-8339882968e33e98-1e25f4626b32b4cd : Finding ⊏ₑ MemberAsset
+st-8339882968e33e98-1e25f4626b32b4cd = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfFinding :  Linkage Audit Finding
@@ -86,5 +56,35 @@ aggregationOfIndividualAssetFinding = make_Relation "IndividualAsset aggregation
 -}
 finding : Linkage Audit IndividualAsset
 finding = membershipOfFinding  ∘  aggregationOfIndividualAssetFinding
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Audit Activity: -}
+-- Aggregate Member : Audit Activity
+AuditActivity : BehaviorPartType
+AuditActivity = IndividualBehaviorPart
+
+
+
+--  AuditActivity is subTypeOf IndividualBehaviorPart
+st-833987cd68e33de9-ffb9011b68d36c96 : AuditActivity ⊏ₑ IndividualBehaviorPart
+st-833987cd68e33de9-ffb9011b68d36c96 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfAuditActivity :  Linkage Audit AuditActivity
+membershipOfAuditActivity = make_upwardNestingRelation "auditActivity membership" "nested auditActivity"
+
+-- Aggregation relation
+aggregationOfAuditAuditActivity :  Linkage AuditActivity Audit
+aggregationOfAuditAuditActivity = make_Relation "Audit aggregation" "aggregated Audit"
+
+{- auditActivity : derived relation obtained by composing
+   membershipOfAuditActivity and aggregationOfAuditAuditActivity
+   It directly links an Audit to the final aggregated Audit
+   hiding the reifying AuditActivity
+-}
+auditActivity : Linkage Audit Audit
+auditActivity = membershipOfAuditActivity  ∘  aggregationOfAuditAuditActivity
 
 

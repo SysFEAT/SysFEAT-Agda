@@ -46,8 +46,8 @@ InformationRelation = ClassOfIndividual
 
 
 
---  InformationRelation is subTypeOf AggregateHolonymyType
-st-dfa4e2305ebb4d2b-e3d08b486b2f343d : InformationRelation ⊏ₑ AggregateHolonymyType
+--  InformationRelation is subTypeOf MemberClassOfIndividual
+st-dfa4e2305ebb4d2b-e3d08b486b2f343d : InformationRelation ⊏ₑ MemberClassOfIndividual
 st-dfa4e2305ebb4d2b-e3d08b486b2f343d = polySubTypeOf-identity
 
 -- Membership relation
@@ -67,6 +67,16 @@ informationRelation : Linkage InformationEntity InformationEntity
 informationRelation = membershipOfInformationRelation  ∘  aggregationOfInformationEntityInformationRelation
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Information Entity: 
+Generalization relationship between a sub-Information Entity and its super-Information Entity.
+-}
+specializedInformationEntity :  Linkage InformationEntity InformationEntity
+specializedInformationEntity = make_subTypeOf "Specialized Information Entity" "Specialized Information Entity"
+
+postulate -- specializedInformationEntity is subTypeOf specializedInformationAsset
+  st-325a37b966f34da2-325a372e66f33bca  : specializedInformationEntity  ⊏⋆ᵣ  specializedInformationAsset
 
 -- -------------------------------------------------------------------------------------------- 
 {- Qualifying Information Property: -}
@@ -97,13 +107,3 @@ qualifyingInformationProperty : Linkage InformationEntity InformationProperty
 qualifyingInformationProperty = membershipOfQualifyingInformationProperty  ∘  aggregationOfInformationPropertyQualifyingInformationProperty
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Information Entity: 
-Generalization relationship between a sub-Information Entity and its super-Information Entity.
--}
-specializedInformationEntity :  Linkage InformationEntity InformationEntity
-specializedInformationEntity = make_subTypeOf "Specialized Information Entity" "Specialized Information Entity"
-
-postulate -- specializedInformationEntity is subTypeOf specializedInformationAsset
-  st-325a37b966f34da2-325a372e66f33bca  : specializedInformationEntity  ⊏⋆ᵣ  specializedInformationAsset

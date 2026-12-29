@@ -26,7 +26,7 @@ AnnotationBlock : ClassOfAbstractEntity
 AnnotationBlock = AbstractEntity
 
 
---  AnnotationBlock withAspect BuildingBlock
+--  AnnotationBlock is aspectSubTypeOf BuildingBlock
 st-d745e6ea6aa386e5-23d5a9ea68513ced : AnnotationBlock ⊏ₐₑ BuildingBlock lzero
 st-d745e6ea6aa386e5-23d5a9ea68513ced = polySubTypeOf-identity
 

@@ -76,56 +76,8 @@ behaviorOrdering = membershipOfBehaviorOrdering  ∘  aggregationOfBehavioralEve
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Realized Behavior: -}
-realizedBehavior :  Linkage BehaviorType BehaviorType
-realizedBehavior = make_subTypeOf "Realized Behavior" "Realized Behavior"
-
-postulate -- realizedBehavior is subTypeOf realizedOperatingAsset
-  st-2b5b45a466ed5920-7dc193da6849536c  : realizedBehavior  ⊏⋆ᵣ  realizedOperatingAsset
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Behavior: -}
-specializedBehavior :  Linkage BehaviorType BehaviorType
-specializedBehavior = make_subTypeOf "Specialized Behavior" "Specialized Behavior"
-
-postulate -- specializedBehavior is subTypeOf specializedOperatingAsset
-  st-2b5b452d66ed5855-6a70772167873276  : specializedBehavior  ⊏⋆ᵣ  specializedOperatingAsset
-
--- -------------------------------------------------------------------------------------------- 
-{- Behavior Participant: 
-A Behavior Participant is the participation of an Agent Type in a Behavior Type.
--}
--- Aggregate Member : Behavior Participant
-BehaviorParticipant : IndividualMetaClass
-BehaviorParticipant = ClassOfIndividual
-
-
-
---  BehaviorParticipant is subTypeOf UnboundedHolonymyType
-st-e0e86fad65789c43-f6e6dfef6b2e77c7 : BehaviorParticipant ⊏ₑ UnboundedHolonymyType
-st-e0e86fad65789c43-f6e6dfef6b2e77c7 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfBehaviorParticipant :  Linkage BehaviorType BehaviorParticipant
-membershipOfBehaviorParticipant = make_upwardNestingRelation "behaviorParticipant membership" "nested behaviorParticipant"
-
--- Aggregation relation
-aggregationOfOperatingAssetTypeBehaviorParticipant :  Linkage BehaviorParticipant OperatingAssetType
-aggregationOfOperatingAssetTypeBehaviorParticipant = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
-
-{- behaviorParticipant : derived relation obtained by composing
-   membershipOfBehaviorParticipant and aggregationOfOperatingAssetTypeBehaviorParticipant
-   It directly links an Behavior Type to the final aggregated OperatingAssetType
-   hiding the reifying BehaviorParticipant
--}
-behaviorParticipant : Linkage BehaviorType OperatingAssetType
-behaviorParticipant = membershipOfBehaviorParticipant  ∘  aggregationOfOperatingAssetTypeBehaviorParticipant
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Behavior Part Type: 
-A composed Behavior Type that is a part of the parent Behavior Type.
+A composed Behavior Type that is a part of a parent Behavior Type.
 -}
 -- Aggregate Member : Behavior Part Type
 BehaviorPartType : IndividualMetaClass
@@ -154,3 +106,51 @@ behaviorPartType : Linkage BehaviorType BehaviorType
 behaviorPartType = membershipOfBehaviorPartType  ∘  aggregationOfBehaviorTypeBehaviorPartType
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Behavior Participant Type: 
+A Behavior Participant Type is the temporal extent type of an Agent Types involvement in a Behavior Type.
+-}
+-- Aggregate Member : Behavior Participant Type
+BehaviorParticipantType : IndividualMetaClass
+BehaviorParticipantType = ClassOfIndividual
+
+
+
+--  BehaviorParticipantType is subTypeOf UnboundedMemberClassOfIndividual
+st-e0e86fad65789c43-f6e6dfef6b2e77c7 : BehaviorParticipantType ⊏ₑ UnboundedMemberClassOfIndividual
+st-e0e86fad65789c43-f6e6dfef6b2e77c7 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfBehaviorParticipantType :  Linkage BehaviorType BehaviorParticipantType
+membershipOfBehaviorParticipantType = make_upwardNestingRelation "behaviorParticipantType membership" "nested behaviorParticipantType"
+
+-- Aggregation relation
+aggregationOfOperatingAssetTypeBehaviorParticipantType :  Linkage BehaviorParticipantType OperatingAssetType
+aggregationOfOperatingAssetTypeBehaviorParticipantType = make_Relation "OperatingAssetType aggregation" "aggregated OperatingAssetType"
+
+{- behaviorParticipantType : derived relation obtained by composing
+   membershipOfBehaviorParticipantType and aggregationOfOperatingAssetTypeBehaviorParticipantType
+   It directly links an Behavior Type to the final aggregated OperatingAssetType
+   hiding the reifying BehaviorParticipantType
+-}
+behaviorParticipantType : Linkage BehaviorType OperatingAssetType
+behaviorParticipantType = membershipOfBehaviorParticipantType  ∘  aggregationOfOperatingAssetTypeBehaviorParticipantType
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Behavior: -}
+realizedBehavior :  Linkage BehaviorType BehaviorType
+realizedBehavior = make_subTypeOf "Realized Behavior" "Realized Behavior"
+
+postulate -- realizedBehavior is subTypeOf realizedOperatingAsset
+  st-2b5b45a466ed5920-7dc193da6849536c  : realizedBehavior  ⊏⋆ᵣ  realizedOperatingAsset
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Behavior: -}
+specializedBehavior :  Linkage BehaviorType BehaviorType
+specializedBehavior = make_subTypeOf "Specialized Behavior" "Specialized Behavior"
+
+postulate -- specializedBehavior is subTypeOf specializedOperatingAsset
+  st-2b5b452d66ed5855-6a70772167873276  : specializedBehavior  ⊏⋆ᵣ  specializedOperatingAsset

@@ -24,7 +24,7 @@ ReferenceDictionary : ClassOfMixedOrderEntity
 ReferenceDictionary = MixedOrderEntity
 
 
---  ReferenceDictionary withAspect ArchitectureContainer
+--  ReferenceDictionary is aspectSubTypeOf ArchitectureContainer
 st-3aca50c46aa63f3b-0eb95f1b6855bf64 : ReferenceDictionary ⊏ₐₑ ArchitectureContainer lzero
 st-3aca50c46aa63f3b-0eb95f1b6855bf64 = polySubTypeOf-identity
 

@@ -21,15 +21,15 @@ module SysFEAT.SOF.ca35f48a5fc48686 where -- ========== OperatingEcoSystem
 open import Agda.Primitive
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
-open import SysFEAT.SOF.a8efac946b2f8419 public -- OperatingEcoSystemMetaClass
 open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnectionType
 open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
+open import SysFEAT.SOF.a8efac946b2f8419 public -- OperatingEcoSystemMetaClass
 
 OperatingEcoSystem : OperatingEcoSystemMetaClass
 OperatingEcoSystem = AssetType
 
 
---  OperatingEcoSystem withAspect AssetBlock
+--  OperatingEcoSystem is aspectSubTypeOf AssetBlock
 st-ca35f48a5fc48686-0eb95f356855bf94 : OperatingEcoSystem ⊏ₐₑ AssetBlock (lsuc( lzero))
 st-ca35f48a5fc48686-0eb95f356855bf94 = polySubTypeOf-identity
 
@@ -54,7 +54,7 @@ OperatingConnector = ClassOfIndividual
 st-3d3f4b4062013550-6aa8cbcb65b32971 : OperatingConnector ⊏ₑ ClassOfIndividual
 st-3d3f4b4062013550-6aa8cbcb65b32971 = polySubTypeOf-identity
 
---  OperatingConnector withAspect OrderingConnector
+--  OperatingConnector is aspectSubTypeOf OrderingConnector
 st-3d3f4b4062013550-478a4a4468565425 : OperatingConnector ⊏ₐₑ OrderingConnector (lsuc( lzero))
 st-3d3f4b4062013550-478a4a4468565425 = polySubTypeOf-identity
 
@@ -84,8 +84,8 @@ EcosystemMember = ClassOfIndividual
 
 
 
---  EcosystemMember is subTypeOf BoundedHolonymyType
-st-3d3f4aed6201346c-c2f2c83b66ea4d78 : EcosystemMember ⊏ₑ BoundedHolonymyType
+--  EcosystemMember is subTypeOf BoundedMemberClassOfIndividual
+st-3d3f4aed6201346c-c2f2c83b66ea4d78 : EcosystemMember ⊏ₑ BoundedMemberClassOfIndividual
 st-3d3f4aed6201346c-c2f2c83b66ea4d78 = polySubTypeOf-identity
 
 -- Membership relation

@@ -27,7 +27,7 @@ GovernanceProperty = Property
 st-66628bbe68dd5bef-746ac18368905aa2 : GovernanceProperty ⊏ₑ Property
 st-66628bbe68dd5bef-746ac18368905aa2 = polySubTypeOf-identity
 
---  GovernanceProperty withAspect GovernanceInstrument
+--  GovernanceProperty is aspectSubTypeOf GovernanceInstrument
 st-66628bbe68dd5bef-6662916b68dd5f84 : GovernanceProperty ⊏ₐₑ GovernanceInstrument (lsuc( lzero))
 st-66628bbe68dd5bef-6662916b68dd5f84 = polySubTypeOf-identity
 
