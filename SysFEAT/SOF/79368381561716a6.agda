@@ -26,11 +26,11 @@ module SysFEAT.SOF.79368381561716a6 where -- ========== AgentType
 
 open import Agda.Primitive
 open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
-open import SysFEAT.SOF.a88110996ad95aaf public -- AgentMetaClass
+open import SysFEAT.SOF.d682ef5e56144e77 public -- ActionProcessType
+open import SysFEAT.SOF.333f35ee5dde0c8c public -- InteractionProcessType
 open import SysFEAT.SOF.24ae31b55ed1c66d public -- ServiceInterface
 open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
-open import SysFEAT.SOF.333f35ee5dde0c8c public -- InteractionProcessType
-open import SysFEAT.SOF.d682ef5e56144e77 public -- ActionProcessType
+open import SysFEAT.SOF.a88110996ad95aaf public -- AgentMetaClass
 
 AgentType : AgentMetaClass
 AgentType = OperatingAssetType
@@ -62,68 +62,34 @@ postulate -- realizedAgent is subTypeOf realizedOperatingAsset
   st-2b5b449f66ed57a2-7dc193da6849536c  : realizedAgent  ⊏⋆ᵣ  realizedOperatingAsset
 
 -- -------------------------------------------------------------------------------------------- 
-{- Interaction Channel Type: -}
--- Aggregate Member : Interaction Channel Type
-InteractionChannelType : IndividualMetaClass
-InteractionChannelType = ClassOfIndividual
+{- Performed Process Type: 
+A Performed Process Type is a Action Process Type operated by an Agent Type.
+-}
+-- Aggregate Member : Performed Process Type
+PerformedProcessType : IndividualMetaClass
+PerformedProcessType = ClassOfIndividual
 
 
 
---  InteractionChannelType is subTypeOf OperatingAssetConnector
-st-24ae34bb5ed1cb17-11441a416b1f40cc : InteractionChannelType ⊏ₑ OperatingAssetConnector
-st-24ae34bb5ed1cb17-11441a416b1f40cc = polySubTypeOf-identity
+--  PerformedProcessType is subTypeOf ClassOfUnboundedIndividualPart
+st-004b03b15ebd0fdb-f6e6dfef6b2e77c7 : PerformedProcessType ⊏ₑ ClassOfUnboundedIndividualPart
+st-004b03b15ebd0fdb-f6e6dfef6b2e77c7 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfInteractionChannelType :  Linkage AgentType InteractionChannelType
-membershipOfInteractionChannelType = make_upwardNestingRelation "interactionChannelType membership" "nested interactionChannelType"
+membershipOfPerformedProcessType :  Linkage AgentType PerformedProcessType
+membershipOfPerformedProcessType = make_upwardNestingRelation "performedProcessType membership" "nested performedProcessType"
 
 -- Aggregation relation
-aggregationOfServiceInterfaceInteractionChannelType :  Linkage InteractionChannelType ServiceInterface
-aggregationOfServiceInterfaceInteractionChannelType = make_Relation "ServiceInterface aggregation" "aggregated ServiceInterface"
+aggregationOfActionProcessTypePerformedProcessType :  Linkage PerformedProcessType ActionProcessType
+aggregationOfActionProcessTypePerformedProcessType = make_Relation "ActionProcessType aggregation" "aggregated ActionProcessType"
 
-{- interactionChannelType : derived relation obtained by composing
-   membershipOfInteractionChannelType and aggregationOfServiceInterfaceInteractionChannelType
-   It directly links an Agent Type to the final aggregated ServiceInterface
-   hiding the reifying InteractionChannelType
+{- performedProcessType : derived relation obtained by composing
+   membershipOfPerformedProcessType and aggregationOfActionProcessTypePerformedProcessType
+   It directly links an Agent Type to the final aggregated ActionProcessType
+   hiding the reifying PerformedProcessType
 -}
-interactionChannelType : Linkage AgentType ServiceInterface
-interactionChannelType = membershipOfInteractionChannelType  ∘  aggregationOfServiceInterfaceInteractionChannelType
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Information Store: 
-An Information Store is a storage of Information Assets necessary for an Agent Type to carry out its activities.The scope of the necessary Information Assets is given by the Information Domain Class associated with the Information Store.
--}
--- Aggregate Member : Information Store
-InformationStore : IndividualMetaClass
-InformationStore = ClassOfIndividual
-
-
-
---  InformationStore is subTypeOf ClassOfIndividual
-st-f4bee5925ee1be5b-6aa8cbcb65b32971 : InformationStore ⊏ₑ ClassOfIndividual
-st-f4bee5925ee1be5b-6aa8cbcb65b32971 = polySubTypeOf-identity
-
---  InformationStore is aspectSubTypeOf UnboundedMember
-st-f4bee5925ee1be5b-8cfaf71a6852b042 : InformationStore ⊏ₐₑ UnboundedMember (lsuc( lzero))
-st-f4bee5925ee1be5b-8cfaf71a6852b042 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfInformationStore :  Linkage AgentType InformationStore
-membershipOfInformationStore = make_upwardNestingRelation "informationStore membership" "nested informationStore"
-
--- Aggregation relation
-aggregationOfInformationDomainClassInformationStore :  Linkage InformationStore InformationDomainClass
-aggregationOfInformationDomainClassInformationStore = make_Relation "InformationDomainClass aggregation" "aggregated InformationDomainClass"
-
-{- informationStore : derived relation obtained by composing
-   membershipOfInformationStore and aggregationOfInformationDomainClassInformationStore
-   It directly links an Agent Type to the final aggregated InformationDomainClass
-   hiding the reifying InformationStore
--}
-informationStore : Linkage AgentType InformationDomainClass
-informationStore = membershipOfInformationStore  ∘  aggregationOfInformationDomainClassInformationStore
+performedProcessType : Linkage AgentType ActionProcessType
+performedProcessType = membershipOfPerformedProcessType  ∘  aggregationOfActionProcessTypePerformedProcessType
 
 
 
@@ -160,34 +126,32 @@ performedInteraction = membershipOfPerformedInteraction  ∘  aggregationOfInter
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Performed Process Type: 
-A Performed Process Type is a Action Process Type operated by an Agent Type.
--}
--- Aggregate Member : Performed Process Type
-PerformedProcessType : IndividualMetaClass
-PerformedProcessType = ClassOfIndividual
+{- Interaction Channel Type: -}
+-- Aggregate Member : Interaction Channel Type
+InteractionChannelType : IndividualMetaClass
+InteractionChannelType = ClassOfIndividual
 
 
 
---  PerformedProcessType is subTypeOf ClassOfUnboundedIndividualPart
-st-004b03b15ebd0fdb-f6e6dfef6b2e77c7 : PerformedProcessType ⊏ₑ ClassOfUnboundedIndividualPart
-st-004b03b15ebd0fdb-f6e6dfef6b2e77c7 = polySubTypeOf-identity
+--  InteractionChannelType is subTypeOf OperatingAssetConnector
+st-24ae34bb5ed1cb17-11441a416b1f40cc : InteractionChannelType ⊏ₑ OperatingAssetConnector
+st-24ae34bb5ed1cb17-11441a416b1f40cc = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfPerformedProcessType :  Linkage AgentType PerformedProcessType
-membershipOfPerformedProcessType = make_upwardNestingRelation "performedProcessType membership" "nested performedProcessType"
+membershipOfInteractionChannelType :  Linkage AgentType InteractionChannelType
+membershipOfInteractionChannelType = make_upwardNestingRelation "interactionChannelType membership" "nested interactionChannelType"
 
 -- Aggregation relation
-aggregationOfActionProcessTypePerformedProcessType :  Linkage PerformedProcessType ActionProcessType
-aggregationOfActionProcessTypePerformedProcessType = make_Relation "ActionProcessType aggregation" "aggregated ActionProcessType"
+aggregationOfServiceInterfaceInteractionChannelType :  Linkage InteractionChannelType ServiceInterface
+aggregationOfServiceInterfaceInteractionChannelType = make_Relation "ServiceInterface aggregation" "aggregated ServiceInterface"
 
-{- performedProcessType : derived relation obtained by composing
-   membershipOfPerformedProcessType and aggregationOfActionProcessTypePerformedProcessType
-   It directly links an Agent Type to the final aggregated ActionProcessType
-   hiding the reifying PerformedProcessType
+{- interactionChannelType : derived relation obtained by composing
+   membershipOfInteractionChannelType and aggregationOfServiceInterfaceInteractionChannelType
+   It directly links an Agent Type to the final aggregated ServiceInterface
+   hiding the reifying InteractionChannelType
 -}
-performedProcessType : Linkage AgentType ActionProcessType
-performedProcessType = membershipOfPerformedProcessType  ∘  aggregationOfActionProcessTypePerformedProcessType
+interactionChannelType : Linkage AgentType ServiceInterface
+interactionChannelType = membershipOfInteractionChannelType  ∘  aggregationOfServiceInterfaceInteractionChannelType
 
 
 
@@ -220,5 +184,41 @@ aggregationOfAgentTypeAgentPartType = make_Relation "AgentType aggregation" "agg
 -}
 agentPartType : Linkage AgentType AgentType
 agentPartType = membershipOfAgentPartType  ∘  aggregationOfAgentTypeAgentPartType
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Information Store: 
+An Information Store is a storage of Information Assets necessary for an Agent Type to carry out its activities.The scope of the necessary Information Assets is given by the Information Domain Class associated with the Information Store.
+-}
+-- Aggregate Member : Information Store
+InformationStore : IndividualMetaClass
+InformationStore = ClassOfIndividual
+
+
+
+--  InformationStore is subTypeOf ClassOfIndividual
+st-f4bee5925ee1be5b-6aa8cbcb65b32971 : InformationStore ⊏ₑ ClassOfIndividual
+st-f4bee5925ee1be5b-6aa8cbcb65b32971 = polySubTypeOf-identity
+
+--  InformationStore is aspectSubTypeOf UnboundedMember
+st-f4bee5925ee1be5b-8cfaf71a6852b042 : InformationStore ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-f4bee5925ee1be5b-8cfaf71a6852b042 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfInformationStore :  Linkage AgentType InformationStore
+membershipOfInformationStore = make_upwardNestingRelation "informationStore membership" "nested informationStore"
+
+-- Aggregation relation
+aggregationOfInformationDomainClassInformationStore :  Linkage InformationStore InformationDomainClass
+aggregationOfInformationDomainClassInformationStore = make_Relation "InformationDomainClass aggregation" "aggregated InformationDomainClass"
+
+{- informationStore : derived relation obtained by composing
+   membershipOfInformationStore and aggregationOfInformationDomainClassInformationStore
+   It directly links an Agent Type to the final aggregated InformationDomainClass
+   hiding the reifying InformationStore
+-}
+informationStore : Linkage AgentType InformationDomainClass
+informationStore = membershipOfInformationStore  ∘  aggregationOfInformationDomainClassInformationStore
 
 

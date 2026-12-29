@@ -35,6 +35,16 @@ st-9f61cf9166833fb7-ebcfaeac5ad76ed7 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Exhibited Capability: 
+Set of Capabilitys that an Individual Operating Asset exhibits.
+-}
+exhibitedCapability :  Linkage IndividualOperatingAsset Capability
+exhibitedCapability = make_instanceOf "Exhibited Capability" "Exhibited Capability"
+
+postulate -- exhibitedCapability is subTypeOf propertyOfIndividual
+  st-e44104b768d586bb-19763dbb68926a48  : exhibitedCapability  ⊏⋆ᵣ  propertyOfIndividual
+
+-- -------------------------------------------------------------------------------------------- 
 {- Individual Operating Part: 
 An Individual Operating Part is a Bounded Individual Part whose spatio-temporal extent coincides exactly with that of its part Individual Operating Asset.The spatio-temporal extent of the whole Individual Operating Asset encompasses at least the mereological sum of its Individual Operating Parts, as connected by its Temporal Ordering.
 -}
@@ -69,13 +79,3 @@ individualOperatingPart : Linkage IndividualOperatingAsset IndividualOperatingAs
 individualOperatingPart = membershipOfIndividualOperatingPart  ∘  aggregationOfIndividualOperatingAssetIndividualOperatingPart
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Exhibited Capability: 
-Set of Capabilitys that an Individual Operating Asset exhibits.
--}
-exhibitedCapability :  Linkage IndividualOperatingAsset Capability
-exhibitedCapability = make_instanceOf "Exhibited Capability" "Exhibited Capability"
-
-postulate -- exhibitedCapability is subTypeOf propertyOfIndividual
-  st-e44104b768d586bb-19763dbb68926a48  : exhibitedCapability  ⊏⋆ᵣ  propertyOfIndividual

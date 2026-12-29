@@ -21,9 +21,9 @@ open import Agda.Primitive
 open import SysFEAT.UpperOntology.23d5aa4868513f43 public -- BlockCollection
 open import SysFEAT.SOF.01ce05f9685979d8 public -- InitiativeBlock
 open import SysFEAT.UpperOntology.28f07b2354be0d69 public -- BoundedIndividual
-open import SysFEAT.SOF.a273b4f465b7a81f public -- IndividualProcess
-open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
+open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
+open import SysFEAT.SOF.a273b4f465b7a81f public -- IndividualProcess
 open import SysFEAT.SOF.c7dad03f5ae92ae9 public -- PurposefulAgent
 
 Initiative : ClassOfBoundedIndividual
@@ -46,34 +46,32 @@ st-0ffeec41600be08a-28f07b2354be0d69 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Course of Action: 
-A plan recognized by an enterprise as being essential to achieving its goals - i.e. a strategic specification of what the enterprise does. In other words, a Course of Action channels efforts towards Desired Results.Business Capabilities might be required by an Enterprise to conduct its Courses of Action.
--}
--- Aggregate Member : Course of Action
-CourseOfAction : ClassOfBoundedIndividualPart
-CourseOfAction = BoundedIndividualPart
+{- Desired Result: -}
+-- Aggregate Member : Desired Result
+DesiredResult : PropertyType
+DesiredResult = Property
 
 
 
---  CourseOfAction is subTypeOf BoundedIndividualPart
-st-a56baa0c689c4e7a-c2f2c9a166ea50e2 : CourseOfAction ⊏ₑ BoundedIndividualPart
-st-a56baa0c689c4e7a-c2f2c9a166ea50e2 = polySubTypeOf-identity
+--  DesiredResult is subTypeOf AggregatedPropertyOfIndividual
+st-a56ba5d1689c4ba1-8c569b806b227b25 : DesiredResult ⊏⋆ₑ AggregatedPropertyOfIndividual
+st-a56ba5d1689c4ba1-8c569b806b227b25 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfCourseOfAction :  Linkage Initiative CourseOfAction
-membershipOfCourseOfAction = make_upwardNestingRelation "courseOfAction membership" "nested courseOfAction"
+membershipOfDesiredResult :  Linkage Initiative DesiredResult
+membershipOfDesiredResult = make_upwardNestingRelation "desiredResult membership" "nested desiredResult"
 
 -- Aggregation relation
-aggregationOfIndividualProcessCourseOfAction :  Linkage CourseOfAction IndividualProcess
-aggregationOfIndividualProcessCourseOfAction = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
+aggregationOfAssetPropertyDesiredResult :  Linkage DesiredResult AssetProperty
+aggregationOfAssetPropertyDesiredResult = make_Relation "AssetProperty aggregation" "aggregated AssetProperty"
 
-{- courseOfAction : derived relation obtained by composing
-   membershipOfCourseOfAction and aggregationOfIndividualProcessCourseOfAction
-   It directly links an Initiative to the final aggregated IndividualProcess
-   hiding the reifying CourseOfAction
+{- desiredResult : derived relation obtained by composing
+   membershipOfDesiredResult and aggregationOfAssetPropertyDesiredResult
+   It directly links an Initiative to the final aggregated AssetProperty
+   hiding the reifying DesiredResult
 -}
-courseOfAction : Linkage Initiative IndividualProcess
-courseOfAction = membershipOfCourseOfAction  ∘  aggregationOfIndividualProcessCourseOfAction
+desiredResult : Linkage Initiative AssetProperty
+desiredResult = membershipOfDesiredResult  ∘  aggregationOfAssetPropertyDesiredResult
 
 
 
@@ -114,32 +112,34 @@ initiativeSubject {w}  = membershipOfInitiativeSubject  ∘  aggregationOfAssetB
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Desired Result: -}
--- Aggregate Member : Desired Result
-DesiredResult : PropertyType
-DesiredResult = Property
+{- Course of Action: 
+A plan recognized by an enterprise as being essential to achieving its goals - i.e. a strategic specification of what the enterprise does. In other words, a Course of Action channels efforts towards Desired Results.Business Capabilities might be required by an Enterprise to conduct its Courses of Action.
+-}
+-- Aggregate Member : Course of Action
+CourseOfAction : ClassOfBoundedIndividualPart
+CourseOfAction = BoundedIndividualPart
 
 
 
---  DesiredResult is subTypeOf AggregatedPropertyOfIndividual
-st-a56ba5d1689c4ba1-8c569b806b227b25 : DesiredResult ⊏⋆ₑ AggregatedPropertyOfIndividual
-st-a56ba5d1689c4ba1-8c569b806b227b25 = polySubTypeOf-identity
+--  CourseOfAction is subTypeOf BoundedIndividualPart
+st-a56baa0c689c4e7a-c2f2c9a166ea50e2 : CourseOfAction ⊏ₑ BoundedIndividualPart
+st-a56baa0c689c4e7a-c2f2c9a166ea50e2 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfDesiredResult :  Linkage Initiative DesiredResult
-membershipOfDesiredResult = make_upwardNestingRelation "desiredResult membership" "nested desiredResult"
+membershipOfCourseOfAction :  Linkage Initiative CourseOfAction
+membershipOfCourseOfAction = make_upwardNestingRelation "courseOfAction membership" "nested courseOfAction"
 
 -- Aggregation relation
-aggregationOfAssetPropertyDesiredResult :  Linkage DesiredResult AssetProperty
-aggregationOfAssetPropertyDesiredResult = make_Relation "AssetProperty aggregation" "aggregated AssetProperty"
+aggregationOfIndividualProcessCourseOfAction :  Linkage CourseOfAction IndividualProcess
+aggregationOfIndividualProcessCourseOfAction = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
 
-{- desiredResult : derived relation obtained by composing
-   membershipOfDesiredResult and aggregationOfAssetPropertyDesiredResult
-   It directly links an Initiative to the final aggregated AssetProperty
-   hiding the reifying DesiredResult
+{- courseOfAction : derived relation obtained by composing
+   membershipOfCourseOfAction and aggregationOfIndividualProcessCourseOfAction
+   It directly links an Initiative to the final aggregated IndividualProcess
+   hiding the reifying CourseOfAction
 -}
-desiredResult : Linkage Initiative AssetProperty
-desiredResult = membershipOfDesiredResult  ∘  aggregationOfAssetPropertyDesiredResult
+courseOfAction : Linkage Initiative IndividualProcess
+courseOfAction = membershipOfCourseOfAction  ∘  aggregationOfIndividualProcessCourseOfAction
 
 
 

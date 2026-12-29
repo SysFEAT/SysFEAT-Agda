@@ -17,8 +17,8 @@ module SysFEAT.SOF.366c4dbc675c2776 where -- ========== ArchitectureDecisionType
 open import Agda.Primitive
 open import SysFEAT.SOF.366c47e1675c1c07 public -- DecisionType
 
-ArchitectureDecisionType : ClassOfMixedOrderEntity
-ArchitectureDecisionType = MixedOrderEntity
+ArchitectureDecisionType : ThirdOrderClass
+ArchitectureDecisionType = SecondOrderClass
 
 
 --  ArchitectureDecisionType is subTypeOf DecisionType

@@ -22,8 +22,8 @@ open import SysFEAT.UpperOntology.155154906b1d4c2c public -- AggregateIndividual
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.SOF.21ed231d689c0679 public -- ConditionProperty
 open import SysFEAT.SOF.8d5e986f552e28d5 public -- Location
-open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.SOF.31cf36be6ad16caa public -- Period
+open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 
 IndividualAsset : AssetType
 IndividualAsset = AggregateIndividual

@@ -16,19 +16,14 @@ module SysFEAT.SOF.366c3ea8675c13e2 where -- ========== AppraisalType
 
 open import Agda.Primitive
 open import SysFEAT.SOF.83f8933a67407206 public -- GovernancePropertyType
-open import SysFEAT.SOF.6662916b68dd5f84 public -- GovernanceInstrument
 
-AppraisalType : ClassOfMixedOrderEntity
-AppraisalType = MixedOrderEntity
+AppraisalType : ThirdOrderClass
+AppraisalType = SecondOrderClass
 
 
 --  AppraisalType is subTypeOf GovernancePropertyType
 st-366c3ea8675c13e2-83f8933a67407206 : AppraisalType ⊏ₑ GovernancePropertyType
 st-366c3ea8675c13e2-83f8933a67407206 = polySubTypeOf-identity
-
---  AppraisalType is aspectSubTypeOf GovernanceInstrument
-st-366c3ea8675c13e2-6662916b68dd5f84 : AppraisalType ⊏ₐₑ GovernanceInstrument (lsuc(lsuc( lzero)))
-st-366c3ea8675c13e2-6662916b68dd5f84 = polySubTypeOf-identity
 
 
 -- == Relations =======================

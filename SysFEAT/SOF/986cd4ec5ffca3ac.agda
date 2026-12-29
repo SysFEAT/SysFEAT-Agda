@@ -48,14 +48,6 @@ postulate -- specializedBehavior is subTypeOf specializedOperatingAsset
   st-2b5b452d66ed5855-6a70772167873276  : specializedBehavior  ⊏⋆ᵣ  specializedOperatingAsset
 
 -- -------------------------------------------------------------------------------------------- 
-{- Realized Behavior: -}
-realizedBehavior :  Linkage BehaviorType BehaviorType
-realizedBehavior = make_subTypeOf "Realized Behavior" "Realized Behavior"
-
-postulate -- realizedBehavior is subTypeOf realizedOperatingAsset
-  st-2b5b45a466ed5920-7dc193da6849536c  : realizedBehavior  ⊏⋆ᵣ  realizedOperatingAsset
-
--- -------------------------------------------------------------------------------------------- 
 {- Behavior Ordering: 
 Ordering of Behavior Part Types.
 -}
@@ -90,6 +82,14 @@ behaviorOrdering : Linkage BehaviorType BehavioralEvent
 behaviorOrdering = membershipOfBehaviorOrdering  ∘  aggregationOfBehavioralEventBehaviorOrdering
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Behavior: -}
+realizedBehavior :  Linkage BehaviorType BehaviorType
+realizedBehavior = make_subTypeOf "Realized Behavior" "Realized Behavior"
+
+postulate -- realizedBehavior is subTypeOf realizedOperatingAsset
+  st-2b5b45a466ed5920-7dc193da6849536c  : realizedBehavior  ⊏⋆ᵣ  realizedOperatingAsset
 
 -- -------------------------------------------------------------------------------------------- 
 {- Behavior Part Type: 

@@ -36,6 +36,14 @@ postulate -- BehavioralRule is PowerInstanceOf Behavior Rule MetaClass
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Behavioral Rule: -}
+specializedBehavioralRule :  Linkage BehavioralRule BehavioralRule
+specializedBehavioralRule = make_subTypeOf "Specialized Behavioral Rule" "Specialized Behavioral Rule"
+
+postulate -- specializedBehavioralRule is subTypeOf specializedDirective
+  st-01f10e56689b5157-190c79c26896690d  : specializedBehavioralRule  ⊏⋆ᵣ  specializedDirective
+
+-- -------------------------------------------------------------------------------------------- 
 {- Policy Derivation: 
 Statement that a Behavioral Rule is the realization of a Policy.
 -}
@@ -68,11 +76,3 @@ policyDerivation = membershipOfPolicyDerivation  ∘  aggregationOfPolicyPolicyD
 postulate -- policyDerivation is subTypeOf realizedDirective
   st-7bc2add56899a8e3-190c7a7f6896696e  : policyDerivation  ⊏⋆ᵣ  realizedDirective
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Behavioral Rule: -}
-specializedBehavioralRule :  Linkage BehavioralRule BehavioralRule
-specializedBehavioralRule = make_subTypeOf "Specialized Behavioral Rule" "Specialized Behavioral Rule"
-
-postulate -- specializedBehavioralRule is subTypeOf specializedDirective
-  st-01f10e56689b5157-190c79c26896690d  : specializedBehavioralRule  ⊏⋆ᵣ  specializedDirective

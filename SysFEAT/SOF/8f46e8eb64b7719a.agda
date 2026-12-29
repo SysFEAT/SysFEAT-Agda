@@ -16,8 +16,8 @@ module SysFEAT.SOF.8f46e8eb64b7719a where -- ========== KeyIndicator
 
 open import Agda.Primitive
 open import SysFEAT.SOF.173706265fe3f332 public -- MeasurementInstrument
-open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.3b1bc7e968cdac60 public -- MeasurementValue
+open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 
 KeyIndicator : ClassOfBoundedIndividual
 KeyIndicator = BoundedIndividual
@@ -31,28 +31,18 @@ st-8f46e8eb64b7719a-173706265fe3f332 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Measured Asset: 
-The Asset Block that is the subject of a measurement.
--}
-measuredAsset : ∀ {u} →  Linkage KeyIndicator (AssetBlock u)
-measuredAsset = make_Relation "Measured Asset" "Measured Asset"
-
-postulate -- measuredAsset is subTypeOf holonymyRelation
-  st-6bf1872268599564-f626f77b6ad475d4  : measuredAsset {lzero}  ⊏⋆ᵣ  holonymyRelation
-
--- -------------------------------------------------------------------------------------------- 
 {- Measurement: 
 A Measurement is the result of a measurement activity, for a given Asset Block in the context of a Key Indicator.Measurements are Hierarchical Member, so they nest there referenced Measurement Value.
 -}
 -- Aggregate Member : Measurement
-Measurement : ClassOfMixedOrderEntity
-Measurement = MixedOrderEntity
+Measurement : PropertyType
+Measurement = Property
 
 
 
---  Measurement is aspectSubTypeOf HierarchicalMember
-st-3b1bc7f668cdaca9-fb660a9068699cde : Measurement ⊏ₐₑ HierarchicalMember (lsuc( lzero))
-st-3b1bc7f668cdaca9-fb660a9068699cde = polySubTypeOf-identity
+--  Measurement is subTypeOf AggregatedPropertyOfIndividual
+st-3b1bc7f668cdaca9-8c569b806b227b25 : Measurement ⊏⋆ₑ AggregatedPropertyOfIndividual
+st-3b1bc7f668cdaca9-8c569b806b227b25 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfMeasurement :  Linkage KeyIndicator Measurement
@@ -71,3 +61,13 @@ measurement : Linkage KeyIndicator MeasurementValue
 measurement = membershipOfMeasurement  ∘  aggregationOfMeasurementValueMeasurement
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Measured Asset: 
+The Asset Block that is the subject of a measurement.
+-}
+measuredAsset : ∀ {u} →  Linkage KeyIndicator (AssetBlock u)
+measuredAsset = make_Relation "Measured Asset" "Measured Asset"
+
+postulate -- measuredAsset is subTypeOf holonymyRelation
+  st-6bf1872268599564-f626f77b6ad475d4  : measuredAsset {lzero}  ⊏⋆ᵣ  holonymyRelation
