@@ -22,7 +22,7 @@ ConceptView : IndividualMetaClass
 ConceptView = ClassOfIndividual
 
 
---  ConceptView withAspect BusinessDictionaryBlock
+--  ConceptView is aspectSubTypeOf BusinessDictionaryBlock
 st-229b33d95b3f7993-6bf190796859b4ff : ConceptView ⊏ₐₑ BusinessDictionaryBlock (lsuc( lzero))
 st-229b33d95b3f7993-6bf190796859b4ff = polySubTypeOf-identity
 
@@ -32,44 +32,6 @@ st-229b33d95b3f7993-229b34eb5b3f79d2 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Embedding Member: -}
--- Aggregate Member : Embedding Member
-EmbeddingMember : IndividualMetaClass
-EmbeddingMember = ClassOfIndividual
-
-
-
---  EmbeddingMember is subTypeOf ConceptRelation
-st-dfa4e11c5ebb489a-f654f7e85ebb76fa : EmbeddingMember ⊏ₑ ConceptRelation
-st-dfa4e11c5ebb489a-f654f7e85ebb76fa = polySubTypeOf-identity
-
--- Membership relation
-membershipOfEmbeddingMember :  Linkage ConceptView EmbeddingMember
-membershipOfEmbeddingMember = make_upwardNestingRelation "embeddingMember membership" "nested embeddingMember"
-
--- Aggregation relation
-aggregationOfConceptualEntityEmbeddingMember :  Linkage EmbeddingMember ConceptualEntity
-aggregationOfConceptualEntityEmbeddingMember = make_Relation "ConceptualEntity aggregation" "aggregated ConceptualEntity"
-
-{- embeddingMember : derived relation obtained by composing
-   membershipOfEmbeddingMember and aggregationOfConceptualEntityEmbeddingMember
-   It directly links an Concept View to the final aggregated ConceptualEntity
-   hiding the reifying EmbeddingMember
--}
-embeddingMember : Linkage ConceptView ConceptualEntity
-embeddingMember = membershipOfEmbeddingMember  ∘  aggregationOfConceptualEntityEmbeddingMember
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Base Type: -}
-baseType :  Linkage ConceptView ConceptualEntity
-baseType = make_subTypeOf "Base Type" "Base Type"
-
-postulate -- baseType is subTypeOf specializedClassOfIndividual
-  st-40cd57cc6ade30eb-e429632e66ec72ab  : baseType  ⊏⋆ᵣ  specializedClassOfIndividual
 
 -- -------------------------------------------------------------------------------------------- 
 {- Referencing Member: -}
@@ -98,5 +60,43 @@ aggregationOfConceptualEntityReferencingMember = make_Relation "ConceptualEntity
 -}
 referencingMember : Linkage ConceptView ConceptualEntity
 referencingMember = membershipOfReferencingMember  ∘  aggregationOfConceptualEntityReferencingMember
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Base Type: -}
+baseType :  Linkage ConceptView ConceptualEntity
+baseType = make_subTypeOf "Base Type" "Base Type"
+
+postulate -- baseType is subTypeOf specializedClassOfIndividual
+  st-40cd57cc6ade30eb-e429632e66ec72ab  : baseType  ⊏⋆ᵣ  specializedClassOfIndividual
+
+-- -------------------------------------------------------------------------------------------- 
+{- Embedding Member: -}
+-- Aggregate Member : Embedding Member
+EmbeddingMember : IndividualMetaClass
+EmbeddingMember = ClassOfIndividual
+
+
+
+--  EmbeddingMember is subTypeOf ConceptRelation
+st-dfa4e11c5ebb489a-f654f7e85ebb76fa : EmbeddingMember ⊏ₑ ConceptRelation
+st-dfa4e11c5ebb489a-f654f7e85ebb76fa = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfEmbeddingMember :  Linkage ConceptView EmbeddingMember
+membershipOfEmbeddingMember = make_upwardNestingRelation "embeddingMember membership" "nested embeddingMember"
+
+-- Aggregation relation
+aggregationOfConceptualEntityEmbeddingMember :  Linkage EmbeddingMember ConceptualEntity
+aggregationOfConceptualEntityEmbeddingMember = make_Relation "ConceptualEntity aggregation" "aggregated ConceptualEntity"
+
+{- embeddingMember : derived relation obtained by composing
+   membershipOfEmbeddingMember and aggregationOfConceptualEntityEmbeddingMember
+   It directly links an Concept View to the final aggregated ConceptualEntity
+   hiding the reifying EmbeddingMember
+-}
+embeddingMember : Linkage ConceptView ConceptualEntity
+embeddingMember = membershipOfEmbeddingMember  ∘  aggregationOfConceptualEntityEmbeddingMember
 
 

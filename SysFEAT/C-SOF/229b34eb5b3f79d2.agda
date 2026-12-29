@@ -29,7 +29,7 @@ ConceptualEntity : IndividualMetaClass
 ConceptualEntity = ClassOfIndividual
 
 
---  ConceptualEntity withAspect ConceptualLevel
+--  ConceptualEntity is aspectSubTypeOf ConceptualLevel
 st-229b34eb5b3f79d2-a04ea65b6ae745ef : ConceptualEntity ⊏ₐₑ ConceptualLevel lzero
 st-229b34eb5b3f79d2-a04ea65b6ae745ef = polySubTypeOf-identity
 

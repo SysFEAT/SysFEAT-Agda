@@ -28,11 +28,11 @@ ConceptualIndividual : AssetType
 ConceptualIndividual = IndividualAsset
 
 
---  ConceptualIndividual withAspect ConceptualLevel
+--  ConceptualIndividual is aspectSubTypeOf ConceptualLevel
 st-346a3677655b5325-a04ea65b6ae745ef : ConceptualIndividual ⊏ₐₑ ConceptualLevel lzero
 st-346a3677655b5325-a04ea65b6ae745ef = polySubTypeOf-identity
 
---  ConceptualIndividual withAspect BusinessDictionaryBlock
+--  ConceptualIndividual is aspectSubTypeOf BusinessDictionaryBlock
 st-346a3677655b5325-6bf190796859b4ff : ConceptualIndividual ⊏ₐₑ BusinessDictionaryBlock lzero
 st-346a3677655b5325-6bf190796859b4ff = polySubTypeOf-identity
 

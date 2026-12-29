@@ -16,19 +16,19 @@ module SysFEAT.C-SOF.f97e3e30632b31c1 where -- ========== ConceptualEcosystem
 
 open import Agda.Primitive
 open import SysFEAT.SOF.a04ea65b6ae745ef public -- ConceptualLevel
-open import SysFEAT.SOF.ca35f48a5fc48686 public -- OperatingEcoSystem
+open import SysFEAT.SOF.ca35f48a5fc48686 public -- OperatingEcoSystemType
 open import SysFEAT.C-SOF.7c40987055271d04 public -- ConceptualAgent
 
-ConceptualEcosystem : IndividualMetaClass
-ConceptualEcosystem = ClassOfIndividual
+ConceptualEcosystem : OperatingEcoSystemMetaClass
+ConceptualEcosystem = OperatingEcoSystemType
 
 
---  ConceptualEcosystem withAspect ConceptualLevel
+--  ConceptualEcosystem is aspectSubTypeOf ConceptualLevel
 st-f97e3e30632b31c1-a04ea65b6ae745ef : ConceptualEcosystem ⊏ₐₑ ConceptualLevel lzero
 st-f97e3e30632b31c1-a04ea65b6ae745ef = polySubTypeOf-identity
 
---  ConceptualEcosystem is subTypeOf OperatingEcoSystem
-st-f97e3e30632b31c1-ca35f48a5fc48686 : ConceptualEcosystem ⊏ₑ OperatingEcoSystem
+--  ConceptualEcosystem is subTypeOf OperatingEcoSystemType
+st-f97e3e30632b31c1-ca35f48a5fc48686 : ConceptualEcosystem ⊏ₑ OperatingEcoSystemType
 st-f97e3e30632b31c1-ca35f48a5fc48686 = polySubTypeOf-identity
 
 

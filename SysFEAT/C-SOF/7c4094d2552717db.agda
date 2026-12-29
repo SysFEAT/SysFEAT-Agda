@@ -28,7 +28,7 @@ BusinessFunction : AgentMetaClass
 BusinessFunction = AgentType
 
 
---  BusinessFunction withAspect MezzoOperatingAsset
+--  BusinessFunction is aspectSubTypeOf MezzoOperatingAsset
 st-7c4094d2552717db-855a8f436ae38fce : BusinessFunction ⊏ₐₑ MezzoOperatingAsset lzero
 st-7c4094d2552717db-855a8f436ae38fce = polySubTypeOf-identity
 

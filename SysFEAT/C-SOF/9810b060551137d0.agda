@@ -27,7 +27,7 @@ OperatingDomain : AgentMetaClass
 OperatingDomain = AgentType
 
 
---  OperatingDomain withAspect MacroOperatingAsset
+--  OperatingDomain is aspectSubTypeOf MacroOperatingAsset
 st-9810b060551137d0-ded858a36ae39422 : OperatingDomain ⊏ₐₑ MacroOperatingAsset lzero
 st-9810b060551137d0-ded858a36ae39422 = polySubTypeOf-identity
 
@@ -37,38 +37,6 @@ st-9810b060551137d0-7c40987055271d04 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Sub Business Function: 
-A sub-business function represents the role of a business function as part of a parent Operating Domain.
--}
--- Aggregate Member : Sub Business Function
-SubBusinessFunction : IndividualMetaClass
-SubBusinessFunction = ClassOfIndividual
-
-
-
---  SubBusinessFunction is subTypeOf ConceptualAgentPart
-st-e8bfed085ebb8227-258c36965fd28288 : SubBusinessFunction ⊏ₑ ConceptualAgentPart
-st-e8bfed085ebb8227-258c36965fd28288 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfSubBusinessFunction :  Linkage OperatingDomain SubBusinessFunction
-membershipOfSubBusinessFunction = make_upwardNestingRelation "subBusinessFunction membership" "nested subBusinessFunction"
-
--- Aggregation relation
-aggregationOfBusinessFunctionSubBusinessFunction :  Linkage SubBusinessFunction BusinessFunction
-aggregationOfBusinessFunctionSubBusinessFunction = make_Relation "BusinessFunction aggregation" "aggregated BusinessFunction"
-
-{- subBusinessFunction : derived relation obtained by composing
-   membershipOfSubBusinessFunction and aggregationOfBusinessFunctionSubBusinessFunction
-   It directly links an Operating Domain to the final aggregated BusinessFunction
-   hiding the reifying SubBusinessFunction
--}
-subBusinessFunction : Linkage OperatingDomain BusinessFunction
-subBusinessFunction = membershipOfSubBusinessFunction  ∘  aggregationOfBusinessFunctionSubBusinessFunction
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Sub Activity Domain: 
@@ -111,3 +79,35 @@ specializedBusinessDomain = make_subTypeOf "Specialized Business Domain" "Specia
 
 postulate -- specializedBusinessDomain is subTypeOf specializedAgent
   st-325a37b366f349dd-2b5b440b66ed56d4  : specializedBusinessDomain  ⊏⋆ᵣ  specializedAgent
+
+-- -------------------------------------------------------------------------------------------- 
+{- Sub Business Function: 
+A sub-business function represents the role of a business function as part of a parent Operating Domain.
+-}
+-- Aggregate Member : Sub Business Function
+SubBusinessFunction : IndividualMetaClass
+SubBusinessFunction = ClassOfIndividual
+
+
+
+--  SubBusinessFunction is subTypeOf ConceptualAgentPart
+st-e8bfed085ebb8227-258c36965fd28288 : SubBusinessFunction ⊏ₑ ConceptualAgentPart
+st-e8bfed085ebb8227-258c36965fd28288 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfSubBusinessFunction :  Linkage OperatingDomain SubBusinessFunction
+membershipOfSubBusinessFunction = make_upwardNestingRelation "subBusinessFunction membership" "nested subBusinessFunction"
+
+-- Aggregation relation
+aggregationOfBusinessFunctionSubBusinessFunction :  Linkage SubBusinessFunction BusinessFunction
+aggregationOfBusinessFunctionSubBusinessFunction = make_Relation "BusinessFunction aggregation" "aggregated BusinessFunction"
+
+{- subBusinessFunction : derived relation obtained by composing
+   membershipOfSubBusinessFunction and aggregationOfBusinessFunctionSubBusinessFunction
+   It directly links an Operating Domain to the final aggregated BusinessFunction
+   hiding the reifying SubBusinessFunction
+-}
+subBusinessFunction : Linkage OperatingDomain BusinessFunction
+subBusinessFunction = membershipOfSubBusinessFunction  ∘  aggregationOfBusinessFunctionSubBusinessFunction
+
+
