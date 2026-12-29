@@ -41,8 +41,8 @@ ConceptualParticipant = ClassOfIndividual
 
 
 
---  ConceptualParticipant is subTypeOf BehaviorParticipant
-st-6a7098be67875823-e0e86fad65789c43 : ConceptualParticipant ⊏ₑ BehaviorParticipant
+--  ConceptualParticipant is subTypeOf BehaviorParticipantType
+st-6a7098be67875823-e0e86fad65789c43 : ConceptualParticipant ⊏ₑ BehaviorParticipantType
 st-6a7098be67875823-e0e86fad65789c43 = polySubTypeOf-identity
 
 --  ConceptualParticipant is subTypeOf OperatingAssetPartType

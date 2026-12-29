@@ -23,7 +23,7 @@ ConceptDomainClass : IndividualMetaClass
 ConceptDomainClass = ClassOfIndividual
 
 
---  ConceptDomainClass withAspect BusinessDictionaryBlock
+--  ConceptDomainClass is aspectSubTypeOf BusinessDictionaryBlock
 st-203b8ff05a5f43fe-6bf190796859b4ff : ConceptDomainClass ⊏ₐₑ BusinessDictionaryBlock (lsuc( lzero))
 st-203b8ff05a5f43fe-6bf190796859b4ff = polySubTypeOf-identity
 

@@ -23,9 +23,9 @@ open import Agda.Primitive
 open import SysFEAT.C-SOF.c8b2238961e5385a public -- ConceptualOperatingAsset
 open import SysFEAT.SOF.79368381561716a6 public -- AgentType
 open import SysFEAT.C-SOF.f97e3146632b266e public -- ConceptualInteractionScenario
-open import SysFEAT.C-SOF.203b8ff05a5f43fe public -- ConceptDomainClass
-open import SysFEAT.C-SOF.219162176786411d public -- ConceptualServiceInterface
 open import SysFEAT.C-SOF.57dfc5f555093444 public -- ValueStream
+open import SysFEAT.C-SOF.219162176786411d public -- ConceptualServiceInterface
+open import SysFEAT.C-SOF.203b8ff05a5f43fe public -- ConceptDomainClass
 
 ConceptualAgent : AgentMetaClass
 ConceptualAgent = AgentType
@@ -75,14 +75,36 @@ performedConceptualScenario = membershipOfPerformedConceptualScenario  ∘  aggr
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Conceptual Agent: -}
-specializedConceptualAgent :  Linkage ConceptualAgent ConceptualAgent
-specializedConceptualAgent = make_subTypeOf "Specialized Conceptual Agent" "Specialized Conceptual Agent"
+{- Performed Value Stream: 
+Relationship between a Conceptual Agent and Conceptual Behaviors that it performs.
+-}
+-- Aggregate Member : Performed Value Stream
+PerformedValueStream : IndividualMetaClass
+PerformedValueStream = ClassOfIndividual
 
-postulate -- specializedConceptualAgent is subTypeOf specializedConceptualAsset
-  st-325a37b466f34a9d-325a376066f34181  : specializedConceptualAgent  ⊏⋆ᵣ  specializedConceptualAsset
-postulate -- specializedConceptualAgent is subTypeOf specializedAgent
-  st-325a37b466f34a9d-2b5b440b66ed56d4  : specializedConceptualAgent  ⊏⋆ᵣ  specializedAgent
+
+
+--  PerformedValueStream is subTypeOf PerformedProcessType
+st-3b4b45eb5ebc3730-004b03b15ebd0fdb : PerformedValueStream ⊏ₑ PerformedProcessType
+st-3b4b45eb5ebc3730-004b03b15ebd0fdb = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfPerformedValueStream :  Linkage ConceptualAgent PerformedValueStream
+membershipOfPerformedValueStream = make_upwardNestingRelation "performedValueStream membership" "nested performedValueStream"
+
+-- Aggregation relation
+aggregationOfValueStreamPerformedValueStream :  Linkage PerformedValueStream ValueStream
+aggregationOfValueStreamPerformedValueStream = make_Relation "ValueStream aggregation" "aggregated ValueStream"
+
+{- performedValueStream : derived relation obtained by composing
+   membershipOfPerformedValueStream and aggregationOfValueStreamPerformedValueStream
+   It directly links an Conceptual Agent to the final aggregated ValueStream
+   hiding the reifying PerformedValueStream
+-}
+performedValueStream : Linkage ConceptualAgent ValueStream
+performedValueStream = membershipOfPerformedValueStream  ∘  aggregationOfValueStreamPerformedValueStream
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Conceptual Agent Part: -}
@@ -92,8 +114,8 @@ ConceptualAgentPart = ClassOfIndividual
 
 
 
---  ConceptualAgentPart is subTypeOf AgentTypePart
-st-258c36965fd28288-1da6216a5ebc65f7 : ConceptualAgentPart ⊏ₑ AgentTypePart
+--  ConceptualAgentPart is subTypeOf AgentPartType
+st-258c36965fd28288-1da6216a5ebc65f7 : ConceptualAgentPart ⊏ₑ AgentPartType
 st-258c36965fd28288-1da6216a5ebc65f7 = polySubTypeOf-identity
 
 -- Membership relation
@@ -111,6 +133,38 @@ aggregationOfConceptualAgentConceptualAgentPart = make_Relation "ConceptualAgent
 -}
 conceptualAgentPart : Linkage ConceptualAgent ConceptualAgent
 conceptualAgentPart = membershipOfConceptualAgentPart  ∘  aggregationOfConceptualAgentConceptualAgentPart
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Conceptual Interaction Channel: 
+An Interaction represents a contract between entities in a specific context inside or outside a company. These entities can be organizational units, activities, or processes.The content of this contract is described in a protocol.
+-}
+-- Aggregate Member : Conceptual Interaction Channel
+ConceptualInteractionChannel : IndividualMetaClass
+ConceptualInteractionChannel = ClassOfIndividual
+
+
+
+--  ConceptualInteractionChannel is subTypeOf InteractionChannelType
+st-258c37235fd283a8-24ae34bb5ed1cb17 : ConceptualInteractionChannel ⊏ₑ InteractionChannelType
+st-258c37235fd283a8-24ae34bb5ed1cb17 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfConceptualInteractionChannel :  Linkage ConceptualAgent ConceptualInteractionChannel
+membershipOfConceptualInteractionChannel = make_upwardNestingRelation "conceptualInteractionChannel membership" "nested conceptualInteractionChannel"
+
+-- Aggregation relation
+aggregationOfConceptualServiceInterfaceConceptualInteractionChannel :  Linkage ConceptualInteractionChannel ConceptualServiceInterface
+aggregationOfConceptualServiceInterfaceConceptualInteractionChannel = make_Relation "ConceptualServiceInterface aggregation" "aggregated ConceptualServiceInterface"
+
+{- conceptualInteractionChannel : derived relation obtained by composing
+   membershipOfConceptualInteractionChannel and aggregationOfConceptualServiceInterfaceConceptualInteractionChannel
+   It directly links an Conceptual Agent to the final aggregated ConceptualServiceInterface
+   hiding the reifying ConceptualInteractionChannel
+-}
+conceptualInteractionChannel : Linkage ConceptualAgent ConceptualServiceInterface
+conceptualInteractionChannel = membershipOfConceptualInteractionChannel  ∘  aggregationOfConceptualServiceInterfaceConceptualInteractionChannel
 
 
 
@@ -145,65 +199,11 @@ conceptualStore = membershipOfConceptualStore  ∘  aggregationOfConceptDomainCl
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Conceptual Interaction Channel: 
-An Interaction represents a contract between entities in a specific context inside or outside a company. These entities can be organizational units, activities, or processes.The content of this contract is described in a protocol.
--}
--- Aggregate Member : Conceptual Interaction Channel
-ConceptualInteractionChannel : IndividualMetaClass
-ConceptualInteractionChannel = ClassOfIndividual
+{- Specialized Conceptual Agent: -}
+specializedConceptualAgent :  Linkage ConceptualAgent ConceptualAgent
+specializedConceptualAgent = make_subTypeOf "Specialized Conceptual Agent" "Specialized Conceptual Agent"
 
-
-
---  ConceptualInteractionChannel is subTypeOf InteractionChannel
-st-258c37235fd283a8-24ae34bb5ed1cb17 : ConceptualInteractionChannel ⊏ₑ InteractionChannel
-st-258c37235fd283a8-24ae34bb5ed1cb17 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfConceptualInteractionChannel :  Linkage ConceptualAgent ConceptualInteractionChannel
-membershipOfConceptualInteractionChannel = make_upwardNestingRelation "conceptualInteractionChannel membership" "nested conceptualInteractionChannel"
-
--- Aggregation relation
-aggregationOfConceptualServiceInterfaceConceptualInteractionChannel :  Linkage ConceptualInteractionChannel ConceptualServiceInterface
-aggregationOfConceptualServiceInterfaceConceptualInteractionChannel = make_Relation "ConceptualServiceInterface aggregation" "aggregated ConceptualServiceInterface"
-
-{- conceptualInteractionChannel : derived relation obtained by composing
-   membershipOfConceptualInteractionChannel and aggregationOfConceptualServiceInterfaceConceptualInteractionChannel
-   It directly links an Conceptual Agent to the final aggregated ConceptualServiceInterface
-   hiding the reifying ConceptualInteractionChannel
--}
-conceptualInteractionChannel : Linkage ConceptualAgent ConceptualServiceInterface
-conceptualInteractionChannel = membershipOfConceptualInteractionChannel  ∘  aggregationOfConceptualServiceInterfaceConceptualInteractionChannel
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Performed Value Stream: 
-Relationship between a Conceptual Agent and Conceptual Behaviors that it performs.
--}
--- Aggregate Member : Performed Value Stream
-PerformedValueStream : IndividualMetaClass
-PerformedValueStream = ClassOfIndividual
-
-
-
---  PerformedValueStream is subTypeOf PerformedProcessType
-st-3b4b45eb5ebc3730-004b03b15ebd0fdb : PerformedValueStream ⊏ₑ PerformedProcessType
-st-3b4b45eb5ebc3730-004b03b15ebd0fdb = polySubTypeOf-identity
-
--- Membership relation
-membershipOfPerformedValueStream :  Linkage ConceptualAgent PerformedValueStream
-membershipOfPerformedValueStream = make_upwardNestingRelation "performedValueStream membership" "nested performedValueStream"
-
--- Aggregation relation
-aggregationOfValueStreamPerformedValueStream :  Linkage PerformedValueStream ValueStream
-aggregationOfValueStreamPerformedValueStream = make_Relation "ValueStream aggregation" "aggregated ValueStream"
-
-{- performedValueStream : derived relation obtained by composing
-   membershipOfPerformedValueStream and aggregationOfValueStreamPerformedValueStream
-   It directly links an Conceptual Agent to the final aggregated ValueStream
-   hiding the reifying PerformedValueStream
--}
-performedValueStream : Linkage ConceptualAgent ValueStream
-performedValueStream = membershipOfPerformedValueStream  ∘  aggregationOfValueStreamPerformedValueStream
-
-
+postulate -- specializedConceptualAgent is subTypeOf specializedConceptualAsset
+  st-325a37b466f34a9d-325a376066f34181  : specializedConceptualAgent  ⊏⋆ᵣ  specializedConceptualAsset
+postulate -- specializedConceptualAgent is subTypeOf specializedAgent
+  st-325a37b466f34a9d-2b5b440b66ed56d4  : specializedConceptualAgent  ⊏⋆ᵣ  specializedAgent

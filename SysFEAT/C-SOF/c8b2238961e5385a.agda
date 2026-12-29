@@ -38,6 +38,14 @@ st-c8b2238961e5385a-cb94ec53681855c2 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Conceptual Asset: -}
+specializedConceptualAsset :  Linkage ConceptualOperatingAsset ConceptualOperatingAsset
+specializedConceptualAsset = make_subTypeOf "Specialized Conceptual Asset" "Specialized Conceptual Asset"
+
+postulate -- specializedConceptualAsset is subTypeOf specializedOperatingAsset
+  st-325a376066f34181-6a70772167873276  : specializedConceptualAsset  ⊏⋆ᵣ  specializedOperatingAsset
+
+-- -------------------------------------------------------------------------------------------- 
 {- Conceptual Rule Enforcement: -}
 -- Aggregate Member : Conceptual Rule Enforcement
 ConceptualRuleEnforcement : PropertyType
@@ -74,11 +82,3 @@ fulfilledBusinessCapability = make_subTypeOf "Fulfilled Business Capability" "Fu
 
 postulate -- fulfilledBusinessCapability is subTypeOf fulfilledCapability
   st-dd26906b68a0829d-190c72c368966198  : fulfilledBusinessCapability  ⊏⋆ᵣ  fulfilledCapability
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Conceptual Asset: -}
-specializedConceptualAsset :  Linkage ConceptualOperatingAsset ConceptualOperatingAsset
-specializedConceptualAsset = make_subTypeOf "Specialized Conceptual Asset" "Specialized Conceptual Asset"
-
-postulate -- specializedConceptualAsset is subTypeOf specializedOperatingAsset
-  st-325a376066f34181-6a70772167873276  : specializedConceptualAsset  ⊏⋆ᵣ  specializedOperatingAsset

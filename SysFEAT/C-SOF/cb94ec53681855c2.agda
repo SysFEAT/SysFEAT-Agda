@@ -22,7 +22,7 @@ ConceptualAsset : IndividualMetaClass
 ConceptualAsset = ClassOfIndividual
 
 
---  ConceptualAsset withAspect ConceptualLevel
+--  ConceptualAsset is aspectSubTypeOf ConceptualLevel
 st-cb94ec53681855c2-a04ea65b6ae745ef : ConceptualAsset ⊏ₐₑ ConceptualLevel lzero
 st-cb94ec53681855c2-a04ea65b6ae745ef = polySubTypeOf-identity
 

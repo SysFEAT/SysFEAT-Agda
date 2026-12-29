@@ -22,7 +22,7 @@ BusinessPartner : AgentMetaClass
 BusinessPartner = AgentType
 
 
---  BusinessPartner withAspect ConceptualLevel
+--  BusinessPartner is aspectSubTypeOf ConceptualLevel
 st-08d17cde678a2b47-a04ea65b6ae745ef : BusinessPartner ⊏ₐₑ ConceptualLevel lzero
 st-08d17cde678a2b47-a04ea65b6ae745ef = polySubTypeOf-identity
 
