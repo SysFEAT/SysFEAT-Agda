@@ -24,26 +24,26 @@ External references:
 module SysFEAT.SOF.a4a5b3f855585ce1 where -- ========== AssetType
 
 open import Agda.Primitive
-open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.UpperOntology.155152656b1d49d2 public -- ClassOfAggregateIndividual
+open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.190c7429689664b5 public -- Policy
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
-open import SysFEAT.SOF.f69620466a0f9c2f public -- AssetCategorizationSchema
-open import SysFEAT.SOF.4efc6b346ae48db7 public -- AssetCategoryType
-open import SysFEAT.SOF.e53af71366e37de2 public -- ConditionPropertyType
 open import SysFEAT.SOF.0e55206a66f11ec5 public -- RiskType
+open import SysFEAT.SOF.e53af71366e37de2 public -- ConditionPropertyType
+open import SysFEAT.SOF.4efc6b346ae48db7 public -- AssetCategoryType
+open import SysFEAT.SOF.f69620466a0f9c2f public -- AssetCategorizationSchema
 
 AssetType : IndividualMetaClass
 AssetType = ClassOfIndividual
 
 
---  AssetType is aspectSubTypeOf AssetBlock
-st-a4a5b3f855585ce1-0eb95f356855bf94 : AssetType ⊏ₐₑ AssetBlock (lsuc( lzero))
-st-a4a5b3f855585ce1-0eb95f356855bf94 = polySubTypeOf-identity
-
 --  AssetType is subTypeOf ClassOfAggregateIndividual
 st-a4a5b3f855585ce1-155152656b1d49d2 : AssetType ⊏ₑ ClassOfAggregateIndividual
 st-a4a5b3f855585ce1-155152656b1d49d2 = polySubTypeOf-identity
+
+--  AssetType is aspectSubTypeOf AssetBlock
+st-a4a5b3f855585ce1-0eb95f356855bf94 : AssetType ⊏ₐₑ AssetBlock (lsuc( lzero))
+st-a4a5b3f855585ce1-0eb95f356855bf94 = polySubTypeOf-identity
 
 
 -- == Relations =======================
@@ -143,30 +143,6 @@ postulate -- assetTypeQualification is subTypeOf qualifyingProperty
   st-a04ea2346ae7302f-16621f9a689131e0  : assetTypeQualification  ⊏⋆ᵣ  qualifyingProperty
 
 -- -------------------------------------------------------------------------------------------- 
-{- Applicable Asset Scheme: -}
-applicableAssetScheme : ∀ {u} →  Linkage AssetType (AssetCategorizationSchema u)
-applicableAssetScheme = make_classOfRelation "Applicable Asset Scheme" "Applicable Asset Scheme"
-
-postulate -- applicableAssetScheme is subTypeOf applicableScheme
-  st-f69620606a0f9c94-d85ffebc6afa62f1  : ∀ {u} → applicableAssetScheme {u}  ⊏⋆ᵣ  applicableScheme {lzero} {u}
-
--- -------------------------------------------------------------------------------------------- 
-{- Asset Categorization: -}
-assetCategorization : ∀ {u} →  Linkage AssetType (AssetCategoryType u)
-assetCategorization = make_subTypeOf "Asset Categorization" "Asset Categorization"
-
-postulate -- assetCategorization is subTypeOf conceptCategorization
-  st-4efc6b426ae48e32-8d1fcd3c6ae82f99  : ∀ {u} → assetCategorization {u}  ⊏⋆ᵣ  conceptCategorization {lzero} {u}
-
--- -------------------------------------------------------------------------------------------- 
-{- Applicable Condition Type: 
-Set of Condition Property Types that can be applied to an Asset Type.
--}
-applicableConditionType :  Linkage AssetType ConditionPropertyType
-applicableConditionType = make_instanceOf "Applicable Condition Type" "Applicable Condition Type"
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Risk: 
 A  Risk refers to the potential for loss resulting from inadequate structure or behavior of an Asset Type.
 -}
@@ -176,13 +152,13 @@ Risk = SecondOrderClass
 
 
 
---  Risk is subTypeOf SecondOrderClass
-st-0e55219466f11fd7-a599a7e46aa370fb : Risk ⊏ₑ SecondOrderClass
-st-0e55219466f11fd7-a599a7e46aa370fb = polySubTypeOf-identity
-
 --  Risk is aspectSubTypeOf UnboundedMember
 st-0e55219466f11fd7-8cfaf71a6852b042 : Risk ⊏ₐₑ UnboundedMember (lsuc(lsuc( lzero)))
 st-0e55219466f11fd7-8cfaf71a6852b042 = polySubTypeOf-identity
+
+--  Risk is subTypeOf SecondOrderClass
+st-0e55219466f11fd7-a599a7e46aa370fb : Risk ⊏ₑ SecondOrderClass
+st-0e55219466f11fd7-a599a7e46aa370fb = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfRisk :  Linkage AssetType Risk
@@ -201,3 +177,27 @@ risk : Linkage AssetType RiskType
 risk = membershipOfRisk  ∘  aggregationOfRiskTypeRisk
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Applicable Condition Type: 
+Set of Condition Property Types that can be applied to an Asset Type.
+-}
+applicableConditionType :  Linkage AssetType ConditionPropertyType
+applicableConditionType = make_instanceOf "Applicable Condition Type" "Applicable Condition Type"
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Asset Categorization: -}
+assetCategorization : ∀ {u} →  Linkage AssetType (AssetCategoryType u)
+assetCategorization = make_subTypeOf "Asset Categorization" "Asset Categorization"
+
+postulate -- assetCategorization is subTypeOf conceptCategorization
+  st-4efc6b426ae48e32-8d1fcd3c6ae82f99  : ∀ {u} → assetCategorization {u}  ⊏⋆ᵣ  conceptCategorization {lzero} {u}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Applicable Asset Scheme: -}
+applicableAssetScheme : ∀ {u} →  Linkage AssetType (AssetCategorizationSchema u)
+applicableAssetScheme = make_classOfRelation "Applicable Asset Scheme" "Applicable Asset Scheme"
+
+postulate -- applicableAssetScheme is subTypeOf applicableScheme
+  st-f69620606a0f9c94-d85ffebc6afa62f1  : ∀ {u} → applicableAssetScheme {u}  ⊏⋆ᵣ  applicableScheme {lzero} {u}

@@ -35,38 +35,6 @@ postulate -- IndividualBehavior is PowerInstanceOf Behavior Type
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Individual Behavior Part: 
-An Individual Behavior Part is the Bounded Individual Part of an Individual Behavior in a parent Individual Behavior.
--}
--- Aggregate Member : Individual Behavior Part
-IndividualBehaviorPart : BehaviorPartType
-IndividualBehaviorPart = IndividualOperatingPart
-
-
-
---  IndividualBehaviorPart is subTypeOf IndividualOperatingPart
-st-ffb9011b68d36c96-d8ee780d68d224c2 : IndividualBehaviorPart ⊏ₑ IndividualOperatingPart
-st-ffb9011b68d36c96-d8ee780d68d224c2 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfIndividualBehaviorPart :  Linkage IndividualBehavior IndividualBehaviorPart
-membershipOfIndividualBehaviorPart = make_upwardNestingRelation "individualBehaviorPart membership" "nested individualBehaviorPart"
-
--- Aggregation relation
-aggregationOfIndividualBehaviorIndividualBehaviorPart :  Linkage IndividualBehaviorPart IndividualBehavior
-aggregationOfIndividualBehaviorIndividualBehaviorPart = make_Relation "IndividualBehavior aggregation" "aggregated IndividualBehavior"
-
-{- individualBehaviorPart : derived relation obtained by composing
-   membershipOfIndividualBehaviorPart and aggregationOfIndividualBehaviorIndividualBehaviorPart
-   It directly links an Individual Behavior to the final aggregated IndividualBehavior
-   hiding the reifying IndividualBehaviorPart
--}
-individualBehaviorPart : Linkage IndividualBehavior IndividualBehavior
-individualBehaviorPart = membershipOfIndividualBehaviorPart  ∘  aggregationOfIndividualBehaviorIndividualBehaviorPart
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Individual Participant: 
 An  Individual Participant is the temporal extent type of an Individual Agents involvement in an Individual Behavior.
 -}
@@ -95,5 +63,37 @@ aggregationOfIndividualOperatingAssetIndividualParticipant = make_Relation "Indi
 -}
 individualParticipant : Linkage IndividualBehavior IndividualOperatingAsset
 individualParticipant = membershipOfIndividualParticipant  ∘  aggregationOfIndividualOperatingAssetIndividualParticipant
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Individual Behavior Part: 
+An Individual Behavior Part is the Bounded Individual Part of an Individual Behavior in a parent Individual Behavior.
+-}
+-- Aggregate Member : Individual Behavior Part
+IndividualBehaviorPart : BehaviorPartType
+IndividualBehaviorPart = IndividualOperatingPart
+
+
+
+--  IndividualBehaviorPart is subTypeOf IndividualOperatingPart
+st-ffb9011b68d36c96-d8ee780d68d224c2 : IndividualBehaviorPart ⊏ₑ IndividualOperatingPart
+st-ffb9011b68d36c96-d8ee780d68d224c2 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfIndividualBehaviorPart :  Linkage IndividualBehavior IndividualBehaviorPart
+membershipOfIndividualBehaviorPart = make_upwardNestingRelation "individualBehaviorPart membership" "nested individualBehaviorPart"
+
+-- Aggregation relation
+aggregationOfIndividualBehaviorIndividualBehaviorPart :  Linkage IndividualBehaviorPart IndividualBehavior
+aggregationOfIndividualBehaviorIndividualBehaviorPart = make_Relation "IndividualBehavior aggregation" "aggregated IndividualBehavior"
+
+{- individualBehaviorPart : derived relation obtained by composing
+   membershipOfIndividualBehaviorPart and aggregationOfIndividualBehaviorIndividualBehaviorPart
+   It directly links an Individual Behavior to the final aggregated IndividualBehavior
+   hiding the reifying IndividualBehaviorPart
+-}
+individualBehaviorPart : Linkage IndividualBehavior IndividualBehavior
+individualBehaviorPart = membershipOfIndividualBehaviorPart  ∘  aggregationOfIndividualBehaviorIndividualBehaviorPart
 
 

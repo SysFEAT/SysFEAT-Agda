@@ -17,9 +17,9 @@ External references:
 module SysFEAT.SOF.a371a43b5b865817 where -- ========== OperatingAssetType
 
 open import Agda.Primitive
-open import SysFEAT.SOF.0c4559c86a033792 public -- OperatingAsset
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.UpperOntology.3492c53e619642ed public -- ClassOfBoundedIndividual
+open import SysFEAT.SOF.0c4559c86a033792 public -- OperatingAsset
 open import SysFEAT.SOF.190c74f868966584 public -- BehavioralRule
 open import SysFEAT.SOF.21c5276e655759fb public -- OperatingConnectionType
 open import SysFEAT.SOF.515c13db68953887 public -- Capability
@@ -28,10 +28,6 @@ OperatingAssetType : BoundedIndividualMetaClass
 OperatingAssetType = ClassOfBoundedIndividual
 
 
---  OperatingAssetType is aspectSubTypeOf OperatingAsset
-st-a371a43b5b865817-0c4559c86a033792 : OperatingAssetType ⊏ₐₑ OperatingAsset (lsuc( lzero))
-st-a371a43b5b865817-0c4559c86a033792 = polySubTypeOf-identity
-
 --  OperatingAssetType is subTypeOf AssetType
 st-a371a43b5b865817-a4a5b3f855585ce1 : OperatingAssetType ⊏ₑ AssetType
 st-a371a43b5b865817-a4a5b3f855585ce1 = polySubTypeOf-identity
@@ -39,6 +35,10 @@ st-a371a43b5b865817-a4a5b3f855585ce1 = polySubTypeOf-identity
 --  OperatingAssetType is subTypeOf ClassOfBoundedIndividual
 st-a371a43b5b865817-3492c53e619642ed : OperatingAssetType ⊏ₑ ClassOfBoundedIndividual
 st-a371a43b5b865817-3492c53e619642ed = polySubTypeOf-identity
+
+--  OperatingAssetType is aspectSubTypeOf OperatingAsset
+st-a371a43b5b865817-0c4559c86a033792 : OperatingAssetType ⊏ₐₑ OperatingAsset (lsuc( lzero))
+st-a371a43b5b865817-0c4559c86a033792 = polySubTypeOf-identity
 
 
 -- == Relations =======================
@@ -133,13 +133,13 @@ OperatingAssetPartType = ClassOfIndividual
 
 
 
---  OperatingAssetPartType is subTypeOf ClassOfBoundedIndividualPart
-st-b776b8c668b04b35-c2f2c83b66ea4d78 : OperatingAssetPartType ⊏ₑ ClassOfBoundedIndividualPart
-st-b776b8c668b04b35-c2f2c83b66ea4d78 = polySubTypeOf-identity
-
 --  OperatingAssetPartType is subTypeOf AssetPartType
 st-b776b8c668b04b35-e3d093256b2f45d6 : OperatingAssetPartType ⊏ₑ AssetPartType
 st-b776b8c668b04b35-e3d093256b2f45d6 = polySubTypeOf-identity
+
+--  OperatingAssetPartType is subTypeOf ClassOfBoundedIndividualPart
+st-b776b8c668b04b35-c2f2c83b66ea4d78 : OperatingAssetPartType ⊏ₑ ClassOfBoundedIndividualPart
+st-b776b8c668b04b35-c2f2c83b66ea4d78 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfOperatingAssetPartType :  Linkage OperatingAssetType OperatingAssetPartType

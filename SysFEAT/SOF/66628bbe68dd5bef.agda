@@ -15,21 +15,21 @@ Documentation : https://framework.sysfeat.com/pages/66628bbe68dd5bef.htm
 module SysFEAT.SOF.66628bbe68dd5bef where -- ========== GovernanceProperty
 
 open import Agda.Primitive
-open import SysFEAT.UpperOntology.746ac18368905aa2 public -- Property
 open import SysFEAT.SOF.6662916b68dd5f84 public -- GovernanceInstrument
+open import SysFEAT.UpperOntology.746ac18368905aa2 public -- Property
 open import SysFEAT.SOF.83f8933a67407206 public -- GovernancePropertyType
 
 GovernanceProperty : PropertyType
 GovernanceProperty = Property
 
 
---  GovernanceProperty is subTypeOf Property
-st-66628bbe68dd5bef-746ac18368905aa2 : GovernanceProperty ⊏ₑ Property
-st-66628bbe68dd5bef-746ac18368905aa2 = polySubTypeOf-identity
-
 --  GovernanceProperty is aspectSubTypeOf GovernanceInstrument
 st-66628bbe68dd5bef-6662916b68dd5f84 : GovernanceProperty ⊏ₐₑ GovernanceInstrument (lsuc( lzero))
 st-66628bbe68dd5bef-6662916b68dd5f84 = polySubTypeOf-identity
+
+--  GovernanceProperty is subTypeOf Property
+st-66628bbe68dd5bef-746ac18368905aa2 : GovernanceProperty ⊏ₑ Property
+st-66628bbe68dd5bef-746ac18368905aa2 = polySubTypeOf-identity
 
 
 -- == Relations =======================

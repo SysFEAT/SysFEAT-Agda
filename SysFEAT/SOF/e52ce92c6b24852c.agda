@@ -26,3 +26,4 @@ st-e52ce92c6b24852c-342f43ae66156429 : ClassOfInitiativeStage ⊏ₑ StateClass
 st-e52ce92c6b24852c-342f43ae66156429 = polySubTypeOf-identity
 
 
+-- == Relations =======================

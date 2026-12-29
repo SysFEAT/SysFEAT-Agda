@@ -15,20 +15,20 @@ Documentation : https://framework.sysfeat.com/pages/83f8933a67407206.htm
 module SysFEAT.SOF.83f8933a67407206 where -- ========== GovernancePropertyType
 
 open import Agda.Primitive
-open import SysFEAT.SOF.6662916b68dd5f84 public -- GovernanceInstrument
 open import SysFEAT.UpperOntology.87d3062666e33965 public -- PropertyType
+open import SysFEAT.SOF.6662916b68dd5f84 public -- GovernanceInstrument
 
 GovernancePropertyType : ThirdOrderClass
 GovernancePropertyType = SecondOrderClass
 
 
---  GovernancePropertyType is aspectSubTypeOf GovernanceInstrument
-st-83f8933a67407206-6662916b68dd5f84 : GovernancePropertyType ⊏ₐₑ GovernanceInstrument (lsuc(lsuc( lzero)))
-st-83f8933a67407206-6662916b68dd5f84 = polySubTypeOf-identity
-
 --  GovernancePropertyType is subTypeOf PropertyType
 st-83f8933a67407206-87d3062666e33965 : GovernancePropertyType ⊏ₑ PropertyType
 st-83f8933a67407206-87d3062666e33965 = polySubTypeOf-identity
+
+--  GovernancePropertyType is aspectSubTypeOf GovernanceInstrument
+st-83f8933a67407206-6662916b68dd5f84 : GovernancePropertyType ⊏ₐₑ GovernanceInstrument (lsuc(lsuc( lzero)))
+st-83f8933a67407206-6662916b68dd5f84 = polySubTypeOf-identity
 
 
 -- == Relations =======================

@@ -15,21 +15,21 @@ Documentation : https://framework.sysfeat.com/pages/1a461b676afb4ec5.htm
 module SysFEAT.SOF.1a461b676afb4ec5 where -- ========== AssetCategory
 
 open import Agda.Primitive
-open import SysFEAT.SOF.0eb97aff6855cd23 public -- ModelCategorizationBlock
 open import SysFEAT.UpperOntology.f882bd9d6afa3429 public -- ConceptCategory
+open import SysFEAT.SOF.0eb97aff6855cd23 public -- ModelCategorizationBlock
 open import SysFEAT.SOF.4efc6b346ae48db7 public -- AssetCategoryType
 
 AssetCategory : ∀ (u : Level) → AssetCategoryType u
 AssetCategory u = ConceptCategory u
 
 
---  AssetCategory is subTypeOf ModelCategorizationBlock
-st-1a461b676afb4ec5-0eb97aff6855cd23 : ∀ {u v} → AssetCategory u ⊏⋆ₑ ModelCategorizationBlock (lsuc( v))
-st-1a461b676afb4ec5-0eb97aff6855cd23 = trivialPolySubTypeOfEntity
-
 --  AssetCategory is subTypeOf ConceptCategory
 st-1a461b676afb4ec5-f882bd9d6afa3429 : ∀ {u v} → AssetCategory u ⊏⋆ₑ ConceptCategory v
 st-1a461b676afb4ec5-f882bd9d6afa3429 = trivialPolySubTypeOfEntity
+
+--  AssetCategory is subTypeOf ModelCategorizationBlock
+st-1a461b676afb4ec5-0eb97aff6855cd23 : ∀ {u v} → AssetCategory u ⊏⋆ₑ ModelCategorizationBlock (lsuc( v))
+st-1a461b676afb4ec5-0eb97aff6855cd23 = trivialPolySubTypeOfEntity
 
 
 -- == Relations =======================

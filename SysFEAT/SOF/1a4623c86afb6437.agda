@@ -26,3 +26,4 @@ st-1a4623c86afb6437-f69620466a0f9c2f : ∀ {u v} → AbstractionSchema u ⊏⋆�
 st-1a4623c86afb6437-f69620466a0f9c2f = trivialPolySubTypeOfEntity
 
 
+-- == Relations =======================

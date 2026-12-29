@@ -61,32 +61,34 @@ objectFlow = membershipOfObjectFlow  ∘  aggregationOfOutcomeEventObjectFlow
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Scenario Participant: -}
--- Aggregate Member : Scenario Participant
-ScenarioParticipant : IndividualMetaClass
-ScenarioParticipant = ClassOfIndividual
+{- Subject Agent: 
+Agent Type that is the subject of the Interaction Process Type Environment.
+-}
+-- Aggregate Member : Subject Agent
+SubjectAgent : IndividualMetaClass
+SubjectAgent = ClassOfIndividual
 
 
 
---  ScenarioParticipant is subTypeOf EcosystemMember
-st-ca3518a45fc59e76-3d3f4aed6201346c : ScenarioParticipant ⊏ₑ EcosystemMember
-st-ca3518a45fc59e76-3d3f4aed6201346c = polySubTypeOf-identity
+--  SubjectAgent is subTypeOf ScenarioParticipant
+st-ca3514125fc59538-ca3518a45fc59e76 : SubjectAgent ⊏ₑ ScenarioParticipant
+st-ca3514125fc59538-ca3518a45fc59e76 = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfScenarioParticipant :  Linkage InteractionProcessTypeEnvironment ScenarioParticipant
-membershipOfScenarioParticipant = make_upwardNestingRelation "scenarioParticipant membership" "nested scenarioParticipant"
+membershipOfSubjectAgent :  Linkage InteractionProcessTypeEnvironment SubjectAgent
+membershipOfSubjectAgent = make_upwardNestingRelation "subjectAgent membership" "nested subjectAgent"
 
 -- Aggregation relation
-aggregationOfAgentTypeScenarioParticipant :  Linkage ScenarioParticipant AgentType
-aggregationOfAgentTypeScenarioParticipant = make_Relation "AgentType aggregation" "aggregated AgentType"
+aggregationOfAgentTypeSubjectAgent :  Linkage SubjectAgent AgentType
+aggregationOfAgentTypeSubjectAgent = make_Relation "AgentType aggregation" "aggregated AgentType"
 
-{- scenarioParticipant : derived relation obtained by composing
-   membershipOfScenarioParticipant and aggregationOfAgentTypeScenarioParticipant
+{- subjectAgent : derived relation obtained by composing
+   membershipOfSubjectAgent and aggregationOfAgentTypeSubjectAgent
    It directly links an Interaction Process Type Environment to the final aggregated AgentType
-   hiding the reifying ScenarioParticipant
+   hiding the reifying SubjectAgent
 -}
-scenarioParticipant : Linkage InteractionProcessTypeEnvironment AgentType
-scenarioParticipant = membershipOfScenarioParticipant  ∘  aggregationOfAgentTypeScenarioParticipant
+subjectAgent : Linkage InteractionProcessTypeEnvironment AgentType
+subjectAgent = membershipOfSubjectAgent  ∘  aggregationOfAgentTypeSubjectAgent
 
 
 
@@ -123,33 +125,31 @@ partnerAgent = membershipOfPartnerAgent  ∘  aggregationOfAgentTypePartnerAgent
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Subject Agent: 
-Agent Type that is the subject of the Interaction Process Type Environment.
--}
--- Aggregate Member : Subject Agent
-SubjectAgent : IndividualMetaClass
-SubjectAgent = ClassOfIndividual
+{- Scenario Participant: -}
+-- Aggregate Member : Scenario Participant
+ScenarioParticipant : IndividualMetaClass
+ScenarioParticipant = ClassOfIndividual
 
 
 
---  SubjectAgent is subTypeOf ScenarioParticipant
-st-ca3514125fc59538-ca3518a45fc59e76 : SubjectAgent ⊏ₑ ScenarioParticipant
-st-ca3514125fc59538-ca3518a45fc59e76 = polySubTypeOf-identity
+--  ScenarioParticipant is subTypeOf EcosystemMember
+st-ca3518a45fc59e76-3d3f4aed6201346c : ScenarioParticipant ⊏ₑ EcosystemMember
+st-ca3518a45fc59e76-3d3f4aed6201346c = polySubTypeOf-identity
 
 -- Membership relation
-membershipOfSubjectAgent :  Linkage InteractionProcessTypeEnvironment SubjectAgent
-membershipOfSubjectAgent = make_upwardNestingRelation "subjectAgent membership" "nested subjectAgent"
+membershipOfScenarioParticipant :  Linkage InteractionProcessTypeEnvironment ScenarioParticipant
+membershipOfScenarioParticipant = make_upwardNestingRelation "scenarioParticipant membership" "nested scenarioParticipant"
 
 -- Aggregation relation
-aggregationOfAgentTypeSubjectAgent :  Linkage SubjectAgent AgentType
-aggregationOfAgentTypeSubjectAgent = make_Relation "AgentType aggregation" "aggregated AgentType"
+aggregationOfAgentTypeScenarioParticipant :  Linkage ScenarioParticipant AgentType
+aggregationOfAgentTypeScenarioParticipant = make_Relation "AgentType aggregation" "aggregated AgentType"
 
-{- subjectAgent : derived relation obtained by composing
-   membershipOfSubjectAgent and aggregationOfAgentTypeSubjectAgent
+{- scenarioParticipant : derived relation obtained by composing
+   membershipOfScenarioParticipant and aggregationOfAgentTypeScenarioParticipant
    It directly links an Interaction Process Type Environment to the final aggregated AgentType
-   hiding the reifying SubjectAgent
+   hiding the reifying ScenarioParticipant
 -}
-subjectAgent : Linkage InteractionProcessTypeEnvironment AgentType
-subjectAgent = membershipOfSubjectAgent  ∘  aggregationOfAgentTypeSubjectAgent
+scenarioParticipant : Linkage InteractionProcessTypeEnvironment AgentType
+scenarioParticipant = membershipOfScenarioParticipant  ∘  aggregationOfAgentTypeScenarioParticipant
 
 
