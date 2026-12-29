@@ -27,9 +27,9 @@ open import Agda.Primitive
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.UpperOntology.3e525e406ab05b0d public -- CompositeProperty
+open import SysFEAT.SOF.190c7429689664b5 public -- Policy
 open import SysFEAT.SOF.114418a56b1f3b6c public -- CapabilityMetaClass
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
-open import SysFEAT.SOF.190c7429689664b5 public -- Policy
 
 Capability : CapabilityMetaClass
 Capability = AssetProperty
@@ -89,12 +89,42 @@ capabilityPart = membershipOfCapabilityPart  ∘  aggregationOfCapabilityCapabil
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Capability: -}
-specializedCapability :  Linkage Capability Capability
-specializedCapability = make_subTypeOf "Specialized Capability" "Specialized Capability"
+{- Constraining Policy: 
+Policy that constrains a Capability.
+-}
+-- Aggregate Member : Constraining Policy
+ConstrainingPolicy : PropertyType
+ConstrainingPolicy = Property
 
-postulate -- specializedCapability is subTypeOf specializedProperty
-  st-01f11e77689b6b10-1662112a68925f90  : specializedCapability  ⊏⋆ᵣ  specializedProperty
+
+
+--  ConstrainingPolicy is subTypeOf AssetProperty
+st-e3d09f336b2f67bb-515c6a856893324e : ConstrainingPolicy ⊏ₑ AssetProperty
+st-e3d09f336b2f67bb-515c6a856893324e = polySubTypeOf-identity
+
+--  ConstrainingPolicy is aspectSubTypeOf UnboundedMember
+st-e3d09f336b2f67bb-8cfaf71a6852b042 : ConstrainingPolicy ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-e3d09f336b2f67bb-8cfaf71a6852b042 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfConstrainingPolicy :  Linkage Capability ConstrainingPolicy
+membershipOfConstrainingPolicy = make_upwardNestingRelation "constrainingPolicy membership" "nested constrainingPolicy"
+
+-- Aggregation relation
+aggregationOfPolicyConstrainingPolicy :  Linkage ConstrainingPolicy Policy
+aggregationOfPolicyConstrainingPolicy = make_Relation "Policy aggregation" "aggregated Policy"
+
+{- constrainingPolicy : derived relation obtained by composing
+   membershipOfConstrainingPolicy and aggregationOfPolicyConstrainingPolicy
+   It directly links an Capability to the final aggregated Policy
+   hiding the reifying ConstrainingPolicy
+-}
+constrainingPolicy : Linkage Capability Policy
+constrainingPolicy = membershipOfConstrainingPolicy  ∘  aggregationOfPolicyConstrainingPolicy
+
+postulate -- constrainingPolicy is subTypeOf specializedAssetProperty
+  st-e3d09f336b2f67bb-1e254acd6b30223a  : constrainingPolicy  ⊏⋆ᵣ  specializedAssetProperty
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Outcome Production: 
@@ -133,39 +163,9 @@ outcomeProduction = membershipOfOutcomeProduction  ∘  aggregationOfAssetTypeOu
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Constraining Policy: 
-Policy that constrains a Capability.
--}
--- Aggregate Member : Constraining Policy
-ConstrainingPolicy : PropertyType
-ConstrainingPolicy = Property
+{- Specialized Capability: -}
+specializedCapability :  Linkage Capability Capability
+specializedCapability = make_subTypeOf "Specialized Capability" "Specialized Capability"
 
-
-
---  ConstrainingPolicy is subTypeOf AssetProperty
-st-e3d09f336b2f67bb-515c6a856893324e : ConstrainingPolicy ⊏ₑ AssetProperty
-st-e3d09f336b2f67bb-515c6a856893324e = polySubTypeOf-identity
-
---  ConstrainingPolicy is aspectSubTypeOf UnboundedMember
-st-e3d09f336b2f67bb-8cfaf71a6852b042 : ConstrainingPolicy ⊏ₐₑ UnboundedMember (lsuc( lzero))
-st-e3d09f336b2f67bb-8cfaf71a6852b042 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfConstrainingPolicy :  Linkage Capability ConstrainingPolicy
-membershipOfConstrainingPolicy = make_upwardNestingRelation "constrainingPolicy membership" "nested constrainingPolicy"
-
--- Aggregation relation
-aggregationOfPolicyConstrainingPolicy :  Linkage ConstrainingPolicy Policy
-aggregationOfPolicyConstrainingPolicy = make_Relation "Policy aggregation" "aggregated Policy"
-
-{- constrainingPolicy : derived relation obtained by composing
-   membershipOfConstrainingPolicy and aggregationOfPolicyConstrainingPolicy
-   It directly links an Capability to the final aggregated Policy
-   hiding the reifying ConstrainingPolicy
--}
-constrainingPolicy : Linkage Capability Policy
-constrainingPolicy = membershipOfConstrainingPolicy  ∘  aggregationOfPolicyConstrainingPolicy
-
-postulate -- constrainingPolicy is subTypeOf specializedAssetProperty
-  st-e3d09f336b2f67bb-1e254acd6b30223a  : constrainingPolicy  ⊏⋆ᵣ  specializedAssetProperty
-
+postulate -- specializedCapability is subTypeOf specializedProperty
+  st-01f11e77689b6b10-1662112a68925f90  : specializedCapability  ⊏⋆ᵣ  specializedProperty

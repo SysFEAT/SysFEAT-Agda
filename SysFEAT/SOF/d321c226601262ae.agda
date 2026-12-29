@@ -18,10 +18,10 @@ open import Agda.Primitive
 open import SysFEAT.SOF.0eb95dce6855be2e public -- ModelContainer
 open import SysFEAT.SOF.0ffeec41600be08a public -- Initiative
 open import SysFEAT.UpperOntology.342f74b166156e02 public -- WholeLifeIndividual
-open import SysFEAT.SOF.e52ce8da6b248410 public -- ClassOfEnduringInitiative
-open import SysFEAT.SOF.e78c5eb0661989f9 public -- InitiativeStage
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.SOF.01ce05606859794a public -- InitiativeInstrument
+open import SysFEAT.SOF.e52ce8da6b248410 public -- ClassOfEnduringInitiative
+open import SysFEAT.SOF.e78c5eb0661989f9 public -- InitiativeStage
 
 EnduringInitiative : ClassOfEnduringInitiative
 EnduringInitiative = Initiative
@@ -43,16 +43,6 @@ postulate -- EnduringInitiative is PowerInstanceOf Class of Enduring Initiative
   pi-e52ce8f26b2484c8 : EnduringInitiative ∷ₚₑ ClassOfEnduringInitiative
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Roadmap: 
-Set of all Initiative Stages of an Enduring Initiative that, along with coordinating Initiative Milestones, forms its roadmap.
--}
-roadmap :  Linkage EnduringInitiative InitiativeStage
-roadmap = make_holonymyRelation "Roadmap" "Roadmap"
-
-postulate -- roadmap is subTypeOf temporalHolonymy
-  st-29df685860086c52-8c56b07e6b22976a  : roadmap  ⊏⋆ᵣ  temporalHolonymy
 
 -- -------------------------------------------------------------------------------------------- 
 {- Goal: 
@@ -87,6 +77,14 @@ goal = membershipOfGoal  ∘  aggregationOfAssetPropertyGoal
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Packaged Initiative Resource: -}
+packagedInitiativeResource : ∀ {u} →  Linkage EnduringInitiative (InitiativeInstrument u)
+packagedInitiativeResource = make_nestingRelation "Packaged Initiative Resource" "Packaged Initiative Resource"
+
+postulate -- packagedInitiativeResource is subTypeOf packagedModelBlock
+  st-01ce058868597974-3346b0ad687846e9  : ∀ {u} → packagedInitiativeResource {u}  ⊏⋆ᵣ  packagedModelBlock {lzero} {u}
+
+-- -------------------------------------------------------------------------------------------- 
 {- Sub-Initiative: -}
 subInitiative :  Linkage EnduringInitiative EnduringInitiative
 subInitiative = make_holonymyRelation "Sub-Initiative" "Sub-Initiative"
@@ -105,9 +103,11 @@ postulate -- dependentInitiative is subTypeOf importedContainer
   st-5b7a0d6361f5633f-0eb94b9b6854a563  : dependentInitiative  ⊏⋆ᵣ  importedContainer {lzero} {lzero}
 
 -- -------------------------------------------------------------------------------------------- 
-{- Packaged Initiative Resource: -}
-packagedInitiativeResource : ∀ {u} →  Linkage EnduringInitiative (InitiativeInstrument u)
-packagedInitiativeResource = make_nestingRelation "Packaged Initiative Resource" "Packaged Initiative Resource"
+{- Roadmap: 
+Set of all Initiative Stages of an Enduring Initiative that, along with coordinating Initiative Milestones, forms its roadmap.
+-}
+roadmap :  Linkage EnduringInitiative InitiativeStage
+roadmap = make_holonymyRelation "Roadmap" "Roadmap"
 
-postulate -- packagedInitiativeResource is subTypeOf packagedModelBlock
-  st-01ce058868597974-3346b0ad687846e9  : ∀ {u} → packagedInitiativeResource {u}  ⊏⋆ᵣ  packagedModelBlock {lzero} {u}
+postulate -- roadmap is subTypeOf temporalHolonymy
+  st-29df685860086c52-8c56b07e6b22976a  : roadmap  ⊏⋆ᵣ  temporalHolonymy

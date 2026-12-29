@@ -4,7 +4,7 @@
    framework.sysfeat.com
 
 SOF - System Operating Framework: 
-The SOF - System Operating Framework models how an active system (Agent Type) operates/functions (Behavior Type) in its Operating Eco-System to produce Outcome Events that benefit (value) to other Agent Types or affect (have an effect upon) these Agent Types.The SOF includes Agent Types, Action Process Types, Interaction Process Types, Policy(ies), Capability(ies), Outcome Events.Functional Assets include:1. Blocks defining results of Behavior Types of the enterprise or its sub-systems, that benefit to it internal or external customers : Outcome Event,2. Blocks used to describe information: Information Asset.3. Blocks used to describe how the enterprise operates: Operating Asset Types (Agent Type, Behavior Type, Service Interface).All Functional Assets are constrained by Policys and are exposed to Risk Types.
+The SOF - System Operating Framework models how an active system (Agent Type) operates/functions (Behavior Type) in its Operating Eco-System Type to produce Outcome Events that benefit (value) to other Agent Types or affect (have an effect upon) these Agent Types.The SOF includes Agent Types, Action Process Types, Interaction Process Types, Policy(ies), Capability(ies), Outcome Events.Functional Assets include:1. Blocks defining results of Behavior Types of the enterprise or its sub-systems, that benefit to it internal or external customers : Outcome Event,2. Blocks used to describe information: Information Asset.3. Blocks used to describe how the enterprise operates: Operating Asset Types (Agent Type, Behavior Type, Service Interface).All Functional Assets are constrained by Policys and are exposed to Risk Types.
 
 Documentation : https://framework.sysfeat.com/pages/02af0a4b5a182417.htm
 
@@ -40,7 +40,7 @@ open import SysFEAT.SOF.30223b5c5ec90c01 public -- Outcome Event
 open import SysFEAT.SOF.24ae31d75ed1c747 public -- Behavioral Event
 open import SysFEAT.SOF.24ae31b55ed1c66d public -- Service Interface
 open import SysFEAT.SOF.515c13db68953887 public -- Capability
-open import SysFEAT.SOF.ca35f48a5fc48686 public -- Operating Eco-System
+open import SysFEAT.SOF.ca35f48a5fc48686 public -- Operating Eco-System Type
 open import SysFEAT.SOF.ca3513af5fc59413 public -- Interaction Process Type Environment
 open import SysFEAT.SOF.d6cd0fd95ab9744b public -- Agent Type Environment
 open import SysFEAT.SOF.a8efac946b2f8419 public -- Operating Eco-System MetaClass

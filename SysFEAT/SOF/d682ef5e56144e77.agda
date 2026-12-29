@@ -28,8 +28,8 @@ open import Agda.Primitive
 open import SysFEAT.SOF.986cd4ec5ffca3ac public -- BehaviorType
 open import SysFEAT.SOF.24ae31d75ed1c747 public -- BehavioralEvent
 open import SysFEAT.SOF.30223b5c5ec90c01 public -- OutcomeEvent
-open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
 open import SysFEAT.SOF.a371a43b5b865817 public -- OperatingAssetType
+open import SysFEAT.SOF.d6cd116d5ab97525 public -- InformationDomainClass
 open import SysFEAT.UpperOntology.60876d5c68de82f2 public -- BoundedIndividualMetaClass
 
 ActionProcessType : BehaviorMetaClass
@@ -108,42 +108,6 @@ objectFlow = membershipOfObjectFlow  ∘  aggregationOfOutcomeEventObjectFlow
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Process Store: 
-An Process Store references an Information Domain Class necessary for activities of the process.
--}
--- Aggregate Member : Process Store
-ProcessStore : IndividualMetaClass
-ProcessStore = ClassOfIndividual
-
-
-
---  ProcessStore is subTypeOf ClassOfIndividual
-st-e4c003255ed1f037-6aa8cbcb65b32971 : ProcessStore ⊏ₑ ClassOfIndividual
-st-e4c003255ed1f037-6aa8cbcb65b32971 = polySubTypeOf-identity
-
---  ProcessStore is aspectSubTypeOf UnboundedMember
-st-e4c003255ed1f037-8cfaf71a6852b042 : ProcessStore ⊏ₐₑ UnboundedMember (lsuc( lzero))
-st-e4c003255ed1f037-8cfaf71a6852b042 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfProcessStore :  Linkage ActionProcessType ProcessStore
-membershipOfProcessStore = make_upwardNestingRelation "processStore membership" "nested processStore"
-
--- Aggregation relation
-aggregationOfInformationDomainClassProcessStore :  Linkage ProcessStore InformationDomainClass
-aggregationOfInformationDomainClassProcessStore = make_Relation "InformationDomainClass aggregation" "aggregated InformationDomainClass"
-
-{- processStore : derived relation obtained by composing
-   membershipOfProcessStore and aggregationOfInformationDomainClassProcessStore
-   It directly links an Action Process Type to the final aggregated InformationDomainClass
-   hiding the reifying ProcessStore
--}
-processStore : Linkage ActionProcessType InformationDomainClass
-processStore = membershipOfProcessStore  ∘  aggregationOfInformationDomainClassProcessStore
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Active Participant Type: 
 An Active Participant Type is a Behavior Participant Type indicating the role of an Agent Type actively engaged as an actor within a Action Process Type.
 -}
@@ -208,12 +172,40 @@ processStepType = membershipOfProcessStepType  ∘  aggregationOfActionProcessTy
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Process: -}
-specializedProcess :  Linkage ActionProcessType ActionProcessType
-specializedProcess = make_subTypeOf "Specialized Process" "Specialized Process"
+{- Process Store: 
+An Process Store references an Information Domain Class necessary for activities of the process.
+-}
+-- Aggregate Member : Process Store
+ProcessStore : IndividualMetaClass
+ProcessStore = ClassOfIndividual
 
-postulate -- specializedProcess is subTypeOf specializedBehavior
-  st-325a376e66f345e2-2b5b452d66ed5855  : specializedProcess  ⊏⋆ᵣ  specializedBehavior
+
+
+--  ProcessStore is subTypeOf ClassOfIndividual
+st-e4c003255ed1f037-6aa8cbcb65b32971 : ProcessStore ⊏ₑ ClassOfIndividual
+st-e4c003255ed1f037-6aa8cbcb65b32971 = polySubTypeOf-identity
+
+--  ProcessStore is aspectSubTypeOf UnboundedMember
+st-e4c003255ed1f037-8cfaf71a6852b042 : ProcessStore ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-e4c003255ed1f037-8cfaf71a6852b042 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfProcessStore :  Linkage ActionProcessType ProcessStore
+membershipOfProcessStore = make_upwardNestingRelation "processStore membership" "nested processStore"
+
+-- Aggregation relation
+aggregationOfInformationDomainClassProcessStore :  Linkage ProcessStore InformationDomainClass
+aggregationOfInformationDomainClassProcessStore = make_Relation "InformationDomainClass aggregation" "aggregated InformationDomainClass"
+
+{- processStore : derived relation obtained by composing
+   membershipOfProcessStore and aggregationOfInformationDomainClassProcessStore
+   It directly links an Action Process Type to the final aggregated InformationDomainClass
+   hiding the reifying ProcessStore
+-}
+processStore : Linkage ActionProcessType InformationDomainClass
+processStore = membershipOfProcessStore  ∘  aggregationOfInformationDomainClassProcessStore
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Realized Proces: -}
@@ -222,3 +214,11 @@ realizedProces = make_subTypeOf "Realized Proces" "Realized Proces"
 
 postulate -- realizedProces is subTypeOf realizedBehavior
   st-325a3a1466f35b22-2b5b45a466ed5920  : realizedProces  ⊏⋆ᵣ  realizedBehavior
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Process: -}
+specializedProcess :  Linkage ActionProcessType ActionProcessType
+specializedProcess = make_subTypeOf "Specialized Process" "Specialized Process"
+
+postulate -- specializedProcess is subTypeOf specializedBehavior
+  st-325a376e66f345e2-2b5b452d66ed5855  : specializedProcess  ⊏⋆ᵣ  specializedBehavior
