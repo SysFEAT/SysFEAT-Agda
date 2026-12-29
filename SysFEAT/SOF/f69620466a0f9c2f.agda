@@ -15,19 +15,20 @@ Documentation : https://framework.sysfeat.com/pages/f69620466a0f9c2f.htm
 module SysFEAT.SOF.f69620466a0f9c2f where -- ========== AssetCategorizationSchema
 
 open import Agda.Primitive
-open import SysFEAT.SOF.0eb97aff6855cd23 public -- ModelCategorizationBlock
 open import SysFEAT.UpperOntology.220d23706ad71311 public -- CategorizationSchema
+open import SysFEAT.SOF.0eb97aff6855cd23 public -- ModelCategorizationBlock
 
 AssetCategorizationSchema : ∀ (u : Level) → MetaClass (lsuc(lsuc u))
 AssetCategorizationSchema u = MetaClass (lsuc  u)
 
 
---  AssetCategorizationSchema is subTypeOf ModelCategorizationBlock
-st-f69620466a0f9c2f-0eb97aff6855cd23 : ∀ {u v} → AssetCategorizationSchema u ⊏⋆ₑ ModelCategorizationBlock (lsuc(lsuc(lsuc( v))))
-st-f69620466a0f9c2f-0eb97aff6855cd23 = trivialPolySubTypeOfEntity
-
 --  AssetCategorizationSchema is subTypeOf CategorizationSchema
 st-f69620466a0f9c2f-220d23706ad71311 : ∀ {u v} → AssetCategorizationSchema u ⊏⋆ₑ CategorizationSchema v
 st-f69620466a0f9c2f-220d23706ad71311 = trivialPolySubTypeOfEntity
 
+--  AssetCategorizationSchema is subTypeOf ModelCategorizationBlock
+st-f69620466a0f9c2f-0eb97aff6855cd23 : ∀ {u v} → AssetCategorizationSchema u ⊏⋆ₑ ModelCategorizationBlock (lsuc(lsuc(lsuc( v))))
+st-f69620466a0f9c2f-0eb97aff6855cd23 = trivialPolySubTypeOfEntity
 
+
+-- == Relations =======================

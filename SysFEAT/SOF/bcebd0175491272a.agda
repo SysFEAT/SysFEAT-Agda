@@ -20,8 +20,8 @@ module SysFEAT.SOF.bcebd0175491272a where -- ========== Stakeholder
 
 open import Agda.Primitive
 open import SysFEAT.SOF.6662916b68dd5f84 public -- GovernanceInstrument
-open import SysFEAT.UpperOntology.29cd2db0661546c4 public -- IndividualState
 open import SysFEAT.SOF.c7dad03f5ae92ae9 public -- PurposefulAgent
+open import SysFEAT.UpperOntology.29cd2db0661546c4 public -- IndividualState
 
 Stakeholder : StateClass
 Stakeholder = IndividualState
@@ -31,13 +31,13 @@ Stakeholder = IndividualState
 st-bcebd0175491272a-6662916b68dd5f84 : Stakeholder ⊏ₐₑ GovernanceInstrument lzero
 st-bcebd0175491272a-6662916b68dd5f84 = polySubTypeOf-identity
 
---  Stakeholder is subTypeOf IndividualState
-st-bcebd0175491272a-29cd2db0661546c4 : Stakeholder ⊏ₑ IndividualState
-st-bcebd0175491272a-29cd2db0661546c4 = polySubTypeOf-identity
-
 --  Stakeholder is subTypeOf PurposefulAgent
 st-bcebd0175491272a-c7dad03f5ae92ae9 : Stakeholder ⊏ₑ PurposefulAgent
 st-bcebd0175491272a-c7dad03f5ae92ae9 = polySubTypeOf-identity
+
+--  Stakeholder is subTypeOf IndividualState
+st-bcebd0175491272a-29cd2db0661546c4 : Stakeholder ⊏ₑ IndividualState
+st-bcebd0175491272a-29cd2db0661546c4 = polySubTypeOf-identity
 
 
 -- == Relations =======================

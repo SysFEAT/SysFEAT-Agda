@@ -19,9 +19,9 @@ module SysFEAT.SOF.9e3837e46192fcad where -- ========== IndividualAgent
 
 open import Agda.Primitive
 open import SysFEAT.SOF.9f61cf9166833fb7 public -- IndividualOperatingAsset
-open import SysFEAT.SOF.79368381561716a6 public -- AgentType
 open import SysFEAT.SOF.a273b4f465b7a81f public -- IndividualProcess
 open import SysFEAT.SOF.0ce825456b186602 public -- ServiceInterchange
+open import SysFEAT.SOF.79368381561716a6 public -- AgentType
 
 IndividualAgent : AgentType
 IndividualAgent = IndividualOperatingAsset
@@ -37,10 +37,42 @@ postulate -- IndividualAgent is PowerInstanceOf Agent Type
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Agent Part: 
+An Agent Part is an Individual Operating Part whose spatio-temporal extent coincides exactly with that of its part Agent Part.The spatio-temporal extent of the whole Individual Agent encompasses at least the mereological sum of its Agent Parts, as connected by its Interaction Channel.
+-}
+-- Aggregate Member : Agent Part
+AgentPart : AgentPartType
+AgentPart = IndividualOperatingPart
+
+
+
+--  AgentPart is subTypeOf IndividualOperatingPart
+st-9d389f6761c4127d-d8ee780d68d224c2 : AgentPart ⊏ₑ IndividualOperatingPart
+st-9d389f6761c4127d-d8ee780d68d224c2 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfAgentPart :  Linkage IndividualAgent AgentPart
+membershipOfAgentPart = make_upwardNestingRelation "agentPart membership" "nested agentPart"
+
+-- Aggregation relation
+aggregationOfIndividualAgentAgentPart :  Linkage AgentPart IndividualAgent
+aggregationOfIndividualAgentAgentPart = make_Relation "IndividualAgent aggregation" "aggregated IndividualAgent"
+
+{- agentPart : derived relation obtained by composing
+   membershipOfAgentPart and aggregationOfIndividualAgentAgentPart
+   It directly links an Individual Agent to the final aggregated IndividualAgent
+   hiding the reifying AgentPart
+-}
+agentPart : Linkage IndividualAgent IndividualAgent
+agentPart = membershipOfAgentPart  ∘  aggregationOfIndividualAgentAgentPart
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Performed Process: -}
 -- Aggregate Member : Performed Process
-PerformedProcess : ClassOfBoundedIndividualPart
-PerformedProcess = BoundedIndividualPart
+PerformedProcess : AssetPartType
+PerformedProcess = AssetPart
 
 
 
@@ -93,37 +125,5 @@ aggregationOfServiceInterchangeInteractionChannel = make_Relation "ServiceInterc
 -}
 interactionChannel : Linkage IndividualAgent ServiceInterchange
 interactionChannel = membershipOfInteractionChannel  ∘  aggregationOfServiceInterchangeInteractionChannel
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Agent Part: 
-An Agent Part is an Individual Operating Part whose spatio-temporal extent coincides exactly with that of its part Agent Part.The spatio-temporal extent of the whole Individual Agent encompasses at least the mereological sum of its Agent Parts, as connected by its Interaction Channel.
--}
--- Aggregate Member : Agent Part
-AgentPart : AgentPartType
-AgentPart = IndividualOperatingPart
-
-
-
---  AgentPart is subTypeOf IndividualOperatingPart
-st-9d389f6761c4127d-d8ee780d68d224c2 : AgentPart ⊏ₑ IndividualOperatingPart
-st-9d389f6761c4127d-d8ee780d68d224c2 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfAgentPart :  Linkage IndividualAgent AgentPart
-membershipOfAgentPart = make_upwardNestingRelation "agentPart membership" "nested agentPart"
-
--- Aggregation relation
-aggregationOfIndividualAgentAgentPart :  Linkage AgentPart IndividualAgent
-aggregationOfIndividualAgentAgentPart = make_Relation "IndividualAgent aggregation" "aggregated IndividualAgent"
-
-{- agentPart : derived relation obtained by composing
-   membershipOfAgentPart and aggregationOfIndividualAgentAgentPart
-   It directly links an Individual Agent to the final aggregated IndividualAgent
-   hiding the reifying AgentPart
--}
-agentPart : Linkage IndividualAgent IndividualAgent
-agentPart = membershipOfAgentPart  ∘  aggregationOfIndividualAgentAgentPart
 
 

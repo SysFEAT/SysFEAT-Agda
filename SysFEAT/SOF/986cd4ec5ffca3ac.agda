@@ -57,13 +57,13 @@ BehaviorOrdering = ClassOfIndividual
 
 
 
---  BehaviorOrdering is subTypeOf OperatingAssetConnector
-st-1144aedf6b1f49ca-11441a416b1f40cc : BehaviorOrdering ⊏ₑ OperatingAssetConnector
-st-1144aedf6b1f49ca-11441a416b1f40cc = polySubTypeOf-identity
-
 --  BehaviorOrdering is subTypeOf TemporalOrderingType
 st-1144aedf6b1f49ca-2557481f6758a91a : BehaviorOrdering ⊏ₑ TemporalOrderingType
 st-1144aedf6b1f49ca-2557481f6758a91a = polySubTypeOf-identity
+
+--  BehaviorOrdering is subTypeOf OperatingAssetConnector
+st-1144aedf6b1f49ca-11441a416b1f40cc : BehaviorOrdering ⊏ₑ OperatingAssetConnector
+st-1144aedf6b1f49ca-11441a416b1f40cc = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfBehaviorOrdering :  Linkage BehaviorType BehaviorOrdering

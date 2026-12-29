@@ -15,20 +15,20 @@ Documentation : https://framework.sysfeat.com/pages/0520200666475f86.htm
 module SysFEAT.SOF.0520200666475f86 where -- ========== TimeboundInitiative
 
 open import Agda.Primitive
-open import SysFEAT.SOF.0ffeec41600be08a public -- Initiative
 open import SysFEAT.UpperOntology.342f74b166156e02 public -- WholeLifeIndividual
+open import SysFEAT.SOF.0ffeec41600be08a public -- Initiative
 
 TimeboundInitiative : WholeLifeClass
 TimeboundInitiative = WholeLifeIndividual
 
 
---  TimeboundInitiative is subTypeOf Initiative
-st-0520200666475f86-0ffeec41600be08a : TimeboundInitiative ⊏ₑ Initiative
-st-0520200666475f86-0ffeec41600be08a = polySubTypeOf-identity
-
 --  TimeboundInitiative is subTypeOf WholeLifeIndividual
 st-0520200666475f86-342f74b166156e02 : TimeboundInitiative ⊏ₑ WholeLifeIndividual
 st-0520200666475f86-342f74b166156e02 = polySubTypeOf-identity
+
+--  TimeboundInitiative is subTypeOf Initiative
+st-0520200666475f86-0ffeec41600be08a : TimeboundInitiative ⊏ₑ Initiative
+st-0520200666475f86-0ffeec41600be08a = polySubTypeOf-identity
 
 
 -- == Relations =======================

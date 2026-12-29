@@ -16,8 +16,8 @@ module SysFEAT.SOF.0c4559c86a033792 where -- ========== OperatingAsset
 
 open import Agda.Primitive
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
-open import SysFEAT.SOF.0e0c12ee6afb4347 public -- SystemicFamily
 open import SysFEAT.SOF.1a461dd76afb55cd public -- ConceptualizationFamily
+open import SysFEAT.SOF.0e0c12ee6afb4347 public -- SystemicFamily
 
 OperatingAsset : ∀ (u : Level) → ClassOfMixedOrderEntity u
 OperatingAsset u = MixedOrderEntity u

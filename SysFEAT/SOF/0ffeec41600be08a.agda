@@ -21,10 +21,10 @@ open import Agda.Primitive
 open import SysFEAT.UpperOntology.23d5aa4868513f43 public -- BlockCollection
 open import SysFEAT.SOF.01ce05f9685979d8 public -- InitiativeBlock
 open import SysFEAT.UpperOntology.28f07b2354be0d69 public -- BoundedIndividual
+open import SysFEAT.SOF.c7dad03f5ae92ae9 public -- PurposefulAgent
+open import SysFEAT.SOF.a273b4f465b7a81f public -- IndividualProcess
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
-open import SysFEAT.SOF.a273b4f465b7a81f public -- IndividualProcess
-open import SysFEAT.SOF.c7dad03f5ae92ae9 public -- PurposefulAgent
 
 Initiative : ClassOfBoundedIndividual
 Initiative = BoundedIndividual
@@ -44,6 +44,46 @@ st-0ffeec41600be08a-28f07b2354be0d69 = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Steering Authority: -}
+steeringAuthority :  Linkage Initiative PurposefulAgent
+steeringAuthority = make_holonymyRelation "Steering Authority" "Steering Authority"
+
+postulate -- steeringAuthority is subTypeOf referenceHolonymy
+  st-b2f2d64d5f47e364-9653a95669701e02  : steeringAuthority  ⊏⋆ᵣ  referenceHolonymy
+
+-- -------------------------------------------------------------------------------------------- 
+{- Course of Action: 
+A plan recognized by an enterprise as being essential to achieving its goals - i.e. a strategic specification of what the enterprise does. In other words, a Course of Action channels efforts towards Desired Results.Business Capabilities might be required by an Enterprise to conduct its Courses of Action.
+-}
+-- Aggregate Member : Course of Action
+CourseOfAction : ClassOfBoundedIndividualPart
+CourseOfAction = BoundedIndividualPart
+
+
+
+--  CourseOfAction is subTypeOf BoundedIndividualPart
+st-a56baa0c689c4e7a-c2f2c9a166ea50e2 : CourseOfAction ⊏ₑ BoundedIndividualPart
+st-a56baa0c689c4e7a-c2f2c9a166ea50e2 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfCourseOfAction :  Linkage Initiative CourseOfAction
+membershipOfCourseOfAction = make_upwardNestingRelation "courseOfAction membership" "nested courseOfAction"
+
+-- Aggregation relation
+aggregationOfIndividualProcessCourseOfAction :  Linkage CourseOfAction IndividualProcess
+aggregationOfIndividualProcessCourseOfAction = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
+
+{- courseOfAction : derived relation obtained by composing
+   membershipOfCourseOfAction and aggregationOfIndividualProcessCourseOfAction
+   It directly links an Initiative to the final aggregated IndividualProcess
+   hiding the reifying CourseOfAction
+-}
+courseOfAction : Linkage Initiative IndividualProcess
+courseOfAction = membershipOfCourseOfAction  ∘  aggregationOfIndividualProcessCourseOfAction
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Desired Result: -}
@@ -85,13 +125,13 @@ InitiativeSubject u = MixedOrderEntity u
 
 
 
---  InitiativeSubject is subTypeOf UnboundedMember
-st-0f642fd06859b0d5-8cfaf71a6852b042 : ∀ {u v} → InitiativeSubject u ⊏⋆ₑ UnboundedMember v
-st-0f642fd06859b0d5-8cfaf71a6852b042 = trivialPolySubTypeOfEntity
-
 --  InitiativeSubject is subTypeOf MixedOrderEntity
 st-0f642fd06859b0d5-6ef572f868f1366f : ∀ {u v} → InitiativeSubject u ⊏⋆ₑ MixedOrderEntity v
 st-0f642fd06859b0d5-6ef572f868f1366f = trivialPolySubTypeOfEntity
+
+--  InitiativeSubject is subTypeOf UnboundedMember
+st-0f642fd06859b0d5-8cfaf71a6852b042 : ∀ {u v} → InitiativeSubject u ⊏⋆ₑ UnboundedMember v
+st-0f642fd06859b0d5-8cfaf71a6852b042 = trivialPolySubTypeOfEntity
 
 -- Membership relation
 membershipOfInitiativeSubject : ∀ {u} →  Linkage Initiative (InitiativeSubject u)
@@ -110,43 +150,3 @@ initiativeSubject : ∀ {w} → Linkage Initiative (AssetBlock w)
 initiativeSubject {w}  = membershipOfInitiativeSubject  ∘  aggregationOfAssetBlockInitiativeSubject {w} 
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Course of Action: 
-A plan recognized by an enterprise as being essential to achieving its goals - i.e. a strategic specification of what the enterprise does. In other words, a Course of Action channels efforts towards Desired Results.Business Capabilities might be required by an Enterprise to conduct its Courses of Action.
--}
--- Aggregate Member : Course of Action
-CourseOfAction : ClassOfBoundedIndividualPart
-CourseOfAction = BoundedIndividualPart
-
-
-
---  CourseOfAction is subTypeOf BoundedIndividualPart
-st-a56baa0c689c4e7a-c2f2c9a166ea50e2 : CourseOfAction ⊏ₑ BoundedIndividualPart
-st-a56baa0c689c4e7a-c2f2c9a166ea50e2 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfCourseOfAction :  Linkage Initiative CourseOfAction
-membershipOfCourseOfAction = make_upwardNestingRelation "courseOfAction membership" "nested courseOfAction"
-
--- Aggregation relation
-aggregationOfIndividualProcessCourseOfAction :  Linkage CourseOfAction IndividualProcess
-aggregationOfIndividualProcessCourseOfAction = make_Relation "IndividualProcess aggregation" "aggregated IndividualProcess"
-
-{- courseOfAction : derived relation obtained by composing
-   membershipOfCourseOfAction and aggregationOfIndividualProcessCourseOfAction
-   It directly links an Initiative to the final aggregated IndividualProcess
-   hiding the reifying CourseOfAction
--}
-courseOfAction : Linkage Initiative IndividualProcess
-courseOfAction = membershipOfCourseOfAction  ∘  aggregationOfIndividualProcessCourseOfAction
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Steering Authority: -}
-steeringAuthority :  Linkage Initiative PurposefulAgent
-steeringAuthority = make_holonymyRelation "Steering Authority" "Steering Authority"
-
-postulate -- steeringAuthority is subTypeOf referenceHolonymy
-  st-b2f2d64d5f47e364-9653a95669701e02  : steeringAuthority  ⊏⋆ᵣ  referenceHolonymy

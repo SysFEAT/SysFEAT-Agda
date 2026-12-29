@@ -15,21 +15,21 @@ Documentation : https://framework.sysfeat.com/pages/66628b5668dd5a25.htm
 module SysFEAT.SOF.66628b5668dd5a25 where -- ========== AppraisalOption
 
 open import Agda.Primitive
-open import SysFEAT.SOF.66628bbe68dd5bef public -- GovernanceProperty
 open import SysFEAT.SOF.6662916b68dd5f84 public -- GovernanceInstrument
+open import SysFEAT.SOF.66628bbe68dd5bef public -- GovernanceProperty
 open import SysFEAT.SOF.366c3ea8675c13e2 public -- AppraisalType
 
 AppraisalOption : PropertyType
 AppraisalOption = Property
 
 
---  AppraisalOption is subTypeOf GovernanceProperty
-st-66628b5668dd5a25-66628bbe68dd5bef : AppraisalOption ⊏ₑ GovernanceProperty
-st-66628b5668dd5a25-66628bbe68dd5bef = polySubTypeOf-identity
-
 --  AppraisalOption is aspectSubTypeOf GovernanceInstrument
 st-66628b5668dd5a25-6662916b68dd5f84 : AppraisalOption ⊏ₐₑ GovernanceInstrument (lsuc( lzero))
 st-66628b5668dd5a25-6662916b68dd5f84 = polySubTypeOf-identity
+
+--  AppraisalOption is subTypeOf GovernanceProperty
+st-66628b5668dd5a25-66628bbe68dd5bef : AppraisalOption ⊏ₑ GovernanceProperty
+st-66628b5668dd5a25-66628bbe68dd5bef = polySubTypeOf-identity
 
 
 -- == Relations =======================

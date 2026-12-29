@@ -54,4 +54,4 @@ importedInformationDictionary :  Linkage InformationDictionary InformationDictio
 importedInformationDictionary = make_Relation "Imported Information Dictionary" "Imported Information Dictionary"
 
 postulate -- importedInformationDictionary is subTypeOf importedModelContainer
-  st-0f64145168598226-0eb97ce26855cf57  : importedInformationDictionary  ⊏⋆ᵣ  importedModelContainer {lsuc(lsuc(lzero))} {lsuc(lsuc(lzero))}
+  st-0f64145168598226-0eb97ce26855cf57  : importedInformationDictionary  ⊏⋆ᵣ  importedModelContainer {lzero} {lzero}

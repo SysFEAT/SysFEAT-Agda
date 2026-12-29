@@ -24,20 +24,16 @@ External references:
 module SysFEAT.SOF.515c13db68953887 where -- ========== Capability
 
 open import Agda.Primitive
-open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
 open import SysFEAT.SOF.515c6a856893324e public -- AssetProperty
 open import SysFEAT.UpperOntology.3e525e406ab05b0d public -- CompositeProperty
+open import SysFEAT.SOF.0eb95f356855bf94 public -- AssetBlock
+open import SysFEAT.SOF.190c7429689664b5 public -- Policy
 open import SysFEAT.SOF.a4a5b3f855585ce1 public -- AssetType
 open import SysFEAT.SOF.114418a56b1f3b6c public -- CapabilityMetaClass
-open import SysFEAT.SOF.190c7429689664b5 public -- Policy
 
 Capability : CapabilityMetaClass
 Capability = AssetProperty
 
-
---  Capability is aspectSubTypeOf AssetBlock
-st-515c13db68953887-0eb95f356855bf94 : Capability ⊏ₐₑ AssetBlock (lsuc( lzero))
-st-515c13db68953887-0eb95f356855bf94 = polySubTypeOf-identity
 
 --  Capability is subTypeOf AssetProperty
 st-515c13db68953887-515c6a856893324e : Capability ⊏ₑ AssetProperty
@@ -47,46 +43,14 @@ st-515c13db68953887-515c6a856893324e = polySubTypeOf-identity
 st-515c13db68953887-3e525e406ab05b0d : Capability ⊏ₑ CompositeProperty
 st-515c13db68953887-3e525e406ab05b0d = polySubTypeOf-identity
 
+--  Capability is aspectSubTypeOf AssetBlock
+st-515c13db68953887-0eb95f356855bf94 : Capability ⊏ₐₑ AssetBlock (lsuc( lzero))
+st-515c13db68953887-0eb95f356855bf94 = polySubTypeOf-identity
+
 postulate -- Capability is PowerInstanceOf Capability MetaClass
   pi-114418b16b1f3c22 : Capability ∷ₚₑ CapabilityMetaClass
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Outcome Production: 
-Asset Type or state of Asset Type that  Operating Asset Types having the Capability are capable to produce.
--}
--- Aggregate Member : Outcome Production
-OutcomeProduction : SecondOrderClass
-OutcomeProduction = FirstOrderClass
-
-
-
---  OutcomeProduction is subTypeOf FirstOrderClass
-st-01f11a37689b6677-c463c6106aa23c35 : OutcomeProduction ⊏ₑ FirstOrderClass
-st-01f11a37689b6677-c463c6106aa23c35 = polySubTypeOf-identity
-
---  OutcomeProduction is aspectSubTypeOf UnboundedMember
-st-01f11a37689b6677-8cfaf71a6852b042 : OutcomeProduction ⊏ₐₑ UnboundedMember (lsuc( lzero))
-st-01f11a37689b6677-8cfaf71a6852b042 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfOutcomeProduction :  Linkage Capability OutcomeProduction
-membershipOfOutcomeProduction = make_upwardNestingRelation "outcomeProduction membership" "nested outcomeProduction"
-
--- Aggregation relation
-aggregationOfAssetTypeOutcomeProduction :  Linkage OutcomeProduction AssetType
-aggregationOfAssetTypeOutcomeProduction = make_Relation "AssetType aggregation" "aggregated AssetType"
-
-{- outcomeProduction : derived relation obtained by composing
-   membershipOfOutcomeProduction and aggregationOfAssetTypeOutcomeProduction
-   It directly links an Capability to the final aggregated AssetType
-   hiding the reifying OutcomeProduction
--}
-outcomeProduction : Linkage Capability AssetType
-outcomeProduction = membershipOfOutcomeProduction  ∘  aggregationOfAssetTypeOutcomeProduction
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Constraining Policy: 
@@ -98,13 +62,13 @@ ConstrainingPolicy = Property
 
 
 
---  ConstrainingPolicy is subTypeOf AssetProperty
-st-e3d09f336b2f67bb-515c6a856893324e : ConstrainingPolicy ⊏ₑ AssetProperty
-st-e3d09f336b2f67bb-515c6a856893324e = polySubTypeOf-identity
-
 --  ConstrainingPolicy is aspectSubTypeOf UnboundedMember
 st-e3d09f336b2f67bb-8cfaf71a6852b042 : ConstrainingPolicy ⊏ₐₑ UnboundedMember (lsuc( lzero))
 st-e3d09f336b2f67bb-8cfaf71a6852b042 = polySubTypeOf-identity
+
+--  ConstrainingPolicy is subTypeOf AssetProperty
+st-e3d09f336b2f67bb-515c6a856893324e : ConstrainingPolicy ⊏ₑ AssetProperty
+st-e3d09f336b2f67bb-515c6a856893324e = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfConstrainingPolicy :  Linkage Capability ConstrainingPolicy
@@ -127,12 +91,40 @@ postulate -- constrainingPolicy is subTypeOf specializedAssetProperty
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Specialized Capability: -}
-specializedCapability :  Linkage Capability Capability
-specializedCapability = make_subTypeOf "Specialized Capability" "Specialized Capability"
+{- Outcome Production: 
+Asset Type or state of Asset Type that  Operating Asset Types having the Capability are capable to produce.
+-}
+-- Aggregate Member : Outcome Production
+OutcomeProduction : SecondOrderClass
+OutcomeProduction = FirstOrderClass
 
-postulate -- specializedCapability is subTypeOf specializedProperty
-  st-01f11e77689b6b10-1662112a68925f90  : specializedCapability  ⊏⋆ᵣ  specializedProperty
+
+
+--  OutcomeProduction is aspectSubTypeOf UnboundedMember
+st-01f11a37689b6677-8cfaf71a6852b042 : OutcomeProduction ⊏ₐₑ UnboundedMember (lsuc( lzero))
+st-01f11a37689b6677-8cfaf71a6852b042 = polySubTypeOf-identity
+
+--  OutcomeProduction is subTypeOf FirstOrderClass
+st-01f11a37689b6677-c463c6106aa23c35 : OutcomeProduction ⊏ₑ FirstOrderClass
+st-01f11a37689b6677-c463c6106aa23c35 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfOutcomeProduction :  Linkage Capability OutcomeProduction
+membershipOfOutcomeProduction = make_upwardNestingRelation "outcomeProduction membership" "nested outcomeProduction"
+
+-- Aggregation relation
+aggregationOfAssetTypeOutcomeProduction :  Linkage OutcomeProduction AssetType
+aggregationOfAssetTypeOutcomeProduction = make_Relation "AssetType aggregation" "aggregated AssetType"
+
+{- outcomeProduction : derived relation obtained by composing
+   membershipOfOutcomeProduction and aggregationOfAssetTypeOutcomeProduction
+   It directly links an Capability to the final aggregated AssetType
+   hiding the reifying OutcomeProduction
+-}
+outcomeProduction : Linkage Capability AssetType
+outcomeProduction = membershipOfOutcomeProduction  ∘  aggregationOfAssetTypeOutcomeProduction
+
+
 
 -- -------------------------------------------------------------------------------------------- 
 {- Capability Part: 
@@ -144,13 +136,13 @@ CapabilityPart = Property
 
 
 
---  CapabilityPart is subTypeOf PropertyPart
-st-01f11c59689b68fe-3e5261066ab05e0f : CapabilityPart ⊏ₑ PropertyPart
-st-01f11c59689b68fe-3e5261066ab05e0f = polySubTypeOf-identity
-
 --  CapabilityPart is aspectSubTypeOf UnboundedMember
 st-01f11c59689b68fe-8cfaf71a6852b042 : CapabilityPart ⊏ₐₑ UnboundedMember (lsuc( lzero))
 st-01f11c59689b68fe-8cfaf71a6852b042 = polySubTypeOf-identity
+
+--  CapabilityPart is subTypeOf PropertyPart
+st-01f11c59689b68fe-3e5261066ab05e0f : CapabilityPart ⊏ₑ PropertyPart
+st-01f11c59689b68fe-3e5261066ab05e0f = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfCapabilityPart :  Linkage Capability CapabilityPart
@@ -169,3 +161,11 @@ capabilityPart : Linkage Capability Capability
 capabilityPart = membershipOfCapabilityPart  ∘  aggregationOfCapabilityCapabilityPart
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Capability: -}
+specializedCapability :  Linkage Capability Capability
+specializedCapability = make_subTypeOf "Specialized Capability" "Specialized Capability"
+
+postulate -- specializedCapability is subTypeOf specializedProperty
+  st-01f11e77689b6b10-1662112a68925f90  : specializedCapability  ⊏⋆ᵣ  specializedProperty

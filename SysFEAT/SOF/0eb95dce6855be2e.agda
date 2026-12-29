@@ -17,8 +17,8 @@ External references:
 module SysFEAT.SOF.0eb95dce6855be2e where -- ========== ModelContainer
 
 open import Agda.Primitive
-open import SysFEAT.SOF.0eb95db46855bdd5 public -- ModelLexicalScope
 open import SysFEAT.UpperOntology.0eb93b4268549a66 public -- Container
+open import SysFEAT.SOF.0eb95db46855bdd5 public -- ModelLexicalScope
 open import SysFEAT.SOF.d745e99d6aa38a7a public -- Tag
 open import SysFEAT.SOF.0eb95e566855bed9 public -- ModelBuildingBlock
 open import SysFEAT.SOF.0eb97aff6855cd23 public -- ModelCategorizationBlock
@@ -27,13 +27,13 @@ ModelContainer : ∀ (u : Level) → ClassOfMixedOrderEntity u
 ModelContainer u = MixedOrderEntity u
 
 
---  ModelContainer is subTypeOf ModelLexicalScope
-st-0eb95dce6855be2e-0eb95db46855bdd5 : ∀ {u v} → ModelContainer u ⊏⋆ₑ ModelLexicalScope v
-st-0eb95dce6855be2e-0eb95db46855bdd5 = trivialPolySubTypeOfEntity
-
 --  ModelContainer is subTypeOf Container
 st-0eb95dce6855be2e-0eb93b4268549a66 : ∀ {u v} → ModelContainer u ⊏⋆ₑ Container v
 st-0eb95dce6855be2e-0eb93b4268549a66 = trivialPolySubTypeOfEntity
+
+--  ModelContainer is subTypeOf ModelLexicalScope
+st-0eb95dce6855be2e-0eb95db46855bdd5 : ∀ {u v} → ModelContainer u ⊏⋆ₑ ModelLexicalScope v
+st-0eb95dce6855be2e-0eb95db46855bdd5 = trivialPolySubTypeOfEntity
 
 
 -- == Relations =======================
@@ -67,3 +67,13 @@ packagedCategorizationBlock = make_nestingRelation "Packaged Categorization Bloc
 
 postulate -- packagedCategorizationBlock is subTypeOf scopedModelBlock
   st-0eb97c566855cef7-0eb96a306855c816  : ∀ {u v} → packagedCategorizationBlock {u} {v}  ⊏⋆ᵣ  scopedModelBlock {u} {v}
+
+-- -------------------------------------------------------------------------------------------- 
+{- Imported Model Container: 
+The Imported Model Container relationship extends the Model Lexical Scope of a Model Container to Model Building Blocks of the imported Model Container.
+-}
+importedModelContainer : ∀ {u v} →  Linkage (ModelContainer u) (ModelContainer v)
+importedModelContainer = make_Relation "Imported Model Container" "Imported Model Container"
+
+postulate -- importedModelContainer is subTypeOf importedContainer
+  st-0eb97ce26855cf57-0eb94b9b6854a563  : ∀ {u v} → importedModelContainer {u} {v}  ⊏⋆ᵣ  importedContainer {u} {v}

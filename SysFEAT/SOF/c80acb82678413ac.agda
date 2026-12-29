@@ -26,3 +26,4 @@ st-c80acb82678413ac-9429979a66823f90 : AgentLifeCycleEvent ⊏ₑ TemporalBoundi
 st-c80acb82678413ac-9429979a66823f90 = polySubTypeOf-identity
 
 
+-- == Relations =======================

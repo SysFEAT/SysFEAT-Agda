@@ -26,3 +26,4 @@ st-f6e6f86d6b240fdb-86b99dad6ac3265f : PolicyMetaClass ⊏ₑ ElementaryProperty
 st-f6e6f86d6b240fdb-86b99dad6ac3265f = polySubTypeOf-identity
 
 
+-- == Relations =======================

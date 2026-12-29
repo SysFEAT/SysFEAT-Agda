@@ -30,36 +30,6 @@ st-f4be37465ee1cba6-1737b76a5fe28204 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
-{- Finding: -}
--- Aggregate Member : Finding
-Finding : AssetPartType
-Finding = AssetPart
-
-
-
---  Finding is subTypeOf AssetPart
-st-8339882968e33e98-1e25f4626b32b4cd : Finding ⊏ₑ AssetPart
-st-8339882968e33e98-1e25f4626b32b4cd = polySubTypeOf-identity
-
--- Membership relation
-membershipOfFinding :  Linkage Audit Finding
-membershipOfFinding = make_upwardNestingRelation "finding membership" "nested finding"
-
--- Aggregation relation
-aggregationOfIndividualAssetFinding :  Linkage Finding IndividualAsset
-aggregationOfIndividualAssetFinding = make_Relation "IndividualAsset aggregation" "aggregated IndividualAsset"
-
-{- finding : derived relation obtained by composing
-   membershipOfFinding and aggregationOfIndividualAssetFinding
-   It directly links an Audit to the final aggregated IndividualAsset
-   hiding the reifying Finding
--}
-finding : Linkage Audit IndividualAsset
-finding = membershipOfFinding  ∘  aggregationOfIndividualAssetFinding
-
-
-
--- -------------------------------------------------------------------------------------------- 
 {- Audit Activity: -}
 -- Aggregate Member : Audit Activity
 AuditActivity : BehaviorPartType
@@ -86,5 +56,35 @@ aggregationOfAuditAuditActivity = make_Relation "Audit aggregation" "aggregated 
 -}
 auditActivity : Linkage Audit Audit
 auditActivity = membershipOfAuditActivity  ∘  aggregationOfAuditAuditActivity
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Finding: -}
+-- Aggregate Member : Finding
+Finding : AssetPartType
+Finding = AssetPart
+
+
+
+--  Finding is subTypeOf AssetPart
+st-8339882968e33e98-1e25f4626b32b4cd : Finding ⊏ₑ AssetPart
+st-8339882968e33e98-1e25f4626b32b4cd = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfFinding :  Linkage Audit Finding
+membershipOfFinding = make_upwardNestingRelation "finding membership" "nested finding"
+
+-- Aggregation relation
+aggregationOfIndividualAssetFinding :  Linkage Finding IndividualAsset
+aggregationOfIndividualAssetFinding = make_Relation "IndividualAsset aggregation" "aggregated IndividualAsset"
+
+{- finding : derived relation obtained by composing
+   membershipOfFinding and aggregationOfIndividualAssetFinding
+   It directly links an Audit to the final aggregated IndividualAsset
+   hiding the reifying Finding
+-}
+finding : Linkage Audit IndividualAsset
+finding = membershipOfFinding  ∘  aggregationOfIndividualAssetFinding
 
 
