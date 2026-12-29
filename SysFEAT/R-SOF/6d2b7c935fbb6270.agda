@@ -21,13 +21,14 @@ module SysFEAT.R-SOF.6d2b7c935fbb6270 where -- ========== DataAssetType
 open import Agda.Primitive
 open import SysFEAT.R-SOF.8f1c937168ca8195 public -- DataBlock
 open import SysFEAT.SOF.e6f250185f772ee1 public -- InformationAsset
+open import SysFEAT.R-SOF.9bec9fbf66fb0d6f public -- ResourceAssetType
 open import SysFEAT.C-SOF.229b34eb5b3f79d2 public -- ConceptualEntity
 
 DataAssetType : IndividualMetaClass
 DataAssetType = ClassOfIndividual
 
 
---  DataAssetType withAspect DataBlock
+--  DataAssetType is aspectSubTypeOf DataBlock
 st-6d2b7c935fbb6270-8f1c937168ca8195 : DataAssetType ⊏ₐₑ DataBlock (lsuc( lzero))
 st-6d2b7c935fbb6270-8f1c937168ca8195 = polySubTypeOf-identity
 
@@ -35,34 +36,12 @@ st-6d2b7c935fbb6270-8f1c937168ca8195 = polySubTypeOf-identity
 st-6d2b7c935fbb6270-e6f250185f772ee1 : DataAssetType ⊏ₑ InformationAsset
 st-6d2b7c935fbb6270-e6f250185f772ee1 = polySubTypeOf-identity
 
+--  DataAssetType is subTypeOf ResourceAssetType
+st-6d2b7c935fbb6270-9bec9fbf66fb0d6f : DataAssetType ⊏ₑ ResourceAssetType
+st-6d2b7c935fbb6270-9bec9fbf66fb0d6f = polySubTypeOf-identity
+
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Data Object Member: 
-A Data Object Member is a characteristic of an Information Asset].It can be either Relationship an or a Attribute.
--}
--- Aggregate Member : Data Object Member
-
-
-
--- Membership relation
-membershipOfDataObjectMember :  Linkage DataAssetType DataObjectMember
-membershipOfDataObjectMember = make_upwardNestingRelation "dataObjectMember membership" "nested dataObjectMember"
-
--- Aggregation relation
-aggregationOfDataAssetTypeDataObjectMember :  Linkage DataObjectMember DataAssetType
-aggregationOfDataAssetTypeDataObjectMember = make_Relation "DataAssetType aggregation" "aggregated DataAssetType"
-
-{- dataObjectMember : derived relation obtained by composing
-   membershipOfDataObjectMember and aggregationOfDataAssetTypeDataObjectMember
-   It directly links an Data Asset Type to the final aggregated DataAssetType
-   hiding the reifying DataObjectMember
--}
-dataObjectMember : Linkage DataAssetType DataAssetType
-dataObjectMember = membershipOfDataObjectMember  ∘  aggregationOfDataAssetTypeDataObjectMember
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Specialized Data Object: -}

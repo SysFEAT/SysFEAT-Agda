@@ -37,8 +37,14 @@ st-97f89a8865ae5279-0185cd936221bd72 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Technology Participant: -}
 -- Aggregate Member : Technology Participant
+TechnologyParticipant : IndividualMetaClass
+TechnologyParticipant = ClassOfIndividual
 
 
+
+--  TechnologyParticipant is subTypeOf ResourceBehaviorParticipant
+st-97f89bb365ae570f-e0e874626578a341 : TechnologyParticipant ⊏ₑ ResourceBehaviorParticipant
+st-97f89bb365ae570f-e0e874626578a341 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfTechnologyParticipant :  Linkage TechnologyBehavior TechnologyParticipant

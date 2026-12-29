@@ -17,10 +17,10 @@ module SysFEAT.R-SOF.230b35b461d8884d where -- ========== BusinessResourceIntera
 open import Agda.Primitive
 open import SysFEAT.R-SOF.b4ebbf3e5ffdccdf public -- BusinessBehavior
 open import SysFEAT.R-SOF.7d337d67628134c5 public -- ResourceInteractionProcess
-open import SysFEAT.C-SOF.f97e3146632b266e public -- ConceptualInteractionScenario
 open import SysFEAT.R-SOF.9dcea4535ec76e6c public -- BusinessOutcomeEvent
-open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
 open import SysFEAT.R-SOF.23bf9a7868ad2d94 public -- BusinessResourceRule
+open import SysFEAT.R-SOF.62466ea661b80d09 public -- BusinessOperatingAsset
+open import SysFEAT.C-SOF.f97e3146632b266e public -- ConceptualInteractionScenario
 
 BusinessResourceInteractionProcess : ResourceBehaviorMetaClass
 BusinessResourceInteractionProcess = ResourceBehaviorType
@@ -36,26 +36,6 @@ st-230b35b461d8884d-7d337d67628134c5 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Logical Scenario: -}
-realizedLogicalScenario :  Linkage BusinessResourceInteractionProcess ConceptualInteractionScenario
-realizedLogicalScenario = make_subTypeOf "Realized Logical Scenario" "Realized Logical Scenario"
-
-postulate -- realizedLogicalScenario is subTypeOf realizedEnterpriseScenario
-  st-332c48a266f17aef-325a3a1366f359ea  : realizedLogicalScenario  ⊏⋆ᵣ  realizedEnterpriseScenario
-postulate -- realizedLogicalScenario is subTypeOf realizedLogicalOperatingAsset
-  st-332c48a266f17aef-332c47ab66f17a2e  : realizedLogicalScenario  ⊏⋆ᵣ  realizedLogicalOperatingAsset
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Resource Scenario: -}
-specializedResourceScenario :  Linkage BusinessResourceInteractionProcess BusinessResourceInteractionProcess
-specializedResourceScenario = make_subTypeOf "Specialized Resource Scenario" "Specialized Resource Scenario"
-
-postulate -- specializedResourceScenario is subTypeOf specializedEnterpriseScenario
-  st-325a375b66f3402d-325a37b666f34c03  : specializedResourceScenario  ⊏⋆ᵣ  specializedEnterpriseScenario
-postulate -- specializedResourceScenario is subTypeOf specializedBusinessResourceBehavior
-  st-325a375b66f3402d-325a37b666f34b83  : specializedResourceScenario  ⊏⋆ᵣ  specializedBusinessResourceBehavior
 
 -- -------------------------------------------------------------------------------------------- 
 {- Resource Flow: -}
@@ -92,34 +72,14 @@ resourceFlow = membershipOfResourceFlow  ∘  aggregationOfBusinessOutcomeEventR
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Participant Business Agent: -}
--- Aggregate Member : Participant Business Agent
-ParticipantBusinessAgent : IndividualMetaClass
-ParticipantBusinessAgent = ClassOfIndividual
+{- Specialized Resource Scenario: -}
+specializedResourceScenario :  Linkage BusinessResourceInteractionProcess BusinessResourceInteractionProcess
+specializedResourceScenario = make_subTypeOf "Specialized Resource Scenario" "Specialized Resource Scenario"
 
-
-
---  ParticipantBusinessAgent is subTypeOf ResourceBehaviorParticipant
-st-230b35ed61d88944-e0e87af46578a950 : ParticipantBusinessAgent ⊏ₑ ResourceBehaviorParticipant
-st-230b35ed61d88944-e0e87af46578a950 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfParticipantBusinessAgent :  Linkage BusinessResourceInteractionProcess ParticipantBusinessAgent
-membershipOfParticipantBusinessAgent = make_upwardNestingRelation "participantBusinessAgent membership" "nested participantBusinessAgent"
-
--- Aggregation relation
-aggregationOfBusinessAgentTypeParticipantBusinessAgent :  Linkage ParticipantBusinessAgent BusinessAgentType
-aggregationOfBusinessAgentTypeParticipantBusinessAgent = make_Relation "BusinessAgentType aggregation" "aggregated BusinessAgentType"
-
-{- participantBusinessAgent : derived relation obtained by composing
-   membershipOfParticipantBusinessAgent and aggregationOfBusinessAgentTypeParticipantBusinessAgent
-   It directly links an Business Resource Interaction Process to the final aggregated BusinessAgentType
-   hiding the reifying ParticipantBusinessAgent
--}
-participantBusinessAgent : Linkage BusinessResourceInteractionProcess BusinessAgentType
-participantBusinessAgent = membershipOfParticipantBusinessAgent  ∘  aggregationOfBusinessAgentTypeParticipantBusinessAgent
-
-
+postulate -- specializedResourceScenario is subTypeOf specializedEnterpriseScenario
+  st-325a375b66f3402d-325a37b666f34c03  : specializedResourceScenario  ⊏⋆ᵣ  specializedEnterpriseScenario
+postulate -- specializedResourceScenario is subTypeOf specializedBusinessResourceBehavior
+  st-325a375b66f3402d-325a37b666f34b83  : specializedResourceScenario  ⊏⋆ᵣ  specializedBusinessResourceBehavior
 
 -- -------------------------------------------------------------------------------------------- 
 {- Business Rule Enforcement: -}
@@ -150,3 +110,43 @@ businessRuleEnforcement : Linkage BusinessResourceInteractionProcess BusinessRes
 businessRuleEnforcement = membershipOfBusinessRuleEnforcement  ∘  aggregationOfBusinessResourceRuleBusinessRuleEnforcement
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Participant Business Agent: -}
+-- Aggregate Member : Participant Business Agent
+ParticipantBusinessAgent : IndividualMetaClass
+ParticipantBusinessAgent = ClassOfIndividual
+
+
+
+--  ParticipantBusinessAgent is subTypeOf ResourceBehaviorParticipant
+st-230b35ed61d88944-e0e87af46578a950 : ParticipantBusinessAgent ⊏ₑ ResourceBehaviorParticipant
+st-230b35ed61d88944-e0e87af46578a950 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfParticipantBusinessAgent :  Linkage BusinessResourceInteractionProcess ParticipantBusinessAgent
+membershipOfParticipantBusinessAgent = make_upwardNestingRelation "participantBusinessAgent membership" "nested participantBusinessAgent"
+
+-- Aggregation relation
+aggregationOfBusinessOperatingAssetParticipantBusinessAgent :  Linkage ParticipantBusinessAgent BusinessOperatingAsset
+aggregationOfBusinessOperatingAssetParticipantBusinessAgent = make_Relation "BusinessOperatingAsset aggregation" "aggregated BusinessOperatingAsset"
+
+{- participantBusinessAgent : derived relation obtained by composing
+   membershipOfParticipantBusinessAgent and aggregationOfBusinessOperatingAssetParticipantBusinessAgent
+   It directly links an Business Resource Interaction Process to the final aggregated BusinessOperatingAsset
+   hiding the reifying ParticipantBusinessAgent
+-}
+participantBusinessAgent : Linkage BusinessResourceInteractionProcess BusinessOperatingAsset
+participantBusinessAgent = membershipOfParticipantBusinessAgent  ∘  aggregationOfBusinessOperatingAssetParticipantBusinessAgent
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Logical Scenario: -}
+realizedLogicalScenario :  Linkage BusinessResourceInteractionProcess ConceptualInteractionScenario
+realizedLogicalScenario = make_subTypeOf "Realized Logical Scenario" "Realized Logical Scenario"
+
+postulate -- realizedLogicalScenario is subTypeOf realizedEnterpriseScenario
+  st-332c48a266f17aef-325a3a1366f359ea  : realizedLogicalScenario  ⊏⋆ᵣ  realizedEnterpriseScenario
+postulate -- realizedLogicalScenario is subTypeOf realizedLogicalOperatingAsset
+  st-332c48a266f17aef-332c47ab66f17a2e  : realizedLogicalScenario  ⊏⋆ᵣ  realizedLogicalOperatingAsset

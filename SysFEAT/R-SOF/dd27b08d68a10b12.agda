@@ -31,8 +31,8 @@ st-dd27b08d68a10b12-dd265414689f5987 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- Technology Capability Part: -}
 -- Aggregate Member : Technology Capability Part
-TechnologyCapabilityPart : AbstractEntityMetaClass
-TechnologyCapabilityPart = ClassOfAbstractEntity
+TechnologyCapabilityPart : PropertyType
+TechnologyCapabilityPart = Property
 
 
 

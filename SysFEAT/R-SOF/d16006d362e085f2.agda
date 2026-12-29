@@ -17,8 +17,8 @@ module SysFEAT.R-SOF.d16006d362e085f2 where -- ========== TechnologyOperatingAss
 open import Agda.Primitive
 open import SysFEAT.R-SOF.f8e61da0621db6fa public -- ResourceOperatingAssetType
 open import SysFEAT.R-SOF.669abc806654e803 public -- TechnologyAssetType
-open import SysFEAT.R-SOF.d265d82a68b13af0 public -- TechnologyRule
 open import SysFEAT.R-SOF.dd27b08d68a10b12 public -- TechnologyCapability
+open import SysFEAT.R-SOF.d265d82a68b13af0 public -- TechnologyRule
 
 TechnologyOperatingAsset : BoundedIndividualMetaClass
 TechnologyOperatingAsset = ClassOfBoundedIndividual
@@ -34,36 +34,6 @@ st-d16006d362e085f2-669abc806654e803 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Technology Rule Enforcement: -}
--- Aggregate Member : Technology Rule Enforcement
-TechnologyRuleEnforcement : PropertyType
-TechnologyRuleEnforcement = Property
-
-
-
---  TechnologyRuleEnforcement is subTypeOf ResourceRuleEnforcement
-st-d265d83268b13b1d-07b60bd468a50731 : TechnologyRuleEnforcement ⊏ₑ ResourceRuleEnforcement
-st-d265d83268b13b1d-07b60bd468a50731 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfTechnologyRuleEnforcement :  Linkage TechnologyOperatingAsset TechnologyRuleEnforcement
-membershipOfTechnologyRuleEnforcement = make_upwardNestingRelation "technologyRuleEnforcement membership" "nested technologyRuleEnforcement"
-
--- Aggregation relation
-aggregationOfTechnologyRuleTechnologyRuleEnforcement :  Linkage TechnologyRuleEnforcement TechnologyRule
-aggregationOfTechnologyRuleTechnologyRuleEnforcement = make_Relation "TechnologyRule aggregation" "aggregated TechnologyRule"
-
-{- technologyRuleEnforcement : derived relation obtained by composing
-   membershipOfTechnologyRuleEnforcement and aggregationOfTechnologyRuleTechnologyRuleEnforcement
-   It directly links an Technology Operating Asset to the final aggregated TechnologyRule
-   hiding the reifying TechnologyRuleEnforcement
--}
-technologyRuleEnforcement : Linkage TechnologyOperatingAsset TechnologyRule
-technologyRuleEnforcement = membershipOfTechnologyRuleEnforcement  ∘  aggregationOfTechnologyRuleTechnologyRuleEnforcement
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Technology Operating Asset Part: -}
@@ -102,3 +72,33 @@ fulfilledTechnologyCapability = make_subTypeOf "Fulfilled Technology Capability"
 
 postulate -- fulfilledTechnologyCapability is subTypeOf fulfilledResourceCapability
   st-dd27b1d668a10d0a-dd265468689f5a22  : fulfilledTechnologyCapability  ⊏⋆ᵣ  fulfilledResourceCapability
+
+-- -------------------------------------------------------------------------------------------- 
+{- Technology Rule Enforcement: -}
+-- Aggregate Member : Technology Rule Enforcement
+TechnologyRuleEnforcement : PropertyType
+TechnologyRuleEnforcement = Property
+
+
+
+--  TechnologyRuleEnforcement is subTypeOf ResourceRuleEnforcement
+st-d265d83268b13b1d-07b60bd468a50731 : TechnologyRuleEnforcement ⊏ₑ ResourceRuleEnforcement
+st-d265d83268b13b1d-07b60bd468a50731 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfTechnologyRuleEnforcement :  Linkage TechnologyOperatingAsset TechnologyRuleEnforcement
+membershipOfTechnologyRuleEnforcement = make_upwardNestingRelation "technologyRuleEnforcement membership" "nested technologyRuleEnforcement"
+
+-- Aggregation relation
+aggregationOfTechnologyRuleTechnologyRuleEnforcement :  Linkage TechnologyRuleEnforcement TechnologyRule
+aggregationOfTechnologyRuleTechnologyRuleEnforcement = make_Relation "TechnologyRule aggregation" "aggregated TechnologyRule"
+
+{- technologyRuleEnforcement : derived relation obtained by composing
+   membershipOfTechnologyRuleEnforcement and aggregationOfTechnologyRuleTechnologyRuleEnforcement
+   It directly links an Technology Operating Asset to the final aggregated TechnologyRule
+   hiding the reifying TechnologyRuleEnforcement
+-}
+technologyRuleEnforcement : Linkage TechnologyOperatingAsset TechnologyRule
+technologyRuleEnforcement = membershipOfTechnologyRuleEnforcement  ∘  aggregationOfTechnologyRuleTechnologyRuleEnforcement
+
+

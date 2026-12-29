@@ -18,8 +18,8 @@ open import Agda.Primitive
 open import SysFEAT.R-SOF.2b6f33a561bae7ab public -- BusinessAgentEnvironment
 open import SysFEAT.R-SOF.278675d65b252f4d public -- BusinessSystem
 
-BusinessSystemEnvironment : IndividualMetaClass
-BusinessSystemEnvironment = ClassOfIndividual
+BusinessSystemEnvironment : OperatingEcoSystemMetaClass
+BusinessSystemEnvironment = OperatingEcoSystemType
 
 
 --  BusinessSystemEnvironment is subTypeOf BusinessAgentEnvironment

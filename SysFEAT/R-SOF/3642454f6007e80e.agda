@@ -34,7 +34,7 @@ postulate -- IndividualBusinessSystem is PowerInstanceOf Business System
 -- -------------------------------------------------------------------------------------------- 
 {- Individual System Component: -}
 -- Aggregate Member : Individual System Component
-IndividualSystemComponent : AgentTypePart
+IndividualSystemComponent : AgentPartType
 IndividualSystemComponent = AgentPart
 
 

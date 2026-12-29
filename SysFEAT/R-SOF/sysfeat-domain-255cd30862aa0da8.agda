@@ -14,11 +14,11 @@ Documentation : https://framework.sysfeat.com/pages/255cd30862aa0da8.htm
 module SysFEAT.R-SOF.sysfeat-domain-255cd30862aa0da8 where -- ========== SOF - Business System Operating Pattern
 
 open import SysFEAT.S-SOF.sysfeat-domain-75ef50ab620fb787 public -- EA Pattern - Physical Data Domain
-open import SysFEAT.SOF.sysfeat-domain-02af0a4b5a182417 public -- System Operating Framework - SOF
-open import SysFEAT.R-SOF.sysfeat-domain-d670b6155ffe8bb1 public -- SOF - Business Resource Operating Pattern (B-SOF)
-open import SysFEAT.R-SOF.sysfeat-domain-d160039d62e081a5 public -- SOF - Technology Operating Pattern - T-SOF
-open import SysFEAT.R-SOF.sysfeat-domain-2b58a67a5eec0662 public -- Data Domain
-open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets
+open import SysFEAT.SOF.sysfeat-domain-02af0a4b5a182417 public -- SOF - System Operating Framework
+open import SysFEAT.R-SOF.sysfeat-domain-d670b6155ffe8bb1 public -- B-SOF - Business Resource Operating Pattern
+open import SysFEAT.R-SOF.sysfeat-domain-d160039d62e081a5 public -- T-SOF - Technology Operating Pattern
+open import SysFEAT.R-SOF.sysfeat-domain-2b58a67a5eec0662 public -- Data Assets
+open import SysFEAT.SOF.sysfeat-domain-c30bd1505a5d97f9 public -- Architecture Assets and Properties
 
 open import SysFEAT.R-SOF.23bf9a5368ad2bdd public -- System Rule
 open import SysFEAT.R-SOF.df7ce6c363682f79 public -- Requirement

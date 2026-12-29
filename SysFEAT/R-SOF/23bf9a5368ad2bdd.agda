@@ -18,8 +18,8 @@ open import Agda.Primitive
 open import SysFEAT.R-SOF.23bf9a7868ad2d94 public -- BusinessResourceRule
 open import SysFEAT.R-SOF.6d2b7c935fbb6270 public -- DataAssetType
 
-SystemRule : AssetPropertyType
-SystemRule = AssetProperty
+SystemRule : BehaviorRuleMetaClass
+SystemRule = BehavioralRule
 
 
 --  SystemRule is subTypeOf BusinessResourceRule
@@ -32,8 +32,14 @@ st-23bf9a5368ad2bdd-23bf9a7868ad2d94 = polySubTypeOf-identity
 -- -------------------------------------------------------------------------------------------- 
 {- System Rule Subject: -}
 -- Aggregate Member : System Rule Subject
+SystemRuleSubject : IndividualMetaClass
+SystemRuleSubject = ClassOfIndividual
 
 
+
+--  SystemRuleSubject is subTypeOf DirectiveSubject
+st-23bf9d2f68ad3167-190c75cc689666a9 : SystemRuleSubject ⊏ₑ DirectiveSubject
+st-23bf9d2f68ad3167-190c75cc689666a9 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfSystemRuleSubject :  Linkage SystemRule SystemRuleSubject

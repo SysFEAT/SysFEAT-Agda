@@ -13,7 +13,7 @@ Documentation : https://framework.sysfeat.com/pages/7991a1776b234440.htm
 {-# OPTIONS --cubical --guardedness #-}
 module SysFEAT.R-SOF.sysfeat-domain-7991a1776b234440 where -- ========== Resource Categories
 
-open import SysFEAT.R-SOF.sysfeat-domain-e2ef086d62147802 public -- SOF - Resource System Operating Model (R-SOF)
+open import SysFEAT.R-SOF.sysfeat-domain-e2ef086d62147802 public -- R-SOF - Resource System Operating Model
 
 open import SysFEAT.R-SOF.340f52dc686212f5 public -- Physical Resource Type
 open import SysFEAT.R-SOF.c80afd2f6784305d public -- Intangible Resource Type

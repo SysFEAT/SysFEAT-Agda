@@ -22,7 +22,7 @@ ResourceCapability : CapabilityMetaClass
 ResourceCapability = Capability
 
 
---  ResourceCapability withAspect ResourceLevel
+--  ResourceCapability is aspectSubTypeOf ResourceLevel
 st-dd265414689f5987-1a461f766afb5920 : ResourceCapability ⊏ₐₑ ResourceLevel lzero
 st-dd265414689f5987-1a461f766afb5920 = polySubTypeOf-identity
 
@@ -46,8 +46,8 @@ postulate -- specializedResourceCapability is subTypeOf specializedCapability
 Aggregate Composition of a Resource Capability.
 -}
 -- Aggregate Member : Resource Capability Part
-ResourceCapabilityPart : AbstractEntityMetaClass
-ResourceCapabilityPart = ClassOfAbstractEntity
+ResourceCapabilityPart : PropertyType
+ResourceCapabilityPart = Property
 
 
 

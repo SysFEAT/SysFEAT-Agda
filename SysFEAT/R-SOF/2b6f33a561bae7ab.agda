@@ -17,11 +17,11 @@ module SysFEAT.R-SOF.2b6f33a561bae7ab where -- ========== BusinessAgentEnvironme
 open import Agda.Primitive
 open import SysFEAT.R-SOF.2b6f332061bae622 public -- BusinessResourceEcosystem
 open import SysFEAT.R-SOF.f8e62fc5621fdcf4 public -- ResourceOperatingEnvironment
-open import SysFEAT.C-SOF.7c4097c855271c8e public -- ConceptualEnvironment
 open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
+open import SysFEAT.C-SOF.7c4097c855271c8e public -- ConceptualEnvironment
 
-BusinessAgentEnvironment : IndividualMetaClass
-BusinessAgentEnvironment = ClassOfIndividual
+BusinessAgentEnvironment : OperatingEcoSystemMetaClass
+BusinessAgentEnvironment = OperatingEcoSystemType
 
 
 --  BusinessAgentEnvironment is subTypeOf BusinessResourceEcosystem
@@ -34,14 +34,6 @@ st-2b6f33a561bae7ab-f8e62fc5621fdcf4 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Logical Environment: -}
-realizedLogicalEnvironment :  Linkage BusinessAgentEnvironment ConceptualEnvironment
-realizedLogicalEnvironment = make_subTypeOf "Realized Logical Environment" "Realized Logical Environment"
-
-postulate -- realizedLogicalEnvironment is subTypeOf realizedEnterpriseEnvironment
-  st-325a3a1366f35a5e-325a3a1766f35d1f  : realizedLogicalEnvironment  ⊏⋆ᵣ  realizedEnterpriseEnvironment
 
 -- -------------------------------------------------------------------------------------------- 
 {- Specialized Resource Agent Environment: -}
@@ -84,6 +76,14 @@ partnerResourceAgent : Linkage BusinessAgentEnvironment BusinessAgentType
 partnerResourceAgent = membershipOfPartnerResourceAgent  ∘  aggregationOfBusinessAgentTypePartnerResourceAgent
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Logical Environment: -}
+realizedLogicalEnvironment :  Linkage BusinessAgentEnvironment ConceptualEnvironment
+realizedLogicalEnvironment = make_subTypeOf "Realized Logical Environment" "Realized Logical Environment"
+
+postulate -- realizedLogicalEnvironment is subTypeOf realizedEnterpriseEnvironment
+  st-325a3a1366f35a5e-325a3a1766f35d1f  : realizedLogicalEnvironment  ⊏⋆ᵣ  realizedEnterpriseEnvironment
 
 -- -------------------------------------------------------------------------------------------- 
 {- Subject Resource Agent: -}

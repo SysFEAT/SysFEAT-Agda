@@ -32,6 +32,58 @@ st-6246927f61b81996-62466ea661b80d09 = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- System Rule Enforcement: -}
+-- Aggregate Member : System Rule Enforcement
+SystemRuleEnforcement : PropertyType
+SystemRuleEnforcement = Property
+
+
+
+--  SystemRuleEnforcement is subTypeOf PolicyConformance
+st-23bf9c6468ad3095-01f1189f689b641d : SystemRuleEnforcement ⊏ₑ PolicyConformance
+st-23bf9c6468ad3095-01f1189f689b641d = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfSystemRuleEnforcement :  Linkage BusinessSystemAsset SystemRuleEnforcement
+membershipOfSystemRuleEnforcement = make_upwardNestingRelation "systemRuleEnforcement membership" "nested systemRuleEnforcement"
+
+-- Aggregation relation
+aggregationOfSystemRuleSystemRuleEnforcement :  Linkage SystemRuleEnforcement SystemRule
+aggregationOfSystemRuleSystemRuleEnforcement = make_Relation "SystemRule aggregation" "aggregated SystemRule"
+
+{- systemRuleEnforcement : derived relation obtained by composing
+   membershipOfSystemRuleEnforcement and aggregationOfSystemRuleSystemRuleEnforcement
+   It directly links an Business System Asset to the final aggregated SystemRule
+   hiding the reifying SystemRuleEnforcement
+-}
+systemRuleEnforcement : Linkage BusinessSystemAsset SystemRule
+systemRuleEnforcement = membershipOfSystemRuleEnforcement  ∘  aggregationOfSystemRuleSystemRuleEnforcement
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Business System Asset: -}
+specializedBusinessSystemAsset :  Linkage BusinessSystemAsset BusinessSystemAsset
+specializedBusinessSystemAsset = make_subTypeOf "Specialized Business System Asset" "Specialized Business System Asset"
+
+postulate -- specializedBusinessSystemAsset is subTypeOf specializedResourceAsset
+  st-325a37b966f34e1e-325a380e66f351f6  : specializedBusinessSystemAsset  ⊏⋆ᵣ  specializedResourceAsset
+
+-- -------------------------------------------------------------------------------------------- 
+{- Fulfilled Requirement: -}
+fulfilledRequirement :  Linkage BusinessSystemAsset Requirement
+fulfilledRequirement = make_subTypeOf "Fulfilled Requirement" "Fulfilled Requirement"
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Fulfilled Functionality: -}
+fulfilledFunctionality :  Linkage BusinessSystemAsset Functionality
+fulfilledFunctionality = make_subTypeOf "Fulfilled Functionality" "Fulfilled Functionality"
+
+postulate -- fulfilledFunctionality is subTypeOf fulfilledBusinessResourceCapability
+  st-dd26ab3968a1fa4a-dd2681a968a1b9d1  : fulfilledFunctionality  ⊏⋆ᵣ  fulfilledBusinessResourceCapability
+
+-- -------------------------------------------------------------------------------------------- 
 {- Business System Asset Part: -}
 -- Aggregate Member : Business System Asset Part
 BusinessSystemAssetPart : IndividualMetaClass
@@ -60,49 +112,3 @@ businessSystemAssetPart : Linkage BusinessSystemAsset BusinessSystemAsset
 businessSystemAssetPart = membershipOfBusinessSystemAssetPart  ∘  aggregationOfBusinessSystemAssetBusinessSystemAssetPart
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- System Rule Enforcement: -}
--- Aggregate Member : System Rule Enforcement
-
-
-
--- Membership relation
-membershipOfSystemRuleEnforcement :  Linkage BusinessSystemAsset SystemRuleEnforcement
-membershipOfSystemRuleEnforcement = make_upwardNestingRelation "systemRuleEnforcement membership" "nested systemRuleEnforcement"
-
--- Aggregation relation
-aggregationOfSystemRuleSystemRuleEnforcement :  Linkage SystemRuleEnforcement SystemRule
-aggregationOfSystemRuleSystemRuleEnforcement = make_Relation "SystemRule aggregation" "aggregated SystemRule"
-
-{- systemRuleEnforcement : derived relation obtained by composing
-   membershipOfSystemRuleEnforcement and aggregationOfSystemRuleSystemRuleEnforcement
-   It directly links an Business System Asset to the final aggregated SystemRule
-   hiding the reifying SystemRuleEnforcement
--}
-systemRuleEnforcement : Linkage BusinessSystemAsset SystemRule
-systemRuleEnforcement = membershipOfSystemRuleEnforcement  ∘  aggregationOfSystemRuleSystemRuleEnforcement
-
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Fulfilled Requirement: -}
-fulfilledRequirement :  Linkage BusinessSystemAsset Requirement
-fulfilledRequirement = make_subTypeOf "Fulfilled Requirement" "Fulfilled Requirement"
-
-
--- -------------------------------------------------------------------------------------------- 
-{- Fulfilled Functionality: -}
-fulfilledFunctionality :  Linkage BusinessSystemAsset Functionality
-fulfilledFunctionality = make_subTypeOf "Fulfilled Functionality" "Fulfilled Functionality"
-
-postulate -- fulfilledFunctionality is subTypeOf fulfilledBusinessResourceCapability
-  st-dd26ab3968a1fa4a-dd2681a968a1b9d1  : fulfilledFunctionality  ⊏⋆ᵣ  fulfilledBusinessResourceCapability
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Business System Asset: -}
-specializedBusinessSystemAsset :  Linkage BusinessSystemAsset BusinessSystemAsset
-specializedBusinessSystemAsset = make_subTypeOf "Specialized Business System Asset" "Specialized Business System Asset"
-
-postulate -- specializedBusinessSystemAsset is subTypeOf specializedResourceAsset
-  st-325a37b966f34e1e-325a380e66f351f6  : specializedBusinessSystemAsset  ⊏⋆ᵣ  specializedResourceAsset

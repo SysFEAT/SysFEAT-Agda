@@ -19,8 +19,8 @@ module SysFEAT.R-SOF.23bf9a7868ad2d94 where -- ========== BusinessResourceRule
 open import Agda.Primitive
 open import SysFEAT.EA.07b60b4168a50438 public -- ResourceRule
 
-BusinessResourceRule : AssetPropertyType
-BusinessResourceRule = AssetProperty
+BusinessResourceRule : BehaviorRuleMetaClass
+BusinessResourceRule = BehavioralRule
 
 
 --  BusinessResourceRule is subTypeOf ResourceRule

@@ -30,6 +30,14 @@ st-669abc806654e803-9bec9fbf66fb0d6f = polySubTypeOf-identity
 -- == Relations =======================
 
 -- -------------------------------------------------------------------------------------------- 
+{- Specialized Technology Asset: -}
+specializedTechnologyAsset :  Linkage TechnologyAssetType TechnologyAssetType
+specializedTechnologyAsset = make_subTypeOf "Specialized Technology Asset" "Specialized Technology Asset"
+
+postulate -- specializedTechnologyAsset is subTypeOf specializedAsset
+  st-7e1a9a4f66f54f71-12b0287266e936d5  : specializedTechnologyAsset  ⊏⋆ᵣ  specializedAsset
+
+-- -------------------------------------------------------------------------------------------- 
 {- Technology Risk: -}
 -- Aggregate Member : Technology Risk
 TechnologyRisk : ThirdOrderClass
@@ -58,11 +66,3 @@ technologyRisk : Linkage TechnologyAssetType TechnologyRiskType
 technologyRisk = membershipOfTechnologyRisk  ∘  aggregationOfTechnologyRiskTypeTechnologyRisk
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Technology Asset: -}
-specializedTechnologyAsset :  Linkage TechnologyAssetType TechnologyAssetType
-specializedTechnologyAsset = make_subTypeOf "Specialized Technology Asset" "Specialized Technology Asset"
-
-postulate -- specializedTechnologyAsset is subTypeOf specializedAsset
-  st-7e1a9a4f66f54f71-12b0287266e936d5  : specializedTechnologyAsset  ⊏⋆ᵣ  specializedAsset

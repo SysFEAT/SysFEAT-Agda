@@ -19,8 +19,8 @@ open import SysFEAT.R-SOF.2b6f332061bae622 public -- BusinessResourceEcosystem
 open import SysFEAT.R-SOF.f8e68967621ff519 public -- ResourceOperatingEnvironmentScenario
 open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
 
-BusinessEnvironmentScenario : IndividualMetaClass
-BusinessEnvironmentScenario = ClassOfIndividual
+BusinessEnvironmentScenario : OperatingEcoSystemMetaClass
+BusinessEnvironmentScenario = OperatingEcoSystemType
 
 
 --  BusinessEnvironmentScenario is subTypeOf BusinessResourceEcosystem

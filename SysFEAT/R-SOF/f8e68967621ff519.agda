@@ -18,11 +18,11 @@ open import Agda.Primitive
 open import SysFEAT.SOF.ca3513af5fc59413 public -- InteractionProcessTypeEnvironment
 open import SysFEAT.R-SOF.f8e64b51621dd3f3 public -- ResourceOperatingEcosystem
 open import SysFEAT.R-SOF.e2ef091962147ad7 public -- ResourceAgentType
-open import SysFEAT.R-SOF.6a70c0b36787698c public -- ResourceOutcomeEvent
 open import SysFEAT.R-SOF.f8e62fc5621fdcf4 public -- ResourceOperatingEnvironment
+open import SysFEAT.R-SOF.6a70c0b36787698c public -- ResourceOutcomeEvent
 
-ResourceOperatingEnvironmentScenario : IndividualMetaClass
-ResourceOperatingEnvironmentScenario = ClassOfIndividual
+ResourceOperatingEnvironmentScenario : OperatingEcoSystemMetaClass
+ResourceOperatingEnvironmentScenario = OperatingEcoSystemType
 
 
 --  ResourceOperatingEnvironmentScenario is subTypeOf InteractionProcessTypeEnvironment
@@ -35,40 +35,6 @@ st-f8e68967621ff519-f8e64b51621dd3f3 = polySubTypeOf-identity
 
 
 -- == Relations =======================
-
--- -------------------------------------------------------------------------------------------- 
-{- Subject Resource Agent: -}
--- Aggregate Member : Subject Resource Agent
-SubjectResourceAgent : IndividualMetaClass
-SubjectResourceAgent = ClassOfIndividual
-
-
-
---  SubjectResourceAgent is subTypeOf SubjectAgent
-st-f8e6b637621ffa9b-ca3514125fc59538 : SubjectResourceAgent ⊏ₑ SubjectAgent
-st-f8e6b637621ffa9b-ca3514125fc59538 = polySubTypeOf-identity
-
---  SubjectResourceAgent is subTypeOf ParticipantResourceAgent
-st-f8e6b637621ffa9b-2b6f3bf061baf60a : SubjectResourceAgent ⊏ₑ ParticipantResourceAgent
-st-f8e6b637621ffa9b-2b6f3bf061baf60a = polySubTypeOf-identity
-
--- Membership relation
-membershipOfSubjectResourceAgent :  Linkage ResourceOperatingEnvironmentScenario SubjectResourceAgent
-membershipOfSubjectResourceAgent = make_upwardNestingRelation "subjectResourceAgent membership" "nested subjectResourceAgent"
-
--- Aggregation relation
-aggregationOfResourceAgentTypeSubjectResourceAgent :  Linkage SubjectResourceAgent ResourceAgentType
-aggregationOfResourceAgentTypeSubjectResourceAgent = make_Relation "ResourceAgentType aggregation" "aggregated ResourceAgentType"
-
-{- subjectResourceAgent : derived relation obtained by composing
-   membershipOfSubjectResourceAgent and aggregationOfResourceAgentTypeSubjectResourceAgent
-   It directly links an Resource Operating Environment Scenario to the final aggregated ResourceAgentType
-   hiding the reifying SubjectResourceAgent
--}
-subjectResourceAgent : Linkage ResourceOperatingEnvironmentScenario ResourceAgentType
-subjectResourceAgent = membershipOfSubjectResourceAgent  ∘  aggregationOfResourceAgentTypeSubjectResourceAgent
-
-
 
 -- -------------------------------------------------------------------------------------------- 
 {- Partner Resource Agent: -}
@@ -105,38 +71,12 @@ partnerResourceAgent = membershipOfPartnerResourceAgent  ∘  aggregationOfResou
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Participant Resource Agent: -}
--- Aggregate Member : Participant Resource Agent
-ParticipantResourceAgent : IndividualMetaClass
-ParticipantResourceAgent = ClassOfIndividual
+{- Scenarized Operating Environment: -}
+scenarizedOperatingEnvironment :  Linkage ResourceOperatingEnvironmentScenario ResourceOperatingEnvironment
+scenarizedOperatingEnvironment = make_classOfHolonymy "Scenarized Operating Environment" "Scenarized Operating Environment"
 
-
-
---  ParticipantResourceAgent is subTypeOf ScenarioParticipant
-st-2b6f3bf061baf60a-ca3518a45fc59e76 : ParticipantResourceAgent ⊏ₑ ScenarioParticipant
-st-2b6f3bf061baf60a-ca3518a45fc59e76 = polySubTypeOf-identity
-
---  ParticipantResourceAgent is subTypeOf ResourceEcosystemPart
-st-2b6f3bf061baf60a-f8e6b83c621fffe6 : ParticipantResourceAgent ⊏ₑ ResourceEcosystemPart
-st-2b6f3bf061baf60a-f8e6b83c621fffe6 = polySubTypeOf-identity
-
--- Membership relation
-membershipOfParticipantResourceAgent :  Linkage ResourceOperatingEnvironmentScenario ParticipantResourceAgent
-membershipOfParticipantResourceAgent = make_upwardNestingRelation "participantResourceAgent membership" "nested participantResourceAgent"
-
--- Aggregation relation
-aggregationOfResourceAgentTypeParticipantResourceAgent :  Linkage ParticipantResourceAgent ResourceAgentType
-aggregationOfResourceAgentTypeParticipantResourceAgent = make_Relation "ResourceAgentType aggregation" "aggregated ResourceAgentType"
-
-{- participantResourceAgent : derived relation obtained by composing
-   membershipOfParticipantResourceAgent and aggregationOfResourceAgentTypeParticipantResourceAgent
-   It directly links an Resource Operating Environment Scenario to the final aggregated ResourceAgentType
-   hiding the reifying ParticipantResourceAgent
--}
-participantResourceAgent : Linkage ResourceOperatingEnvironmentScenario ResourceAgentType
-participantResourceAgent = membershipOfParticipantResourceAgent  ∘  aggregationOfResourceAgentTypeParticipantResourceAgent
-
-
+postulate -- scenarizedOperatingEnvironment is subTypeOf performedInteraction
+  st-f8e7d8be621f0722-26cb2d5769610945  : scenarizedOperatingEnvironment  ⊏⋆ᵣ  performedInteraction
 
 -- -------------------------------------------------------------------------------------------- 
 {- Resource Object Flow: -}
@@ -185,9 +125,69 @@ resourceObjectFlow = membershipOfResourceObjectFlow  ∘  aggregationOfResourceO
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Scenarized Operating Environment: -}
-scenarizedOperatingEnvironment :  Linkage ResourceOperatingEnvironmentScenario ResourceOperatingEnvironment
-scenarizedOperatingEnvironment = make_classOfHolonymy "Scenarized Operating Environment" "Scenarized Operating Environment"
+{- Participant Resource Agent: -}
+-- Aggregate Member : Participant Resource Agent
+ParticipantResourceAgent : IndividualMetaClass
+ParticipantResourceAgent = ClassOfIndividual
 
-postulate -- scenarizedOperatingEnvironment is subTypeOf performedInteraction
-  st-f8e7d8be621f0722-26cb2d5769610945  : scenarizedOperatingEnvironment  ⊏⋆ᵣ  performedInteraction
+
+
+--  ParticipantResourceAgent is subTypeOf ScenarioParticipant
+st-2b6f3bf061baf60a-ca3518a45fc59e76 : ParticipantResourceAgent ⊏ₑ ScenarioParticipant
+st-2b6f3bf061baf60a-ca3518a45fc59e76 = polySubTypeOf-identity
+
+--  ParticipantResourceAgent is subTypeOf ResourceEcosystemPart
+st-2b6f3bf061baf60a-f8e6b83c621fffe6 : ParticipantResourceAgent ⊏ₑ ResourceEcosystemPart
+st-2b6f3bf061baf60a-f8e6b83c621fffe6 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfParticipantResourceAgent :  Linkage ResourceOperatingEnvironmentScenario ParticipantResourceAgent
+membershipOfParticipantResourceAgent = make_upwardNestingRelation "participantResourceAgent membership" "nested participantResourceAgent"
+
+-- Aggregation relation
+aggregationOfResourceAgentTypeParticipantResourceAgent :  Linkage ParticipantResourceAgent ResourceAgentType
+aggregationOfResourceAgentTypeParticipantResourceAgent = make_Relation "ResourceAgentType aggregation" "aggregated ResourceAgentType"
+
+{- participantResourceAgent : derived relation obtained by composing
+   membershipOfParticipantResourceAgent and aggregationOfResourceAgentTypeParticipantResourceAgent
+   It directly links an Resource Operating Environment Scenario to the final aggregated ResourceAgentType
+   hiding the reifying ParticipantResourceAgent
+-}
+participantResourceAgent : Linkage ResourceOperatingEnvironmentScenario ResourceAgentType
+participantResourceAgent = membershipOfParticipantResourceAgent  ∘  aggregationOfResourceAgentTypeParticipantResourceAgent
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Subject Resource Agent: -}
+-- Aggregate Member : Subject Resource Agent
+SubjectResourceAgent : IndividualMetaClass
+SubjectResourceAgent = ClassOfIndividual
+
+
+
+--  SubjectResourceAgent is subTypeOf SubjectAgent
+st-f8e6b637621ffa9b-ca3514125fc59538 : SubjectResourceAgent ⊏ₑ SubjectAgent
+st-f8e6b637621ffa9b-ca3514125fc59538 = polySubTypeOf-identity
+
+--  SubjectResourceAgent is subTypeOf ParticipantResourceAgent
+st-f8e6b637621ffa9b-2b6f3bf061baf60a : SubjectResourceAgent ⊏ₑ ParticipantResourceAgent
+st-f8e6b637621ffa9b-2b6f3bf061baf60a = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfSubjectResourceAgent :  Linkage ResourceOperatingEnvironmentScenario SubjectResourceAgent
+membershipOfSubjectResourceAgent = make_upwardNestingRelation "subjectResourceAgent membership" "nested subjectResourceAgent"
+
+-- Aggregation relation
+aggregationOfResourceAgentTypeSubjectResourceAgent :  Linkage SubjectResourceAgent ResourceAgentType
+aggregationOfResourceAgentTypeSubjectResourceAgent = make_Relation "ResourceAgentType aggregation" "aggregated ResourceAgentType"
+
+{- subjectResourceAgent : derived relation obtained by composing
+   membershipOfSubjectResourceAgent and aggregationOfResourceAgentTypeSubjectResourceAgent
+   It directly links an Resource Operating Environment Scenario to the final aggregated ResourceAgentType
+   hiding the reifying SubjectResourceAgent
+-}
+subjectResourceAgent : Linkage ResourceOperatingEnvironmentScenario ResourceAgentType
+subjectResourceAgent = membershipOfSubjectResourceAgent  ∘  aggregationOfResourceAgentTypeSubjectResourceAgent
+
+

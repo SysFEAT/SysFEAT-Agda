@@ -19,8 +19,8 @@ open import SysFEAT.R-SOF.2b6f337e61bae6d6 public -- BusinessEnvironmentScenario
 open import SysFEAT.R-SOF.278675d65b252f4d public -- BusinessSystem
 open import SysFEAT.R-SOF.c450d4c261de5f07 public -- BusinessSystemEnvironment
 
-BusinessSystemEnvironmentSxcenario : IndividualMetaClass
-BusinessSystemEnvironmentSxcenario = ClassOfIndividual
+BusinessSystemEnvironmentSxcenario : OperatingEcoSystemMetaClass
+BusinessSystemEnvironmentSxcenario = OperatingEcoSystemType
 
 
 --  BusinessSystemEnvironmentSxcenario is subTypeOf BusinessEnvironmentScenario
@@ -59,14 +59,6 @@ subjectSystem : Linkage BusinessSystemEnvironmentSxcenario BusinessSystem
 subjectSystem = membershipOfSubjectSystem  ∘  aggregationOfBusinessSystemSubjectSystem
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Scenarized System Environment: -}
-scenarizedSystemEnvironment :  Linkage BusinessSystemEnvironmentSxcenario BusinessSystemEnvironment
-scenarizedSystemEnvironment = make_classOfHolonymy "Scenarized System Environment" "Scenarized System Environment"
-
-postulate -- scenarizedSystemEnvironment is subTypeOf scenarizedBusinessEnvironment
-  st-25c1a95361e21158-2b6f37c161baeeed  : scenarizedSystemEnvironment  ⊏⋆ᵣ  scenarizedBusinessEnvironment
 
 -- -------------------------------------------------------------------------------------------- 
 {- Partner System: -}
@@ -131,3 +123,11 @@ participantSystem : Linkage BusinessSystemEnvironmentSxcenario BusinessSystem
 participantSystem = membershipOfParticipantSystem  ∘  aggregationOfBusinessSystemParticipantSystem
 
 
+
+-- -------------------------------------------------------------------------------------------- 
+{- Scenarized System Environment: -}
+scenarizedSystemEnvironment :  Linkage BusinessSystemEnvironmentSxcenario BusinessSystemEnvironment
+scenarizedSystemEnvironment = make_classOfHolonymy "Scenarized System Environment" "Scenarized System Environment"
+
+postulate -- scenarizedSystemEnvironment is subTypeOf scenarizedBusinessEnvironment
+  st-25c1a95361e21158-2b6f37c161baeeed  : scenarizedSystemEnvironment  ⊏⋆ᵣ  scenarizedBusinessEnvironment

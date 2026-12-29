@@ -18,6 +18,7 @@ open import Agda.Primitive
 open import SysFEAT.R-SOF.f8e61da0621db6fa public -- ResourceOperatingAssetType
 open import SysFEAT.SOF.986cd4ec5ffca3ac public -- BehaviorType
 open import SysFEAT.R-SOF.79910b2f6b2473d5 public -- ResourceBehaviorMetaClass
+open import SysFEAT.R-SOF.6a70c0c8678769d3 public -- ResourceEvent
 open import SysFEAT.R-SOF.e2ef091962147ad7 public -- ResourceAgentType
 
 ResourceBehaviorType : ResourceBehaviorMetaClass
@@ -48,6 +49,36 @@ postulate -- specializedResourceBehavior is subTypeOf specializedResourceOperati
   st-325a376866f343d3-82a9879766ec3a29  : specializedResourceBehavior  ⊏⋆ᵣ  specializedResourceOperatingAsset
 
 -- -------------------------------------------------------------------------------------------- 
+{- Resource Behavior Ordering: -}
+-- Aggregate Member : Resource Behavior Ordering
+ResourceBehaviorOrdering : IndividualMetaClass
+ResourceBehaviorOrdering = ClassOfIndividual
+
+
+
+--  ResourceBehaviorOrdering is subTypeOf ResourceOperatingConnector
+st-1e2531866b323f1f-1e25543f6b3032db : ResourceBehaviorOrdering ⊏ₑ ResourceOperatingConnector
+st-1e2531866b323f1f-1e25543f6b3032db = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfResourceBehaviorOrdering :  Linkage ResourceBehaviorType ResourceBehaviorOrdering
+membershipOfResourceBehaviorOrdering = make_upwardNestingRelation "resourceBehaviorOrdering membership" "nested resourceBehaviorOrdering"
+
+-- Aggregation relation
+aggregationOfResourceEventResourceBehaviorOrdering :  Linkage ResourceBehaviorOrdering ResourceEvent
+aggregationOfResourceEventResourceBehaviorOrdering = make_Relation "ResourceEvent aggregation" "aggregated ResourceEvent"
+
+{- resourceBehaviorOrdering : derived relation obtained by composing
+   membershipOfResourceBehaviorOrdering and aggregationOfResourceEventResourceBehaviorOrdering
+   It directly links an Resource Behavior Type to the final aggregated ResourceEvent
+   hiding the reifying ResourceBehaviorOrdering
+-}
+resourceBehaviorOrdering : Linkage ResourceBehaviorType ResourceEvent
+resourceBehaviorOrdering = membershipOfResourceBehaviorOrdering  ∘  aggregationOfResourceEventResourceBehaviorOrdering
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Resource Behavior Participant: 
 A Resource Behavior Participant is the participation of a Resource Agent Type in a Resource Behavior Type.
 -}
@@ -57,13 +88,9 @@ ResourceBehaviorParticipant = ClassOfIndividual
 
 
 
---  ResourceBehaviorParticipant is subTypeOf BehaviorParticipant
-st-e0e874626578a341-e0e86fad65789c43 : ResourceBehaviorParticipant ⊏ₑ BehaviorParticipant
+--  ResourceBehaviorParticipant is subTypeOf BehaviorParticipantType
+st-e0e874626578a341-e0e86fad65789c43 : ResourceBehaviorParticipant ⊏ₑ BehaviorParticipantType
 st-e0e874626578a341-e0e86fad65789c43 = polySubTypeOf-identity
-
---  ResourceBehaviorParticipant is subTypeOf ResourceOperatingAssetPart
-st-e0e874626578a341-b776bf0868b0fbb3 : ResourceBehaviorParticipant ⊏ₑ ResourceOperatingAssetPart
-st-e0e874626578a341-b776bf0868b0fbb3 = polySubTypeOf-identity
 
 -- Membership relation
 membershipOfResourceBehaviorParticipant :  Linkage ResourceBehaviorType ResourceBehaviorParticipant
@@ -80,5 +107,39 @@ aggregationOfResourceAgentTypeResourceBehaviorParticipant = make_Relation "Resou
 -}
 resourceBehaviorParticipant : Linkage ResourceBehaviorType ResourceAgentType
 resourceBehaviorParticipant = membershipOfResourceBehaviorParticipant  ∘  aggregationOfResourceAgentTypeResourceBehaviorParticipant
+
+
+
+-- -------------------------------------------------------------------------------------------- 
+{- Resource Behavior Part: -}
+-- Aggregate Member : Resource Behavior Part
+ResourceBehaviorPart : IndividualMetaClass
+ResourceBehaviorPart = ClassOfIndividual
+
+
+
+--  ResourceBehaviorPart is subTypeOf BehaviorPartType
+st-1e2534286b3243ad-b776b92668b04c85 : ResourceBehaviorPart ⊏ₑ BehaviorPartType
+st-1e2534286b3243ad-b776b92668b04c85 = polySubTypeOf-identity
+
+--  ResourceBehaviorPart is subTypeOf ResourceOperatingAssetPart
+st-1e2534286b3243ad-b776bf0868b0fbb3 : ResourceBehaviorPart ⊏ₑ ResourceOperatingAssetPart
+st-1e2534286b3243ad-b776bf0868b0fbb3 = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfResourceBehaviorPart :  Linkage ResourceBehaviorType ResourceBehaviorPart
+membershipOfResourceBehaviorPart = make_upwardNestingRelation "resourceBehaviorPart membership" "nested resourceBehaviorPart"
+
+-- Aggregation relation
+aggregationOfResourceBehaviorTypeResourceBehaviorPart :  Linkage ResourceBehaviorPart ResourceBehaviorType
+aggregationOfResourceBehaviorTypeResourceBehaviorPart = make_Relation "ResourceBehaviorType aggregation" "aggregated ResourceBehaviorType"
+
+{- resourceBehaviorPart : derived relation obtained by composing
+   membershipOfResourceBehaviorPart and aggregationOfResourceBehaviorTypeResourceBehaviorPart
+   It directly links an Resource Behavior Type to the final aggregated ResourceBehaviorType
+   hiding the reifying ResourceBehaviorPart
+-}
+resourceBehaviorPart : Linkage ResourceBehaviorType ResourceBehaviorType
+resourceBehaviorPart = membershipOfResourceBehaviorPart  ∘  aggregationOfResourceBehaviorTypeResourceBehaviorPart
 
 

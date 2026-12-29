@@ -22,8 +22,8 @@ open import SysFEAT.R-SOF.f8e64b51621dd3f3 public -- ResourceOperatingEcosystem
 open import SysFEAT.R-SOF.6a70c21067876cd8 public -- ResourceServiceInterface
 open import SysFEAT.R-SOF.e2ef091962147ad7 public -- ResourceAgentType
 
-ResourceOperatingEnvironment : IndividualMetaClass
-ResourceOperatingEnvironment = ClassOfIndividual
+ResourceOperatingEnvironment : OperatingEcoSystemMetaClass
+ResourceOperatingEnvironment = OperatingEcoSystemType
 
 
 --  ResourceOperatingEnvironment is subTypeOf AgentTypeEnvironment
@@ -36,6 +36,14 @@ st-f8e62fc5621fdcf4-f8e64b51621dd3f3 = polySubTypeOf-identity
 
 
 -- == Relations =======================
+
+-- -------------------------------------------------------------------------------------------- 
+{- Specialized Enterprise Environment: -}
+specializedEnterpriseEnvironment :  Linkage ResourceOperatingEnvironment ResourceOperatingEnvironment
+specializedEnterpriseEnvironment = make_subTypeOf "Specialized Enterprise Environment" "Specialized Enterprise Environment"
+
+postulate -- specializedEnterpriseEnvironment is subTypeOf specializedOperatingEnvironment
+  st-325a377166f34785-325a373d66f33dca  : specializedEnterpriseEnvironment  ⊏⋆ᵣ  specializedOperatingEnvironment
 
 -- -------------------------------------------------------------------------------------------- 
 {- Business Service Channel: -}
@@ -76,6 +84,14 @@ businessServiceChannel = membershipOfBusinessServiceChannel  ∘  aggregationOfR
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Realized Enterprise Environment: -}
+realizedEnterpriseEnvironment :  Linkage ResourceOperatingEnvironment ResourceOperatingEnvironment
+realizedEnterpriseEnvironment = make_subTypeOf "Realized Enterprise Environment" "Realized Enterprise Environment"
+
+postulate -- realizedEnterpriseEnvironment is subTypeOf realizedOperatingEnvironment
+  st-325a3a1766f35d1f-325a3a1066f35860  : realizedEnterpriseEnvironment  ⊏⋆ᵣ  realizedOperatingEnvironment
+
+-- -------------------------------------------------------------------------------------------- 
 {- Partner Resource Agent: -}
 -- Aggregate Member : Partner Resource Agent
 PartnerResourceAgent : IndividualMetaClass
@@ -108,14 +124,6 @@ partnerResourceAgent : Linkage ResourceOperatingEnvironment ResourceAgentType
 partnerResourceAgent = membershipOfPartnerResourceAgent  ∘  aggregationOfResourceAgentTypePartnerResourceAgent
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Enterprise Environment: -}
-realizedEnterpriseEnvironment :  Linkage ResourceOperatingEnvironment ResourceOperatingEnvironment
-realizedEnterpriseEnvironment = make_subTypeOf "Realized Enterprise Environment" "Realized Enterprise Environment"
-
-postulate -- realizedEnterpriseEnvironment is subTypeOf realizedOperatingEnvironment
-  st-325a3a1766f35d1f-325a3a1066f35860  : realizedEnterpriseEnvironment  ⊏⋆ᵣ  realizedOperatingEnvironment
 
 -- -------------------------------------------------------------------------------------------- 
 {- Subject Resource Agent: -}
@@ -188,11 +196,3 @@ participantEnterpriseAgent : Linkage ResourceOperatingEnvironment ResourceAgentT
 participantEnterpriseAgent = membershipOfParticipantEnterpriseAgent  ∘  aggregationOfResourceAgentTypeParticipantEnterpriseAgent
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Enterprise Environment: -}
-specializedEnterpriseEnvironment :  Linkage ResourceOperatingEnvironment ResourceOperatingEnvironment
-specializedEnterpriseEnvironment = make_subTypeOf "Specialized Enterprise Environment" "Specialized Enterprise Environment"
-
-postulate -- specializedEnterpriseEnvironment is subTypeOf specializedOperatingEnvironment
-  st-325a377166f34785-325a373d66f33dca  : specializedEnterpriseEnvironment  ⊏⋆ᵣ  specializedOperatingEnvironment

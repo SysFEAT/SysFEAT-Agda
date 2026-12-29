@@ -20,10 +20,10 @@ module SysFEAT.R-SOF.7c40c3c85527466b where -- ========== BusinessResourceProces
 open import Agda.Primitive
 open import SysFEAT.R-SOF.b4ebbf3e5ffdccdf public -- BusinessBehavior
 open import SysFEAT.R-SOF.e2ef095b62147bf9 public -- ResourceActionProcessType
-open import SysFEAT.R-SOF.bcebd31f5491302c public -- BusinessAgentType
-open import SysFEAT.C-SOF.57dfc5f555093444 public -- ValueStream
-open import SysFEAT.SOF.24ae31d75ed1c747 public -- BehavioralEvent
+open import SysFEAT.R-SOF.62466ea661b80d09 public -- BusinessOperatingAsset
 open import SysFEAT.R-SOF.9dcea4535ec76e6c public -- BusinessOutcomeEvent
+open import SysFEAT.SOF.24ae31d75ed1c747 public -- BehavioralEvent
+open import SysFEAT.C-SOF.57dfc5f555093444 public -- ValueStream
 
 BusinessResourceProcess : ResourceBehaviorMetaClass
 BusinessResourceProcess = ResourceBehaviorType
@@ -63,38 +63,18 @@ membershipOfParticipantBusinessAgent :  Linkage BusinessResourceProcess Particip
 membershipOfParticipantBusinessAgent = make_upwardNestingRelation "participantBusinessAgent membership" "nested participantBusinessAgent"
 
 -- Aggregation relation
-aggregationOfBusinessAgentTypeParticipantBusinessAgent :  Linkage ParticipantBusinessAgent BusinessAgentType
-aggregationOfBusinessAgentTypeParticipantBusinessAgent = make_Relation "BusinessAgentType aggregation" "aggregated BusinessAgentType"
+aggregationOfBusinessOperatingAssetParticipantBusinessAgent :  Linkage ParticipantBusinessAgent BusinessOperatingAsset
+aggregationOfBusinessOperatingAssetParticipantBusinessAgent = make_Relation "BusinessOperatingAsset aggregation" "aggregated BusinessOperatingAsset"
 
 {- participantBusinessAgent : derived relation obtained by composing
-   membershipOfParticipantBusinessAgent and aggregationOfBusinessAgentTypeParticipantBusinessAgent
-   It directly links an Business Resource Process to the final aggregated BusinessAgentType
+   membershipOfParticipantBusinessAgent and aggregationOfBusinessOperatingAssetParticipantBusinessAgent
+   It directly links an Business Resource Process to the final aggregated BusinessOperatingAsset
    hiding the reifying ParticipantBusinessAgent
 -}
-participantBusinessAgent : Linkage BusinessResourceProcess BusinessAgentType
-participantBusinessAgent = membershipOfParticipantBusinessAgent  ∘  aggregationOfBusinessAgentTypeParticipantBusinessAgent
+participantBusinessAgent : Linkage BusinessResourceProcess BusinessOperatingAsset
+participantBusinessAgent = membershipOfParticipantBusinessAgent  ∘  aggregationOfBusinessOperatingAssetParticipantBusinessAgent
 
 
-
--- -------------------------------------------------------------------------------------------- 
-{- Realized Value Stream: -}
-realizedValueStream :  Linkage BusinessResourceProcess ValueStream
-realizedValueStream = make_subTypeOf "Realized Value Stream" "Realized Value Stream"
-
-postulate -- realizedValueStream is subTypeOf realizedLogicalOperatingAsset
-  st-332c473666f17994-332c47ab66f17a2e  : realizedValueStream  ⊏⋆ᵣ  realizedLogicalOperatingAsset
-postulate -- realizedValueStream is subTypeOf realizedOperatingProcess
-  st-332c473666f17994-325a3a1666f35c35  : realizedValueStream  ⊏⋆ᵣ  realizedOperatingProcess
-
--- -------------------------------------------------------------------------------------------- 
-{- Specialized Resource Process: -}
-specializedResourceProcess :  Linkage BusinessResourceProcess BusinessResourceProcess
-specializedResourceProcess = make_subTypeOf "Specialized Resource Process" "Specialized Resource Process"
-
-postulate -- specializedResourceProcess is subTypeOf specializedBusinessResourceBehavior
-  st-325a376666f34350-325a37b666f34b83  : specializedResourceProcess  ⊏⋆ᵣ  specializedBusinessResourceBehavior
-postulate -- specializedResourceProcess is subTypeOf specializedResourceProcess
-  st-325a376666f34350-325a39d966f353be  : specializedResourceProcess  ⊏⋆ᵣ  specializedResourceProcess
 
 -- -------------------------------------------------------------------------------------------- 
 {- Business Resource Process Step: -}
@@ -131,6 +111,36 @@ businessResourceProcessStep = membershipOfBusinessResourceProcessStep  ∘  aggr
 
 
 -- -------------------------------------------------------------------------------------------- 
+{- Resource Flow: -}
+-- Aggregate Member : Resource Flow
+ResourceFlow : IndividualMetaClass
+ResourceFlow = ClassOfIndividual
+
+
+
+--  ResourceFlow is subTypeOf ResourceObjectFlow
+st-4d120c1861b28997-0185194e6222d13a : ResourceFlow ⊏ₑ ResourceObjectFlow
+st-4d120c1861b28997-0185194e6222d13a = polySubTypeOf-identity
+
+-- Membership relation
+membershipOfResourceFlow :  Linkage BusinessResourceProcess ResourceFlow
+membershipOfResourceFlow = make_upwardNestingRelation "resourceFlow membership" "nested resourceFlow"
+
+-- Aggregation relation
+aggregationOfBusinessOutcomeEventResourceFlow :  Linkage ResourceFlow BusinessOutcomeEvent
+aggregationOfBusinessOutcomeEventResourceFlow = make_Relation "BusinessOutcomeEvent aggregation" "aggregated BusinessOutcomeEvent"
+
+{- resourceFlow : derived relation obtained by composing
+   membershipOfResourceFlow and aggregationOfBusinessOutcomeEventResourceFlow
+   It directly links an Business Resource Process to the final aggregated BusinessOutcomeEvent
+   hiding the reifying ResourceFlow
+-}
+resourceFlow : Linkage BusinessResourceProcess BusinessOutcomeEvent
+resourceFlow = membershipOfResourceFlow  ∘  aggregationOfBusinessOutcomeEventResourceFlow
+
+
+
+-- -------------------------------------------------------------------------------------------- 
 {- Resource Activity Sequence: -}
 -- Aggregate Member : Resource Activity Sequence
 ResourceActivitySequence : IndividualMetaClass
@@ -161,31 +171,21 @@ resourceActivitySequence = membershipOfResourceActivitySequence  ∘  aggregatio
 
 
 -- -------------------------------------------------------------------------------------------- 
-{- Resource Flow: -}
--- Aggregate Member : Resource Flow
-ResourceFlow : IndividualMetaClass
-ResourceFlow = ClassOfIndividual
+{- Specialized Resource Process: -}
+specializedResourceProcess :  Linkage BusinessResourceProcess BusinessResourceProcess
+specializedResourceProcess = make_subTypeOf "Specialized Resource Process" "Specialized Resource Process"
 
+postulate -- specializedResourceProcess is subTypeOf specializedBusinessResourceBehavior
+  st-325a376666f34350-325a37b666f34b83  : specializedResourceProcess  ⊏⋆ᵣ  specializedBusinessResourceBehavior
+postulate -- specializedResourceProcess is subTypeOf specializedResourceProcess
+  st-325a376666f34350-325a39d966f353be  : specializedResourceProcess  ⊏⋆ᵣ  specializedResourceProcess
 
+-- -------------------------------------------------------------------------------------------- 
+{- Realized Value Stream: -}
+realizedValueStream :  Linkage BusinessResourceProcess ValueStream
+realizedValueStream = make_subTypeOf "Realized Value Stream" "Realized Value Stream"
 
---  ResourceFlow is subTypeOf ResourceObjectFlow
-st-4d120c1861b28997-0185194e6222d13a : ResourceFlow ⊏ₑ ResourceObjectFlow
-st-4d120c1861b28997-0185194e6222d13a = polySubTypeOf-identity
-
--- Membership relation
-membershipOfResourceFlow :  Linkage BusinessResourceProcess ResourceFlow
-membershipOfResourceFlow = make_upwardNestingRelation "resourceFlow membership" "nested resourceFlow"
-
--- Aggregation relation
-aggregationOfBusinessOutcomeEventResourceFlow :  Linkage ResourceFlow BusinessOutcomeEvent
-aggregationOfBusinessOutcomeEventResourceFlow = make_Relation "BusinessOutcomeEvent aggregation" "aggregated BusinessOutcomeEvent"
-
-{- resourceFlow : derived relation obtained by composing
-   membershipOfResourceFlow and aggregationOfBusinessOutcomeEventResourceFlow
-   It directly links an Business Resource Process to the final aggregated BusinessOutcomeEvent
-   hiding the reifying ResourceFlow
--}
-resourceFlow : Linkage BusinessResourceProcess BusinessOutcomeEvent
-resourceFlow = membershipOfResourceFlow  ∘  aggregationOfBusinessOutcomeEventResourceFlow
-
-
+postulate -- realizedValueStream is subTypeOf realizedLogicalOperatingAsset
+  st-332c473666f17994-332c47ab66f17a2e  : realizedValueStream  ⊏⋆ᵣ  realizedLogicalOperatingAsset
+postulate -- realizedValueStream is subTypeOf realizedOperatingProcess
+  st-332c473666f17994-325a3a1666f35c35  : realizedValueStream  ⊏⋆ᵣ  realizedOperatingProcess
